@@ -36,7 +36,7 @@ Rien n'a encore été fabriqué.
 ## Géométrie et mécanique
 
 - **Contour** : celui de l'instrument, un **octogone** : carré de 80 × 80 mm dont chaque coin est coupé
-  à 45°, avec **95 mm entre deux pans coupés opposés** (l'instrument fait 97 mm ; il reste 1 mm de
+  à 45° (coins arrondis à 1 mm), avec **95 mm entre deux pans coupés opposés** (l'instrument fait 97 mm ; il reste 1 mm de
   chaque côté pour la tôle de fermeture). Les pans coupés mesurent environ 18 mm. Centré sur le centre
   du rond de 80 mm de l'instrument : dans KiCad, la carte va de 110 à 190 en x et de 60 à 140 en y,
   centre (150 ; 100).
@@ -73,9 +73,15 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   d'antenne), J104 (moteur) et les deux Tag-Connect (programmation sans démontage) ;
 - **assemblage** : 4 vis M2 × 8 ISO 7380 passées par-dessous traversent la plaque et le PCB et se
   vissent dans les inserts du capot. Plus de vis M3 ni d'écrous ;
+- **tôles de fermeture** : deux demi-tôles identiques de 1 mm, 200 mm de long, plaquées sur l'octogone
+  (82 mm / 97 mm à l'extérieur), qui se rejoignent sur les côtés verticaux à 10 mm des cassures (en haut
+  à droite, en bas à gauche) ; la seconde est la première tournée de 180°. Chaque tôle tient par 5 vis
+  fraisées M2,5 × 6 (tête Ø5), une par face, dans des inserts M2,5 noyés dans le capot. Développé :
+  flan de 145,7 × 200 mm, plié à 45° (rayon intérieur 1 mm), DXF et STEP dans [`doc/toles/`](doc/toles/).
+  Les coins de la carte, du capot et de la plaque sont arrondis à 1 mm pour suivre les pliages ;
 - contrôle d'interférence : aucune collision entre la carte, le capot et la plaque.
 
-Le script qui génère le capot et la plaque est [`outils/parts_g.py`](outils/parts_g.py) (il produit des
+Le script qui génère le capot, la plaque, les tôles et la visserie est [`outils/parts_h.py`](outils/parts_h.py) (il produit des
 macros SOLIDWORKS). Vues : [`doc/mecanique_V4/`](doc/mecanique_V4/).
 
 Points mécaniques encore ouverts :
