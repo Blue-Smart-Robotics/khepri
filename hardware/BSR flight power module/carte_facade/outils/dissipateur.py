@@ -17,9 +17,9 @@ FIN, SLOT, N = 1.4, 2.85, 18
 WALL = (W - N * SLOT - (N - 1) * FIN) / 2       # 2,45 : paroi exterieure (2,5 au plan, 80 +- 0,3 au total)
 L = 200.0
 # position dans l'instrument (repere de l'assemblage, origine = axe du bouton) : ailettes vers le bas,
-# semelle brute de y -4,5 a +6,5, fraisee a +3 (usinage 3) : les vis des flancs restent a mi-hauteur (y 0) ;
-# bout des ailettes a y -32 (8 mm au-dessus de la tole du bas) ; face avant a z -20, vers l'arriere.
-XI, Y_TIP, Z_AV = 17.33, -32.0, -20.0
+# ailettes contre la tole du bas (y -40) ; semelle brute de y -12,5 a -1,5, fraisee a -5 (usinage 3) ;
+# vis des flancs au milieu de la semelle fraisee (y -8,75) ; face avant a z -20, vers l'arriere.
+XI, Y_TIP, Z_AV = 17.33, -40.0, -20.0
 C_OCT = 47.5 * math.sqrt(2)                      # |dx| + |dy| <= C_OCT : pans coupes interieurs de la tole
 JEU = 0.5
 OUT = "/mnt/user-data/outputs/macros_v4"
@@ -55,8 +55,8 @@ for s in (1, -1):
     items += loop([a, b, (s * (W / 2 + 5), K - W / 2), (s * (W / 2 + 5), H + 5), (s * (K - H), H + 5)], "xy")
 p.sketch("front", items, "Esquisse_Pans_Coupes")
 p.cut_through("Usinage_1_pans_coupes_octogone")
-# Usinage 2 : taraudages M2,5 profondeur 6,5 dans les flancs, a y_ass 0 soit y = Y_TIP + H, au milieu et aux quarts de la longueur
-Y_T = Y_TIP + H
+# Usinage 2 : taraudages M2,5 profondeur 6,5 dans les flancs, a y_ass -8,75 (milieu de la semelle fraisee), au milieu et aux quarts de la longueur
+Y_T = (Y_TIP + H) + 8.75
 for k, zl in enumerate((Z_C0 + L_I / 4, L / 2, Z_C1 - L_I / 4)):
     p.plane_offset(f"Plan_taraudage_{k+1}", "front", zl)
     it = []

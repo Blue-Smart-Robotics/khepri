@@ -73,13 +73,19 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   d'antenne), J104 (moteur) et les deux Tag-Connect (programmation sans démontage) ;
 - **assemblage** : 4 vis M2 × 8 ISO 7380 passées par-dessous traversent la plaque et le PCB et se
   vissent dans les inserts du capot. Plus de vis M3 ni d'écrous ;
-- **tôles de fermeture** : deux demi-tôles identiques de 1 mm, 219 mm de long (elles couvrent le
-  dissipateur, le ventilateur et le fond arrière), plaquées sur l'octogone (82 mm / 97 mm à l'extérieur), qui se
-  rejoignent sur les côtés verticaux à 10 mm des cassures (en haut à droite, en bas à gauche) ; la seconde est la première tournée de 180°. Chaque tôle tient par 5 vis
-  fraisées M2,5 × 6 (tête Ø5), une par face, dans des inserts M2,5 noyés dans le capot, et par 5 autres
-  au même endroit, en miroir, dans le fond arrière ; 3 vis de plus la fixent au dissipateur. Développé :
-  flan de 145,7 × 219 mm, plié à 45° (rayon intérieur 1 mm), DXF et STEP dans [`doc/toles/`](doc/toles/).
-  Les coins de la carte, du capot et de la plaque sont arrondis à 1 mm pour suivre les pliages ;
+- **tôles de fermeture** : deux demi-tôles de 1 mm, 219 mm de long (elles couvrent le dissipateur, le
+  ventilateur et le fond arrière), plaquées sur l'octogone (82 mm / 97 mm à l'extérieur). Elles se
+  rejoignent sur les côtés verticaux à 10 mm des cassures, en haut à droite et en bas à gauche. La tôle
+  du bas a la forme de celle du haut tournée de 180°. Chacune tient par :
+  - 5 vis fraisées M2,5 × 6 (tête Ø5), une par face, dans des inserts M2,5 noyés dans le capot ;
+  - 5 autres vis placées au même endroit, en miroir, dans le fond arrière ;
+  - 3 vis dans le flanc du dissipateur.
+
+  Les tôles diffèrent seulement par ces 3 derniers trous : à y −8,75, ils ne se correspondent pas par
+  la rotation. Il y a donc deux pièces, `Tole_Demi_Octo_Haut` et `Tole_Demi_Octo_Bas`, avec chacune son
+  développé (flan de 145,7 × 219 mm, plié à 45°, rayon intérieur 1 mm), en DXF et STEP dans
+  [`doc/toles/`](doc/toles/). Les coins de la carte, du capot et de la plaque sont arrondis à 1 mm pour
+  suivre les pliages ;
 - **dissipateur** : profilé 80 × 38,5 mm (semelle 11 mm, ailettes 1,4 mm) acheté en barre de 200 mm,
   ailettes vers le bas, de z −20 à −177 mm (20 mm laissés derrière la plaque de fond pour le faisceau).
   Deux exemplaires dans le modèle : la barre telle qu'achetée (référence pour les ordres de découpe) et
@@ -87,10 +93,9 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   0. mise à longueur à 157 mm, au bout des oreilles de l'ancienne plaque ODrive (21,5 mm enlevés à
      chaque bout de la barre) ;
   1. arêtes basses coupées à 45° pour suivre les pans coupés (jeu 0,5 mm) ;
-  2. 6 taraudages M2,5 × 6,5 chanfreinés dans les flancs de la semelle, à mi-hauteur de l'instrument
-     (y 0), au milieu et aux quarts de la longueur. Il est vissé à travers les tôles par 6 vis fraisées
-     M2,5 × 6, 3 par flanc. Comme les trous sont à mi-hauteur, la rotation de 180° qui échange les deux
-     tôles les retrouve : chaque tôle porte une seule rangée de 3 trous ;
+  2. 6 taraudages M2,5 × 6,5 chanfreinés dans les flancs, au milieu de la semelle fraisée (y −8,75),
+     au milieu et aux quarts de la longueur. Il est vissé à travers les tôles par 6 vis fraisées
+     M2,5 × 6, 3 par flanc ;
   3. face du haut fraisée à plat de 3,5 mm sur toute sa surface. Le niveau d'arrêt de la fraise est
      celui du dessus de la plaque de base de l'ancienne plaque ODrive de l'E-dolly : cette plaque de base,
      c'est maintenant le dissipateur lui-même. Ne dépassent que :
@@ -100,8 +105,8 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
      Les 4 poches (2 mm) sont gardées. Les contours viennent de la pièce d'origine (Parasolid importé),
      niveau par niveau, dans [`outils/plaque_odrive_niveaux.json`](outils/plaque_odrive_niveaux.json).
 
-  La semelle brute va de y −4,5 à +6,5 ; après fraisage, son dessus est à +3. Le bout des ailettes est à
-  8 mm de la tôle du bas.
+  Les ailettes reposent sur la tôle du bas (y −40). La semelle brute va de y −12,5 à −1,5 ; après
+  fraisage, son dessus est à −5.
   Générateur : [`outils/dissipateur.py`](outils/dissipateur.py) ;
 - **ventilateur** : NMB 3110KL, 80 × 80 × 25 mm (format 8025), modèle constructeur, de z −179 à −204 :
   2 mm de jeu avec le bout du dissipateur, côté étiquette (sortie d'air, bras du moteur) contre le fond.

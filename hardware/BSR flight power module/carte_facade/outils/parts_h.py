@@ -59,11 +59,13 @@ Z_E = Z_T0 - L_T                  # bout arriere des toles (-251,1)
 Z_FO = -204.0                     # face de sortie du ventilateur = face interieure du fond
 Z_FI = Z_FO + 25.0                # face d'entree du ventilateur (2 mm derriere le bout du dissipateur, z -177)
 Z_VIS_AR = Z_E + (Z_T0 - Z_VIS)   # vis de tole du fond, miroir des vis avant (-248,45)
-# ---- dissipateur : 3 vis par cote (milieu et quarts de sa longueur), a mi-hauteur de l'instrument (y 0) pour
-# que la rotation de 180 deg qui echange les toles garde les memes trous ; dissipateur de 157 mm, z -20 -> -177
+# ---- dissipateur : 3 vis par cote (milieu et quarts de sa longueur), au milieu de la semelle fraisee (y -8,75) ;
+# ailettes contre la tole du bas, dissipateur de 157 mm, z -20 -> -177. Les deux trous ne se correspondent plus par
+# la rotation de 180 deg : deux toles differentes, la haute (repere de construction) et la basse (tournee de 180 deg).
 Z_DIS = [-59.25, -98.5, -137.75]
-VIS_D = [((XI - H, 0.0), (-1.0, 0.0))]                    # trou de la tole du haut (cote gauche, partie longue)
-VIS_D_ALL = VIS_D + [rot180(p, n) for p, n in VIS_D]
+Y_DIS = -8.75
+VIS_D_HAUT = [((XI - H, Y_DIS), (-1.0, 0.0))]             # tole du haut : cote gauche
+VIS_D_BAS = [rot180((XI + H, Y_DIS), (1.0, 0.0))]          # tole du bas : cote droit, ecrit dans le repere de construction
 # ---- ventilateur clipse : ses coins sont recoupes a 2,5 mm de plus que les pans (face a 44,5 mm du centre) ;
 # 4 crochets souples venus du fond passent dans ce jour et accrochent sa face d'entree (recouvrement 0,7 mm).
 D_FAN = C / math.sqrt(2) - 3.0               # face des coins recoupes du ventilateur (44,5)
@@ -228,37 +230,40 @@ insert("Insert_M2_5_L4", 3.6, 2.5, 4.0)
 import sys
 FLIP = "True" if "--flip" in sys.argv else "False"
 TREV = "True" if "--trev" in sys.argv else "False"
-p = PartGen("Tole_Demi_Octo")
-p.plane_offset("Plan_avant_tole", "front", Z_T0)
-h, c = H, C
-y_j = c - h - JOINT                       # jonction : 10 mm sous la cassure (cote droit) / au-dessus (cote gauche)
-path = [(XI + h, y_j + JEU_T / 2), (XI + h, c - h), (XI + c - h, h), (XI - (c - h), h), (XI - h, c - h), (XI - h, -y_j + JEU_T / 2)]
-items = [("L", (a[0], a[1], 0.0), (b[0], b[1], 0.0)) for a, b in zip(path[:-1], path[1:])]
-p.sketch("front", items, "Esquisse_Profil_Tole", plane_feat="Plan_avant_tole")
-p.raw("Part.ClearSelection2 True")
-p.raw("skf.Select2 False, 0")
-p.raw("Dim cba As Object")
-p.raw("Set cba = FM.CreateCustomBendAllowance")
-p.raw("cba.Type = 2")
-p.raw("cba.KFactor = 0.44")
-p.raw(f"Set fe = Nothing")
-p.raw(f"Set fe = FM.InsertSheetMetalBaseFlange2({EP_T/1000}, {TREV}, {R_PLI/1000}, {L_T/1000}, 0, {FLIP}, 0, 0, 0, cba, True, 1, 0.0001, 0.0005, 0.5, True, False, True, True)")
-p.raw('Call Report(fe, "Tole_de_base")')
-p.plane_offset("Plan_vis_toles", "front", Z_VIS)
-FRAISURE = [(-0.5, 0.0), (-0.5, 3.0), (0.0, 2.5), (1.05, 1.45), (1.6, 1.45), (1.6, 0.0)]
-for i, (pt, nrm) in enumerate(vis_tole()):
-    p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_{i+1}", plane_feat="Plan_vis_toles")
-    p.revolve(f"Trou_fraise_{i+1}", cut=True)
-p.plane_offset("Plan_vis_fond", "front", abs(Z_VIS_AR), flip=True)
-for i, (pt, nrm) in enumerate(vis_tole()):
-    p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_Fond_{i+1}", plane_feat="Plan_vis_fond")
-    p.revolve(f"Trou_fraise_fond_{i+1}", cut=True)
-for k, z in enumerate(Z_DIS):
-    p.plane_offset(f"Plan_vis_dissipateur_{k+1}", "front", abs(z), flip=True)
-    for i, (pt, nrm) in enumerate(VIS_D):
-        p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_Dissipateur_{k+1}", plane_feat=f"Plan_vis_dissipateur_{k+1}")
-        p.revolve(f"Trou_fraise_dissipateur_{k+1}", cut=True)
-done(p)
+def tole(nom, vis_d):
+    p = PartGen(nom)
+    p.plane_offset("Plan_avant_tole", "front", Z_T0)
+    h, c = H, C
+    y_j = c - h - JOINT                       # jonction : 10 mm sous la cassure (cote droit) / au-dessus (cote gauche)
+    path = [(XI + h, y_j + JEU_T / 2), (XI + h, c - h), (XI + c - h, h), (XI - (c - h), h), (XI - h, c - h), (XI - h, -y_j + JEU_T / 2)]
+    items = [("L", (a[0], a[1], 0.0), (b[0], b[1], 0.0)) for a, b in zip(path[:-1], path[1:])]
+    p.sketch("front", items, "Esquisse_Profil_Tole", plane_feat="Plan_avant_tole")
+    p.raw("Part.ClearSelection2 True")
+    p.raw("skf.Select2 False, 0")
+    p.raw("Dim cba As Object")
+    p.raw("Set cba = FM.CreateCustomBendAllowance")
+    p.raw("cba.Type = 2")
+    p.raw("cba.KFactor = 0.44")
+    p.raw(f"Set fe = Nothing")
+    p.raw(f"Set fe = FM.InsertSheetMetalBaseFlange2({EP_T/1000}, {TREV}, {R_PLI/1000}, {L_T/1000}, 0, {FLIP}, 0, 0, 0, cba, True, 1, 0.0001, 0.0005, 0.5, True, False, True, True)")
+    p.raw('Call Report(fe, "Tole_de_base")')
+    p.plane_offset("Plan_vis_toles", "front", Z_VIS)
+    FRAISURE = [(-0.5, 0.0), (-0.5, 3.0), (0.0, 2.5), (1.05, 1.45), (1.6, 1.45), (1.6, 0.0)]
+    for i, (pt, nrm) in enumerate(vis_tole()):
+        p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_{i+1}", plane_feat="Plan_vis_toles")
+        p.revolve(f"Trou_fraise_{i+1}", cut=True)
+    p.plane_offset("Plan_vis_fond", "front", abs(Z_VIS_AR), flip=True)
+    for i, (pt, nrm) in enumerate(vis_tole()):
+        p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_Fond_{i+1}", plane_feat="Plan_vis_fond")
+        p.revolve(f"Trou_fraise_fond_{i+1}", cut=True)
+    for k, z in enumerate(Z_DIS):
+        p.plane_offset(f"Plan_vis_dissipateur_{k+1}", "front", abs(z), flip=True)
+        for i, (pt, nrm) in enumerate(vis_d):
+            p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_Dissipateur_{k+1}", plane_feat=f"Plan_vis_dissipateur_{k+1}")
+            p.revolve(f"Trou_fraise_dissipateur_{k+1}", cut=True)
+    done(p)
+tole("Tole_Demi_Octo_Haut", VIS_D_HAUT)
+tole("Tole_Demi_Octo_Bas", VIS_D_BAS)
 
 # ---------------- Fond arriere (plastique, octogone) ----------------
 R_IN, R_RING0, R_RING1, R_OUT, N_RIB, W_RIB = 16.0, 25.75, 28.25, 38.0, 12, 3.0

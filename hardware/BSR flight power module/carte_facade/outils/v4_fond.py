@@ -15,7 +15,7 @@ Z_FO = -204.0
 K2 = 47.5 * math.sqrt(2) - 3.0 * math.sqrt(2)     # coins recoupes du ventilateur (|x|+|y| <= 62,93)
 Z_VIS_AR = Z_E + (8.9 - 6.25)
 Z_DIS = [-59.25, -98.5, -137.75]
-VIS_D = [[[XI - 40.0, 0.0], [-1.0, 0.0]], [[XI + 40.0, 0.0], [1.0, 0.0]]]
+VIS_D = [[[XI - 40.0, -8.75], [-1.0, 0.0]], [[XI + 40.0, -8.75], [1.0, 0.0]]]
 R_FS = 30.75
 sw = win32com.client.dynamic.Dispatch(win32com.client.GetActiveObject("SldWorks.Application")._oleobj_)
 mu = sw.GetMathUtility; mu._FlagAsMethod("CreateTransform")
@@ -52,7 +52,7 @@ def radial(pts, zv, insert):
             f3 = (-nx, -ny, 0.0); f2 = cross(f3, e1)
             out.append((NAT + r"\Insert_M2_5_L4.SLDPRT", M(e1, f2, f3, (o[0] - nx * 1.3, o[1] - ny * 1.3, zv))))
     return out
-REMOVE = ("Tole_Demi_Octo", "Dissipateur_Instrument", "Fond_Arriere_Octo", "Vis_F_M2_5x10")
+REMOVE = ("Tole_Demi_Octo", "Tole_Demi_Octo_Haut", "Tole_Demi_Octo_Bas", "Dissipateur_Instrument", "Fond_Arriere_Octo", "Vis_F_M2_5x10")
 SUF = "_cl"
 step = sys.argv[1] if len(sys.argv) > 1 else "a"
 if step == "a":
@@ -67,7 +67,7 @@ if step == "a":
             n = c.Name2; c.Select4(False, NUL, False); top.EditDelete(); top.ClearSelection2(True); P("retire", n)
     save(top)
     P("close all", sw.CloseAllDocuments(True))
-    for n in (sys.argv[2:] or ["Tole_Demi_Octo", "Fond_Arriere_Octo"]):
+    for n in (sys.argv[2:] or ["Tole_Demi_Octo_Haut", "Tole_Demi_Octo_Bas", "Dissipateur_Instrument"]):
         err = ref(); t = time.time(); ok = sw.RunMacro2(MAC + "\\" + n + "_lg" + ".swb", "", "main", 1, err)
         log = open(NAT + r"\logs\\" + n + ".log", encoding="latin-1").read().splitlines()
         P("macro", n, ok, round(time.time() - t, 1), [l for l in log if "FAIL" in l or "bad=1" in l or "bad=2" in l][:8], log[-2])
@@ -120,13 +120,13 @@ if step == "a":
     P("close all", sw.CloseAllDocuments(True))
     P("RESULT OK")
 if step == "b":
-    for n in ("Tole_Demi_Octo", "Dissipateur_Instrument", "Fond_Arriere_Octo", "Vis_F_M2_5x6", "Insert_M2_5_L4", "Ventilateur_8025_NMB_3110KL"):
+    for n in ("Tole_Demi_Octo_Haut", "Tole_Demi_Octo_Bas", "Dissipateur_Instrument", "Fond_Arriere_Octo", "Vis_F_M2_5x6", "Insert_M2_5_L4", "Ventilateur_8025_NMB_3110KL"):
         opendoc(NAT + "\\" + n + ".SLDPRT", 1, vis=False)
     top = opendoc(TOP, 2)
     I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
-    items = [(NAT + r"\Tole_Demi_Octo.SLDPRT", M(*I3, (0, 0, 0))),
-             (NAT + r"\Tole_Demi_Octo.SLDPRT", M((-1, 0, 0), (0, -1, 0), (0, 0, 1), (2 * XI, 0, 0))),
-             (NAT + r"\Dissipateur_Instrument.SLDPRT", M((1, 0, 0), (0, -1, 0), (0, 0, -1), (XI, 6.5, 1.5))),
+    items = [(NAT + r"\Tole_Demi_Octo_Haut.SLDPRT", M(*I3, (0, 0, 0))),
+             (NAT + r"\Tole_Demi_Octo_Bas.SLDPRT", M((-1, 0, 0), (0, -1, 0), (0, 0, 1), (2 * XI, 0, 0))),
+             (NAT + r"\Dissipateur_Instrument.SLDPRT", M((1, 0, 0), (0, -1, 0), (0, 0, -1), (XI, -1.5, 1.5))),
              (NAT + r"\Fond_Arriere_Octo.SLDPRT", M(*I3, (0, 0, 0)))]
     items += radial(J["VIS_T"], Z_VIS_AR, True)
     for z in Z_DIS: items += radial(VIS_D, z, False)
@@ -139,7 +139,7 @@ if step == "b":
         xf(c, top, a)
     top.EditRebuild3; save(top)
     for c in top.GetComponents(True):
-        if c.Name2.rsplit("-", 1)[0] in ("Tole_Demi_Octo", "Dissipateur_Instrument", "Fond_Arriere_Octo", "Ventilateur_8025_NMB_3110KL"):
+        if c.Name2.rsplit("-", 1)[0] in ("Tole_Demi_Octo_Haut", "Tole_Demi_Octo_Bas", "Dissipateur_Instrument", "Fond_Arriere_Octo", "Ventilateur_8025_NMB_3110KL"):
             b = box(c); P("TOP", c.Name2, ";".join(f"{v:.2f}" for v in b) if b else "?")
     P("RESULT PLACED")
 if step == "c":
