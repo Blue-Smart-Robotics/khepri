@@ -38,7 +38,7 @@ R_BOSS2, R_INS2, H_INS2 = 3.0, 1.6, 4.2      # insert M2 (diametre 3,2, longueur
 # ---- toles de fermeture : 2 demi-toles de 1 mm, 200 mm de long depuis l'arriere du tableau (z 9 -> -191),
 # symetriques par rotation de 180 deg autour de l'axe de l'instrument. Jonctions sur les cotes verticaux, a 10 mm
 # des cassures : en haut a droite, en bas a gauche. Une vis fraisee par face (tete 5 mm, M2,5) dans un insert.
-EP_T, L_T, Z_T0 = 1.0, 200.0, Z_PB - 0.1          # 0,1 mm de jeu avec l'arriere du tableau
+EP_T, L_T, Z_T0 = 1.0, 255.0, Z_PB - 0.1          # 0,1 mm de jeu avec l'arriere du tableau
 JOINT = 10.0                      # jonction a 10 mm sous / au-dessus de la cassure
 JEU_T = 0.5                       # jeu entre les deux toles
 Z_VIS = 6.25                      # hauteur des vis de tole (milieu de la ceinture plastique z 3,5 -> 9)

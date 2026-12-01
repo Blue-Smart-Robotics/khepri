@@ -73,13 +73,26 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   d'antenne), J104 (moteur) et les deux Tag-Connect (programmation sans démontage) ;
 - **assemblage** : 4 vis M2 × 8 ISO 7380 passées par-dessous traversent la plaque et le PCB et se
   vissent dans les inserts du capot. Plus de vis M3 ni d'écrous ;
-- **tôles de fermeture** : deux demi-tôles identiques de 1 mm, 200 mm de long, plaquées sur l'octogone
-  (82 mm / 97 mm à l'extérieur), qui se rejoignent sur les côtés verticaux à 10 mm des cassures (en haut
-  à droite, en bas à gauche) ; la seconde est la première tournée de 180°. Chaque tôle tient par 5 vis
+- **tôles de fermeture** : deux demi-tôles identiques de 1 mm, 255 mm de long (allongées pour
+  couvrir le dissipateur et le ventilateur), plaquées sur l'octogone (82 mm / 97 mm à l'extérieur), qui se
+  rejoignent sur les côtés verticaux à 10 mm des cassures (en haut à droite, en bas à gauche) ; la seconde est la première tournée de 180°. Chaque tôle tient par 5 vis
   fraisées M2,5 × 6 (tête Ø5), une par face, dans des inserts M2,5 noyés dans le capot. Développé :
-  flan de 145,7 × 200 mm, plié à 45° (rayon intérieur 1 mm), DXF et STEP dans [`doc/toles/`](doc/toles/).
+  flan de 145,7 × 255 mm, plié à 45° (rayon intérieur 1 mm), DXF et STEP dans [`doc/toles/`](doc/toles/).
   Les coins de la carte, du capot et de la plaque sont arrondis à 1 mm pour suivre les pliages ;
-- contrôle d'interférence : aucune collision entre la carte, le capot et la plaque.
+- **dissipateur** : profilé 80 × 38,5 mm (semelle 11 mm, ailettes 1,4 mm) acheté en barre de 200 mm,
+  posé ailettes vers le bas dans la moitié basse de l'instrument, de z −20 à −220 mm (20 mm laissés
+  derrière la plaque de fond pour le faisceau). Deux exemplaires dans le modèle : la barre telle
+  qu'achetée (référence pour les ordres de découpe) et la pièce de l'instrument, dont les deux arêtes
+  basses sont coupées à 45° pour suivre les pans coupés (jeu 0,5 mm). Générateur :
+  [`outils/dissipateur.py`](outils/dissipateur.py) ;
+- **ventilateur** : NMB 3110KL, 80 × 80 × 25 mm (format 8025), modèle constructeur. Il est
+  posé contre le bout du dissipateur, de z −220 à −245 mm, bras du moteur vers l'arrière : il
+  aspire l'air de l'instrument à travers les ailettes et le rejette au fond. Ses quatre coins sont coupés
+  à 45° comme le dissipateur pour entrer dans l'octogone, ce qui supprime ses trous de fixation : sa
+  tenue reste à définir (voir les points ouverts). Script de placement :
+  [`outils/v4_ventilo.py`](outils/v4_ventilo.py) ;
+- contrôle d'interférence : aucune collision entre la carte, le capot, la plaque, les tôles, le
+  dissipateur et le ventilateur (seuls restent les serrages voulus des inserts et des vis à former).
 
 Le script qui génère le capot, la plaque, les tôles et la visserie est [`outils/parts_h.py`](outils/parts_h.py) (il produit des
 macros SOLIDWORKS). Vues : [`doc/mecanique_V4/`](doc/mecanique_V4/).
@@ -93,6 +106,12 @@ Points mécaniques encore ouverts :
 3. Câble J102 → écran 1,75" : trajet à définir.
 4. L'**ESP32-S3-MINI-1U** a une antenne externe (connecteur W.FL / MHF III) : le câble sort par la plaque,
    l'emplacement de l'antenne reste à choisir.
+5. Tenue du ventilateur : ses coins coupés lui retirent ses 4 trous de fixation. Pistes : le serrer
+   contre le dissipateur par le fond (à dessiner), ou le visser dans le dissipateur par deux de ses
+   bras. Sa sortie de câble est en haut dans le modèle ; les connecteurs étant prévus sous
+   l'instrument, il suffira de le tourner de 180° autour de son axe.
+6. Tolérance du dissipateur (80 ± 0,3) : en cote haute, il serre les tôles ; un surfaçage des flancs
+   à 79,6 mm règlerait le problème.
 
 ## Liaisons avec le reste de l'instrument (câblage en étoile par la façade)
 
