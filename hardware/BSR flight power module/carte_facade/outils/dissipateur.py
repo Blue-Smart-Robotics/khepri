@@ -132,14 +132,15 @@ CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "co
 zl = lambda za: 1.5 - za                                   # z assemblage -> z local (face avant du brut a z_ass 1,5)
 ph = [(CX["x_phase_dx"], zl(z)) for _, z in CX["phases"]]
 dc = [(CX["x_dc_dx"], zl(z)) for _, z in CX["dc"]]
-p.sketch("top", [("C", (x, 0.0, z), 5.5) for x, z in ph] + [("C", (x, 0.0, z), 8.0) for x, z in dc], "Esquisse_Passages_Colonnes")
+p.sketch("top", [("C", (x, 0.0, z), 5.5) for x, z in ph], "Esquisse_Passages_Colonnes")
 p.cut_through("Usinage_4a_passages_colonnes")
 p.plane_offset("Plan_lamage_phases", "top", -1.5 - CX["col_phase"]["y0"] - 0.5)
 p.sketch("top", [("C", (x, 0.0, z), 6.5) for x, z in ph], "Esquisse_Lamages_Phases", plane_feat="Plan_lamage_phases")
 p.cut_dir("Usinage_4b_lamages_embases_phases", 15.0, flip=True)
-p.plane_offset("Plan_lamage_DC", "top", -1.5 - CX["col_dc"]["y0"] - 0.5)
-p.sketch("top", [("C", (x, 0.0, z), 10.0) for x, z in dc], "Esquisse_Lamages_DC", plane_feat="Plan_lamage_DC")
-p.cut_dir("Usinage_4c_lamages_embases_DC", 15.0, flip=True)
+# DC provisoire : embases cote a cote a l'avant, poche dans les ailettes seulement (corps + goujon M8 jusqu'a y -15,8)
+p.plane_offset("Plan_poches_DC", "top", 12.5)
+p.sketch("top", [("C", (x, 0.0, z), 10.0) for x, z in dc], "Esquisse_Poches_DC", plane_feat="Plan_poches_DC")
+p.cut_dir("Usinage_4c_poches_embases_DC", 30.0, flip=True)
 fx0, fx1 = CX["x_dtm_dx"], 32.0
 it = []
 for _, z, _ in CX["dtm"]:

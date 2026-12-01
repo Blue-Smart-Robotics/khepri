@@ -37,16 +37,16 @@ if step == "a":
     save(top); P("close", sw.CloseAllDocuments(True))
     for d_ in (CO + r"\logs", CO + r"\step"): os.makedirs(d_, exist_ok=True)
     for f, logd, n in ((MAC + r"\Dissipateur_Instrument_cx.swb", NAT, "Dissipateur_Instrument"), (MAC + r"\Tole_Demi_Octo_Bas_cx.swb", NAT, "Tole_Demi_Octo_Bas"),
-                       (MC + r"\Colonne_Phase_Cu.swb", CO, "Colonne_Phase_Cu"), (MC + r"\Colonne_DC_Cu.swb", CO, "Colonne_DC_Cu")):
+                       (MC + r"\Colonne_Phase_Cu.swb", CO, "Colonne_Phase_Cu")):
         err = ref(); t = time.time(); ok = sw.RunMacro2(f, "", "main", 1, err)
         log = open(logd + r"\logs\\" + n + ".log", encoding="latin-1").read().splitlines()
         P("macro", n, ok, round(time.time() - t, 1), [l for l in log if "FAIL" in l or "bad=1" in l or "bad=2" in l][:6], log[-2])
-    for n in ("Colonne_Phase_Cu", "Colonne_DC_Cu"):
+    for n in ("Colonne_Phase_Cu",):
         e, w = ref(), ref(); d = sw.OpenDoc6(CO + "\\" + n + ".SLDPRT", 1, 1, "", e, w)
         d.MaterialPropertyValues = VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, [0.85, 0.5, 0.2, 0.5, 0.9, 0.6, 0.5, 0.0, 0.0]); save(d); sw.CloseDoc(d.GetTitle)
     P("close", sw.CloseAllDocuments(True)); P("RESULT OK")
 if step == "b":
-    parts = [NAT + r"\Tole_Demi_Octo_Bas.SLDPRT", NAT + r"\Dissipateur_Instrument.SLDPRT", CO + r"\Colonne_Phase_Cu.SLDPRT", CO + r"\Colonne_DC_Cu.SLDPRT"]
+    parts = [NAT + r"\Tole_Demi_Octo_Bas.SLDPRT", NAT + r"\Dissipateur_Instrument.SLDPRT", CO + r"\Colonne_Phase_Cu.SLDPRT"]
     parts += [SL + "\\" + n + ".SLDPRT" for n, _ in CX["phases"] + CX["dc"]] + [CN + "\\" + n + "\\" + n + ".SLDPRT" for n, *_ in CX["dtm"]]
     for p_ in parts:
         sw.DocumentVisible(False, 1); e, w = ref(), ref(); sw.OpenDoc6(p_, 1, 1, "", e, w); sw.DocumentVisible(True, 1)
@@ -62,7 +62,6 @@ if step == "b":
     for n, z in CX["dc"]:
         x = XI + CX["x_dc_dx"]
         items.append((SL + "\\" + n + ".SLDPRT", M(*E_SL, (x, YS, z))))
-        items.append((CO + r"\Colonne_DC_Cu.SLDPRT", M(*E_UP, (x, CX["col_dc"]["y0"], z))))
     for n, z, kind in CX["dtm"]:
         x = XI + CX["x_dtm_dx"]
         e = ((0, 0, 1), (1, 0, 0), (0, 1, 0)) if kind == "long_z" else ((1, 0, 0), (0, 0, -1), (0, 1, 0))
@@ -73,7 +72,7 @@ if step == "b":
         xf(c, top, a)
     top.EditRebuild3; save(top)
     for c in top.GetComponents(True):
-        if c.Name2.rsplit("-", 1)[0] in ("Tole_Demi_Octo_Bas", "Dissipateur_Instrument", "DTM04-08PA-E005", "SLPIRBTPSR0", "Colonne_DC_Cu"):
+        if c.Name2.rsplit("-", 1)[0] in ("Tole_Demi_Octo_Bas", "Dissipateur_Instrument", "DTM04-08PA-E005", "SLPIRBTPSR0", "Colonne_Phase_Cu"):
             P("TOP", c.Name2, box(c))
     P("RESULT PLACED")
 if step == "c":

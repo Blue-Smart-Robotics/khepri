@@ -160,14 +160,15 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
     gêne : z −50, −68,5 et −93 pour le moteur gauche (clavette 20°), z −111,5, −132 et −150 pour le
     moteur droit (clavette 30°). Couleurs orange / noir / rouge. Colonne Cu Ø7 × 29,5 (M6 en bas, M4
     en haut), passage Ø11 et lamage Ø13 côté ailettes ;
-  - **bus DC** : 2 SurLok 8 mm vissées (goujon M8), à 10 mm à droite de l'axe, aux deux seuls endroits
-    libres : + à l'avant (z −29,5), − entre les deux axes (z −102,25). Colonne Cu Ø12 × 27,5 (M8 /
-    M5), passage Ø16 et lamage Ø20 ;
-  - **Deutsch** : 2 DTM 8 voies (Hall + thermistance gauche et droite) et le DTM 6 voies (CAN), à 14 mm
-    à droite. Leurs faisceaux remontent par des fentes oblongues du dissipateur qui débouchent entre le
+  - **bus DC (provisoire)** : 2 SurLok 8 mm vissées (goujon M8) côte à côte à l'avant, à 10 mm à droite
+    de l'axe (+ à z −30,5, − à z −64,5). Leurs goujons s'arrêtent dans une poche Ø20 fraisée dans les
+    ailettes. La liaison à la Drive sera refaite avec le futur PCB, qui aura ses terminaisons DC de ce
+    côté ;
+  - **Deutsch** : 2 DTM 8 voies (Hall + thermistance gauche et droite, z −98 et −131) et le DTM 6 voies
+    (CAN, z −160,5), à 14 mm à droite. Leurs faisceaux remontent par des fentes oblongues du dissipateur qui débouchent entre le
     bord de la Drive et la tôle ;
-  - **à modifier sur la BSR Drive** : pastilles de phase et de DC à déplacer au droit des colonnes, sur
-    la face côté MOSFET, avec un trou M4 (phases) ou M5 (DC) et une vis par le dessus. Les colonnes
+  - **à modifier sur la BSR Drive** : pastilles de phase à déplacer au droit des colonnes, sur
+    la face côté MOSFET, avec un trou M4 et une vis par le dessus. Les colonnes
     passent dans des gaines isolantes (PTFE ou PA) : il y a 58 V entre le cuivre et l'aluminium.
 
 Le script qui génère le capot, la plaque, les tôles et la visserie est [`outils/parts_h.py`](outils/parts_h.py) (il produit des
