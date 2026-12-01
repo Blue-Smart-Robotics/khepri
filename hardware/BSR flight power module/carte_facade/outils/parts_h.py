@@ -230,7 +230,7 @@ insert("Insert_M2_5_L4", 3.6, 2.5, 4.0)
 import sys
 FLIP = "True" if "--flip" in sys.argv else "False"
 TREV = "True" if "--trev" in sys.argv else "False"
-def tole(nom, vis_d):
+def tole(nom, vis_d, decoupes=False):
     p = PartGen(nom)
     p.plane_offset("Plan_avant_tole", "front", Z_T0)
     h, c = H, C
@@ -261,9 +261,24 @@ def tole(nom, vis_d):
         for i, (pt, nrm) in enumerate(vis_d):
             p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_Dissipateur_{k+1}", plane_feat=f"Plan_vis_dissipateur_{k+1}")
             p.revolve(f"Trou_fraise_dissipateur_{k+1}", cut=True)
+    if decoupes:
+        # embases sous l'instrument (fond plat de la tole du bas) ; repere de construction = tole tournee de 180 deg
+        CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))
+        X = lambda dx: 2 * XI - (XI + dx)
+        it = []
+        for _, z in CX["phases"]:
+            x = X(CX["x_phase_dx"]); it += [circ(x, 0, 6.25, z), circ(x, 0, 1.6, z + 11.0), circ(x, 0, 1.6, z - 11.0)]
+        for _, z in CX["dc"]:
+            x = X(CX["x_dc_dx"]); it += [circ(x, 0, 9.2, z)] + [circ(x + sx * 10.5, 0, 2.25, z + sz * 10.5) for sx in (1, -1) for sz in (1, -1)]
+        for _, z, kind in CX["dtm"]:
+            x = X(CX["x_dtm_dx"]); hx, hz = (7.0, 13.0) if kind == "long_z" else (7.0, 9.0)
+            it += [("L", (x - hx, 0.0, z - hz), (x + hx, 0.0, z - hz)), ("L", (x + hx, 0.0, z - hz), (x + hx, 0.0, z + hz)),
+                   ("L", (x + hx, 0.0, z + hz), (x - hx, 0.0, z + hz)), ("L", (x - hx, 0.0, z + hz), (x - hx, 0.0, z - hz))]
+        p.sketch("top", it, "Esquisse_Decoupes_Embases")
+        p.cut_through("Decoupes_embases_connecteurs")
     done(p)
 tole("Tole_Demi_Octo_Haut", VIS_D_HAUT)
-tole("Tole_Demi_Octo_Bas", VIS_D_BAS)
+tole("Tole_Demi_Octo_Bas", VIS_D_BAS, decoupes=True)
 
 # ---------------- Fond arriere (plastique, octogone) ----------------
 R_IN, R_RING0, R_RING1, R_OUT, N_RIB, W_RIB = 16.0, 25.75, 28.25, 38.0, 12, 3.0

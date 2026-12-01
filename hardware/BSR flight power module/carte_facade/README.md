@@ -151,6 +151,25 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
     clavette 0, noir en clavette 1). Les longueurs hors-tout et la platine 8 mm viennent du catalogue,
     le reste est **estimé** ; ils sont à remplacer par les vrais modèles dès réception.
 
+- **liaisons de puissance (en cours, 1er décembre 2026)** : embases sous l'instrument, sur le fond plat
+  de la tôle du bas, reliées à la BSR Drive par des **colonnes de cuivre droites** qui traversent le
+  dissipateur. Positions dans [`outils/connexions.json`](outils/connexions.json), script
+  [`outils/v4_connexions.py`](outils/v4_connexions.py) :
+  - **phases** : 6 SurLok 3,6 mm vissées (goujon M6), en une rangée à 20 mm à gauche de l'axe. Elles
+    sont placées entre les bossages, aux seuls endroits où ni le plateau des MOSFET ni un bossage ne
+    gêne : z −50, −68,5 et −93 pour le moteur gauche (clavette 20°), z −111,5, −132 et −150 pour le
+    moteur droit (clavette 30°). Couleurs orange / noir / rouge. Colonne Cu Ø7 × 29,5 (M6 en bas, M4
+    en haut), passage Ø11 et lamage Ø13 côté ailettes ;
+  - **bus DC** : 2 SurLok 8 mm vissées (goujon M8), à 10 mm à droite de l'axe, aux deux seuls endroits
+    libres : + à l'avant (z −29,5), − entre les deux axes (z −102,25). Colonne Cu Ø12 × 27,5 (M8 /
+    M5), passage Ø16 et lamage Ø20 ;
+  - **Deutsch** : 2 DTM 8 voies (Hall + thermistance gauche et droite) et le DTM 6 voies (CAN), à 14 mm
+    à droite. Leurs faisceaux remontent par des fentes oblongues du dissipateur qui débouchent entre le
+    bord de la Drive et la tôle ;
+  - **à modifier sur la BSR Drive** : pastilles de phase et de DC à déplacer au droit des colonnes, sur
+    la face côté MOSFET, avec un trou M4 (phases) ou M5 (DC) et une vis par le dessus. Les colonnes
+    passent dans des gaines isolantes (PTFE ou PA) : il y a 58 V entre le cuivre et l'aluminium.
+
 Le script qui génère le capot, la plaque, les tôles et la visserie est [`outils/parts_h.py`](outils/parts_h.py) (il produit des
 macros SOLIDWORKS). Vues : [`doc/mecanique_V4/`](doc/mecanique_V4/).
 

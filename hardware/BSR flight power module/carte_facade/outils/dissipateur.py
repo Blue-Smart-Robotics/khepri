@@ -7,6 +7,7 @@ Deux pieces :
   Usinage 0 : mise a longueur 157 mm au bout des oreilles de la plaque ODrive (21,5 mm de chaque bout).
   Usinage 1 : pans coupes a 45 deg du cote des ailettes pour suivre l'octogone de l'instrument (0,5 mm de jeu).
   Usinage 2 : 6 taraudages M2,5 (3 par flanc, dans la semelle) pour le visser a travers les toles.
+  Usinage 4 : passages des liaisons de puissance (colonnes cuivre vers la BSR Drive) et fentes des faisceaux Deutsch.
   Usinage 3 : sur la face du haut de la semelle, le relief de la plaque dissipatrice ODrive de l'E-dolly
   (157 x 51 x 6,5 : plateau des MOSFET, poches, 10 bossages perces pour l'ODrive), dessus des bossages = semelle brute."""
 import math, json, os
@@ -125,6 +126,28 @@ p.sketch("top", rr_pl(-53.1, -1.5, -44.1, 5.5, 2.0) + rr_pl(9.8, -1.5, 18.8, 5.8
 p.cut_dir("Usinage_3f_degagements_composants_BSR_Drive", H_PL - 3.0, flip=True)
 p.sketch("top", [("C", M3((25.95, -4.45)), 1.4)], "Esquisse_Degagement_bossage")
 p.cut_dir("Usinage_3g_degagement_sous_bossage", 0.9, flip=True)
+# Usinage 4 : passages verticaux (axe y) pour les colonnes de cuivre phases / DC, lamages cote ailettes pour le corps
+# des embases SurLok, fentes oblongues pour les faisceaux Deutsch qui remontent a cote du bord de la Drive.
+CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))
+zl = lambda za: 1.5 - za                                   # z assemblage -> z local (face avant du brut a z_ass 1,5)
+ph = [(CX["x_phase_dx"], zl(z)) for _, z in CX["phases"]]
+dc = [(CX["x_dc_dx"], zl(z)) for _, z in CX["dc"]]
+p.sketch("top", [("C", (x, 0.0, z), 5.5) for x, z in ph] + [("C", (x, 0.0, z), 8.0) for x, z in dc], "Esquisse_Passages_Colonnes")
+p.cut_through("Usinage_4a_passages_colonnes")
+p.plane_offset("Plan_lamage_phases", "top", -1.5 - CX["col_phase"]["y0"] - 0.5)
+p.sketch("top", [("C", (x, 0.0, z), 6.5) for x, z in ph], "Esquisse_Lamages_Phases", plane_feat="Plan_lamage_phases")
+p.cut_dir("Usinage_4b_lamages_embases_phases", 15.0, flip=True)
+p.plane_offset("Plan_lamage_DC", "top", -1.5 - CX["col_dc"]["y0"] - 0.5)
+p.sketch("top", [("C", (x, 0.0, z), 10.0) for x, z in dc], "Esquisse_Lamages_DC", plane_feat="Plan_lamage_DC")
+p.cut_dir("Usinage_4c_lamages_embases_DC", 15.0, flip=True)
+fx0, fx1 = CX["x_dtm_dx"], 32.0
+it = []
+for _, z, _ in CX["dtm"]:
+    a, b = zl(z) - 5.0, zl(z) + 5.0
+    it += [("L", (fx0, 0.0, a), (fx1, 0.0, a)), ("A", (fx1, 0.0, a), (fx1 + 5.0, 0.0, zl(z)), (fx1, 0.0, b)),
+           ("L", (fx1, 0.0, b), (fx0, 0.0, b)), ("A", (fx0, 0.0, b), (fx0 - 5.0, 0.0, zl(z)), (fx0, 0.0, a))]
+p.sketch("top", it, "Esquisse_Fentes_Faisceaux")
+p.cut_through("Usinage_4d_fentes_faisceaux_Deutsch")
 print("plaque bbox", x0, x1, y0, y1, "faces z1", len(faces(1.0)), "trous", len([f for f in faces(3.0) if f["area"] < 50]))
 p.write(OUT)
 print("paroi", WALL, "K", K, "pans: de x =", K - H, "a y =", K - W / 2)

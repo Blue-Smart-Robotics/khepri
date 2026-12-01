@@ -1,0 +1,9 @@
+{"XI": 17.33, "Y_SH": -41.0,
+ "phases": [["SLPHIRMTPSO1", -50.0], ["SLPHIRMTPSB1", -68.5], ["SLPHIRMTPSR1", -93.0],
+            ["SLPHIRMTPSO2", -111.5], ["SLPHIRMTPSB2", -132.0], ["SLPHIRMTPSR2", -150.0]],
+ "x_phase_dx": -19.97,
+ "dc": [["SLPIRBTPSR0", -29.5], ["SLPIRBTPSB1", -102.25]],
+ "x_dc_dx": 10.0,
+ "dtm": [["DTM04-08PA-E005", -66.0, "long_z"], ["DTM04-08PB-E005", -134.8, "long_z"], ["DTM04-6P-E005", -164.65, "court"]],
+ "x_dtm_dx": 14.0,
+ "col_phase": {"d": 7.0, "y0": -31.0, "y1": -1.5}, "col_dc": {"d": 12.0, "y0": -29.0, "y1": -1.5}}
