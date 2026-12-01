@@ -5,8 +5,10 @@ Deux pieces :
 - Dissipateur_80x38_5_L200 : la piece brute achetee (reference pour les ordres d'usinage) ;
 - Dissipateur_Instrument : la meme piece + les usinages (CNC) faits pour l'instrument, ajoutes au fil des etapes.
   Usinage 1 : pans coupes a 45 deg du cote des ailettes pour suivre l'octogone de l'instrument (0,5 mm de jeu).
-  Usinage 2 : 6 taraudages M2,5 (3 par flanc, dans la semelle) pour le visser a travers les toles."""
-import math
+  Usinage 2 : 6 taraudages M2,5 (3 par flanc, dans la semelle) pour le visser a travers les toles.
+  Usinage 3 : sur la face du haut de la semelle, le relief de la plaque dissipatrice ODrive de l'E-dolly
+  (157 x 51 x 6,5 : plateau des MOSFET, poches, 10 bossages perces pour l'ODrive), dessus des bossages = semelle brute."""
+import math, json, os
 from swgen import PartGen
 from geo import loop
 W, H, E = 80.0, 38.5, 11.0
@@ -55,5 +57,46 @@ for k, zl in enumerate((50.0, 100.0, 150.0)):
         nm = f"{k+1}_{'droit' if s_ > 0 else 'gauche'}"
         p.sketch("front", it, f"Esquisse_Taraudage_{nm}", plane_feat=f"Plan_taraudage_{k+1}")
         p.revolve(f"Usinage_2_taraudage_M2_5_{nm}", cut=True)
+# Usinage 3 : relief de la plaque ODrive (reference E-dolly, plaque_odrive_niveaux.json = contours de chaque niveau).
+# Repere plaque (xr, yr, zr) : zr vers l'ODrive. Ici zr -> vers le haut de l'instrument (-y local), xr -> vers l'arriere
+# (+z local), yr -> -x local (rotation, pas de symetrie). Niveau zr -> profondeur 6,5 - zr sous la semelle brute.
+NIV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "plaque_odrive_niveaux.json")))
+Z_PL = L / 2                                     # plaque centree sur la longueur du dissipateur
+H_PL = 6.5
+def M3(pt): return (-pt[1], 0.0, Z_PL + pt[0])
+def conv(items):
+    out = []
+    for it in items:
+        if it[0] == "L": out.append(("L", M3(it[1]), M3(it[2])))
+        elif it[0] == "A": out.append(("A", M3(it[1]), M3(it[2]), M3(it[3])))
+        elif it[0] == "C": out.append(("C", M3(it[1]), it[2]))
+    return out
+def faces(z): return [f for f in NIV if abs(f["z"] - z) < 1e-3]
+def loops(fs, outer_only=False):
+    it = []
+    for f in fs:
+        for lp in f["loops"]:
+            if outer_only and not lp["outer"]: continue
+            it += conv(lp["items"])
+    return it
+XS = [pt[k][0] for f in NIV for lp in f["loops"] for pt in [it[1:] for it in lp["items"]] for k in range(len(pt)) if isinstance(pt[k], list)]
+YS = [pt[k][1] for f in NIV for lp in f["loops"] for pt in [it[1:] for it in lp["items"]] for k in range(len(pt)) if isinstance(pt[k], list)]
+x0, x1, y0, y1 = min(XS), max(XS), min(YS), max(YS)
+box = [("L", M3(a), M3(b)) for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0)))]
+p.sketch("top", box, "Esquisse_Usinage_3_zone_plaque")
+p.cut_dir("Usinage_3a_surfacage_zone_plaque_ODrive", H_PL, flip=True)
+p.plane_offset("Plan_plaque_niveau_0", "top", H_PL)
+p.sketch("top", loops(faces(0.0)), "Esquisse_Plaque_niveau_0", plane_feat="Plan_plaque_niveau_0")
+p.extrude_dir("Usinage_3b_plaque_contour", 3.0, flip=True)
+p.plane_offset("Plan_plaque_niveau_3", "top", H_PL - 3.0)
+p.sketch("top", loops(faces(5.0)), "Esquisse_Plaque_plateau", plane_feat="Plan_plaque_niveau_3")
+p.extrude_dir("Usinage_3c_plateau_MOSFET", 2.0, flip=True)
+p.sketch("top", loops(faces(6.5), outer_only=True), "Esquisse_Plaque_bossages", plane_feat="Plan_plaque_niveau_3")
+p.extrude_dir("Usinage_3d_bossages_ODrive", 3.5, flip=True)
+p.sketch("top", loops(faces(1.0)), "Esquisse_Plaque_poches")
+p.cut_dir("Usinage_3e_poches", H_PL - 1.0, flip=True)
+p.sketch("top", loops([f for f in faces(3.0) if f["area"] < 50]), "Esquisse_Plaque_percages")
+p.cut_dir("Usinage_3f_percages_bossages", H_PL - 3.0, flip=True)
+print("plaque bbox", x0, x1, y0, y1, "faces z1", len(faces(1.0)), "trous", len([f for f in faces(3.0) if f["area"] < 50]))
 p.write(OUT)
 print("paroi", WALL, "K", K, "pans: de x =", K - H, "a y =", K - W / 2)

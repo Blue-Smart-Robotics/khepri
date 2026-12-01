@@ -90,6 +90,17 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
      de son avant. Il est vissé à travers les tôles par 6 vis fraisées M2,5 × 6 (3 par flanc). Comme
      les trous sont à mi-hauteur, la rotation de 180° qui échange les deux tôles les retrouve : chaque
      tôle porte une seule rangée de 3 trous.
+  3. sur la face du haut de la semelle, le relief de la plaque dissipatrice de l'ODrive de l'E-dolly
+     (157 × 51 × 6,5 mm), centré sur la longueur. Il comprend :
+     - le plateau des MOSFET ;
+     - les poches ;
+     - le contour avec ses oreilles et ses encoches ;
+     - les 10 bossages Ø7 percés Ø3 sur 3,5 mm qui portent l'ODrive.
+     
+     Le dessus des bossages est au niveau de la semelle brute (y +3), et chaque niveau de la plaque
+     devient une profondeur d'usinage, jusqu'à 6,5 mm. Les contours viennent directement de la pièce
+     d'origine (Parasolid importé), niveau par niveau, dans
+     [`outils/plaque_odrive_niveaux.json`](outils/plaque_odrive_niveaux.json).
 
   Générateur : [`outils/dissipateur.py`](outils/dissipateur.py) ;
 - **ventilateur** : NMB 3110KL, 80 × 80 × 25 mm (format 8025), modèle constructeur, de z −222 à −247 :
@@ -125,7 +136,10 @@ Points mécaniques encore ouverts :
 5. Clips du ventilateur : les becs n'ont pas encore de chanfrein d'entrée dans le modèle, il faut
    l'ajouter (45°) avant d'imprimer. Le jeu de 1,1 mm entre les bras et les tôles laisse les crochets
    s'ouvrir de 0,7 mm. À valider sur une impression (matière : PETG ou ABS).
-6. Tolérance du dissipateur (80 ± 0,3) : en cote haute, il serre les tôles ; un surfaçage des flancs
+6. Plaque ODrive sur le dissipateur : son sens (connecteurs vers l'avant ou vers le fond) est à
+   confirmer. Les perçages Ø3 des bossages sont repris tels quels : à tarauder M3, ou à reprendre en
+   Ø2,5 + taraudage selon la visserie de l'ODrive.
+7. Tolérance du dissipateur (80 ± 0,3) : en cote haute, il serre les tôles ; un surfaçage des flancs
    à 79,6 mm règlerait le problème.
 
 ## Liaisons avec le reste de l'instrument (câblage en étoile par la façade)
