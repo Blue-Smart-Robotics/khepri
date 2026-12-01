@@ -140,6 +140,17 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   dissipateur, le ventilateur et le fond ; seuls restent les serrages voulus des inserts et des vis à
   former.
 
+- **connecteurs sous l'instrument** (vue : [`doc/connecteurs/Planche_connecteurs.png`](doc/connecteurs/Planche_connecteurs.png)) :
+  - Deutsch : STEP officiels TE pour DTM04-08PA-E005 et DTM04-08PB-E005 (Hall et thermistance, moteurs
+    gauche et droit, clés A et B) et DTM04-6P-E005 (CAN) ;
+  - SurLok Plus : aucun modèle 3D public (DigiKey, RS, SnapMagic et le site Amphenol vérifiés le
+    1er décembre 2026). Les STEP ont été demandés à Amphenol (tech@amphenol-aio.com). En attendant,
+    [`outils/connecteurs_surlok.py`](outils/connecteurs_surlok.py) génère des modèles **simplifiés
+    d'encombrement**, colorés et avec la clavette au bon angle : 12 embases 3,6 mm (SLPHIRM…, bus bar
+    et vissées, orange / noir / rouge, clavettes 20° et 30°) et 4 embases 8,0 mm (SLPIRB…, rouge en
+    clavette 0, noir en clavette 1). Les longueurs hors-tout et la platine 8 mm viennent du catalogue,
+    le reste est **estimé** ; ils sont à remplacer par les vrais modèles dès réception.
+
 Le script qui génère le capot, la plaque, les tôles et la visserie est [`outils/parts_h.py`](outils/parts_h.py) (il produit des
 macros SOLIDWORKS). Vues : [`doc/mecanique_V4/`](doc/mecanique_V4/).
 
