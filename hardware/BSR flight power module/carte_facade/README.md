@@ -73,43 +73,43 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   d'antenne), J104 (moteur) et les deux Tag-Connect (programmation sans démontage) ;
 - **assemblage** : 4 vis M2 × 8 ISO 7380 passées par-dessous traversent la plaque et le PCB et se
   vissent dans les inserts du capot. Plus de vis M3 ni d'écrous ;
-- **tôles de fermeture** : deux demi-tôles identiques de 1 mm, 262 mm de long (elles couvrent le
+- **tôles de fermeture** : deux demi-tôles identiques de 1 mm, 219 mm de long (elles couvrent le
   dissipateur, le ventilateur et le fond arrière), plaquées sur l'octogone (82 mm / 97 mm à l'extérieur), qui se
   rejoignent sur les côtés verticaux à 10 mm des cassures (en haut à droite, en bas à gauche) ; la seconde est la première tournée de 180°. Chaque tôle tient par 5 vis
   fraisées M2,5 × 6 (tête Ø5), une par face, dans des inserts M2,5 noyés dans le capot, et par 5 autres
   au même endroit, en miroir, dans le fond arrière ; 3 vis de plus la fixent au dissipateur. Développé :
-  flan de 145,7 × 262 mm, plié à 45° (rayon intérieur 1 mm), DXF et STEP dans [`doc/toles/`](doc/toles/).
+  flan de 145,7 × 219 mm, plié à 45° (rayon intérieur 1 mm), DXF et STEP dans [`doc/toles/`](doc/toles/).
   Les coins de la carte, du capot et de la plaque sont arrondis à 1 mm pour suivre les pliages ;
 - **dissipateur** : profilé 80 × 38,5 mm (semelle 11 mm, ailettes 1,4 mm) acheté en barre de 200 mm,
-  ailettes vers le bas, de z −20 à −220 mm (20 mm laissés derrière la plaque de fond pour le faisceau).
-  Sa semelle est à cheval sur la mi-hauteur de l'instrument (y −8 à +3) : le bout des ailettes est à
-  4,5 mm de la tôle du bas. Deux exemplaires dans le modèle : la barre telle qu'achetée (référence
-  pour les ordres de découpe) et la pièce de l'instrument, avec ses usinages :
+  ailettes vers le bas, de z −20 à −177 mm (20 mm laissés derrière la plaque de fond pour le faisceau).
+  Deux exemplaires dans le modèle : la barre telle qu'achetée (référence pour les ordres de découpe) et
+  la pièce de l'instrument, avec ses usinages :
+  0. mise à longueur à 157 mm, au bout des oreilles de l'ancienne plaque ODrive (21,5 mm enlevés à
+     chaque bout de la barre) ;
   1. arêtes basses coupées à 45° pour suivre les pans coupés (jeu 0,5 mm) ;
-  2. 6 taraudages M2,5 × 6,5 chanfreinés dans les flancs de la semelle, à y 0 et à 50, 100 et 150 mm
-     de son avant. Il est vissé à travers les tôles par 6 vis fraisées M2,5 × 6 (3 par flanc). Comme
-     les trous sont à mi-hauteur, la rotation de 180° qui échange les deux tôles les retrouve : chaque
-     tôle porte une seule rangée de 3 trous.
-  3. sur la face du haut de la semelle, le relief de la plaque dissipatrice de l'ODrive de l'E-dolly
-     (157 × 51 × 6,5 mm), centré sur la longueur. Il comprend :
-     - le plateau des MOSFET ;
-     - les poches ;
-     - le contour avec ses oreilles et ses encoches ;
-     - les 10 bossages Ø7 percés Ø3 sur 3,5 mm qui portent l'ODrive.
+  2. 6 taraudages M2,5 × 6,5 chanfreinés dans les flancs de la semelle, à mi-hauteur de l'instrument
+     (y 0), au milieu et aux quarts de la longueur. Il est vissé à travers les tôles par 6 vis fraisées
+     M2,5 × 6, 3 par flanc. Comme les trous sont à mi-hauteur, la rotation de 180° qui échange les deux
+     tôles les retrouve : chaque tôle porte une seule rangée de 3 trous ;
+  3. face du haut fraisée à plat de 3,5 mm sur toute sa surface. Le niveau d'arrêt de la fraise est
+     celui du dessus de la plaque de base de l'ancienne plaque ODrive de l'E-dolly : cette plaque de base,
+     c'est maintenant le dissipateur lui-même. Ne dépassent que :
+     - le plateau des MOSFET (2 mm) ;
+     - les 10 bossages Ø7 (3,5 mm), percés Ø3 sur 3,5 mm, qui portent l'ODrive.
      
-     Le dessus des bossages est au niveau de la semelle brute (y +3), et chaque niveau de la plaque
-     devient une profondeur d'usinage, jusqu'à 6,5 mm. Les contours viennent directement de la pièce
-     d'origine (Parasolid importé), niveau par niveau, dans
-     [`outils/plaque_odrive_niveaux.json`](outils/plaque_odrive_niveaux.json).
+     Les 4 poches (2 mm) sont gardées. Les contours viennent de la pièce d'origine (Parasolid importé),
+     niveau par niveau, dans [`outils/plaque_odrive_niveaux.json`](outils/plaque_odrive_niveaux.json).
 
+  La semelle brute va de y −4,5 à +6,5 ; après fraisage, son dessus est à +3. Le bout des ailettes est à
+  8 mm de la tôle du bas.
   Générateur : [`outils/dissipateur.py`](outils/dissipateur.py) ;
-- **ventilateur** : NMB 3110KL, 80 × 80 × 25 mm (format 8025), modèle constructeur, de z −222 à −247 :
+- **ventilateur** : NMB 3110KL, 80 × 80 × 25 mm (format 8025), modèle constructeur, de z −179 à −204 :
   2 mm de jeu avec le bout du dissipateur, côté étiquette (sortie d'air, bras du moteur) contre le fond.
   Il aspire l'air de l'instrument à travers les ailettes et le rejette au fond. Ses coins sont coupés à
   45° pour entrer dans l'octogone, à 3 mm à l'intérieur des pans des tôles ; ses trous de fixation
   disparaissent avec. Son câble suit le bras du moteur puis la gorge du flanc du cadre et ressort vers
   l'intérieur, en haut, au-dessus du dissipateur ;
-- **fond arrière** (plastique, 6,1 mm, z −253,1 à −247) : même octogone que le capot. Il est vissé dans
+- **fond arrière** (plastique, 6,1 mm, z −210,1 à −204) : même octogone que le capot. Il est vissé dans
   les tôles comme le capot, avec 5 vis par tôle placées en miroir des vis avant, donc les tôles restent
   identiques. La sortie d'air est un donut (moyeu plein Ø32, 12 nervures, un anneau à r 27, fentes
   jusqu'à r 38). Le ventilateur s'y **clipse** par 4 crochets souples venus de matière (bras 1,6 × 8 mm,

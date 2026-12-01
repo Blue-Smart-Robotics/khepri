@@ -10,11 +10,11 @@ TOP = NAT + r"\SmartKnob_KHEPRI_175_TDB.SLDASM"
 FAN = NAT + r"\Ventilateur_8025_NMB_3110KL.SLDPRT"
 J = json.load(open(BASE + r"\Outils\vis_toles.json"))
 XI, EP_T = 17.33, 1.0
-Z_E = 8.9 - 262.0
-Z_FO = -247.0
+Z_E = 8.9 - 219.0
+Z_FO = -204.0
 K2 = 47.5 * math.sqrt(2) - 3.0 * math.sqrt(2)     # coins recoupes du ventilateur (|x|+|y| <= 62,93)
 Z_VIS_AR = Z_E + (8.9 - 6.25)
-Z_DIS = [-70.0, -120.0, -170.0]
+Z_DIS = [-59.25, -98.5, -137.75]
 VIS_D = [[[XI - 40.0, 0.0], [-1.0, 0.0]], [[XI + 40.0, 0.0], [1.0, 0.0]]]
 R_FS = 30.75
 sw = win32com.client.dynamic.Dispatch(win32com.client.GetActiveObject("SldWorks.Application")._oleobj_)
@@ -68,7 +68,7 @@ if step == "a":
     save(top)
     P("close all", sw.CloseAllDocuments(True))
     for n in (sys.argv[2:] or ["Tole_Demi_Octo", "Fond_Arriere_Octo"]):
-        err = ref(); t = time.time(); ok = sw.RunMacro2(MAC + "\\" + n + (SUF if n != "Dissipateur_Instrument" else "_fd") + ".swb", "", "main", 1, err)
+        err = ref(); t = time.time(); ok = sw.RunMacro2(MAC + "\\" + n + "_lg" + ".swb", "", "main", 1, err)
         log = open(NAT + r"\logs\\" + n + ".log", encoding="latin-1").read().splitlines()
         P("macro", n, ok, round(time.time() - t, 1), [l for l in log if "FAIL" in l or "bad=1" in l or "bad=2" in l][:8], log[-2])
     P("close all", sw.CloseAllDocuments(True))
@@ -126,7 +126,7 @@ if step == "b":
     I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
     items = [(NAT + r"\Tole_Demi_Octo.SLDPRT", M(*I3, (0, 0, 0))),
              (NAT + r"\Tole_Demi_Octo.SLDPRT", M((-1, 0, 0), (0, -1, 0), (0, 0, 1), (2 * XI, 0, 0))),
-             (NAT + r"\Dissipateur_Instrument.SLDPRT", M((1, 0, 0), (0, -1, 0), (0, 0, -1), (XI, 3.0, -20.0))),
+             (NAT + r"\Dissipateur_Instrument.SLDPRT", M((1, 0, 0), (0, -1, 0), (0, 0, -1), (XI, 6.5, 1.5))),
              (NAT + r"\Fond_Arriere_Octo.SLDPRT", M(*I3, (0, 0, 0)))]
     items += radial(J["VIS_T"], Z_VIS_AR, True)
     for z in Z_DIS: items += radial(VIS_D, z, False)

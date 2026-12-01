@@ -38,7 +38,7 @@ R_BOSS2, R_INS2, H_INS2 = 3.0, 1.6, 4.2      # insert M2 (diametre 3,2, longueur
 # ---- toles de fermeture : 2 demi-toles de 1 mm, 200 mm de long depuis l'arriere du tableau (z 9 -> -191),
 # symetriques par rotation de 180 deg autour de l'axe de l'instrument. Jonctions sur les cotes verticaux, a 10 mm
 # des cassures : en haut a droite, en bas a gauche. Une vis fraisee par face (tete 5 mm, M2,5) dans un insert.
-EP_T, L_T, Z_T0 = 1.0, 262.0, Z_PB - 0.1          # 0,1 mm de jeu avec l'arriere du tableau
+EP_T, L_T, Z_T0 = 1.0, 219.0, Z_PB - 0.1          # 0,1 mm de jeu avec l'arriere du tableau
 JOINT = 10.0                      # jonction a 10 mm sous / au-dessus de la cassure
 JEU_T = 0.5                       # jeu entre les deux toles
 Z_VIS = 6.25                      # hauteur des vis de tole (milieu de la ceinture plastique z 3,5 -> 9)
@@ -56,12 +56,12 @@ def rot180(p, n):
 VIS_T = vis_tole() + [rot180(p, n) for p, n in vis_tole()]
 # ---- arriere : fond plastique visse a travers les toles, comme a l'avant (vis en miroir en z -> toles identiques)
 Z_E = Z_T0 - L_T                  # bout arriere des toles (-251,1)
-Z_FO = -247.0                     # face de sortie du ventilateur = face interieure du fond
-Z_FI = Z_FO + 25.0                # face d'entree du ventilateur (2 mm devant le bout du dissipateur, z -220)
+Z_FO = -204.0                     # face de sortie du ventilateur = face interieure du fond
+Z_FI = Z_FO + 25.0                # face d'entree du ventilateur (2 mm derriere le bout du dissipateur, z -177)
 Z_VIS_AR = Z_E + (Z_T0 - Z_VIS)   # vis de tole du fond, miroir des vis avant (-248,45)
 # ---- dissipateur : 3 vis par cote (milieu et quarts de sa longueur), a mi-hauteur de l'instrument (y 0) pour
-# que la rotation de 180 deg qui echange les toles garde les memes trous ; z du dissipateur -20 -> -220
-Z_DIS = [-70.0, -120.0, -170.0]
+# que la rotation de 180 deg qui echange les toles garde les memes trous ; dissipateur de 157 mm, z -20 -> -177
+Z_DIS = [-59.25, -98.5, -137.75]
 VIS_D = [((XI - H, 0.0), (-1.0, 0.0))]                    # trou de la tole du haut (cote gauche, partie longue)
 VIS_D_ALL = VIS_D + [rot180(p, n) for p, n in VIS_D]
 # ---- ventilateur clipse : ses coins sont recoupes a 2,5 mm de plus que les pans (face a 44,5 mm du centre) ;

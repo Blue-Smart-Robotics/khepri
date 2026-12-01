@@ -4,6 +4,7 @@ Origine : milieu du bas de la semelle, profil dans le plan de face, extrusion de
 Deux pieces :
 - Dissipateur_80x38_5_L200 : la piece brute achetee (reference pour les ordres d'usinage) ;
 - Dissipateur_Instrument : la meme piece + les usinages (CNC) faits pour l'instrument, ajoutes au fil des etapes.
+  Usinage 0 : mise a longueur 157 mm au bout des oreilles de la plaque ODrive (21,5 mm de chaque bout).
   Usinage 1 : pans coupes a 45 deg du cote des ailettes pour suivre l'octogone de l'instrument (0,5 mm de jeu).
   Usinage 2 : 6 taraudages M2,5 (3 par flanc, dans la semelle) pour le visser a travers les toles.
   Usinage 3 : sur la face du haut de la semelle, le relief de la plaque dissipatrice ODrive de l'E-dolly
@@ -16,9 +17,9 @@ FIN, SLOT, N = 1.4, 2.85, 18
 WALL = (W - N * SLOT - (N - 1) * FIN) / 2       # 2,45 : paroi exterieure (2,5 au plan, 80 +- 0,3 au total)
 L = 200.0
 # position dans l'instrument (repere de l'assemblage, origine = axe du bouton) : ailettes vers le bas,
-# semelle a cheval sur y 0 (bout des ailettes a y -35,5, 4,5 mm au-dessus de la tole du bas) pour que les vis
-# des flancs soient a mi-hauteur de l'instrument ; face avant a z -20, vers l'arriere.
-XI, Y_TIP, Z_AV = 17.33, -35.5, -20.0
+# semelle brute de y -4,5 a +6,5, fraisee a +3 (usinage 3) : les vis des flancs restent a mi-hauteur (y 0) ;
+# bout des ailettes a y -32 (8 mm au-dessus de la tole du bas) ; face avant a z -20, vers l'arriere.
+XI, Y_TIP, Z_AV = 17.33, -32.0, -20.0
 C_OCT = 47.5 * math.sqrt(2)                      # |dx| + |dy| <= C_OCT : pans coupes interieurs de la tole
 JEU = 0.5
 OUT = "/mnt/user-data/outputs/macros_v4"
@@ -36,7 +37,16 @@ profil(p); p.extrude_z("Extrusion_200", 0.0, L); p.write(OUT)
 # ---- piece usinee pour l'instrument ----
 p = PartGen("Dissipateur_Instrument", base=r"C:\Users\amass\Desktop\Smart Knob Facade\V4_Carte_facade\02_reconstruction")
 profil(p); p.extrude_z("Brut_extrusion_200", 0.0, L)
-# piece retournee (rotation de 180 deg autour de x) : y_assemblage = (Y_TIP + H) - y, soit |y_ass| = y + 1,5 ;
+L_I = 157.0                                       # longueur de la plaque ODrive, oreilles comprises
+Z_C0, Z_C1 = (L - L_I) / 2, (L + L_I) / 2         # 21,5 -> 178,5
+p.sketch("front", [("L", (x0_, y0_, 0.0), (x1_, y1_, 0.0)) for (x0_, y0_), (x1_, y1_) in
+                   (((-50, -10), (50, -10)), ((50, -10), (50, 50)), ((50, 50), (-50, 50)), ((-50, 50), (-50, -10)))], "Esquisse_Mise_a_longueur")
+p.cut_z("Usinage_0_mise_a_longueur_avant", -1.0, Z_C0)
+p.plane_offset("Plan_bout_arriere", "front", Z_C1)
+p.sketch("front", [("L", (x0_, y0_, 0.0), (x1_, y1_, 0.0)) for (x0_, y0_), (x1_, y1_) in
+                   (((-50, -10), (50, -10)), ((50, -10), (50, 50)), ((50, 50), (-50, 50)), ((-50, 50), (-50, -10)))], "Esquisse_Mise_a_longueur_arriere", plane_feat="Plan_bout_arriere")
+p.cut_dir("Usinage_0_mise_a_longueur_arriere", 30.0, flip=True)
+# piece retournee (rotation de 180 deg autour de x) : y_assemblage = (Y_TIP + H) - y ;
 # l'octogone impose |x| + |y_ass| <= C_OCT - jeu, donc on enleve la matiere ou |x| + y > K
 K = C_OCT - JEU * math.sqrt(2) + (Y_TIP + H)
 items = []
@@ -45,9 +55,9 @@ for s in (1, -1):
     items += loop([a, b, (s * (W / 2 + 5), K - W / 2), (s * (W / 2 + 5), H + 5), (s * (K - H), H + 5)], "xy")
 p.sketch("front", items, "Esquisse_Pans_Coupes")
 p.cut_through("Usinage_1_pans_coupes_octogone")
-# Usinage 2 : taraudages M2,5 profondeur 6,5 dans les flancs, a y_ass 0 soit y = Y_TIP + H, a 50, 100 et 150 mm de l'avant
+# Usinage 2 : taraudages M2,5 profondeur 6,5 dans les flancs, a y_ass 0 soit y = Y_TIP + H, au milieu et aux quarts de la longueur
 Y_T = Y_TIP + H
-for k, zl in enumerate((50.0, 100.0, 150.0)):
+for k, zl in enumerate((Z_C0 + L_I / 4, L / 2, Z_C1 - L_I / 4)):
     p.plane_offset(f"Plan_taraudage_{k+1}", "front", zl)
     it = []
     for s_ in (1, -1):
@@ -82,21 +92,22 @@ def loops(fs, outer_only=False):
 XS = [pt[k][0] for f in NIV for lp in f["loops"] for pt in [it[1:] for it in lp["items"]] for k in range(len(pt)) if isinstance(pt[k], list)]
 YS = [pt[k][1] for f in NIV for lp in f["loops"] for pt in [it[1:] for it in lp["items"]] for k in range(len(pt)) if isinstance(pt[k], list)]
 x0, x1, y0, y1 = min(XS), max(XS), min(YS), max(YS)
-box = [("L", M3(a), M3(b)) for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0)))]
-p.sketch("top", box, "Esquisse_Usinage_3_zone_plaque")
-p.cut_dir("Usinage_3a_surfacage_zone_plaque_ODrive", H_PL, flip=True)
-p.plane_offset("Plan_plaque_niveau_0", "top", H_PL)
-p.sketch("top", loops(faces(0.0)), "Esquisse_Plaque_niveau_0", plane_feat="Plan_plaque_niveau_0")
-p.extrude_dir("Usinage_3b_plaque_contour", 3.0, flip=True)
-p.plane_offset("Plan_plaque_niveau_3", "top", H_PL - 3.0)
+# la plaque de base de la piece E-dolly (niveaux 0 a 3) est le dissipateur lui-meme : la fraise s'arrete au niveau 3
+# sur toute la face du haut ; ne depassent que le plateau des MOSFET et les bossages ; poches et percages gardes.
+Z_STOP = 3.0
+box = [("L", a_, b_) for a_, b_ in (((-W / 2 - 5, 0.0, Z_C0 - 5), (W / 2 + 5, 0.0, Z_C0 - 5)), ((W / 2 + 5, 0.0, Z_C0 - 5), (W / 2 + 5, 0.0, Z_C1 + 5)),
+                                   ((W / 2 + 5, 0.0, Z_C1 + 5), (-W / 2 - 5, 0.0, Z_C1 + 5)), ((-W / 2 - 5, 0.0, Z_C1 + 5), (-W / 2 - 5, 0.0, Z_C0 - 5)))]
+p.sketch("top", box, "Esquisse_Usinage_3_surfacage")
+p.cut_dir("Usinage_3a_surfacage_face_haut", H_PL - Z_STOP, flip=True)
+p.plane_offset("Plan_plaque_niveau_3", "top", H_PL - Z_STOP)
 p.sketch("top", loops(faces(5.0)), "Esquisse_Plaque_plateau", plane_feat="Plan_plaque_niveau_3")
-p.extrude_dir("Usinage_3c_plateau_MOSFET", 2.0, flip=True)
+p.extrude_dir("Usinage_3b_plateau_MOSFET", 2.0, flip=True)
 p.sketch("top", loops(faces(6.5), outer_only=True), "Esquisse_Plaque_bossages", plane_feat="Plan_plaque_niveau_3")
-p.extrude_dir("Usinage_3d_bossages_ODrive", 3.5, flip=True)
+p.extrude_dir("Usinage_3c_bossages_ODrive", 3.5, flip=True)
 p.sketch("top", loops(faces(1.0)), "Esquisse_Plaque_poches")
-p.cut_dir("Usinage_3e_poches", H_PL - 1.0, flip=True)
+p.cut_dir("Usinage_3d_poches", H_PL - 1.0, flip=True)
 p.sketch("top", loops([f for f in faces(3.0) if f["area"] < 50]), "Esquisse_Plaque_percages")
-p.cut_dir("Usinage_3f_percages_bossages", H_PL - 3.0, flip=True)
+p.cut_dir("Usinage_3e_percages_bossages", H_PL - 3.0, flip=True)
 print("plaque bbox", x0, x1, y0, y1, "faces z1", len(faces(1.0)), "trous", len([f for f in faces(3.0) if f["area"] < 50]))
 p.write(OUT)
 print("paroi", WALL, "K", K, "pans: de x =", K - H, "a y =", K - W / 2)
