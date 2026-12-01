@@ -151,13 +151,13 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
     clavette 0, noir en clavette 1). Les longueurs hors-tout et la platine 8 mm viennent du catalogue,
     le reste est **estimé** ; ils sont à remplacer par les vrais modèles dès réception.
 
-- **liaisons de puissance (en cours, 1er décembre 2026)** : embases sous l'instrument, sur le fond plat
+- **liaisons de puissance (posées le 1er décembre 2026)** : embases sous l'instrument, sur le fond plat
   de la tôle du bas, reliées à la BSR Drive par des **colonnes de cuivre droites** qui traversent le
   dissipateur. Positions dans [`outils/connexions.json`](outils/connexions.json), script
   [`outils/v4_connexions.py`](outils/v4_connexions.py) :
   - **phases** : 6 SurLok 3,6 mm vissées (goujon M6), en une rangée à 20 mm à gauche de l'axe. Elles
     sont placées entre les bossages, aux seuls endroits où ni le plateau des MOSFET ni un bossage ne
-    gêne : z −50, −68,5 et −93 pour le moteur gauche (clavette 20°), z −111,5, −132 et −150 pour le
+    gêne : z −50, −68,5 et −93 pour le moteur gauche (clavette 20°), z −111,5, −132 et −150,5 pour le
     moteur droit (clavette 30°). Couleurs orange / noir / rouge. Colonne Cu Ø7 × 29,5 (M6 en bas, M4
     en haut), passage Ø11 et lamage Ø13 côté ailettes ;
   - **bus DC (provisoire)** : 2 SurLok 8 mm vissées (goujon M8) côte à côte à l'avant, à 10 mm à droite
@@ -169,7 +169,20 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
     bord de la Drive et la tôle ;
   - **à modifier sur la BSR Drive** : pastilles de phase à déplacer au droit des colonnes, sur
     la face côté MOSFET, avec un trou M4 et une vis par le dessus. Les colonnes
-    passent dans des gaines isolantes (PTFE ou PA) : il y a 58 V entre le cuivre et l'aluminium.
+    passent dans des gaines isolantes (PTFE ou PA) : il y a 58 V entre le cuivre et l'aluminium ;
+  - **tôles** : deux tôles différentes. La tôle du bas porte les découpes des embases (phases : Ø12,5 +
+    2 trous Ø3,2 en diagonale ; DC : Ø18,4 + 4 trous Ø4,5 ; Deutsch : fenêtres 14 × 26 et 14 × 18).
+    La platine des embases 3,6 mm est **estimée** carrée de 18 mm : elle peut déborder d'environ 1,8 mm
+    du fond plat, à vérifier sur le plan Amphenol ;
+  - **contrôle d'interférence** : 32 interférences dans l'assemblage, dont seulement les 6 contacts
+    voulus goujon M6 / colonne (107,99 mm³ chacun). Aucune collision des embases, des colonnes ou des
+    Deutsch avec la Drive, le dissipateur ou les tôles. Vues :
+    [`V4_connecteurs_dessous.png`](doc/mecanique_V4/V4_connecteurs_dessous.png),
+    [`V4_connecteurs_gauche_sans_toles.png`](doc/mecanique_V4/V4_connecteurs_gauche_sans_toles.png),
+    [`V4_connecteurs_iso_sans_toles.png`](doc/mecanique_V4/V4_connecteurs_iso_sans_toles.png) ;
+  - **génération** : en tôlerie, la dernière fonction est l'état déplié ; [`outils/swgen.py`](outils/swgen.py)
+    coupe désormais dans la fonction précédente. [`outils/tole_cut_fix.py`](outils/tole_cut_fix.py) a
+    servi à reprendre la découpe de la tôle du bas par COM.
 
 Le script qui génère le capot, la plaque, les tôles et la visserie est [`outils/parts_h.py`](outils/parts_h.py) (il produit des
 macros SOLIDWORKS). Vues : [`doc/mecanique_V4/`](doc/mecanique_V4/).

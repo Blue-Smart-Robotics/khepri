@@ -267,7 +267,7 @@ def tole(nom, vis_d, decoupes=False):
         X = lambda dx: 2 * XI - (XI + dx)
         it = []
         for _, z in CX["phases"]:
-            x = X(CX["x_phase_dx"]); it += [circ(x, 0, 6.25, z), circ(x, 0, 1.6, z + 11.0), circ(x, 0, 1.6, z - 11.0)]
+            x = X(CX["x_phase_dx"]); it += [circ(x, 0, 6.25, z), circ(x - 6.5, 0, 1.6, z + 6.5), circ(x + 6.5, 0, 1.6, z - 6.5)]
         for _, z in CX["dc"]:
             x = X(CX["x_dc_dx"]); it += [circ(x, 0, 9.2, z)] + [circ(x + sx * 10.5, 0, 2.25, z + sz * 10.5) for sx in (1, -1) for sz in (1, -1)]
         for _, z, kind in CX["dtm"]:
@@ -275,7 +275,7 @@ def tole(nom, vis_d, decoupes=False):
             it += [("L", (x - hx, 0.0, z - hz), (x + hx, 0.0, z - hz)), ("L", (x + hx, 0.0, z - hz), (x + hx, 0.0, z + hz)),
                    ("L", (x + hx, 0.0, z + hz), (x - hx, 0.0, z + hz)), ("L", (x - hx, 0.0, z + hz), (x - hx, 0.0, z - hz))]
         p.sketch("top", it, "Esquisse_Decoupes_Embases")
-        p.cut_through("Decoupes_embases_connecteurs")
+        p.cut_dir("Decoupes_embases_connecteurs", 45.0, flip=True)   # du plan de dessus vers la face plate (+y du repere de construction)
     done(p)
 tole("Tole_Demi_Octo_Haut", VIS_D_HAUT)
 tole("Tole_Demi_Octo_Bas", VIS_D_BAS, decoupes=True)
