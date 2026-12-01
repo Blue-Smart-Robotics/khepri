@@ -102,7 +102,11 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
      - le plateau des MOSFET (2 mm) ;
      - les 10 bossages Ø7 (3,5 mm), percés Ø3 sur 3,5 mm, qui portent l'ODrive.
      
-     Les 4 poches (2 mm) sont gardées. Les contours viennent de la pièce d'origine (Parasolid importé),
+     Les 4 poches (2 mm) sont gardées. La plaque est décalée de 1,33 mm sur la largeur pour que la
+     carte de contrôle (80 mm), calée sur la BSR Drive, tombe pile entre les tôles. Deux dégagements
+     ont été ajoutés pour la BSR Drive v3.7 (la plaque d'origine visait l'ODrive v3.6) :
+     - deux composants de 6,8 × 6 × 2,65 mm qui débordaient de 2,5 mm de leurs encoches ;
+     - un composant de 0,6 mm sous le bord d'un bossage. Les contours viennent de la pièce d'origine (Parasolid importé),
      niveau par niveau, dans [`outils/plaque_odrive_niveaux.json`](outils/plaque_odrive_niveaux.json).
 
   Les ailettes reposent sur la tôle du bas (y −40). La semelle brute va de y −12,5 à −1,5 ; après
@@ -122,6 +126,16 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   accrochent la cuvette de 0,6 mm de sa bride d'entrée. Le fond et le ventilateur forment un
   sous-ensemble qu'on glisse dans les tôles. STEP : [`doc/fond/`](doc/fond/). Script d'assemblage :
   [`outils/v4_fond.py`](outils/v4_fond.py) ;
+- **pile BSR** (STEP de [`../../models 3d/`](../../models%203d/), script
+  [`outils/pile_place.py`](outils/pile_place.py)) : la BSR Drive est posée côté MOSFET sur les 10
+  bossages ; ses trous M3 tombent exactement sur eux. La carte de contrôle est au-dessus (XT60 J9/J17 et
+  trous M3 communs), et la PMP au-dessus encore. La hauteur de l'XT60 2+4 accouplée est **estimée** à
+  23 mm de carte à carte, à mesurer. Dans cette configuration, la pile **ne rentre pas** :
+  - la PMP coupe les pans coupés du haut ;
+  - les composants de bord de la carte de contrôle (JST, XAL1510) touchent les pans.
+  
+  La carte de 80 mm ne peut être que là où l'octogone a ses 80 mm, c'est-à-dire sous y ≈ +26,8, et ses
+  composants de bord doivent rester sous |x| + y ≤ 67. Voir les points ouverts.
 - contrôle d'interférence : aucune collision entre la carte, le capot, la plaque, les tôles, le
   dissipateur, le ventilateur et le fond ; seuls restent les serrages voulus des inserts et des vis à
   former.
@@ -144,7 +158,11 @@ Points mécaniques encore ouverts :
 6. Plaque ODrive sur le dissipateur : son sens (connecteurs vers l'avant ou vers le fond) est à
    confirmer. Les perçages Ø3 des bossages sont repris tels quels : à tarauder M3, ou à reprendre en
    Ø2,5 + taraudage selon la visserie de l'ODrive.
-7. Tolérance du dissipateur (80 ± 0,3) : en cote haute, il serre les tôles ; un surfaçage des flancs
+7. Pile BSR : décider comment loger la carte de contrôle et la PMP (voir les vues
+   `V4_pile_arriere_section*.png`). Pour la carte de contrôle, il faut une face inférieure à y ≤ ≈ 20, soit
+   ≤ ≈ 19,4 mm de carte à carte avec la Drive, ou des connecteurs de bord plus bas ou rentrés. Les cartes
+   de 80 mm sont aussi à réduire d'environ 0,4 mm de chaque côté pour avoir du jeu avec les tôles.
+8. Tolérance du dissipateur (80 ± 0,3) : en cote haute, il serre les tôles ; un surfaçage des flancs
    à 79,6 mm règlerait le problème.
 
 ## Liaisons avec le reste de l'instrument (câblage en étoile par la façade)

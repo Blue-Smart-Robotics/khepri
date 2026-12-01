@@ -73,7 +73,8 @@ for k, zl in enumerate((Z_C0 + L_I / 4, L / 2, Z_C1 - L_I / 4)):
 NIV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "plaque_odrive_niveaux.json")))
 Z_PL = L / 2                                     # plaque centree sur la longueur du dissipateur
 H_PL = 6.5
-def M3(pt): return (-pt[1], 0.0, Z_PL + pt[0])
+DX_PL = 1.33                                     # decalage lateral : centre la carte de controle (80 mm) entre les toles
+def M3(pt): return (-pt[1] + DX_PL, 0.0, Z_PL + pt[0])
 def conv(items):
     out = []
     for it in items:
@@ -108,6 +109,22 @@ p.sketch("top", loops(faces(1.0)), "Esquisse_Plaque_poches")
 p.cut_dir("Usinage_3d_poches", H_PL - 1.0, flip=True)
 p.sketch("top", loops([f for f in faces(3.0) if f["area"] < 50]), "Esquisse_Plaque_percages")
 p.cut_dir("Usinage_3e_percages_bossages", H_PL - 3.0, flip=True)
+# Usinage 3f : degagements pour la BSR Drive v3.7 (la plaque d'origine etait faite pour l'ODrive v3.6) :
+# deux composants de 6,8 x 6 x 2,65 mm (un par axe) debordent de 2,5 mm de leurs encoches dans le plateau,
+# et un petit composant de 0,6 mm tombe sous le bord d'un bossage. Reperes plaque, marge 0,5 mm.
+def rr_pl(x0, y0, x1, y1, r):
+    c_ = r * (1 - math.sqrt(0.5))
+    pts = [(x0 + r, y0), (x1 - r, y0), ("A", (x1 - c_, y0 + c_), (x1, y0 + r)), (x1, y1 - r), ("A", (x1 - c_, y1 - c_), (x1 - r, y1)),
+           (x0 + r, y1), ("A", (x0 + c_, y1 - c_), (x0, y1 - r)), (x0, y0 + r), ("A", (x0 + c_, y0 + c_), (x0 + r, y0))]
+    out = []; cur = pts[0]
+    for q in pts[1:] + [pts[0]]:
+        if q[0] == "A": out.append(("A", M3(cur), M3(q[1]), M3(q[2]))); cur = q[2]
+        else: out.append(("L", M3(cur), M3(q))); cur = q
+    return out
+p.sketch("top", rr_pl(-53.1, -1.5, -44.1, 5.5, 2.0) + rr_pl(9.8, -1.5, 18.8, 5.8, 2.0), "Esquisse_Degagements_BSR_v3_7")
+p.cut_dir("Usinage_3f_degagements_composants_BSR_Drive", H_PL - 3.0, flip=True)
+p.sketch("top", [("C", M3((25.95, -4.45)), 1.4)], "Esquisse_Degagement_bossage")
+p.cut_dir("Usinage_3g_degagement_sous_bossage", 0.9, flip=True)
 print("plaque bbox", x0, x1, y0, y1, "faces z1", len(faces(1.0)), "trous", len([f for f in faces(3.0) if f["area"] < 50]))
 p.write(OUT)
 print("paroi", WALL, "K", K, "pans: de x =", K - H, "a y =", K - W / 2)
