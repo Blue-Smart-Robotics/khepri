@@ -38,7 +38,7 @@ R_BOSS2, R_INS2, H_INS2 = 3.0, 1.6, 4.2      # insert M2 (diametre 3,2, longueur
 # ---- toles de fermeture : 2 demi-toles de 1 mm, 200 mm de long depuis l'arriere du tableau (z 9 -> -191),
 # symetriques par rotation de 180 deg autour de l'axe de l'instrument. Jonctions sur les cotes verticaux, a 10 mm
 # des cassures : en haut a droite, en bas a gauche. Une vis fraisee par face (tete 5 mm, M2,5) dans un insert.
-EP_T, L_T, Z_T0 = 1.0, 255.0, Z_PB - 0.1          # 0,1 mm de jeu avec l'arriere du tableau
+EP_T, L_T, Z_T0 = 1.0, 262.0, Z_PB - 0.1          # 0,1 mm de jeu avec l'arriere du tableau
 JOINT = 10.0                      # jonction a 10 mm sous / au-dessus de la cassure
 JEU_T = 0.5                       # jeu entre les deux toles
 Z_VIS = 6.25                      # hauteur des vis de tole (milieu de la ceinture plastique z 3,5 -> 9)
@@ -54,6 +54,22 @@ def vis_tole():
 def rot180(p, n):
     return (2 * XI - p[0], -p[1]), (-n[0], -n[1])
 VIS_T = vis_tole() + [rot180(p, n) for p, n in vis_tole()]
+# ---- arriere : fond plastique visse a travers les toles, comme a l'avant (vis en miroir en z -> toles identiques)
+Z_E = Z_T0 - L_T                  # bout arriere des toles (-251,1)
+Z_FO = -247.0                     # face de sortie du ventilateur = face interieure du fond
+Z_FI = Z_FO + 25.0                # face d'entree du ventilateur (2 mm devant le bout du dissipateur, z -220)
+Z_VIS_AR = Z_E + (Z_T0 - Z_VIS)   # vis de tole du fond, miroir des vis avant (-248,45)
+# ---- dissipateur : 3 vis par cote (milieu et quarts de sa longueur), a mi-hauteur de l'instrument (y 0) pour
+# que la rotation de 180 deg qui echange les toles garde les memes trous ; z du dissipateur -20 -> -220
+Z_DIS = [-70.0, -120.0, -170.0]
+VIS_D = [((XI - H, 0.0), (-1.0, 0.0))]                    # trou de la tole du haut (cote gauche, partie longue)
+VIS_D_ALL = VIS_D + [rot180(p, n) for p, n in VIS_D]
+# ---- ventilateur clipse : ses coins sont recoupes a 2,5 mm de plus que les pans (face a 44,5 mm du centre) ;
+# 4 crochets souples venus du fond passent dans ce jour et accrochent sa face d'entree (recouvrement 0,7 mm).
+D_FAN = C / math.sqrt(2) - 3.0               # face des coins recoupes du ventilateur (44,5)
+D_ARM0, D_ARM1, W_ARM = D_FAN + 0.3, D_FAN + 1.9, 8.0   # bras de 1,6 mm, 1,1 mm de jeu avec la tole pour s'ouvrir
+D_LIP = D_FAN - 0.7                           # bec du crochet
+T_LIP = 1.2
 VA_W = 22.34
 XM = R_BORE + VA_W / 2
 Z_MOD = Z_F - 1.5
@@ -233,5 +249,59 @@ FRAISURE = [(-0.5, 0.0), (-0.5, 3.0), (0.0, 2.5), (1.05, 1.45), (1.6, 1.45), (1.
 for i, (pt, nrm) in enumerate(vis_tole()):
     p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_{i+1}", plane_feat="Plan_vis_toles")
     p.revolve(f"Trou_fraise_{i+1}", cut=True)
+p.plane_offset("Plan_vis_fond", "front", abs(Z_VIS_AR), flip=True)
+for i, (pt, nrm) in enumerate(vis_tole()):
+    p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_Fond_{i+1}", plane_feat="Plan_vis_fond")
+    p.revolve(f"Trou_fraise_fond_{i+1}", cut=True)
+for k, z in enumerate(Z_DIS):
+    p.plane_offset(f"Plan_vis_dissipateur_{k+1}", "front", abs(z), flip=True)
+    for i, (pt, nrm) in enumerate(VIS_D):
+        p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_Dissipateur_{k+1}", plane_feat=f"Plan_vis_dissipateur_{k+1}")
+        p.revolve(f"Trou_fraise_dissipateur_{k+1}", cut=True)
+done(p)
+
+# ---------------- Fond arriere (plastique, octogone) ----------------
+R_IN, R_RING0, R_RING1, R_OUT, N_RIB, W_RIB = 16.0, 25.75, 28.25, 38.0, 12, 3.0
+def secteurs(r_a, r_b):
+    """fentes entre N_RIB nervures radiales de largeur constante W_RIB, entre les rayons r_a et r_b"""
+    it = []
+    for i in range(N_RIB):
+        t0 = 2 * math.pi * i / N_RIB + math.pi / N_RIB; t1 = t0 + 2 * math.pi / N_RIB
+        da, db = math.asin(W_RIB / 2 / r_a), math.asin(W_RIB / 2 / r_b)
+        Pp = lambda r, t: (XI + r * math.cos(t), r * math.sin(t))
+        a0, a1, b0, b1 = t0 + da, t1 - da, t0 + db, t1 - db
+        it += loop([Pp(r_a, a0), Pp(r_b, b0), ("A", Pp(r_b, (b0 + b1) / 2), Pp(r_b, b1)), Pp(r_a, a1),
+                    ("A", Pp(r_a, (a0 + a1) / 2), Pp(r_a, a0))], "xy")
+    return it
+p = PartGen("Fond_Arriere_Octo")
+p.sketch("front", octo(), "Esquisse_Contour_Fond")
+p.extrude_z("Fond", Z_E, Z_FO)
+p.sketch("front", secteurs(R_IN, R_RING0) + secteurs(R_RING1, R_OUT), "Esquisse_Fentes_Air")
+p.cut_z("Fentes_sortie_air", Z_E - 1.0, Z_FO + 1.0)
+bos = []
+for (x, y), (nx, ny) in VIS_T:
+    ux, uy = -ny, nx
+    Pq = lambda t, w: (x - nx * t + ux * w, y - ny * t + uy * w)
+    bos += loop([Pq(-0.5, -3.5), Pq(7.3, -3.5), Pq(7.3, 3.5), Pq(-0.5, 3.5)], "xy")
+p.sketch("front", bos, "Esquisse_Bossages_Vis_Toles")
+p.extrude_z("Bossages_vis_toles", Z_E, Z_FO)                  # matiere rendue autour des inserts, dans les fentes
+p.sketch("front", BIG + octo(), "Esquisse_Detourage_Octogone")
+p.cut_z("Detourage_octogone", Z_E - 1.0, Z_FO + 1.0)
+p.plane_offset("Plan_vis_fond", "front", abs(Z_VIS_AR), flip=True)
+for i, (pt, nrm) in enumerate(VIS_T):
+    p.sketch("front", prof(pt, nrm, INS_T, ""), f"Esquisse_Insert_Tole_{i+1}", plane_feat="Plan_vis_fond")
+    p.revolve(f"Logement_insert_tole_{i+1}", cut=True)
+def bande(d0, d1, w):
+    it = []
+    for sx in (1, -1):
+        for sy in (1, -1):
+            n = (sx / math.sqrt(2), sy / math.sqrt(2)); u = (-n[1], n[0])
+            Q = lambda d, t: (XI + n[0] * d + u[0] * t, n[1] * d + u[1] * t)
+            it += loop([Q(d0, -w / 2), Q(d1, -w / 2), Q(d1, w / 2), Q(d0, w / 2)], "xy")
+    return it
+p.sketch("front", bande(D_ARM0, D_ARM1, W_ARM), "Esquisse_Bras_Clips")
+p.extrude_z("Bras_clips_ventilateur", Z_FO, Z_FI + T_LIP)
+p.sketch("front", bande(D_LIP, D_ARM0 + 0.01, W_ARM), "Esquisse_Becs_Clips")
+p.extrude_z("Becs_clips_ventilateur", Z_FI - 0.6, Z_FI + T_LIP)        # dans la cuvette de 0,6 mm de la bride d entree
 done(p)
 print(built)
