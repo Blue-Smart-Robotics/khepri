@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "edolly")(type "KiCad")(uri "${KIPRJMOD}/lib/edolly.pretty")(options "")(descr ""))
+  (lib (name "facade")(type "KiCad")(uri "${KIPRJMOD}/lib/facade.pretty")(options "")(descr "empreintes reprises du SmartKnob (scottbez1)"))
+)

@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "edolly")(type "KiCad")(uri "${KIPRJMOD}/lib/edolly.kicad_sym")(options "")(descr ""))
+  (lib (name "facade")(type "KiCad")(uri "${KIPRJMOD}/lib/facade.kicad_sym")(options "")(descr "symboles repris du SmartKnob (scottbez1)"))
+)

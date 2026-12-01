@@ -1,0 +1,188 @@
+# Carte façade KHEPRI — smart knob + écran 1,64" sur un seul PCB 80 × 80 mm
+
+Carte posée derrière la façade de l'instrument de vol (BSR Flight Power Module). Elle réunit sur un
+seul circuit :
+
+- le **smart knob** (dérivé du SmartKnob de scottbez1) : moteur BLDC piloté en FOC par un
+  **STM32G431**, étage de puissance **TMC6300**, capteur d'angle magnétique **MT6701**, jauges de
+  contrainte lues par un **HX711** (appui sur le bouton), anneau de **8 LED SK6812** latérales et
+  capteur de lumière **VEML7700** ;
+- l'**écran AMOLED 1,64"** (repris du dépôt `bluesmart-robotics/ecran-1-64-inch`) : ESP32-S3-MINI-1U,
+  nappe de la dalle et du tactile, abaisseur 3,3 V, programmation par Tag-Connect.
+
+L'écran rond 1,75" n'est **pas** sur cette carte : il vit sous le bouton, sur sa propre carte
+([`../ecran_rond_1.75/`](../ecran_rond_1.75/)), et se branche ici par J102.
+
+État : **v0.1 — schéma complet (ERC : 0 erreur, 0 avertissement), PCB 4 couches placé et routé à
+environ 95 %. Il reste 15 liaisons à finir à la main** (liste au § « Ce qui reste à faire »).
+Rien n'a encore été fabriqué.
+
+## Contenu
+
+| Fichier | Rôle |
+|---|---|
+| `carte_facade.kicad_pro` / `.kicad_sch` | Projet KiCad 9.0.6 ; feuille racine + 8 sous-feuilles |
+| `connecteurs_facade.kicad_sch` | J101 vers la carte de contrôle, J102 vers l'écran 1,75", TVS, trous de fixation |
+| `stm32.kicad_sch` | STM32G431CBU6, découplage, VDDA filtré, LED d'état, SWD (J103) |
+| `haptique.kicad_sch` | TMC6300 + connecteur moteur, MT6701, HX711 + 4 jauges en pont, alimentation analogique |
+| `leds.kicad_sch` | 8 × SK6812-SIDE-A, adaptateur de niveau SN74LV1T34, VEML7700 |
+| `abaisseur.kicad_sch`, `module.kicad_sch`, `ecran.kicad_sch`, `programmation.kicad_sch` | Feuilles reprises telles quelles de la carte 1,64" (TLV62569, ESP32-S3-MINI-1U, nappe dalle/tactile, TC2030) |
+| `carte_facade.kicad_pcb` | PCB 80 × 80 mm, 4 couches, 103 empreintes |
+| `lib/` | Symboles et empreintes propres (`facade` : SmartKnob ; `edolly` : carte 1,64") |
+| `netlist.xml`, `erc.rpt` | Netlist exportée par KiCad et rapport ERC |
+| `doc/` | Rendus 3D des deux faces, cuivre routé, plan de placement |
+| `outils/` | Scripts Python (pcbnew) qui ont placé et routé la carte, rapport DRC (`drc.json`) |
+
+## Géométrie et mécanique
+
+- **Contour** : carré de 80 × 80 mm, centré sur le centre du rond de 80 mm de l'instrument.
+  Dans KiCad, la carte va de (110 ; 60) à (190 ; 140) et son centre est (150 ; 100).
+- **Axe du bouton** : décalé vers la gauche, en **(132,67 ; 100)**. Le MT6701 est dans l'axe, face
+  avant ; les 8 LED et leurs condensateurs reprennent exactement le cercle du SmartKnob d'origine.
+- **Écran 1,64"** : décalé vers la droite. Son connecteur de nappe **J9** (Panasonic AXE530127,
+  30 points au pas de 0,4 mm) est en **(171,35 ; 97,73)**, face avant, sous la dalle.
+  ⚠️ **Position provisoire** : la nappe est assez longue et la position définitive de J9 sera donnée
+  après essai sur la maquette mécanique.
+- **Trous** : M2 en (132,67 ; 70,2), (132,67 ; 129,8), (186,5 ; 63,5) et (186,5 ; 136,5) ; trois trous
+  M1,6 pour le moteur autour de l'axe, comme sur le SmartKnob.
+- **Face avant (F)** : seulement ce qui doit voir la façade ou le bouton : MT6701, LED, VEML7700, J9,
+  J102. Aucun composant face avant dans un rayon de 24 mm autour de l'axe, hors capteur et LED.
+- **Face arrière (B)** : tout le reste (STM32, TMC6300, HX711, ESP32, alimentation, connecteurs).
+
+Conséquences sur la CAO mécanique (SolidWorks, Smart Knob V3) :
+
+1. Le **MountBase** et la plaque arrière sont à reprendre : les trous M2 côté gauche du SmartKnob
+   d'origine tombent hors de la carte une fois l'axe décalé.
+2. Les **jauges de contrainte** (R143 à R146, boîtiers 2512) sont alignées sur l'axe Y du bouton,
+   au-dessus et en dessous de l'axe, et non plus sur l'axe X.
+3. L'**ESP32-S3-MINI-1U** a une antenne externe (connecteur W.FL / MHF III) : prévoir le passage du
+   câble et l'emplacement de l'antenne dans le boîtier métallique.
+
+## Liaisons avec le reste de l'instrument (câblage en étoile par la façade)
+
+### J101 — vers la carte de contrôle (JST GH 12 points, même brochage que J20 de la carte de contrôle)
+
+| Broche | Signal | Rôle |
+|---|---|---|
+| 1, 2, 3 | VCC | 5 V IHM |
+| 4, 11, 12 | GND | |
+| 5 | CTRL_TX1 | STM32 USART2 TX (PA2) |
+| 6 | CTRL_RX1 | STM32 USART2 RX (PA3), aussi UART du bootloader |
+| 7 | RXD | UART0 de l'ESP32, en direct depuis la carte de contrôle |
+| 8 | TXD | UART0 de l'ESP32 |
+| 9 | STM_NRST | Reset du STM32 piloté par la carte de contrôle |
+| 10 | STM_BOOT0 | BOOT0 du STM32 (mise à jour par UART) |
+
+### J102 — vers l'écran rond 1,75" (JST PH 4 points, J2 de la carte 1,75")
+
+| Broche | Signal |
+|---|---|
+| 1 | VCC (5 V) |
+| 2 | GND |
+| 3 | S175_TX (STM32 USART1 TX, PB6) |
+| 4 | S175_RX (STM32 USART1 RX, PB7) |
+
+Le STM32 sert de **relais** : la carte de contrôle lui parle en USART2, il renvoie vers l'écran
+1,75" (USART1) et vers l'ESP32 de l'écran 1,64" (USART3).
+
+## Brochage du STM32G431
+
+| Broches | Fonction |
+|---|---|
+| PA2 / PA3 | USART2 vers la carte de contrôle (CTRL_TX1 / CTRL_RX1) |
+| PB6 / PB7 | USART1 vers l'écran 1,75" (S175_TX / S175_RX) |
+| PB10 / PB11 | USART3 vers l'ESP32-S3 (IO2 / IO1) |
+| PA4 / PA5 / PA6 | MT6701 en SSI (CSN / CLK / DO) |
+| PA8 / PA9 / PA10 | TIM1 CH1 à CH3 → TMC6300 UH / VH / WH |
+| PB13 / PB14 / PB15 | TIM1 CH1N à CH3N → TMC6300 UL / VL / WL |
+| PB3 | TMC_DIAG |
+| PA15 / PB9 | I2C1 SCL / SDA (VEML7700) |
+| PB4 | Données des LED (passe par le SN74LV1T34 en 5 V) |
+| PB0 / PB1 | HX711 SCK / DOUT |
+| PB5 / PA7 | CHIP_EN et BOOT de l'ESP32 (le STM32 peut redémarrer l'ESP32) |
+| PC13 | LED d'état |
+| PA0 | Mesure de VCC (pont diviseur) |
+| PG10 / PB8 | NRST / BOOT0, reliés à J101 |
+
+## Alimentation
+
+- **VCC** = 5 V IHM arrivant par J101, protégé par une TVS SMF5.0A ; il alimente le TMC6300, les LED
+  et part vers l'écran 1,75" par J102.
+- **3V3** : abaisseur TLV62569 repris de la carte 1,64" ; il alimente STM32, ESP32, dalle, MT6701,
+  VEML7700, HX711 (numérique).
+- **VDDA** du STM32 : 3V3 filtré par une perle de ferrite.
+- **GNDA** : masse analogique du pont de jauges et du HX711, reliée à GND en un point par NT101.
+- **HX_AVDD** : alimentation analogique du HX711 régulée par son transistor PNP (MMBT4403).
+
+## PCB
+
+- 4 couches : **F.Cu** signaux + plan GND, **In1.Cu** plan GND plein, **In2.Cu** plan 3V3 plein,
+  **B.Cu** signaux + plan GND.
+- Règles : piste et isolement par défaut 0,15 / 0,125 mm ; classe *Puissance* (VCC, nœud de
+  commutation de l'abaisseur) 0,3 mm ; classe *Moteur* (MOT_U/V/W) 0,3 mm ; vias 0,45 / 0,2 mm.
+  Compatible avec l'offre 4 couches standard de JLCPCB.
+- Chaque pastille CMS GND ou 3V3 descend sur son plan par une via à côté de la pastille ; une
+  grille de vias de couture GND au pas de 4 mm relie les trois plans de masse.
+
+### Comment le routage a été fait
+
+Le routage automatique (Freerouting) se perd dès qu'on lui donne les plans d'alimentation : il
+n'arrive pas à relier les pastilles GND/3V3 aux plans et ne finit pas les signaux. Le routage a
+donc été fait en trois étapes, toutes scriptées dans `outils/` :
+
+1. **Signaux seuls** : Freerouting route tout sauf GND et 3V3.
+2. **Vias d'alimentation** : `power_vias.py` pose une via et un court tronçon à côté de chaque
+   pastille GND/3V3, en contrôlant l'isolement, puis la grille de couture GND.
+3. **Reprise des signaux** : Freerouting repasse avec les vias d'alimentation en obstacles ;
+   `merge_ses.py` réinjecte le résultat sans toucher aux vias d'alimentation, et `finish.py`
+   ajoute les plans F/B et remplit les zones.
+
+Les scripts contiennent le chemin du projet sur le PC « Gen 4 » ; il faut l'adapter pour les
+relancer ailleurs. Ils régénèrent le PCB : **ne pas les relancer une fois que des modifications
+ont été faites à la main dans KiCad**.
+
+## Ce qui reste à faire
+
+### 1. Finir le routage à la main (15 liaisons)
+
+DRC actuel : **0 violation d'isolement, 0 court-circuit, 18 éléments non connectés.**
+Les 15 liaisons à tirer (positions en mm, repère KiCad) :
+
+| Net | De → à | Remarque |
+|---|---|---|
+| TMC_WL | U101.28 (154,4 ; 94,8) → U102.7 (155,6 ; 125,5) | via d'arrivée déjà posée en (154,2 ; 124,1) |
+| TMC_UH | U102.3 (154,6 ; 127,0) → piste existante en (155,7 ; 97,4) | |
+| TMC_DIAG | U102.12 (157,4 ; 126,6) → piste existante en (152,4 ; 100,4) | |
+| MOT_V | U102.17 (156,4 ; 128,4) → via en (153,9 ; 121,2) | classe Moteur, 0,3 mm |
+| STRAIN_SCK | U101.17 (150,2 ; 92,6) → piste en (146,8 ; 103,7) | |
+| S175_TX | U101.45 (149,8 ; 99,4) → J102.3 (154,0 ; 66,5) | |
+| GNDA | R146.1 (132,7 ; 79,5) → piste en (130,5 ; 112,3) | retour du pont de jauges |
+| 3V3 | U101.23, U101.35, C3.1 | pas de place pour une via d'alimentation ; relier à la via 3V3 la plus proche |
+| GND | J9.1, J9.2, J9.17, C112.2, U102.14 | relier au plan F/B ou au pad thermique de U102 |
+
+La zone la plus chargée est autour du **TMC6300 (U102)** : boîtier QFN 3 × 3 mm au pas de 0,4 mm,
+dont l'empreinte à vias thermiques met aussi un grand pad sur la face avant. Si ça coince, deux
+options : écarter un peu les condensateurs C128 à C131, ou passer à l'empreinte QFN-20 sans
+« LargerViaHoles ».
+
+Les 10 vias et 3 bouts de piste signalés « non connectés » par le DRC sont les extrémités de ces
+liaisons inachevées ; ils disparaissent quand les liaisons sont finies.
+
+### 2. Nettoyage avant fabrication
+
+- Sérigraphie : 40 chevauchements de textes et 15 textes sur cuivre à déplacer (purement esthétique).
+- 7 avertissements « thermique insuffisant » sur le pad thermique du TMC6300 et une LED : à
+  vérifier, éventuellement passer ces pads en connexion pleine.
+- Les modèles 3D des LED SK6812 pointent vers `../lib/sk6812.3dshapes/`, absent ici : copier le
+  dossier depuis le dépôt SmartKnob ou corriger le chemin.
+
+### 3. Mécanique
+
+- Position définitive de J9 selon la longueur de la nappe de la dalle 1,64".
+- MountBase, plaque arrière et passage de l'antenne de l'ESP32 (voir § Géométrie).
+
+### 4. Firmware
+
+- STM32 : FOC du bouton (base SmartKnob, portée du ESP32 vers le STM32G431), relais des trois UART,
+  lecture HX711 et MT6701, LED.
+- ESP32 de l'écran 1,64" : code existant de la carte 1,64", liaison série avec le STM32 sur IO1/IO2.

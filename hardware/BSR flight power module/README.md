@@ -9,6 +9,11 @@ dissipateur.
 - **Façade** — smart knob et écran rond Waveshare ESP32-S3-Touch-AMOLED 1,75".
   Le code des écrans pilote vit dans [`../../IHM/`](../../IHM/) à la racine de
   ce dépôt, et se met à jour en OTA depuis là.
+- **`carte_facade/`** — carte 80 × 80 mm derrière la façade : smart knob
+  (STM32G431, TMC6300, MT6701, jauges HX711, 8 LED SK6812) et écran AMOLED
+  1,64" (ESP32-S3) sur un seul PCB 4 couches. Relie en étoile la carte de
+  contrôle (J101) et l'écran rond 1,75" (J102).
+- **`ecran_rond_1.75/`** — carte de l'écran rond, sous le bouton.
 - **`bsr-drive/`** — contrôleur moteur BSR Drive v3.7, en sous-module vers le
   dépôt [bluesmart-robotics/Bsr-drive](https://github.com/bluesmart-robotics/Bsr-drive).
   Y vivent le firmware (fork ODrive), les GUI et la conception de la carte

@@ -1,0 +1,1942 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-01T03:16:33+0100",
+    "kicad_version": "9.0.6",
+    "schematic_parity": [],
+    "source": "carte_facade.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Zone [GND] sur In1.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "e21dbe36-a60a-4954-8f8f-bf17ae42d798"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] de C112 sur B.Cu",
+                    "pos": {
+                        "x": 152.9905,
+                        "y": 102.8937
+                    },
+                    "uuid": "d0a7c2b9-6b77-4535-8cce-d7c99094f220"
+                },
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 14 [GND] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 157.45,
+                        "y": 127.4
+                    },
+                    "uuid": "49e8859c-a86c-4ac1-afea-249bf1075340"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 156.5,
+                        "y": 127.5
+                    },
+                    "uuid": "ae2bf2b8-4631-474f-88e5-89218510bd4a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [GND] de J9 sur F.Cu",
+                    "pos": {
+                        "x": 168.55,
+                        "y": 96.74
+                    },
+                    "uuid": "40488804-5f25-409a-b8a3-2d27635f4482"
+                },
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] de J9 sur F.Cu",
+                    "pos": {
+                        "x": 168.55,
+                        "y": 98.72
+                    },
+                    "uuid": "dbd977e5-0b8c-4b44-a3fb-cdfc73a849b1"
+                },
+                {
+                    "description": "Piste [GND] sur F.Cu, long. 0,8250 mm",
+                    "pos": {
+                        "x": 167.55,
+                        "y": 98.74
+                    },
+                    "uuid": "31dd524e-51df-47cc-9777-c8e529de029b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 17 [GND] de J9 sur F.Cu",
+                    "pos": {
+                        "x": 171.75,
+                        "y": 96.74
+                    },
+                    "uuid": "08487824-771e-4060-9478-a39462d1db5d"
+                },
+                {
+                    "description": "Piste [GND] sur B.Cu, long. 1,8500 mm",
+                    "pos": {
+                        "x": 173.125,
+                        "y": 97.73
+                    },
+                    "uuid": "eb362bc5-73aa-48ba-9c48-30d453c79d6f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 45 [S175_TX] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 149.75,
+                        "y": 99.4375
+                    },
+                    "uuid": "0f8abd74-0fff-4829-b8d5-b3a922efee32"
+                },
+                {
+                    "description": "Pad métallisé 3 [S175_TX] de J102",
+                    "pos": {
+                        "x": 154.0,
+                        "y": 66.5
+                    },
+                    "uuid": "dab5bf26-6743-458e-9aa1-78dc60e5f59f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [3V3] sur B.Cu, long. 1,1000 mm",
+                    "pos": {
+                        "x": 149.643,
+                        "y": 89.0118
+                    },
+                    "uuid": "446b54d0-6fdb-4d22-bce4-d0555f9d4a11"
+                },
+                {
+                    "description": "Pad 23 [3V3] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 153.25,
+                        "y": 92.5625
+                    },
+                    "uuid": "e251024b-c718-439f-892d-7c3ef8dc707f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [3V3] sur B.Cu, long. 0,8500 mm",
+                    "pos": {
+                        "x": 158.0,
+                        "y": 96.775
+                    },
+                    "uuid": "58bdb6a6-b3e7-4090-8cb6-3af5db66aaf1"
+                },
+                {
+                    "description": "Pad 35 [3V3] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 154.4375,
+                        "y": 98.25
+                    },
+                    "uuid": "697d4e11-1db9-4967-bb04-f5ccfdf7a51c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [3V3] sur B.Cu, long. 0,6950 mm",
+                    "pos": {
+                        "x": 168.5,
+                        "y": 109.51
+                    },
+                    "uuid": "fb1872d1-fa7c-4ec1-b316-c8b58992e4ba"
+                },
+                {
+                    "description": "Pad 1 [3V3] de C3 sur B.Cu",
+                    "pos": {
+                        "x": 166.5,
+                        "y": 109.48
+                    },
+                    "uuid": "a0bab20a-c9f4-49f1-8ff2-28334b8ae55e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [STRAIN_SCK] sur B.Cu, long. 1,7570 mm",
+                    "pos": {
+                        "x": 146.814,
+                        "y": 103.68
+                    },
+                    "uuid": "4631fcc9-9f85-4c8e-bfd4-646148105546"
+                },
+                {
+                    "description": "Piste [STRAIN_SCK] sur B.Cu, long. 0,0324 mm",
+                    "pos": {
+                        "x": 150.25,
+                        "y": 92.5625
+                    },
+                    "uuid": "7343d878-1cd8-44ba-8daa-bce2e6a214d8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Via [TMC_WL] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.187,
+                        "y": 124.061
+                    },
+                    "uuid": "aa908d0a-a004-4a85-b68b-319f5110b0bc"
+                },
+                {
+                    "description": "Pad 7 [TMC_WL] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 125.55
+                    },
+                    "uuid": "f6e7f355-6e0a-4813-98df-3e1c428f0ac4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 28 [TMC_WL] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 154.4375,
+                        "y": 94.75
+                    },
+                    "uuid": "3200c881-4d8b-431c-819e-685785a516e0"
+                },
+                {
+                    "description": "Via [TMC_WL] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.187,
+                        "y": 124.061
+                    },
+                    "uuid": "aa908d0a-a004-4a85-b68b-319f5110b0bc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 3 [TMC_UH] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 154.55,
+                        "y": 127.0
+                    },
+                    "uuid": "6a604a30-a6a2-43cd-93a1-877c88cf5a93"
+                },
+                {
+                    "description": "Piste [TMC_UH] sur F.Cu, long. 0,1400 mm",
+                    "pos": {
+                        "x": 155.688,
+                        "y": 97.3591
+                    },
+                    "uuid": "deedf053-1243-4880-895e-fa01c219ffff"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [TMC_DIAG] sur B.Cu, long. 0,3000 mm",
+                    "pos": {
+                        "x": 152.369,
+                        "y": 100.44
+                    },
+                    "uuid": "aaee9967-6c3c-4bab-9a40-0236ddf6775e"
+                },
+                {
+                    "description": "Piste [TMC_DIAG] sur B.Cu, long. 0,8690 mm",
+                    "pos": {
+                        "x": 158.319,
+                        "y": 126.6
+                    },
+                    "uuid": "a70cbfd9-2adf-4f98-9d12-fe7299a2f2f8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [GNDA] sur B.Cu, long. 2,1876 mm",
+                    "pos": {
+                        "x": 130.4722,
+                        "y": 79.4727
+                    },
+                    "uuid": "135e947c-85d1-421c-85b9-61aff5204a39"
+                },
+                {
+                    "description": "Piste [GNDA] sur B.Cu, long. 0,5841 mm",
+                    "pos": {
+                        "x": 130.472,
+                        "y": 112.252
+                    },
+                    "uuid": "07916efd-2ec3-4985-9935-8529fb4aed69"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 17 [MOT_V] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 156.4,
+                        "y": 128.45
+                    },
+                    "uuid": "a811cb9c-96e1-4466-98fd-3852e98c2452"
+                },
+                {
+                    "description": "Piste [MOT_V] sur B.Cu, long. 0,0875 mm",
+                    "pos": {
+                        "x": 153.929,
+                        "y": 121.1637
+                    },
+                    "uuid": "703b9b11-c72a-4159-8f35-588fcfc34bcd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Pad 4 [GND] de D114 sur F.Cu",
+                    "pos": {
+                        "x": 147.893368,
+                        "y": 91.746183
+                    },
+                    "uuid": "bfdc0ce8-289e-4541-914b-accdad940f17"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 155.5,
+                        "y": 126.5
+                    },
+                    "uuid": "a6171e2b-dfb4-4119-b9ed-857298705dd8"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 155.5,
+                        "y": 127.5
+                    },
+                    "uuid": "793f144e-48bc-4094-b3db-d60b4219d65e"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 156.5,
+                        "y": 126.5
+                    },
+                    "uuid": "d90b097e-a8ee-466b-be9b-da63afe207b5"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 156.5,
+                        "y": 127.5
+                    },
+                    "uuid": "ae2bf2b8-4631-474f-88e5-89218510bd4a"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche B.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 155.5,
+                        "y": 126.5
+                    },
+                    "uuid": "a6171e2b-dfb4-4119-b9ed-857298705dd8"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche B.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 156.5,
+                        "y": 126.5
+                    },
+                    "uuid": "d90b097e-a8ee-466b-be9b-da63afe207b5"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [CTRL_TX1] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.37,
+                        "y": 106.265
+                    },
+                    "uuid": "185b8108-603c-4b4f-80bf-db324d91da1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [VDDA] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 145.9671,
+                        "y": 102.8059
+                    },
+                    "uuid": "06ff9ce1-88e8-4ad6-b619-9efd2124ef28"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [VCC_SENSE] sur F.Cu, long. 0,9051 mm",
+                    "pos": {
+                        "x": 156.475,
+                        "y": 80.8622
+                    },
+                    "uuid": "70107742-6078-43cd-a02d-e4edd9dbca07"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [VCC_SENSE] sur F.Cu, long. 0,9931 mm",
+                    "pos": {
+                        "x": 140.9684,
+                        "y": 87.2636
+                    },
+                    "uuid": "dafb2899-8a79-40fe-84ba-b96dee4cd3ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [VCC_SENSE] sur B.Cu, long. 0,9051 mm",
+                    "pos": {
+                        "x": 156.475,
+                        "y": 80.8622
+                    },
+                    "uuid": "a46f86b2-c0bd-4ea2-9618-adb660a9779d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [STRAIN_SCK] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.227,
+                        "y": 91.4485
+                    },
+                    "uuid": "a7c763f6-3683-47a6-a0cd-53b3f6322182"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [STRAIN_SCK] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 148.571,
+                        "y": 103.68
+                    },
+                    "uuid": "d7a4bfc8-2b5d-480f-a5e4-47d4f298b0de"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [STRAIN_SCK] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 141.9455,
+                        "y": 104.2269
+                    },
+                    "uuid": "e591ec26-7354-4b94-98f0-ce96b2cac923"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [TMC_WL] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.187,
+                        "y": 124.061
+                    },
+                    "uuid": "aa908d0a-a004-4a85-b68b-319f5110b0bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [TMC_DIAG] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 158.548,
+                        "y": 126.829
+                    },
+                    "uuid": "27d87d04-bd1c-471b-b77c-370205e16a7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [GNDA] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.472,
+                        "y": 112.252
+                    },
+                    "uuid": "395f6026-22b3-43fd-b9df-f50f3be0a582"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [GNDA] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.4722,
+                        "y": 79.4727
+                    },
+                    "uuid": "fa876e37-e3d2-46c8-8ecb-ea84fda18ca2"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [MOT_V] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.929,
+                        "y": 121.1637
+                    },
+                    "uuid": "50ebf3f4-93d6-497b-93b8-5cfe8e112a0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Hauteur de texte hors de plage (board setup constraints silk text height hauteur min 0,8000 mm; réel 0,6000 mm)",
+            "items": [
+                {
+                    "description": "Texte empreinte de U4 (ANT (W.FL / MHF III))",
+                    "pos": {
+                        "x": 171.45,
+                        "y": 83.05
+                    },
+                    "uuid": "a4aaed09-e072-4bec-a03e-dc5f5167ede3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de U103",
+                    "pos": {
+                        "x": 132.67,
+                        "y": 103.4
+                    },
+                    "uuid": "15e0f715-17a6-4f38-9309-5be1567bf96f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de U106",
+                    "pos": {
+                        "x": 118.0,
+                        "y": 64.5
+                    },
+                    "uuid": "1b0976c7-aafc-47a0-ae9f-caeee30c743f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Cercle de U4 sur B.Silkscreen",
+                    "pos": {
+                        "x": 166.85,
+                        "y": 83.05
+                    },
+                    "uuid": "3d3ed003-cf13-4c0d-8b6d-54214cdbfc01"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Texte empreinte de U4 (ANT (W.FL / MHF III))",
+                    "pos": {
+                        "x": 171.45,
+                        "y": 83.05
+                    },
+                    "uuid": "a4aaed09-e072-4bec-a03e-dc5f5167ede3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R121",
+                    "pos": {
+                        "x": 143.4708,
+                        "y": 96.8555
+                    },
+                    "uuid": "82121e30-a4b5-4e93-acfe-02dcefb0e6fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C3",
+                    "pos": {
+                        "x": 167.66,
+                        "y": 109.0
+                    },
+                    "uuid": "897068af-b467-429c-8ffb-e960dce36860"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C30",
+                    "pos": {
+                        "x": 172.35,
+                        "y": 99.16
+                    },
+                    "uuid": "dea629f0-8e07-4ee1-8e60-0c303dfff03e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R145",
+                    "pos": {
+                        "x": 135.3,
+                        "y": 84.4
+                    },
+                    "uuid": "756ff54c-5544-47d1-be46-606c9d8b2ce5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R127",
+                    "pos": {
+                        "x": 143.5715,
+                        "y": 92.5682
+                    },
+                    "uuid": "7dcff2c1-573f-4fe9-ac84-ce202040839c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R7",
+                    "pos": {
+                        "x": 158.67,
+                        "y": 109.0
+                    },
+                    "uuid": "3d0970f6-898c-4319-b666-dac444eafbab"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C11",
+                    "pos": {
+                        "x": 173.8221,
+                        "y": 88.2685
+                    },
+                    "uuid": "ead0bc85-bf6a-4393-ae2a-62d5adafaffa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D112 sur F.Silkscreen",
+                    "pos": {
+                        "x": 136.731208,
+                        "y": 116.351209
+                    },
+                    "uuid": "49e11c38-b6b4-4304-b0bf-b759022dd369"
+                },
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                },
+                {
+                    "description": "Champ référence de D112",
+                    "pos": {
+                        "x": 138.934614,
+                        "y": 114.55009
+                    },
+                    "uuid": "9dfab715-e748-4311-ab98-2c21516722d7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D112 sur F.Silkscreen",
+                    "pos": {
+                        "x": 141.333733,
+                        "y": 114.397554
+                    },
+                    "uuid": "55c60bf5-5b10-466f-802b-ea638e8eaf8d"
+                },
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                },
+                {
+                    "description": "Segment de D112 sur F.Silkscreen",
+                    "pos": {
+                        "x": 141.841682,
+                        "y": 115.59421
+                    },
+                    "uuid": "6969047e-2830-4ba7-8384-1401721b1cb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D112 sur F.Silkscreen",
+                    "pos": {
+                        "x": 141.562891,
+                        "y": 116.473002
+                    },
+                    "uuid": "3c1fe55f-cb1b-4154-b031-251af384d6c0"
+                },
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D114 sur F.Silkscreen",
+                    "pos": {
+                        "x": 149.021209,
+                        "y": 95.938792
+                    },
+                    "uuid": "0aebde11-cada-458d-b771-21601e5353ac"
+                },
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                },
+                {
+                    "description": "Segment de D114 sur F.Silkscreen",
+                    "pos": {
+                        "x": 149.143002,
+                        "y": 91.107109
+                    },
+                    "uuid": "d5421851-e094-432c-a9a4-5de6615b7203"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                },
+                {
+                    "description": "Champ référence de D114",
+                    "pos": {
+                        "x": 147.22009,
+                        "y": 93.735386
+                    },
+                    "uuid": "4ad015c3-77df-4941-9fdf-3bd0c0f87556"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D116 sur F.Silkscreen",
+                    "pos": {
+                        "x": 123.498318,
+                        "y": 84.40579
+                    },
+                    "uuid": "3b0caca8-0f39-4e18-bcc1-c6fc9283a2c3"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D116 sur F.Silkscreen",
+                    "pos": {
+                        "x": 123.777109,
+                        "y": 83.526998
+                    },
+                    "uuid": "604bdc23-d4ba-47d8-8ec1-a7e19a52b174"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D116 sur F.Silkscreen",
+                    "pos": {
+                        "x": 124.006267,
+                        "y": 85.602446
+                    },
+                    "uuid": "39207c8d-6b45-4710-a038-644a1668fb86"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D116 sur F.Silkscreen",
+                    "pos": {
+                        "x": 128.608792,
+                        "y": 83.648791
+                    },
+                    "uuid": "7dee31d2-46ba-46ca-89b4-0f05874da03e"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de D116",
+                    "pos": {
+                        "x": 126.405386,
+                        "y": 85.44991
+                    },
+                    "uuid": "02c6ea18-b264-4ff6-8a2d-f3302f88fedd"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                },
+                {
+                    "description": "Segment de D114 sur F.Silkscreen",
+                    "pos": {
+                        "x": 147.067554,
+                        "y": 91.336267
+                    },
+                    "uuid": "442dd6a9-452e-4b4c-8a61-03fef8d0415f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                },
+                {
+                    "description": "Segment de D114 sur F.Silkscreen",
+                    "pos": {
+                        "x": 148.26421,
+                        "y": 90.828318
+                    },
+                    "uuid": "f910ef22-c79d-4e22-9804-731fa3348b24"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D110 sur F.Silkscreen",
+                    "pos": {
+                        "x": 116.196998,
+                        "y": 108.892891
+                    },
+                    "uuid": "2244f538-33a7-4000-9ea6-aab9b5d8cf38"
+                },
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                },
+                {
+                    "description": "Segment de D110 sur F.Silkscreen",
+                    "pos": {
+                        "x": 116.318791,
+                        "y": 104.061208
+                    },
+                    "uuid": "db6e15ba-2824-41d2-8503-0db0a324f5a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                },
+                {
+                    "description": "Champ référence de D110",
+                    "pos": {
+                        "x": 118.11991,
+                        "y": 106.264614
+                    },
+                    "uuid": "d4f47a76-948e-4b61-a1f6-f4e8b0e4bd6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D110 sur F.Silkscreen",
+                    "pos": {
+                        "x": 118.272446,
+                        "y": 108.663733
+                    },
+                    "uuid": "30fd2824-4ef9-409a-a1ab-4b2a518fdb51"
+                },
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                },
+                {
+                    "description": "Segment de D110 sur F.Silkscreen",
+                    "pos": {
+                        "x": 117.07579,
+                        "y": 109.171682
+                    },
+                    "uuid": "e9048149-708b-441d-90b8-11fcb5ab39a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de R143 sur B.Silkscreen",
+                    "pos": {
+                        "x": 130.96,
+                        "y": 125.677064
+                    },
+                    "uuid": "83796847-e427-41ea-be37-ffc5630eaf51"
+                },
+                {
+                    "description": "Champ référence de C138",
+                    "pos": {
+                        "x": 130.6,
+                        "y": 123.5
+                    },
+                    "uuid": "d69ccb42-8d7d-42fe-bebd-d65568dc39b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de U105",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 106.4
+                    },
+                    "uuid": "44e31edd-f4f5-430c-bb67-b332246866b4"
+                },
+                {
+                    "description": "Polygone de U105 sur B.Silkscreen",
+                    "pos": {
+                        "x": 112.05,
+                        "y": 105.51
+                    },
+                    "uuid": "5c8020be-6531-4137-921f-096178253e45"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de L136",
+                    "pos": {
+                        "x": 123.5,
+                        "y": 107.05
+                    },
+                    "uuid": "8baa4fec-bdf0-44e4-b475-408c5353b7f9"
+                },
+                {
+                    "description": "Segment de Q101 sur B.Silkscreen",
+                    "pos": {
+                        "x": 124.26,
+                        "y": 107.44
+                    },
+                    "uuid": "ce3dafc8-d53e-49f9-a737-154d9f9d5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de Q101 sur B.Silkscreen",
+                    "pos": {
+                        "x": 122.74,
+                        "y": 107.44
+                    },
+                    "uuid": "4de48710-6bcb-495f-897d-4c6597824fd6"
+                },
+                {
+                    "description": "Champ référence de L136",
+                    "pos": {
+                        "x": 123.5,
+                        "y": 107.05
+                    },
+                    "uuid": "8baa4fec-bdf0-44e4-b475-408c5353b7f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de L136",
+                    "pos": {
+                        "x": 123.5,
+                        "y": 107.05
+                    },
+                    "uuid": "8baa4fec-bdf0-44e4-b475-408c5353b7f9"
+                },
+                {
+                    "description": "Segment de Q101 sur B.Silkscreen",
+                    "pos": {
+                        "x": 124.26,
+                        "y": 108.44
+                    },
+                    "uuid": "d4cbcee4-c877-4a3a-96a1-c4097d42e134"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C3",
+                    "pos": {
+                        "x": 167.66,
+                        "y": 109.0
+                    },
+                    "uuid": "897068af-b467-429c-8ffb-e960dce36860"
+                },
+                {
+                    "description": "Segment de R5 sur B.Silkscreen",
+                    "pos": {
+                        "x": 168.12,
+                        "y": 109.153641
+                    },
+                    "uuid": "fc1bebe2-a5a5-4e8f-8eb3-38464a21ea88"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de D125",
+                    "pos": {
+                        "x": 158.3084,
+                        "y": 94.1761
+                    },
+                    "uuid": "b81d1abd-cac7-48a7-8fc7-31be528acee6"
+                },
+                {
+                    "description": "Champ référence de C111",
+                    "pos": {
+                        "x": 159.43,
+                        "y": 96.0
+                    },
+                    "uuid": "d2f6188a-ebd1-4d41-b7a5-5febf5f50f81"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C30",
+                    "pos": {
+                        "x": 172.35,
+                        "y": 99.16
+                    },
+                    "uuid": "dea629f0-8e07-4ee1-8e60-0c303dfff03e"
+                },
+                {
+                    "description": "Segment de C31 sur B.Silkscreen",
+                    "pos": {
+                        "x": 171.242164,
+                        "y": 99.37
+                    },
+                    "uuid": "f4ff19c0-d62e-4b95-aa31-e0a1718f7a2b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C11",
+                    "pos": {
+                        "x": 173.8221,
+                        "y": 88.2685
+                    },
+                    "uuid": "ead0bc85-bf6a-4393-ae2a-62d5adafaffa"
+                },
+                {
+                    "description": "Segment de R10 sur B.Silkscreen",
+                    "pos": {
+                        "x": 174.616559,
+                        "y": 88.5169
+                    },
+                    "uuid": "f05dc3c4-0081-47da-9689-87ddf5bb49a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de R141 sur B.Silkscreen",
+                    "pos": {
+                        "x": 135.6475,
+                        "y": 84.637258
+                    },
+                    "uuid": "01cf581f-c454-4180-91c2-56a40fd82602"
+                },
+                {
+                    "description": "Champ référence de R145",
+                    "pos": {
+                        "x": 135.3,
+                        "y": 84.4
+                    },
+                    "uuid": "756ff54c-5544-47d1-be46-606c9d8b2ce5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Cercle de U4 sur B.Silkscreen",
+                    "pos": {
+                        "x": 166.85,
+                        "y": 83.05
+                    },
+                    "uuid": "3d3ed003-cf13-4c0d-8b6d-54214cdbfc01"
+                },
+                {
+                    "description": "Texte empreinte de U4 (ANT (W.FL / MHF III))",
+                    "pos": {
+                        "x": 171.45,
+                        "y": 83.05
+                    },
+                    "uuid": "a4aaed09-e072-4bec-a03e-dc5f5167ede3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de R122 sur B.Silkscreen",
+                    "pos": {
+                        "x": 159.9775,
+                        "y": 96.237258
+                    },
+                    "uuid": "10936e21-5852-411b-a2cd-4a166fdd85b1"
+                },
+                {
+                    "description": "Champ référence de C111",
+                    "pos": {
+                        "x": 159.43,
+                        "y": 96.0
+                    },
+                    "uuid": "d2f6188a-ebd1-4d41-b7a5-5febf5f50f81"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R39",
+                    "pos": {
+                        "x": 162.3588,
+                        "y": 82.1458
+                    },
+                    "uuid": "303d52cb-41db-4dc1-a617-504de64fdc1c"
+                },
+                {
+                    "description": "Cercle de U4 sur B.Silkscreen",
+                    "pos": {
+                        "x": 163.05,
+                        "y": 82.9
+                    },
+                    "uuid": "5bea2a3c-8f39-485b-b578-fd270339d858"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R121",
+                    "pos": {
+                        "x": 143.4708,
+                        "y": 96.8555
+                    },
+                    "uuid": "82121e30-a4b5-4e93-acfe-02dcefb0e6fd"
+                },
+                {
+                    "description": "Segment de C113 sur B.Silkscreen",
+                    "pos": {
+                        "x": 143.9122,
+                        "y": 98.53468
+                    },
+                    "uuid": "eafa0bf2-cfa7-4507-a249-969a6a482ebd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R127",
+                    "pos": {
+                        "x": 143.5715,
+                        "y": 92.5682
+                    },
+                    "uuid": "7dcff2c1-573f-4fe9-ac84-ce202040839c"
+                },
+                {
+                    "description": "Champ référence de FB115",
+                    "pos": {
+                        "x": 145.7971,
+                        "y": 90.7084
+                    },
+                    "uuid": "9e0dc3a6-3b7c-4f18-a8a8-0a152c0c44de"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R126",
+                    "pos": {
+                        "x": 145.4094,
+                        "y": 102.4001
+                    },
+                    "uuid": "61e84ef1-dae9-4ca0-8f8f-675431aeddfe"
+                },
+                {
+                    "description": "Champ référence de C117",
+                    "pos": {
+                        "x": 147.7459,
+                        "y": 104.1873
+                    },
+                    "uuid": "9a15e431-76b8-40cd-8188-61d274d9396a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Polygone de U1 sur B.Silkscreen",
+                    "pos": {
+                        "x": 162.28,
+                        "y": 109.94
+                    },
+                    "uuid": "32d06545-adce-4f5c-bb1a-f3b61520e009"
+                },
+                {
+                    "description": "Champ référence de U1",
+                    "pos": {
+                        "x": 163.0,
+                        "y": 110.65
+                    },
+                    "uuid": "e038fe7f-401c-46b9-8df5-7708ae485af5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de L1 sur B.Silkscreen",
+                    "pos": {
+                        "x": 161.64,
+                        "y": 115.01
+                    },
+                    "uuid": "89333d00-e312-4140-928f-fad3069417f7"
+                },
+                {
+                    "description": "Champ référence de L1",
+                    "pos": {
+                        "x": 163.0,
+                        "y": 115.45
+                    },
+                    "uuid": "ec173d67-bb52-4fd8-90cb-b1a6cae7210e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C101",
+                    "pos": {
+                        "x": 149.2173,
+                        "y": 130.736
+                    },
+                    "uuid": "658cdb9e-f514-42ce-a701-f5b1d59a1b28"
+                },
+                {
+                    "description": "Champ référence de J101",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 130.5
+                    },
+                    "uuid": "fbb19d51-746c-4aa5-af38-edc482cc908c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R7",
+                    "pos": {
+                        "x": 158.67,
+                        "y": 109.0
+                    },
+                    "uuid": "3d0970f6-898c-4319-b666-dac444eafbab"
+                },
+                {
+                    "description": "Segment de C4 sur B.Silkscreen",
+                    "pos": {
+                        "x": 159.14,
+                        "y": 109.107836
+                    },
+                    "uuid": "4a0f460a-20b6-4afb-8b00-112c550ffd2c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}
