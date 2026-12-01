@@ -363,7 +363,7 @@
 			(uuid "17987088-7cc5-4bbb-9b41-e4ebc9e3b365")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/sk6812.3dshapes/SK6812-SIDE-A.step"
+		(model "${KIPRJMOD}/lib/sk6812.3dshapes/SK6812-SIDE-A.step"
 			(offset
 				(xyz 1.76 -0.6 0)
 			)
@@ -2264,7 +2264,7 @@
 			(uuid "e7500f6f-6dfc-46cc-a826-5ad419855227")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/sk6812.3dshapes/SK6812-SIDE-A.step"
+		(model "${KIPRJMOD}/lib/sk6812.3dshapes/SK6812-SIDE-A.step"
 			(offset
 				(xyz 1.76 -0.6 0)
 			)
@@ -3275,7 +3275,7 @@
 			(uuid "087c76e0-8f27-4a8e-9990-df5b0d23c589")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/sk6812.3dshapes/SK6812-SIDE-A.step"
+		(model "${KIPRJMOD}/lib/sk6812.3dshapes/SK6812-SIDE-A.step"
 			(offset
 				(xyz 1.76 -0.6 0)
 			)
@@ -3644,7 +3644,7 @@
 			(uuid "7b1cb47a-cd35-4188-8af5-962f08784524")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/sk6812.3dshapes/SK6812-SIDE-A.step"
+		(model "${KIPRJMOD}/lib/sk6812.3dshapes/SK6812-SIDE-A.step"
 			(offset
 				(xyz 1.76 -0.6 0)
 			)
@@ -3819,7 +3819,7 @@
 			(uuid "fe4b4208-f505-4353-99f1-590a0d4e8495")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/sk6812.3dshapes/SK6812-SIDE-A.step"
+		(model "${KIPRJMOD}/lib/sk6812.3dshapes/SK6812-SIDE-A.step"
 			(offset
 				(xyz 1.76 -0.6 0)
 			)
@@ -4579,7 +4579,7 @@
 			(uuid "faf7c69d-1a3e-4e76-9e23-8170e9fb196c")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/sk6812.3dshapes/SK6812-SIDE-A.step"
+		(model "${KIPRJMOD}/lib/sk6812.3dshapes/SK6812-SIDE-A.step"
 			(offset
 				(xyz 1.76 -0.6 0)
 			)
@@ -4966,7 +4966,7 @@
 			(uuid "2593a668-8d53-42f4-a93b-54c437ca5ebb")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/VEML7700.3dshapes/84592VEML7700.stp"
+		(model "${KIPRJMOD}/lib/VEML7700.3dshapes/84592VEML7700.stp"
 			(offset
 				(xyz 0 -0.35 0)
 			)
@@ -5141,7 +5141,7 @@
 			(uuid "bfdc0ce8-289e-4541-914b-accdad940f17")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/sk6812.3dshapes/SK6812-SIDE-A.step"
+		(model "${KIPRJMOD}/lib/sk6812.3dshapes/SK6812-SIDE-A.step"
 			(offset
 				(xyz 1.76 -0.6 0)
 			)
@@ -5510,7 +5510,7 @@
 			(uuid "65fa5063-6c47-4226-94e8-5b3539289839")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/sk6812.3dshapes/SK6812-SIDE-A.step"
+		(model "${KIPRJMOD}/lib/sk6812.3dshapes/SK6812-SIDE-A.step"
 			(offset
 				(xyz 1.76 -0.6 0)
 			)
@@ -11055,7 +11055,7 @@
 			(uuid "6003e4b2-e50d-48d2-8651-c76d89c72d36")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/Molex.3dshapes/532610371.stp"
+		(model "${KIPRJMOD}/lib/Molex.3dshapes/532610371.stp"
 			(offset
 				(xyz 1.25 -4 1.9)
 			)
@@ -20630,18 +20630,7 @@
 			(uuid "ae2bf2b8-4631-474f-88e5-89218510bd4a")
 		)
 		(embedded_fonts no)
-		(model "${KISYS3DMOD}/Package_DFN_QFN.3dshapes/UQFN-20-1EP_3x3mm_P0.4mm_EP1.85x1.85mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-		(model "${KICAD6_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/UQFN-20-1EP_3x3mm_P0.4mm_EP1.85x1.85mm.step"
+		(model "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/UQFN-20-1EP_3x3mm_P0.4mm_EP1.85x1.85mm.step"
 			(offset
 				(xyz 0 0 0)
 			)

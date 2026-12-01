@@ -68,12 +68,7 @@
     (zone_connect 2) (tstamp a3963e6c-8ba2-406c-af49-43c1d04e5561))
   (pad "PAD" smd rect (at 0 0) (size 1.5 1.5) (layers "F.Cu" "F.Mask")
     (zone_connect 2) (tstamp f954229e-7e7b-41ab-b6af-fc32e2286d33))
-  (model "${KISYS3DMOD}/Package_DFN_QFN.3dshapes/UQFN-20-1EP_3x3mm_P0.4mm_EP1.85x1.85mm.step"
-    (offset (xyz 0 0 0))
-    (scale (xyz 1 1 1))
-    (rotate (xyz 0 0 0))
-  )
-  (model "${KICAD6_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/UQFN-20-1EP_3x3mm_P0.4mm_EP1.85x1.85mm.step"
+  (model "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/UQFN-20-1EP_3x3mm_P0.4mm_EP1.85x1.85mm.step"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

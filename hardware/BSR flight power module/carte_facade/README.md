@@ -28,9 +28,9 @@ Rien n'a encore été fabriqué.
 | `leds.kicad_sch` | 8 × SK6812-SIDE-A, adaptateur de niveau SN74LV1T34, VEML7700 |
 | `abaisseur.kicad_sch`, `module.kicad_sch`, `ecran.kicad_sch`, `programmation.kicad_sch` | Feuilles reprises telles quelles de la carte 1,64" (TLV62569, ESP32-S3-MINI-1U, nappe dalle/tactile, TC2030) |
 | `carte_facade.kicad_pcb` | PCB 80 × 80 mm, 4 couches, 103 empreintes |
-| `lib/` | Symboles et empreintes propres (`facade` : SmartKnob ; `edolly` : carte 1,64") |
+| `lib/` | Symboles, empreintes et modèles 3D propres (`facade` : SmartKnob ; `edolly` : carte 1,64") |
 | `netlist.xml`, `erc.rpt` | Netlist exportée par KiCad et rapport ERC |
-| `doc/` | Rendus 3D des deux faces, cuivre routé, plan de placement |
+| `doc/` | Rendus 3D des deux faces, cuivre routé, plan de placement, STEP de la carte, vues de la maquette V4 |
 | `outils/` | Scripts Python (pcbnew) qui ont placé et routé la carte, rapport DRC (`drc.json`) |
 
 ## Géométrie et mécanique
@@ -49,14 +49,33 @@ Rien n'a encore été fabriqué.
   J102. Aucun composant face avant dans un rayon de 24 mm autour de l'axe, hors capteur et LED.
 - **Face arrière (B)** : tout le reste (STM32, TMC6300, HX711, ESP32, alimentation, connecteurs).
 
-Conséquences sur la CAO mécanique (SolidWorks, Smart Knob V3) :
+### Intégration mécanique (SolidWorks, version V4)
 
-1. Le **MountBase** et la plaque arrière sont à reprendre : les trous M2 côté gauche du SmartKnob
-   d'origine tombent hors de la carte une fois l'axe décalé.
-2. Les **jauges de contrainte** (R143 à R146, boîtiers 2512) sont alignées sur l'axe Y du bouton,
-   au-dessus et en dessous de l'axe, et non plus sur l'axe X.
-3. L'**ESP32-S3-MINI-1U** a une antenne externe (connecteur W.FL / MHF III) : prévoir le passage du
-   câble et l'emplacement de l'antenne dans le boîtier métallique.
+La carte est intégrée dans la maquette SolidWorks du bouton (dossier `Smart Knob Facade\V4_Carte_facade` sur
+le PC « Gen 4 », copie de la V3 « tableau de bord ») :
+
+- la carte (STEP exporté de KiCad, [`doc/carte_facade.step`](doc/carte_facade.step)) remplace le PCB du
+  SmartKnob **et** la carte du module Waveshare 1,64" ; il ne reste que la dalle 1,64", dont la nappe
+  descend vers J9 ;
+- **capot** refait : boîtier ramené à **100 × 100 mm** centré sur l'instrument (au lieu de 109,8 × 100),
+  cadre de centrage du PCB et 6 pattes d'appui sur ses bords ;
+- **plaque de fond** refaite : 4 vis M2 + écrous prisonniers sur H101 à H104, plots d'appui sous les vis
+  seulement (le PCB fléchit entre les vis pour les jauges), ouvertures pour J101 (faisceau), l'ESP32
+  (câble d'antenne), J104 (moteur) et les deux Tag-Connect (programmation sans démontage) ;
+- contrôle d'interférence : aucune collision entre la carte, le capot et la plaque.
+
+Le script qui génère le capot et la plaque est [`outils/parts_f.py`](outils/parts_f.py) (il produit des
+macros SOLIDWORKS). Vues : [`doc/mecanique_V4/`](doc/mecanique_V4/).
+
+Points mécaniques encore ouverts :
+
+1. Détection d'appui : la carte est tenue par 4 vis et fléchit entre elles ; les jauges R143 à R146 sont
+   sur l'axe Y du bouton. À valider sur prototype.
+2. Câble moteur : J104 est sous le PCB (comme le J1 du SmartKnob d'origine) ; les fils du moteur doivent
+   passer de l'autre côté de la carte.
+3. Câble J102 → écran 1,75" : trajet à définir.
+4. L'**ESP32-S3-MINI-1U** a une antenne externe (connecteur W.FL / MHF III) : le câble sort par la plaque,
+   l'emplacement de l'antenne reste à choisir.
 
 ## Liaisons avec le reste de l'instrument (câblage en étoile par la façade)
 
@@ -173,13 +192,11 @@ liaisons inachevées ; ils disparaissent quand les liaisons sont finies.
 - Sérigraphie : 40 chevauchements de textes et 15 textes sur cuivre à déplacer (purement esthétique).
 - 7 avertissements « thermique insuffisant » sur le pad thermique du TMC6300 et une LED : à
   vérifier, éventuellement passer ces pads en connexion pleine.
-- Les modèles 3D des LED SK6812 pointent vers `../lib/sk6812.3dshapes/`, absent ici : copier le
-  dossier depuis le dépôt SmartKnob ou corriger le chemin.
 
 ### 3. Mécanique
 
 - Position définitive de J9 selon la longueur de la nappe de la dalle 1,64".
-- MountBase, plaque arrière et passage de l'antenne de l'ESP32 (voir § Géométrie).
+- Points ouverts de la V4 SolidWorks (voir § Intégration mécanique).
 
 ### 4. Firmware
 
