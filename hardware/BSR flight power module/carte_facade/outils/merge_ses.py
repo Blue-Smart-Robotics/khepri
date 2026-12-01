@@ -2,14 +2,14 @@
 import pcbnew,sys
 PRJ=r"C:\Users\amass\Desktop\Smart Knob Facade\KiCad_carte_facade"
 PW={'GND','3V3'}
-S=pcbnew.LoadBoard(PRJ+r"\outils\etape3_avant.kicad_pcb")
+S=pcbnew.LoadBoard(PRJ+"\\outils\\"+sys.argv[2])
 print('ses',pcbnew.ImportSpecctraSES(S,PRJ+"\\outils\\"+sys.argv[1]))
 data=[]
 for t in S.GetTracks():
     if t.GetNetname() in PW: continue
     if t.GetClass()=='PCB_VIA': data.append(('v',t.GetNetname(),t.GetPosition().x,t.GetPosition().y,t.GetWidth(pcbnew.F_Cu),t.GetDrill()))
     else: data.append(('t',t.GetNetname(),t.GetStart().x,t.GetStart().y,t.GetEnd().x,t.GetEnd().y,t.GetWidth(),t.GetLayer()))
-A=pcbnew.LoadBoard(PRJ+r"\outils\etape3_avant.kicad_pcb")
+A=pcbnew.LoadBoard(PRJ+"\\outils\\"+sys.argv[2])
 rm=[t for t in A.GetTracks() if t.GetNetname() not in PW]
 for t in rm: A.Remove(t)
 for d in data:

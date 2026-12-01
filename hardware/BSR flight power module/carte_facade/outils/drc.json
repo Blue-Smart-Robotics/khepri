@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-01T03:16:33+0100",
+    "date": "2026-12-01T10:36:13+0100",
     "kicad_version": "9.0.6",
     "schematic_parity": [],
     "source": "carte_facade.kicad_pcb",
@@ -12,16 +12,16 @@
                 {
                     "description": "Zone [GND] sur F.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 },
                 {
                     "description": "Zone [GND] sur F.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 }
@@ -35,18 +35,18 @@
                 {
                     "description": "Zone [GND] sur F.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 },
                 {
-                    "description": "Zone [GND] sur In1.Cu, priorité 0",
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
-                    "uuid": "e21dbe36-a60a-4954-8f8f-bf17ae42d798"
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 }
             ],
             "severity": "error",
@@ -55,6 +55,14 @@
         {
             "description": "Connexion manquante entre les éléments",
             "items": [
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                },
                 {
                     "description": "Pad 2 [GND] de C112 sur B.Cu",
                     "pos": {
@@ -62,14 +70,6 @@
                         "y": 102.8937
                     },
                     "uuid": "d0a7c2b9-6b77-4535-8cce-d7c99094f220"
-                },
-                {
-                    "description": "Zone [GND] sur B.Cu, priorité 0",
-                    "pos": {
-                        "x": 110.0,
-                        "y": 60.0
-                    },
-                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
                 }
             ],
             "severity": "error",
@@ -102,20 +102,20 @@
             "description": "Connexion manquante entre les éléments",
             "items": [
                 {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
                     "description": "Pad 1 [GND] de J9 sur F.Cu",
                     "pos": {
                         "x": 168.55,
                         "y": 96.74
                     },
                     "uuid": "40488804-5f25-409a-b8a3-2d27635f4482"
-                },
-                {
-                    "description": "Zone [GND] sur F.Cu, priorité 0",
-                    "pos": {
-                        "x": 110.0,
-                        "y": 60.0
-                    },
-                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 }
             ],
             "severity": "error",
@@ -156,12 +156,12 @@
                     "uuid": "08487824-771e-4060-9478-a39462d1db5d"
                 },
                 {
-                    "description": "Piste [GND] sur B.Cu, long. 1,8500 mm",
+                    "description": "Pad 2 [GND] de C30 sur B.Cu",
                     "pos": {
                         "x": 173.125,
                         "y": 97.73
                     },
-                    "uuid": "eb362bc5-73aa-48ba-9c48-30d453c79d6f"
+                    "uuid": "00089458-90c3-4eb1-925b-bcc8bdc137a4"
                 }
             ],
             "severity": "error",
@@ -185,6 +185,29 @@
                         "y": 66.5
                     },
                     "uuid": "dab5bf26-6743-458e-9aa1-78dc60e5f59f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 119.019813,
+                        "y": 133.070831
+                    },
+                    "uuid": "333e8b3b-59ad-4af2-b8b6-d28fd009848a"
+                },
+                {
+                    "description": "Pad 1 [3V3] de J103 sur B.Cu",
+                    "pos": {
+                        "x": 124.08,
+                        "y": 128.265
+                    },
+                    "uuid": "cf7e1947-713f-4b6b-8b2a-3a6f8139728c"
                 }
             ],
             "severity": "error",
@@ -268,15 +291,15 @@
                         "x": 146.814,
                         "y": 103.68
                     },
-                    "uuid": "4631fcc9-9f85-4c8e-bfd4-646148105546"
+                    "uuid": "6a819241-9396-4840-b3c0-51843bf4889d"
                 },
                 {
-                    "description": "Piste [STRAIN_SCK] sur B.Cu, long. 0,0324 mm",
+                    "description": "Pad 17 [STRAIN_SCK] de U101 sur B.Cu",
                     "pos": {
                         "x": 150.25,
                         "y": 92.5625
                     },
-                    "uuid": "7343d878-1cd8-44ba-8daa-bce2e6a214d8"
+                    "uuid": "4721c28d-2aeb-438e-84b0-f200b5954206"
                 }
             ],
             "severity": "error",
@@ -291,7 +314,7 @@
                         "x": 154.187,
                         "y": 124.061
                     },
-                    "uuid": "aa908d0a-a004-4a85-b68b-319f5110b0bc"
+                    "uuid": "61d979a6-6ac8-48ff-af8e-b81346d51c66"
                 },
                 {
                     "description": "Pad 7 [TMC_WL] de U102 sur B.Cu",
@@ -322,7 +345,7 @@
                         "x": 154.187,
                         "y": 124.061
                     },
-                    "uuid": "aa908d0a-a004-4a85-b68b-319f5110b0bc"
+                    "uuid": "61d979a6-6ac8-48ff-af8e-b81346d51c66"
                 }
             ],
             "severity": "error",
@@ -340,12 +363,12 @@
                     "uuid": "6a604a30-a6a2-43cd-93a1-877c88cf5a93"
                 },
                 {
-                    "description": "Piste [TMC_UH] sur F.Cu, long. 0,1400 mm",
+                    "description": "Piste [TMC_UH] sur B.Cu, long. 0,6898 mm",
                     "pos": {
                         "x": 155.688,
                         "y": 97.3591
                     },
-                    "uuid": "deedf053-1243-4880-895e-fa01c219ffff"
+                    "uuid": "789d10f6-37b0-45f6-a672-67dd1869c685"
                 }
             ],
             "severity": "error",
@@ -360,15 +383,15 @@
                         "x": 152.369,
                         "y": 100.44
                     },
-                    "uuid": "aaee9967-6c3c-4bab-9a40-0236ddf6775e"
+                    "uuid": "e091d7a3-02c8-420a-acd8-9555bb195da5"
                 },
                 {
-                    "description": "Piste [TMC_DIAG] sur B.Cu, long. 0,8690 mm",
+                    "description": "Pad 12 [TMC_DIAG] de U102 sur B.Cu",
                     "pos": {
-                        "x": 158.319,
+                        "x": 157.45,
                         "y": 126.6
                     },
-                    "uuid": "a70cbfd9-2adf-4f98-9d12-fe7299a2f2f8"
+                    "uuid": "29fe35e0-5118-4d76-959c-85dbde751f41"
                 }
             ],
             "severity": "error",
@@ -378,12 +401,12 @@
             "description": "Connexion manquante entre les éléments",
             "items": [
                 {
-                    "description": "Piste [GNDA] sur B.Cu, long. 2,1876 mm",
+                    "description": "Piste [GNDA] sur B.Cu, long. 2,1880 mm",
                     "pos": {
-                        "x": 130.4722,
+                        "x": 130.472,
                         "y": 79.4727
                     },
-                    "uuid": "135e947c-85d1-421c-85b9-61aff5204a39"
+                    "uuid": "41af098a-2c27-4eab-8b50-8468b37ae1ee"
                 },
                 {
                     "description": "Piste [GNDA] sur B.Cu, long. 0,5841 mm",
@@ -391,7 +414,7 @@
                         "x": 130.472,
                         "y": 112.252
                     },
-                    "uuid": "07916efd-2ec3-4985-9935-8529fb4aed69"
+                    "uuid": "b8f674e0-5477-44d7-9af1-53e1002d4e36"
                 }
             ],
             "severity": "error",
@@ -409,12 +432,12 @@
                     "uuid": "a811cb9c-96e1-4466-98fd-3852e98c2452"
                 },
                 {
-                    "description": "Piste [MOT_V] sur B.Cu, long. 0,0875 mm",
+                    "description": "Via [MOT_V] sur F.Cu - B.Cu",
                     "pos": {
                         "x": 153.929,
-                        "y": 121.1637
+                        "y": 121.164
                     },
-                    "uuid": "703b9b11-c72a-4159-8f35-588fcfc34bcd"
+                    "uuid": "77ee8275-12b9-4bdd-8678-3adb44d366ca"
                 }
             ],
             "severity": "error",
@@ -428,8 +451,8 @@
                 {
                     "description": "Zone [GND] sur F.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 },
@@ -451,8 +474,8 @@
                 {
                     "description": "Zone [GND] sur F.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 },
@@ -474,8 +497,8 @@
                 {
                     "description": "Zone [GND] sur F.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 },
@@ -497,8 +520,8 @@
                 {
                     "description": "Zone [GND] sur F.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 },
@@ -520,8 +543,8 @@
                 {
                     "description": "Zone [GND] sur F.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
                 },
@@ -543,8 +566,8 @@
                 {
                     "description": "Zone [GND] sur B.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
                 },
@@ -566,8 +589,8 @@
                 {
                     "description": "Zone [GND] sur B.Cu, priorité 0",
                     "pos": {
-                        "x": 110.0,
-                        "y": 60.0
+                        "x": 190.0,
+                        "y": 127.175144
                     },
                     "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
                 },
@@ -592,7 +615,52 @@
                         "x": 150.37,
                         "y": 106.265
                     },
-                    "uuid": "185b8108-603c-4b4f-80bf-db324d91da1e"
+                    "uuid": "c76ddb4f-5540-450d-95d0-fc4e55396f1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [STM_NRST] sur B.Cu, long. 0,1041 mm",
+                    "pos": {
+                        "x": 121.7791,
+                        "y": 134.04
+                    },
+                    "uuid": "c2a462cd-6cb9-4733-9544-6f43432325b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 119.019813,
+                        "y": 133.070831
+                    },
+                    "uuid": "333e8b3b-59ad-4af2-b8b6-d28fd009848a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 117.814653,
+                        "y": 66.435558
+                    },
+                    "uuid": "7954b5b8-2c66-46f2-9a54-a1c37300ffc9"
                 }
             ],
             "severity": "warning",
@@ -604,10 +672,10 @@
                 {
                     "description": "Via [VDDA] sur F.Cu - B.Cu",
                     "pos": {
-                        "x": 145.9671,
-                        "y": 102.8059
+                        "x": 145.967,
+                        "y": 102.806
                     },
-                    "uuid": "06ff9ce1-88e8-4ad6-b619-9efd2124ef28"
+                    "uuid": "23bea8b3-e29f-430c-b2cc-ebbc38956944"
                 }
             ],
             "severity": "warning",
@@ -617,12 +685,12 @@
             "description": "La piste a une extrémité non connectée",
             "items": [
                 {
-                    "description": "Piste [VCC_SENSE] sur F.Cu, long. 0,9051 mm",
+                    "description": "Piste [SWDIO] sur B.Cu, long. 0,9240 mm",
                     "pos": {
-                        "x": 156.475,
-                        "y": 80.8622
+                        "x": 120.365,
+                        "y": 134.0
                     },
-                    "uuid": "70107742-6078-43cd-a02d-e4edd9dbca07"
+                    "uuid": "1661cab7-b62c-4bd9-8e28-04b493b06b14"
                 }
             ],
             "severity": "warning",
@@ -632,12 +700,12 @@
             "description": "La piste a une extrémité non connectée",
             "items": [
                 {
-                    "description": "Piste [VCC_SENSE] sur F.Cu, long. 0,9931 mm",
+                    "description": "Piste [SWCLK] sur B.Cu, long. 3,0208 mm",
                     "pos": {
-                        "x": 140.9684,
-                        "y": 87.2636
+                        "x": 124.189,
+                        "y": 137.824
                     },
-                    "uuid": "dafb2899-8a79-40fe-84ba-b96dee4cd3ed"
+                    "uuid": "b0661363-e038-47f4-ae58-ebe6c54e2adf"
                 }
             ],
             "severity": "warning",
@@ -647,12 +715,12 @@
             "description": "La piste a une extrémité non connectée",
             "items": [
                 {
-                    "description": "Piste [VCC_SENSE] sur B.Cu, long. 0,9051 mm",
+                    "description": "Piste [I2C1_SDA] sur F.Cu, long. 4,4720 mm",
                     "pos": {
-                        "x": 156.475,
-                        "y": 80.8622
+                        "x": 123.067,
+                        "y": 69.514
                     },
-                    "uuid": "a46f86b2-c0bd-4ea2-9618-adb660a9779d"
+                    "uuid": "b46f2afc-341c-4b24-b528-9e7fb294ac6b"
                 }
             ],
             "severity": "warning",
@@ -664,10 +732,10 @@
                 {
                     "description": "Via [STRAIN_SCK] sur F.Cu - B.Cu",
                     "pos": {
-                        "x": 150.227,
-                        "y": 91.4485
+                        "x": 141.946,
+                        "y": 104.227
                     },
-                    "uuid": "a7c763f6-3683-47a6-a0cd-53b3f6322182"
+                    "uuid": "1dd8ad48-e242-4b7a-9f3c-da25596c9a9a"
                 }
             ],
             "severity": "warning",
@@ -682,7 +750,7 @@
                         "x": 148.571,
                         "y": 103.68
                     },
-                    "uuid": "d7a4bfc8-2b5d-480f-a5e4-47d4f298b0de"
+                    "uuid": "ac0c1085-7c2a-42c4-91be-03c44ec7cde5"
                 }
             ],
             "severity": "warning",
@@ -694,10 +762,10 @@
                 {
                     "description": "Via [STRAIN_SCK] sur F.Cu - B.Cu",
                     "pos": {
-                        "x": 141.9455,
-                        "y": 104.2269
+                        "x": 150.227,
+                        "y": 91.4485
                     },
-                    "uuid": "e591ec26-7354-4b94-98f0-ce96b2cac923"
+                    "uuid": "e77aa311-3f71-416b-a760-ae01a33073bb"
                 }
             ],
             "severity": "warning",
@@ -712,7 +780,7 @@
                         "x": 154.187,
                         "y": 124.061
                     },
-                    "uuid": "aa908d0a-a004-4a85-b68b-319f5110b0bc"
+                    "uuid": "61d979a6-6ac8-48ff-af8e-b81346d51c66"
                 }
             ],
             "severity": "warning",
@@ -727,7 +795,7 @@
                         "x": 158.548,
                         "y": 126.829
                     },
-                    "uuid": "27d87d04-bd1c-471b-b77c-370205e16a7b"
+                    "uuid": "7debf6f9-6980-4c0a-8551-1f2d84b0f5b8"
                 }
             ],
             "severity": "warning",
@@ -742,7 +810,7 @@
                         "x": 130.472,
                         "y": 112.252
                     },
-                    "uuid": "395f6026-22b3-43fd-b9df-f50f3be0a582"
+                    "uuid": "9ca1f3f7-70e0-4875-80c8-ac5782a35fc7"
                 }
             ],
             "severity": "warning",
@@ -754,10 +822,10 @@
                 {
                     "description": "Via [GNDA] sur F.Cu - B.Cu",
                     "pos": {
-                        "x": 130.4722,
+                        "x": 130.472,
                         "y": 79.4727
                     },
-                    "uuid": "fa876e37-e3d2-46c8-8ecb-ea84fda18ca2"
+                    "uuid": "c89fcf6f-ab12-4642-8ebc-3cfacf414224"
                 }
             ],
             "severity": "warning",
@@ -770,13 +838,28 @@
                     "description": "Via [MOT_V] sur F.Cu - B.Cu",
                     "pos": {
                         "x": 153.929,
-                        "y": 121.1637
+                        "y": 121.164
                     },
-                    "uuid": "50ebf3f4-93d6-497b-93b8-5cfe8e112a0c"
+                    "uuid": "77ee8275-12b9-4bdd-8678-3adb44d366ca"
                 }
             ],
             "severity": "warning",
             "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [Net-(U1-EN)] sur B.Cu, long. 0,2320 mm",
+                    "pos": {
+                        "x": 166.551,
+                        "y": 110.79
+                    },
+                    "uuid": "fdf58ca9-09f6-467b-b986-c239c3295992"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
         },
         {
             "description": "Hauteur de texte hors de plage (board setup constraints silk text height hauteur min 0,8000 mm; réel 0,6000 mm)",
@@ -859,8 +942,8 @@
                 {
                     "description": "Champ référence de U106",
                     "pos": {
-                        "x": 118.0,
-                        "y": 64.5
+                        "x": 120.385185,
+                        "y": 70.547047
                     },
                     "uuid": "1b0976c7-aafc-47a0-ae9f-caeee30c743f"
                 }
@@ -998,6 +1081,21 @@
                         "y": 109.0
                     },
                     "uuid": "3d0970f6-898c-4319-b666-dac444eafbab"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R41",
+                    "pos": {
+                        "x": 182.9539,
+                        "y": 82.9833
+                    },
+                    "uuid": "d07c6bcd-f60d-4e68-9d2e-d08ef3861453"
                 }
             ],
             "severity": "warning",
@@ -1588,6 +1686,29 @@
                         "y": 108.44
                     },
                     "uuid": "d4cbcee4-c877-4a3a-96a1-c4097d42e134"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R134",
+                    "pos": {
+                        "x": 124.3562,
+                        "y": 125.5907
+                    },
+                    "uuid": "b650d2bc-8d04-4167-a900-67c8d85fd0c5"
+                },
+                {
+                    "description": "Champ référence de J103",
+                    "pos": {
+                        "x": 125.35,
+                        "y": 126.2
+                    },
+                    "uuid": "e10ae516-124c-4bf9-9986-2cbbc170b257"
                 }
             ],
             "severity": "warning",

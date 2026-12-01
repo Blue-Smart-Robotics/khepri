@@ -7,6 +7,7 @@ mm=pcbnew.FromMM; T=pcbnew.ToMM
 VD,VH,CL,SW=0.45,0.2,0.13,0.2
 ONLY=set(sys.argv[1].split(',')) if len(sys.argv)>1 else None   # via diam, perçage, isolement, largeur tronçon
 X0,Y0,X1,Y1=110,60,190,140
+OCT=47.5*math.sqrt(2)   # contour octogonal : |dx|+|dy| <= OCT autour de (150,100)
 NETS=['GND','3V3']
 LAY={'F':pcbnew.F_Cu,'B':pcbnew.B_Cu}
 def obstacles(netname, infl):
@@ -51,7 +52,7 @@ for n in NETS:
                         a=2*math.pi*k/32; cand.append((px+r*math.cos(a),py+r*math.sin(a)))
             ok=None
             for (x,y) in cand:
-                if x<X0+0.6 or x>X1-0.6 or y<Y0+0.6 or y>Y1-0.6: continue
+                if x<X0+0.6 or x>X1-0.6 or y<Y0+0.6 or y>Y1-0.6 or abs(x-150)+abs(y-100)>OCT-0.9: continue
                 if not (free(x,y,obV['F']) and free(x,y,obV['B'])):
                     if stub: continue
                     # pastille thermique : la face de la pastille est forcément libre, tester l'autre face
@@ -83,6 +84,7 @@ st=0
 for gx in range(112,190,4):
     for gy in range(62,140,4):
         x,y=gx+0.0,gy+0.0
+        if abs(x-150)+abs(y-100)>OCT-0.9: continue
         if not(obV['F'].Contains(pcbnew.VECTOR2I(mm(x),mm(y))) or obV['B'].Contains(pcbnew.VECTOR2I(mm(x),mm(y)))):
             if any(math.hypot(x-hx,y-hy)<hr+VH/2+0.4 for hx,hy,hr in holes): continue
             if any(math.hypot(x-vx,y-vy)<VD/2+0.6 for vx,vy,vn in newvias): continue

@@ -1,4 +1,4 @@
-# Carte façade KHEPRI — smart knob + écran 1,64" sur un seul PCB 80 × 80 mm
+# Carte façade KHEPRI — smart knob + écran 1,64" sur un seul PCB octogonal
 
 Carte posée derrière la façade de l'instrument de vol (BSR Flight Power Module). Elle réunit sur un
 seul circuit :
@@ -14,7 +14,7 @@ L'écran rond 1,75" n'est **pas** sur cette carte : il vit sous le bouton, sur s
 ([`../ecran_rond_1.75/`](../ecran_rond_1.75/)), et se branche ici par J102.
 
 État : **v0.1 — schéma complet (ERC : 0 erreur, 0 avertissement), PCB 4 couches placé et routé à
-environ 95 %. Il reste 15 liaisons à finir à la main** (liste au § « Ce qui reste à faire »).
+environ 95 %. Il reste 16 liaisons à finir à la main** (liste au § « Ce qui reste à faire »).
 Rien n'a encore été fabriqué.
 
 ## Contenu
@@ -27,7 +27,7 @@ Rien n'a encore été fabriqué.
 | `haptique.kicad_sch` | TMC6300 + connecteur moteur, MT6701, HX711 + 4 jauges en pont, alimentation analogique |
 | `leds.kicad_sch` | 8 × SK6812-SIDE-A, adaptateur de niveau SN74LV1T34, VEML7700 |
 | `abaisseur.kicad_sch`, `module.kicad_sch`, `ecran.kicad_sch`, `programmation.kicad_sch` | Feuilles reprises telles quelles de la carte 1,64" (TLV62569, ESP32-S3-MINI-1U, nappe dalle/tactile, TC2030) |
-| `carte_facade.kicad_pcb` | PCB 80 × 80 mm, 4 couches, 103 empreintes |
+| `carte_facade.kicad_pcb` | PCB octogonal 80 mm / 95 mm, 4 couches, 103 empreintes |
 | `lib/` | Symboles, empreintes et modèles 3D propres (`facade` : SmartKnob ; `edolly` : carte 1,64") |
 | `netlist.xml`, `erc.rpt` | Netlist exportée par KiCad et rapport ERC |
 | `doc/` | Rendus 3D des deux faces, cuivre routé, plan de placement, STEP de la carte, vues de la maquette V4 |
@@ -35,16 +35,21 @@ Rien n'a encore été fabriqué.
 
 ## Géométrie et mécanique
 
-- **Contour** : carré de 80 × 80 mm, centré sur le centre du rond de 80 mm de l'instrument.
-  Dans KiCad, la carte va de (110 ; 60) à (190 ; 140) et son centre est (150 ; 100).
+- **Contour** : celui de l'instrument, un **octogone** : carré de 80 × 80 mm dont chaque coin est coupé
+  à 45°, avec **95 mm entre deux pans coupés opposés** (l'instrument fait 97 mm ; il reste 1 mm de
+  chaque côté pour la tôle de fermeture). Les pans coupés mesurent environ 18 mm. Centré sur le centre
+  du rond de 80 mm de l'instrument : dans KiCad, la carte va de 110 à 190 en x et de 60 à 140 en y,
+  centre (150 ; 100).
 - **Axe du bouton** : décalé vers la gauche, en **(132,67 ; 100)**. Le MT6701 est dans l'axe, face
   avant ; les 8 LED et leurs condensateurs reprennent exactement le cercle du SmartKnob d'origine.
 - **Écran 1,64"** : décalé vers la droite. Son connecteur de nappe **J9** (Panasonic AXE530127,
   30 points au pas de 0,4 mm) est en **(171,35 ; 97,73)**, face avant, sous la dalle.
   ⚠️ **Position provisoire** : la nappe est assez longue et la position définitive de J9 sera donnée
   après essai sur la maquette mécanique.
-- **Trous** : M2 en (132,67 ; 70,2), (132,67 ; 129,8), (186,5 ; 63,5) et (186,5 ; 136,5) ; trois trous
-  M1,6 pour le moteur autour de l'axe, comme sur le SmartKnob.
+- **Trous** : M2 en (132,67 ; 70,2), (132,67 ; 129,8), (185 ; 82) et (184 ; 118) ; ce sont les 4 vis qui
+  serrent plaque de fond, PCB et capot. Trois trous M1,6 pour le moteur autour de l'axe, comme sur le
+  SmartKnob. Avec le passage à l'octogone, H103 et H104 ont quitté les coins, et le VEML7700 (U106,
+  avec C158) et le Tag-Connect J103 ont été rentrés dans le contour.
 - **Face avant (F)** : seulement ce qui doit voir la façade ou le bouton : MT6701, LED, VEML7700, J9,
   J102. Aucun composant face avant dans un rayon de 24 mm autour de l'axe, hors capteur et LED.
 - **Face arrière (B)** : tout le reste (STM32, TMC6300, HX711, ESP32, alimentation, connecteurs).
@@ -57,14 +62,20 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
 - la carte (STEP exporté de KiCad, [`doc/carte_facade.step`](doc/carte_facade.step)) remplace le PCB du
   SmartKnob **et** la carte du module Waveshare 1,64" ; il ne reste que la dalle 1,64", dont la nappe
   descend vers J9 ;
-- **capot** refait : boîtier ramené à **100 × 100 mm** centré sur l'instrument (au lieu de 109,8 × 100),
-  cadre de centrage du PCB et 6 pattes d'appui sur ses bords ;
-- **plaque de fond** refaite : 4 vis M2 + écrous prisonniers sur H101 à H104, plots d'appui sous les vis
-  seulement (le PCB fléchit entre les vis pour les jauges), ouvertures pour J101 (faisceau), l'ESP32
-  (câble d'antenne), J104 (moteur) et les deux Tag-Connect (programmation sans démontage) ;
+- **contour octogonal** (80 mm entre côtés droits, 95 mm entre pans coupés) pour le capot, la carte et
+  la plaque de fond ; la tôle de l'instrument vient fermer les côtés. La façade reste un disque de
+  79,6 mm qui affleure dans le trou de 80 mm du tableau ;
+- **capot** (`Capot_Facade_Octo`) : façade, rebord d'appui sur l'arrière du tableau (aux pans coupés),
+  4 bossages qui descendent sur le PCB avec un **insert M2** chacun, avant-trous de 3,5 mm pour les vis
+  M4 du tableau (vis à former : un insert M4 ne tient plus dans les pans coupés) ;
+- **plaque de fond** (`Plaque_Fond_Octo`) : plots d'appui sous les 4 vis seulement (le PCB fléchit entre
+  les vis pour les jauges), lamages pour les têtes, ouvertures pour J101 (faisceau), l'ESP32 (câble
+  d'antenne), J104 (moteur) et les deux Tag-Connect (programmation sans démontage) ;
+- **assemblage** : 4 vis M2 × 8 ISO 7380 passées par-dessous traversent la plaque et le PCB et se
+  vissent dans les inserts du capot. Plus de vis M3 ni d'écrous ;
 - contrôle d'interférence : aucune collision entre la carte, le capot et la plaque.
 
-Le script qui génère le capot et la plaque est [`outils/parts_f.py`](outils/parts_f.py) (il produit des
+Le script qui génère le capot et la plaque est [`outils/parts_g.py`](outils/parts_g.py) (il produit des
 macros SOLIDWORKS). Vues : [`doc/mecanique_V4/`](doc/mecanique_V4/).
 
 Points mécaniques encore ouverts :
@@ -162,10 +173,10 @@ ont été faites à la main dans KiCad**.
 
 ## Ce qui reste à faire
 
-### 1. Finir le routage à la main (15 liaisons)
+### 1. Finir le routage à la main (16 liaisons)
 
-DRC actuel : **0 violation d'isolement, 0 court-circuit, 18 éléments non connectés.**
-Les 15 liaisons à tirer (positions en mm, repère KiCad) :
+DRC actuel : **0 violation d'isolement, 0 court-circuit, 19 éléments non connectés.**
+Les 16 liaisons à tirer (positions en mm, repère KiCad) :
 
 | Net | De → à | Remarque |
 |---|---|---|
@@ -176,7 +187,7 @@ Les 15 liaisons à tirer (positions en mm, repère KiCad) :
 | STRAIN_SCK | U101.17 (150,2 ; 92,6) → piste en (146,8 ; 103,7) | |
 | S175_TX | U101.45 (149,8 ; 99,4) → J102.3 (154,0 ; 66,5) | |
 | GNDA | R146.1 (132,7 ; 79,5) → piste en (130,5 ; 112,3) | retour du pont de jauges |
-| 3V3 | U101.23, U101.35, C3.1 | pas de place pour une via d'alimentation ; relier à la via 3V3 la plus proche |
+| 3V3 | U101.23, U101.35, C3.1, J103.1 | pas de place pour une via d'alimentation ; relier à la via 3V3 la plus proche (pour J103.1, la via en (119,0 ; 133,1), hors de la zone interdite du Tag-Connect) |
 | GND | J9.1, J9.2, J9.17, C112.2, U102.14 | relier au plan F/B ou au pad thermique de U102 |
 
 La zone la plus chargée est autour du **TMC6300 (U102)** : boîtier QFN 3 × 3 mm au pas de 0,4 mm,

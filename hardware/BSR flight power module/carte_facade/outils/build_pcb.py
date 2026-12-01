@@ -30,9 +30,14 @@ for c in t.iter('comp'):
     for pad in fp.Pads():
         nn=netof.get((ref,pad.GetNumber()))
         if nn: pad.SetNet(getnet(nn))
-# outline 80x80 centred on (150,100)
-X0,Y0,X1,Y1=110,60,190,140
-r=pcbnew.PCB_SHAPE(b); r.SetShape(pcbnew.SHAPE_T_RECT); r.SetStart(pcbnew.VECTOR2I(mm(X0),mm(Y0))); r.SetEnd(pcbnew.VECTOR2I(mm(X1),mm(Y1))); r.SetLayer(pcbnew.Edge_Cuts); r.SetWidth(mm(0.1)); b.Add(r)
+# contour octogonal : carre 80 x 80 centre sur (150,100), coins coupes a 45 deg, 95 mm entre pans coupes opposes
+import math as _m
+_C=47.5*_m.sqrt(2)
+_V=[(40,_C-40),(_C-40,40),(-(_C-40),40),(-40,_C-40),(-40,-(_C-40)),(-(_C-40),-40),(_C-40,-40),(40,-(_C-40))]
+for _i in range(8):
+    _a=_V[_i]; _c=_V[(_i+1)%8]
+    r=pcbnew.PCB_SHAPE(b); r.SetShape(pcbnew.SHAPE_T_SEGMENT); r.SetLayer(pcbnew.Edge_Cuts); r.SetWidth(mm(0.1))
+    r.SetStart(pcbnew.VECTOR2I(mm(150+_a[0]),mm(100+_a[1]))); r.SetEnd(pcbnew.VECTOR2I(mm(150+_c[0]),mm(100+_c[1]))); b.Add(r)
 KX,KY=132.67,100.0
 def put(ref,x,y,rot=0,side='F'):
     fp=fps[ref]
@@ -42,12 +47,12 @@ O=100.0
 place={
  'U103':(KX,KY,180,'F'),
  'H105':(KX+5.13,KY+8.88,0,'F'),'H106':(KX-10.25,KY,0,'F'),'H107':(KX+5.13,KY-8.88,0,'F'),
- 'H101':(KX,70.2,0,'F'),'H102':(KX,129.8,0,'F'),'H103':(186.5,63.5,0,'F'),'H104':(186.5,136.5,0,'F'),
- 'J9':(171.35,97.73,0,'F'),'J102':(150.0,66.5,0,'F'),'U106':(118.0,64.0,0,'F'),
+ 'H101':(KX,70.2,0,'F'),'H102':(KX,129.8,0,'F'),'H103':(185.0,82.0,0,'F'),'H104':(184.0,118.0,0,'F'),
+ 'J9':(171.35,97.73,0,'F'),'J102':(150.0,66.5,0,'F'),'U106':(120.39,70.05,0,'F'),
  'C133':(KX+2.0,KY+3.5,180,'F'),
  'R143':(KX,KY+23.5,90,'B'),'R144':(KX,KY+15.6,90,'B'),'R145':(KX,KY-15.6,90,'B'),'R146':(KX,KY-23.5,90,'B'),
  'J104':(KX+16.82,KY+18.58,45,'B'),'U102':(156.0,127.0,0,'B'),'U104':(118.5,118.0,90,'B'),'Q101':(123.5,109.0,0,'B'),
- 'U101':(151.0,96.0,0,'B'),'J103':(121.0,134.0,0,'B'),'J101':(150.0,134.5,180,'B'),
+ 'U101':(151.0,96.0,0,'B'),'J103':(125.35,128.9,0,'B'),'J101':(150.0,134.5,180,'B'),
  'U4':(171.35,79.5,0,'B'),'J3':(180.0,125.0,0,'B'),'U1':(163.0,109.0,0,'B'),'L1':(163.0,113.5,0,'B'),
  'U105':(113.5,104.0,0,'B'),'D103':(163.5,136.0,0,'B'),
 }
