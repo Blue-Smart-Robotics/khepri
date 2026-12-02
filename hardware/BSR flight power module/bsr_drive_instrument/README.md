@@ -39,6 +39,22 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Import de la r05 dans SolidWorks (3 décembre 2026)
+
+Cette fois, l'import du STEP r05 a réussi (26 s). L'assemblage avait d'abord été enregistré et fermé
+([`carte_facade/outils/sw_fermer_tout.py`](../carte_facade/outils/sw_fermer_tout.py)), puis le STEP a été importé seul
+([`outils/sw_drive_iter.py`](outils/sw_drive_iter.py) r05 a/b/c).
+
+- La carte r05 remplace la r02b dans l'assemblage. La languette simplifiée a été retirée, puisque la vraie carte la porte.
+- **Interférences de la Drive : plus que des contacts de surface (0,03 à 0,05 mm³)**, bornes REDCUBE et vis M3 contre
+  le PCB. Les contacts rondelles/passifs, vis M3/passifs et J2/C1210 contre le relief du dissipateur ont disparu. Aucune
+  interférence entre la carte et le dissipateur : pas de perçage ni de poche supplémentaire nécessaire.
+- Dissipateur : les 10 bossages sont maintenant de vrais taraudages M3 (zone filetée Ø3 sur 6 mm et avant-trou Ø2,5
+  jusqu'à 8,5 mm, [`dissip_taraudages.py`](../carte_facade/outils/dissip_taraudages.py)). Le générateur `dissipateur.py`
+  fait la même chose.
+- Liste d'achats de la visserie de tout l'instrument :
+  [`carte_facade/doc/Achats_visserie_instrument_KHEPRI.docx`](../carte_facade/doc/Achats_visserie_instrument_KHEPRI.docx).
+
 ### Visserie (2 décembre 2026)
 
 Modélisée dans SolidWorks ([`carte_facade/outils/visserie.py`](../carte_facade/outils/visserie.py),
