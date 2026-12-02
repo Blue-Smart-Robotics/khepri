@@ -1,0 +1,53 @@
+# BSR Drive — variante instrument KHEPRI (KiCad)
+
+Version **KiCad 9** de la BSR Drive v3.7, modifiée pour l'instrument de vol. La carte de
+référence reste dans le sous-module [`../bsr-drive/`](../bsr-drive/) (Altium,
+`hardware/bsr-drive-v3.7/`), qu'on **ne modifie pas** ici.
+
+## Origine
+
+- Routage Altium du **3 novembre 2026** (Halil), dépôt Bsr-drive, branche `bsr-v3.7`,
+  commit `a53723c` (`hardware/bsr-drive-v3.7/PCB.PcbDoc`).
+- Importé avec l'importeur Altium de KiCad 9.0.6 ([`outils/import_altium.py`](outils/import_altium.py)) :
+  302 composants, 4 couches, 189 nets, 4 343 pistes et vias, 30 zones, **0 connexion manquante**.
+- Les corps 3D Altium ne sont pas convertis : [`outils/assign_models.py`](outils/assign_models.py) pose des
+  modèles de la bibliothèque KiCad (passifs, CI, condensateurs 10 × 10,5, en-têtes, XT60 approché).
+  Modèles d'encombrement, pas de rendu fidèle.
+- **Pas encore importé : le schéma.** KiCad 9 ne l'importe que depuis l'interface (Fichier → Importer un
+  projet non-KiCad → Altium, `two_ax_PCB.PrjPcb`). Tant qu'il manque, les modifications se font sur le
+  PCB seul.
+- Contrôle DRC après import ([`outils/drc_import_r00.json`](outils/drc_import_r00.json)) : 822 violations
+  (506 isolements, 199 ponts de vernis, 47 isolements de trous, 41 bords de carte, 15 courts-circuits
+  signalés, 14 largeurs de pistes). Les règles Altium ne sont pas reprises ; à régler avant toute
+  fabrication.
+
+## Boucle de modification
+
+Chaque révision `rNN` : modification KiCad (script dans `outils/`), puis
+[`outils/boucle_step.ps1`](outils/boucle_step.ps1) `-Rev rNN` (STEP dans le repère Altium : origine au coin
+bas-gauche du PCB, `--user-origin 78.2511x130.0036mm`, composants DNP exclus), puis
+[`outils/sw_drive_iter.py`](outils/sw_drive_iter.py) `rNN a|b|c` sur le PC SolidWorks (import du STEP,
+pose à la place de la Drive dans l'instrument avec +1,99 mm en y, car KiCad met la face du dessus à
+z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
+
+| Rév. | Modification | Contrôle dans l'instrument |
+|---|---|---|
+| r00 | import brut | modèles 3D manquants |
+| r01 | modèles 3D de la bibliothèque KiCad | en-tête J3 mal orienté |
+| r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
+
+### État r02 dans l'instrument
+
+- La carte se place exactement à la place de l'ancien modèle Altium (même encombrement en x, z et côté
+  MOSFET).
+- **J2** (en-tête 6 broches, côté MOSFET) touche le dissipateur : à passer en DNP ou à loger dans une
+  poche du relief.
+- Petits contacts (0,1 à 7,5 mm³) entre le relief du dissipateur et des passifs côté MOSFET (C1210,
+  R1206, 0603, D_SMA) : hauteurs des modèles génériques ; à vérifier sur la vraie carte.
+- Les barrettes de phase mordent 0,35 mm dans le PCB (épaisseur réelle du stackup : 1,99 mm) :
+  entretoises à rallonger.
+- Bornes de phase actuelles (repère Altium, mm) : moteur 3 : J18 C x 26,0 / J17 B x 35,5 /
+  J16 A x 45,0 ; moteur 2 : J13 C x 104,5 / J12 B x 114,0 / J11 A x 123,5 ; toutes à y 4,5.
+  DC : J22 PGND x 67,0, J21 DC+ x 78,5. Les embases de l'instrument tombent à x 10,5 / 34,5 / 58,5 /
+  82,5 / 106,5 / 130,5 : prochaine étape, choisir entre déplacer les bornes (reprise des zones de
+  puissance) ou des barrettes coudées qui rejoignent les bornes existantes.
