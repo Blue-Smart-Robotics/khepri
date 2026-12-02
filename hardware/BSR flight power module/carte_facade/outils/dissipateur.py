@@ -23,7 +23,7 @@ L = 200.0
 XI, Y_TIP, Z_AV = 17.33, -40.0, -20.0
 C_OCT = 47.5 * math.sqrt(2)                      # |dx| + |dy| <= C_OCT : pans coupes interieurs de la tole
 JEU = 0.5
-OUT = "/mnt/user-data/outputs/macros_v4"
+OUT = "/mnt/user-data/outputs/macros_v5"
 def profil(p):
     x0 = -W / 2
     pts = [(x0, 0.0), (-x0, 0.0), (-x0, H)]
@@ -129,26 +129,15 @@ p.cut_dir("Usinage_3g_degagement_sous_bossage", 0.9, flip=True)
 # Usinage 4 : passages verticaux (axe y) pour les colonnes de cuivre phases / DC, lamages cote ailettes pour le corps
 # des embases SurLok, fentes oblongues pour les faisceaux Deutsch qui remontent a cote du bord de la Drive.
 CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))
-zl = lambda za: 1.5 - za                                   # z assemblage -> z local (face avant du brut a z_ass 1,5)
+zl = lambda za: 1.5 + CX.get("DZ", 0.0) - za             # z assemblage -> z local (V5 : face avant du brut a z_ass 1,5 + DZ)
 ph = [(CX["x_phase_dx"], zl(z)) for _, z in CX["phases"]]
-dc = [(CX["x_dc_dx"], zl(z)) for _, z in CX["dc"]]
 p.sketch("top", [("C", (x, 0.0, z), 5.5) for x, z in ph], "Esquisse_Passages_Colonnes")
 p.cut_through("Usinage_4a_passages_colonnes")
 p.plane_offset("Plan_lamage_phases", "top", -1.5 - CX["col_phase"]["y0"] - 0.5)
 p.sketch("top", [("C", (x, 0.0, z), 6.5) for x, z in ph], "Esquisse_Lamages_Phases", plane_feat="Plan_lamage_phases")
 p.cut_dir("Usinage_4b_lamages_embases_phases", 15.0, flip=True)
-# DC provisoire : embases cote a cote a l'avant, poche dans les ailettes seulement (corps + goujon M8 jusqu'a y -15,8)
-p.plane_offset("Plan_poches_DC", "top", 12.5)
-p.sketch("top", [("C", (x, 0.0, z), 10.0) for x, z in dc], "Esquisse_Poches_DC", plane_feat="Plan_poches_DC")
-p.cut_dir("Usinage_4c_poches_embases_DC", 30.0, flip=True)
-fx0, fx1 = CX["x_dtm_dx"], 32.0
-it = []
-for _, z, _ in CX["dtm"]:
-    a, b = zl(z) - 5.0, zl(z) + 5.0
-    it += [("L", (fx0, 0.0, a), (fx1, 0.0, a)), ("A", (fx1, 0.0, a), (fx1 + 5.0, 0.0, zl(z)), (fx1, 0.0, b)),
-           ("L", (fx1, 0.0, b), (fx0, 0.0, b)), ("A", (fx0, 0.0, b), (fx0 - 5.0, 0.0, zl(z)), (fx0, 0.0, a))]
-p.sketch("top", it, "Esquisse_Fentes_Faisceaux")
-p.cut_through("Usinage_4d_fentes_faisceaux_Deutsch")
+# V5 : DC et Deutsch passent sur le fond arriere -> plus de poches DC ni de fentes de faisceaux dans les ailettes
+
 print("plaque bbox", x0, x1, y0, y1, "faces z1", len(faces(1.0)), "trous", len([f for f in faces(3.0) if f["area"] < 50]))
 p.write(OUT)
 print("paroi", WALL, "K", K, "pans: de x =", K - H, "a y =", K - W / 2)

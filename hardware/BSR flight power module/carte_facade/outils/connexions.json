@@ -4,68 +4,79 @@
  "phases": [
   [
    "SLPHIRMTPSO1",
-   -50.0
+   -83.0
   ],
   [
    "SLPHIRMTPSB1",
-   -68.5
+   -101.5
   ],
   [
    "SLPHIRMTPSR1",
-   -93.0
+   -126.0
   ],
   [
    "SLPHIRMTPSO2",
-   -111.5
+   -144.5
   ],
   [
    "SLPHIRMTPSB2",
-   -132.0
+   -165.0
   ],
   [
    "SLPHIRMTPSR2",
-   -150.5
+   -183.5
   ]
  ],
  "x_phase_dx": -19.97,
- "dc": [
-  [
-   "SLPIRBTPSR0",
-   -30.5
-  ],
-  [
-   "SLPIRBTPSB1",
-   -64.5
-  ]
- ],
- "x_dc_dx": 10.0,
- "dtm": [
-  [
-   "DTM04-08PA-E005",
-   -98.0,
-   "long_z"
-  ],
-  [
-   "DTM04-08PB-E005",
-   -131.0,
-   "long_z"
-  ],
-  [
-   "DTM04-6P-E005",
-   -160.5,
-   "court"
-  ]
- ],
- "x_dtm_dx": 14.0,
  "col_phase": {
   "d": 7.0,
   "y0": -31.0,
   "y1": -1.5
  },
- "col_dc": {
-  "d": 12.0,
-  "y0": -29.0,
-  "y1": -1.5
- },
- "note_dc": "DC + et - cote a cote a l'avant, provisoire : goujons M8 dans une poche des ailettes, liaison a la Drive a refaire avec le futur PCB"
+ "DZ": -33.0,
+ "dc_ar": [
+  [
+   "SLPIRBTPSR0",
+   -16.5,
+   17.0
+  ],
+  [
+   "SLPIRBTPSB1",
+   16.5,
+   17.0
+  ]
+ ],
+ "dtm_ar": [
+  [
+   "DTM04-08PA-E005",
+   -22.0,
+   -18.0,
+   "long"
+  ],
+  [
+   "DTM04-6P-E005",
+   0.0,
+   -17.0,
+   "court"
+  ],
+  [
+   "DTM04-08PB-E005",
+   22.0,
+   -18.0,
+   "long"
+  ]
+ ],
+ "pression_ar": [
+  [
+   "Prise_statique",
+   -36.5,
+   0.0
+  ],
+  [
+   "Prise_energie_totale",
+   36.5,
+   0.0
+  ]
+ ],
+ "note": "V5 : ventilateur juste derriere la facade (z -15 -> -40), dissipateur, Drive et pile reculés de 33 mm ; phases sous l'instrument (z decales de DZ), DC + Deutsch + prises de pression sur le fond arriere (dx, dy depuis l'axe de l'instrument). DC provisoire : liaison a la Drive a refaire avec le futur PCB."
 }

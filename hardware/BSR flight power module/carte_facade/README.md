@@ -184,6 +184,29 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
     coupe désormais dans la fonction précédente. [`outils/tole_cut_fix.py`](outils/tole_cut_fix.py) a
     servi à reprendre la découpe de la tôle du bas par COM.
 
+- **V5 (2 décembre 2026) : ventilateur à l'avant, connecteurs au fond.** Vues : [`doc/mecanique_V5/`](doc/mecanique_V5/),
+  script d'assemblage [`outils/v5_ventilo_avant.py`](outils/v5_ventilo_avant.py) (sauvegarde de la V4 sur le PC dans
+  `V4_Carte_facade/_sauvegarde_V4_2026-12-02`) :
+  - le **ventilateur** est juste derrière la façade (face d'entrée z −15, sortie z −40) et **souffle** dans le
+    dissipateur. Il est tenu par un **cadre imprimé** (`Cadre_Ventilateur`) vissé dans les tôles par 10 vis, comme
+    la façade et le fond, avec les 4 crochets dans les coins recoupés. L'air entre par des fentes des tôles
+    (z −6,5 à −12,5) entre la plaque de façade et le cerceau du cadre ;
+  - **dissipateur, BSR Drive, pile et phases reculent de 33 mm** (dissipateur z −53 à −210). C'est la pile qui
+    l'impose : la carte de contrôle avançait jusqu'à z −9 ;
+  - **tôles de 243 mm (+24 mm)** : il faut 18 mm derrière le dissipateur pour le corps des embases du fond. L'air
+    chaud sort par des fentes des tôles entre le dissipateur et le fond (z −212 à −225) ;
+  - **fond arrière** = face arrière de l'instrument : 2 SurLok 8 mm (DC, en haut), les 3 Deutsch (Hall gauche,
+    CAN, Hall droit, en bas) et 2 prises de pression M5 cannelées pour tube de 4 mm (statique et énergie totale,
+    sur les côtés). Positions dans [`outils/connexions.json`](outils/connexions.json) ;
+  - **phases** : restent sous l'instrument (6 SurLok 3,6 mm et colonnes de cuivre). Le dissipateur perd les poches
+    DC et les fentes des Deutsch ;
+  - **nappe façade → carte de contrôle** : passe dans un des 4 coins, à côté d'un crochet (jour de 3 mm entre le
+    coin recoupé du ventilateur et le pan de la tôle, environ 8 mm de large). Le connecteur J101 de la carte
+    façade (aujourd'hui en bas, au milieu) est à rapprocher d'un coin, de préférence en haut ;
+  - **contrôle d'interférence** : rien entre le ventilateur, le cadre, le dissipateur, la Drive, les connecteurs du
+    fond et les tôles (0,09 mm³ entre un bec de crochet et le ventilateur). Restent les serrages voulus (inserts,
+    vis à former, goujons de phase dans les colonnes) et la pile qui touche la tôle du haut (point ouvert 7).
+
 Le script qui génère le capot, la plaque, les tôles et la visserie est [`outils/parts_h.py`](outils/parts_h.py) (il produit des
 macros SOLIDWORKS). Vues : [`doc/mecanique_V4/`](doc/mecanique_V4/).
 
@@ -196,9 +219,10 @@ Points mécaniques encore ouverts :
 3. Câble J102 → écran 1,75" : trajet à définir.
 4. L'**ESP32-S3-MINI-1U** a une antenne externe (connecteur W.FL / MHF III) : le câble sort par la plaque,
    l'emplacement de l'antenne reste à choisir.
-5. Clips du ventilateur : les becs n'ont pas encore de chanfrein d'entrée dans le modèle, il faut
-   l'ajouter (45°) avant d'imprimer. Le jeu de 1,1 mm entre les bras et les tôles laisse les crochets
-   s'ouvrir de 0,7 mm. À valider sur une impression (matière : PETG ou ABS).
+5. Crochets du ventilateur (sur le cadre en V5) : les becs n'ont pas encore de chanfrein d'entrée dans le
+   modèle, il faut l'ajouter (45°) avant d'imprimer. Le jeu de 1,1 mm entre les bras et les tôles laisse les
+   crochets s'ouvrir de 0,7 mm. À valider sur une impression (matière : PETG ou ABS). En V5, prévoir aussi des
+   silentblocs : le ventilateur est près des jauges du bouton et du MT6701.
 6. Plaque ODrive sur le dissipateur : son sens (connecteurs vers l'avant ou vers le fond) est à
    confirmer. Les perçages Ø3 des bossages sont repris tels quels : à tarauder M3, ou à reprendre en
    Ø2,5 + taraudage selon la visserie de l'ODrive.
@@ -208,6 +232,8 @@ Points mécaniques encore ouverts :
    de 80 mm sont aussi à réduire d'environ 0,4 mm de chaque côté pour avoir du jeu avec les tôles.
 8. Tolérance du dissipateur (80 ± 0,3) : en cote haute, il serre les tôles ; un surfaçage des flancs
    à 79,6 mm règlerait le problème.
+9. V5 : surface des fentes d'air (environ 1 000 mm² en admission et autant en sortie) à valider par un essai
+   thermique ; si c'est juste, allonger les fentes ou percer le fond entre les connecteurs.
 
 ## Liaisons avec le reste de l'instrument (câblage en étoile par la façade)
 
