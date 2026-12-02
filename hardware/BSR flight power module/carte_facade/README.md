@@ -203,12 +203,18 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   - **fiches câble coudées** (SLPHPM10BS…, modèle simplifié d'encombrement [`outils/fiches_surlok.py`](outils/fiches_surlok.py),
     STEP dans [`doc/connecteurs/fiches_surlok/`](doc/connecteurs/fiches_surlok/)) : tête Ø21,2, 26 mm sous la tôle,
     presse-étoupe Ø16 à 38 mm de l'axe, câble 10 mm² montré sur 40 mm. Lues sur le catalogue (cotes A 21,2 / B 48,6 /
-    C 23,1 / D 16 non légendées, interprétation à vérifier). Avec les têtes Ø21,2, l'ancienne rangée unique au pas de
-    18,5 mm faisait se toucher les fiches : les phases sont maintenant **en deux rangées**, moteur gauche à gauche
-    (dx −20 ; z −83, −144,5, −183,5 ; câbles vers la gauche), moteur droit à droite (dx +15 ; z −91,5, −114,5, −137,5 ;
-    câbles vers la droite), placées entre le plateau MOSFET et les bossages. Plus aucune interférence entre fiches.
-    Sous la Drive, les colonnes de la rangée droite touchent des composants de la face MOSFET (45 et 13 mm³) : à
-    dégager quand on reprendra les pastilles de phase ;
+    C 23,1 / D 16 non légendées, interprétation à vérifier). **V5b (2 décembre) : encoche en L.** Les 6 embases sont en une seule rangée
+    équidistante (pas de 24 mm, têtes Ø21,2 sans contact) à 30 mm à gauche de l'axe, z −71,5 à −191,5. Elles sont
+    plaquées sous la semelle du dissipateur (y −12,5, 2 taraudages M3 par platine) dans une **encoche en L** du coin
+    bas-gauche : tôles (fond plat, pan et bas du flanc gauche) et ailettes enlevées de dx −40 à −17,9 et de y −41 à
+    −12,5, sur z −59,4 à −203,6. Les fiches coudées sortent vers la gauche et **ne dépassent plus sous l'instrument**
+    (point bas à y −38,6). Le corps arrière de l'embase traverse la semelle (alésage Ø13) ; son goujon M6 monte à côté
+    du bord de la BSR Drive : entretoise cuivre, barrette cuivre posée sur la pastille de phase au bord de la Drive
+    (dx −20,5, là où sont les pastilles d'origine), écrou M6 ([`outils/liaison_phase.py`](outils/liaison_phase.py)).
+    Les colonnes de cuivre disparaissent. Les vis des flancs du dissipateur passent entre les phases (z −83,5, −131,5,
+    −179,5). Coût thermique : environ 8 des 17 ailettes coupées sur 144 mm. Interférences : aucune pour les embases, les
+    fiches, l'encoche ; les barrettes mordent 0,35 mm dans le PCB de la Drive (le modèle de PCB fait ~1,95 mm :
+    entretoise à rallonger d'autant) ;
   - **nappe façade → carte de contrôle** : passe dans un des 4 coins, à côté d'un crochet (jour de 3 mm entre le
     coin recoupé du ventilateur et le pan de la tôle, environ 8 mm de large). Le connecteur J101 de la carte
     façade (aujourd'hui en bas, au milieu) est à rapprocher d'un coin, de préférence en haut ;

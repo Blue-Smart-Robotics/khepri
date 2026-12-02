@@ -70,7 +70,7 @@ Z_VIS_AR = Z_E + (Z_T0 - Z_VIS)   # vis de tole du fond, miroir des vis avant (-
 # ---- dissipateur : 3 vis par cote (milieu et quarts de sa longueur), au milieu de la semelle fraisee (y -8,75) ;
 # ailettes contre la tole du bas, dissipateur de 157 mm, z -20 -> -177. Les deux trous ne se correspondent plus par
 # la rotation de 180 deg : deux toles differentes, la haute (repere de construction) et la basse (tournee de 180 deg).
-Z_DIS = [z + DZ for z in (-59.25, -98.5, -137.75)]
+Z_DIS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))["z_vis_dissipateur"]   # V5b : entre les embases de phase
 Y_DIS = -8.75
 VIS_D_HAUT = [((XI - H, Y_DIS), (-1.0, 0.0))]             # tole du haut : cote gauche
 VIS_D_BAS = [rot180((XI + H, Y_DIS), (1.0, 0.0))]          # tole du bas : cote droit, ecrit dans le repere de construction
@@ -238,7 +238,7 @@ insert("Insert_M2_5_L4", 3.6, 2.5, 4.0)
 import sys
 FLIP = "True" if "--flip" in sys.argv else "False"
 TREV = "True" if "--trev" in sys.argv else "False"
-def tole(nom, vis_d, decoupes=False):
+def tole(nom, vis_d, decoupes=False, encoche=None):
     p = PartGen(nom)
     p.plane_offset("Plan_avant_tole", "front", Z_T0)
     h, c = H, C
@@ -287,18 +287,17 @@ def tole(nom, vis_d, decoupes=False):
         for i, (pt, nrm) in enumerate(vis_d):
             p.sketch("front", prof(pt, nrm, FRAISURE, ""), f"Esquisse_Fraisure_Dissipateur_{k+1}", plane_feat=f"Plan_vis_dissipateur_{k+1}")
             p.revolve(f"Trou_fraise_dissipateur_{k+1}", cut=True)
-    if decoupes:
-        # embases sous l'instrument (fond plat de la tole du bas) ; repere de construction = tole tournee de 180 deg
-        CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))
-        X = lambda dx: 2 * XI - (XI + dx)
-        it = []
-        for _, z, dx in CX["phases"]:
-            x = X(dx); it += [circ(x, 0, 6.25, z), circ(x - 6.5, 0, 1.6, z + 6.5), circ(x + 6.5, 0, 1.6, z - 6.5)]
-        p.sketch("top", it, "Esquisse_Decoupes_Embases")
-        p.cut_dir("Decoupes_embases_connecteurs", 45.0, flip=True)   # du plan de dessus vers la face plate (+y du repere de construction)
+    if encoche:
+        # V5b : encoche en L dans le coin bas-gauche de l'instrument pour loger les embases de phase et leurs fiches
+        # coudees (rectangle dans le repere de construction de la tole, coupe suivant z sur la longueur de la rangee)
+        (x0, y0, x1, y1), (za, zb) = encoche
+        p.sketch("front", rect(x0, y0, x1, y1), "Esquisse_Encoche_Phases")
+        p.cut_z("Encoche_embases_phases", zb, za)
     done(p)
-tole("Tole_Demi_Octo_Haut", VIS_D_HAUT)
-tole("Tole_Demi_Octo_Bas", VIS_D_BAS, decoupes=True)
+_E = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))["encoche_phases"]
+_ZE = (_E["z0"], _E["z1"])
+tole("Tole_Demi_Octo_Haut", VIS_D_HAUT, encoche=((XI + _E["dx0"], _E["y0"], XI + _E["dx1"], _E["y1"]), _ZE))
+tole("Tole_Demi_Octo_Bas", VIS_D_BAS, encoche=((XI - _E["dx1"], -_E["y1"], XI - _E["dx0"], -_E["y0"]), _ZE))   # repere tourne de 180 deg
 
 # ---------------- Fond arriere (plastique, octogone) : V5, face arriere de l'instrument ----------------
 # DC (2 SurLok 8 mm) en haut, 3 Deutsch en bas, 2 prises de pression sur les cotes ; plus de ventilateur ni de fentes

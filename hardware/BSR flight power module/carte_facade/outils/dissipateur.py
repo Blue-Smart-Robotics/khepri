@@ -58,7 +58,8 @@ p.sketch("front", items, "Esquisse_Pans_Coupes")
 p.cut_through("Usinage_1_pans_coupes_octogone")
 # Usinage 2 : taraudages M2,5 profondeur 6,5 dans les flancs, a y_ass -8,75 (milieu de la semelle fraisee), au milieu et aux quarts de la longueur
 Y_T = (Y_TIP + H) + 8.75
-for k, zl in enumerate((Z_C0 + L_I / 4, L / 2, Z_C1 - L_I / 4)):
+_CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))
+for k, zl in enumerate([1.5 + _CX.get("DZ", 0.0) - z for z in _CX["z_vis_dissipateur"]]):   # V5b : entre les embases de phase
     p.plane_offset(f"Plan_taraudage_{k+1}", "front", zl)
     it = []
     for s_ in (1, -1):
@@ -131,11 +132,17 @@ p.cut_dir("Usinage_3g_degagement_sous_bossage", 0.9, flip=True)
 CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))
 zl = lambda za: 1.5 + CX.get("DZ", 0.0) - za             # z assemblage -> z local (V5 : face avant du brut a z_ass 1,5 + DZ)
 ph = [(dx, zl(z)) for _, z, dx in CX["phases"]]
-p.sketch("top", [("C", (x, 0.0, z), 5.5) for x, z in ph], "Esquisse_Passages_Colonnes")
-p.cut_through("Usinage_4a_passages_colonnes")
-p.plane_offset("Plan_lamage_phases", "top", -1.5 - CX["col_phase"]["y0"] - 0.5)
-p.sketch("top", [("C", (x, 0.0, z), 6.5) for x, z in ph], "Esquisse_Lamages_Phases", plane_feat="Plan_lamage_phases")
-p.cut_dir("Usinage_4b_lamages_embases_phases", 15.0, flip=True)
+# V5b : encoche en L sous la semelle (ailettes enlevees) pour les embases et leurs fiches coudees ; embases plaquees
+# sous la semelle (y_ass -12,5), corps arriere dans un alesage Ø13 qui traverse la semelle, 2 taraudages M3 par platine.
+EN = CX["encoche_phases"]; Y_SEM = -1.5 - EN["y1"]                       # 11 : dessous de la semelle (repere local)
+p.plane_offset("Plan_dessous_semelle", "top", Y_SEM)
+p.sketch("top", loop([(EN["dx0"], zl(EN["z0"])), (EN["dx1"], zl(EN["z0"])), (EN["dx1"], zl(EN["z1"])), (EN["dx0"], zl(EN["z1"]))], "xz"),
+         "Esquisse_Encoche_Phases", plane_feat="Plan_dessous_semelle")
+p.cut_dir("Usinage_4a_encoche_embases_phases", 35.0, flip=True)
+p.sketch("top", [("C", (x, 0.0, z), 6.5) for x, z in ph], "Esquisse_Alesages_Embases")
+p.cut_through("Usinage_4b_alesages_corps_embases")
+p.sketch("top", [("C", (x + sx * 6.5, 0.0, z + sx * 6.5), 1.25) for x, z in ph for sx in (1, -1)], "Esquisse_Taraudages_Platines", plane_feat="Plan_dessous_semelle")
+p.cut_dir("Usinage_4c_taraudages_M3_platines", 6.0)
 # V5 : DC et Deutsch passent sur le fond arriere -> plus de poches DC ni de fentes de faisceaux dans les ailettes
 
 print("plaque bbox", x0, x1, y0, y1, "faces z1", len(faces(1.0)), "trous", len([f for f in faces(3.0) if f["area"] < 50]))

@@ -4,40 +4,35 @@
  "phases": [
   [
    "SLPHIRMTPSO1",
-   -83.0,
-   -19.97
+   -71.5,
+   -30.0
   ],
   [
    "SLPHIRMTPSB1",
-   -144.5,
-   -19.97
+   -95.5,
+   -30.0
   ],
   [
    "SLPHIRMTPSR1",
-   -183.5,
-   -19.97
+   -119.5,
+   -30.0
   ],
   [
    "SLPHIRMTPSO2",
-   -91.5,
-   15.0
+   -143.5,
+   -30.0
   ],
   [
    "SLPHIRMTPSB2",
-   -114.5,
-   15.0
+   -167.5,
+   -30.0
   ],
   [
    "SLPHIRMTPSR2",
-   -137.5,
-   15.0
+   -191.5,
+   -30.0
   ]
  ],
- "col_phase": {
-  "d": 7.0,
-  "y0": -31.0,
-  "y1": -1.5
- },
  "DZ": -33.0,
  "dc_ar": [
   [
@@ -84,5 +79,19 @@
   ]
  ],
  "note": "V5 : ventilateur juste derriere la facade (z -15 -> -40), dissipateur, Drive et pile reculés de 33 mm ; phases sous l'instrument (z decales de DZ), DC + Deutsch + prises de pression sur le fond arriere (dx, dy depuis l'axe de l'instrument). DC provisoire : liaison a la Drive a refaire avec le futur PCB.",
- "note_phases": "[nom, z, dx] : moteur gauche (clavette 20 deg) en rangee a gauche, fiches coudees sortant vers la gauche ; moteur droit (clavette 30 deg) en rangee a droite, fiches sortant vers la droite. Les tetes des fiches (diam. 21,2) imposent 22,5 mm mini entre embases d'une meme rangee."
+ "note_phases": "V5b : les 6 embases de phase en une rangee equidistante (pas 24 mm) a dx -30, montees sous la semelle du dissipateur (y -12,5) dans une encoche en L (toles + ailettes) ; fiches coudees sortant vers la gauche, plus rien ne depasse sous l'instrument. Goujon M6 de l'embase -> entretoise Cu -> barrette Cu sur le bord de la BSR Drive -> ecrou. Vis des flancs du dissipateur deplacees entre les phases (z_vis_dissipateur).",
+ "Y_PANNEAU_PHASES": -12.5,
+ "z_vis_dissipateur": [
+  -83.5,
+  -131.5,
+  -179.5
+ ],
+ "encoche_phases": {
+  "dx0": -46.0,
+  "dx1": -17.9,
+  "y0": -46.0,
+  "y1": -12.5,
+  "z0": -59.4,
+  "z1": -203.6
+ }
 }
