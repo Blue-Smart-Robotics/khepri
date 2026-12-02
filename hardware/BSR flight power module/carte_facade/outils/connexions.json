@@ -3,33 +3,33 @@
  "Y_SH": -41.0,
  "phases": [
   [
-   "SLPHIRMTPSO1",
-   -71.5,
+   "SLPHIRMTPSR1",
+   -74.0,
    -30.0
   ],
   [
    "SLPHIRMTPSB1",
-   -95.5,
+   -96.5,
    -30.0
   ],
   [
-   "SLPHIRMTPSR1",
-   -119.5,
-   -30.0
-  ],
-  [
-   "SLPHIRMTPSO2",
-   -143.5,
-   -30.0
-  ],
-  [
-   "SLPHIRMTPSB2",
-   -167.5,
+   "SLPHIRMTPSO1",
+   -119.0,
    -30.0
   ],
   [
    "SLPHIRMTPSR2",
-   -191.5,
+   -152.5,
+   -30.0
+  ],
+  [
+   "SLPHIRMTPSB2",
+   -175.0,
+   -30.0
+  ],
+  [
+   "SLPHIRMTPSO2",
+   -197.5,
    -30.0
   ]
  ],
@@ -79,19 +79,120 @@
   ]
  ],
  "note": "V5 : ventilateur juste derriere la facade (z -15 -> -40), dissipateur, Drive et pile reculés de 33 mm ; phases sous l'instrument (z decales de DZ), DC + Deutsch + prises de pression sur le fond arriere (dx, dy depuis l'axe de l'instrument). DC provisoire : liaison a la Drive a refaire avec le futur PCB.",
- "note_phases": "V5b : les 6 embases de phase en une rangee equidistante (pas 24 mm) a dx -30, montees sous la semelle du dissipateur (y -12,5) dans une encoche en L (toles + ailettes) ; fiches coudees sortant vers la gauche, plus rien ne depasse sous l'instrument. Goujon M6 de l'embase -> entretoise Cu -> barrette Cu sur le bord de la BSR Drive -> ecrou. Vis des flancs du dissipateur deplacees entre les phases (z_vis_dissipateur).",
+ "note_phases": "r03 : embases groupees par moteur, celle du milieu en face de la borne du milieu (barrette droite), les deux autres a +-22,5 mm avec barrettes en biais vers les bornes a +-9,5 mm (triangle). Bornes CMS REDCUBE M4 cote pile (couche B.Cu de la Drive), barrette Cu 2 x 7 mm, entretoise Cu sous la barrette, ecrou M6 mince sur le goujon.",
  "Y_PANNEAU_PHASES": -12.5,
  "z_vis_dissipateur": [
-  -83.5,
-  -131.5,
-  -179.5
+  -85.25,
+  -135.75,
+  -186.25
  ],
  "encoche_phases": {
   "dx0": -46.0,
   "dx1": -17.9,
   "y0": -46.0,
   "y1": -12.5,
-  "z0": -59.4,
-  "z1": -203.6
+  "z0": -61.9,
+  "z1": -212.0
+ },
+ "barrettes": [
+  {
+   "embase": "SLPHIRMTPSR1",
+   "borne": "J18",
+   "z_embase": -74.0,
+   "z_borne": -87.0,
+   "dx_borne": -19.47
+  },
+  {
+   "embase": "SLPHIRMTPSB1",
+   "borne": "J17",
+   "z_embase": -96.5,
+   "z_borne": -96.5,
+   "dx_borne": -19.47
+  },
+  {
+   "embase": "SLPHIRMTPSO1",
+   "borne": "J16",
+   "z_embase": -119.0,
+   "z_borne": -106.0,
+   "dx_borne": -19.47
+  },
+  {
+   "embase": "SLPHIRMTPSR2",
+   "borne": "J13",
+   "z_embase": -152.5,
+   "z_borne": -165.5,
+   "dx_borne": -19.47
+  },
+  {
+   "embase": "SLPHIRMTPSB2",
+   "borne": "J12",
+   "z_embase": -175.0,
+   "z_borne": -175.0,
+   "dx_borne": -19.47
+  },
+  {
+   "embase": "SLPHIRMTPSO2",
+   "borne": "J11",
+   "z_embase": -197.5,
+   "z_borne": -184.5,
+   "dx_borne": -19.47
+  }
+ ],
+ "liaison": {
+  "y_pcb_haut": 1.4,
+  "y_pcb_bas": -0.5,
+  "h_borne": 3.0,
+  "ep_barrette": 2.0,
+  "larg_barrette": 7.0,
+  "y_corps_arriere": -2.5,
+  "borne": "Wurth REDCUBE WP-SMBU 746600430 (M4, 50 A, h 3, D7)",
+  "rondelle": "M3x7x1 isolante sous chaque vis de la Drive",
+  "borne_y_altium": 5.5
+ },
+ "trous_drive": {
+  "H1": [
+   -20.97,
+   -199.0
+  ],
+  "H2": [
+   4.13,
+   -154.5
+  ],
+  "H3": [
+   4.13,
+   -116.0
+  ],
+  "H4": [
+   22.53,
+   -199.0
+  ],
+  "H5": [
+   -19.47,
+   -194.5
+  ],
+  "H6": [
+   -19.47,
+   -154.5
+  ],
+  "H7": [
+   -19.47,
+   -116.0
+  ],
+  "H8": [
+   -19.47,
+   -73.5
+  ],
+  "H9": [
+   4.13,
+   -194.5
+  ],
+  "H10": [
+   22.53,
+   -63.5
+  ],
+  "H12": [
+   4.13,
+   -73.5
+  ]
  }
 }

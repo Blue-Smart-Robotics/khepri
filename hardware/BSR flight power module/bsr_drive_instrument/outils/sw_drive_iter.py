@@ -52,7 +52,7 @@ if step == "b":
     a = list(old.Transform2.ArrayData)
     P("ancienne", old.Name2, box(old))
     c = top.AddComponent5(PRT, 0, "", False, "", 0, 0, 0)
-    a[10] += 1.99224 / 1000   # KiCad : face du dessus du PCB a z = epaisseur ; Altium : a z = 0
+    a[10] += (1.99224 + 0.91) / 1000   # KiCad : face F a z = epaisseur (Altium : 0) ; +0,91 : rondelles isolantes de 1 mm (face F a y -0,5)
     xf(c, top, a); P("nouvelle", c.Name2, box(c))
     old.Select4(False, NUL, False); top.EditSuppress2; top.ClearSelection2(True); P("ancienne supprimee (suppression SW, gardee pour comparaison)")
     top.EditRebuild3; e, w = ref(), ref(); P("save", top.Save3(1, e, w), e.value); P("RESULT PLACED")

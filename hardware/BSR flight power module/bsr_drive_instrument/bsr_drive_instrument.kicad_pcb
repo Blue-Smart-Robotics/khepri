@@ -7401,77 +7401,6 @@
 			)
 		)
 	)
-	(footprint "CustomFootprints:M3 Spade Hole"
-		(layer "F.Cu")
-		(uuid "33667eff-7ca4-4f86-990f-9d9bae07a107")
-		(at 192.2511 125.503605)
-		(property "Reference" "J12"
-			(at -3.5941 -4.5121 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "f371e848-dab5-4726-a71d-8d524e287e38")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "M3"
-			(at -3.5941 6.32079 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "2fd4d59b-7ec8-49da-b9f5-264cd8d5ec0b")
-			(effects
-				(font
-					(size 1.524 1.524)
-					(thickness 0.254)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8326c1df-bd87-4356-b6c2-7aac7515760f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d4e182f0-8a12-4235-98cc-025f3e83595a")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/86c98c1a-0e85-4499-8f70-9a5710663644/453c7875-b6b4-4dac-a840-f4022eede47e")
-		(sheetname "Top\\Motor 0")
-		(sheetfile "Top\\Motor 0.kicad_sch")
-		(pad "1" thru_hole circle
-			(at 0.00001 -0.00005)
-			(size 7.5 7.5)
-			(drill 3.4)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 8 "SH_B_2")
-			(thermal_bridge_angle 90)
-			(uuid "fb419e2e-9596-4981-9597-d088b7793a4e")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "CustomFootprints:GRJ31CC72A475KE01K"
 		(layer "F.Cu")
 		(uuid "37ecd244-599d-42f0-8818-a4c3067fbc11")
@@ -11149,77 +11078,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "CustomFootprints:M3 Spade Hole"
-		(layer "F.Cu")
-		(uuid "4e4c8b02-1cdc-420a-991c-5d2a10d6eba5")
-		(at 123.2511 125.503605)
-		(property "Reference" "J16"
-			(at -3.59537 -4.51143 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "74f45f57-9502-4e11-96ec-9fca75fc7ae1")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "M3"
-			(at -3.5941 6.32079 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "f7780e7c-b5a0-4ed6-96e7-865e3ddc0e80")
-			(effects
-				(font
-					(size 1.524 1.524)
-					(thickness 0.254)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4412293e-8ba9-40d2-b874-297b0edde476")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "68092404-4146-4d7c-bb28-69a7c84df708")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/b3bdf86c-9991-48c9-b1b0-a235231433d7/77ba96f4-ac12-4a2a-9cbb-fa5ceeaf6eef")
-		(sheetname "Top\\Motor 1")
-		(sheetfile "Top\\Motor 1.kicad_sch")
-		(pad "1" thru_hole circle
-			(at -0.00001 -0.00005)
-			(size 7.5 7.5)
-			(drill 3.4)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 74 "SH_A_3")
-			(thermal_bridge_angle 90)
-			(uuid "11bd92b6-7cb2-4dcf-ae44-50480a57b1ee")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "CustomFootprints:RESC1608X06L"
 		(layer "F.Cu")
 		(uuid "4f3f82bd-42e5-4d98-b790-4b134b4276c1")
@@ -14532,77 +14390,6 @@
 			(net 104 "NetC59_2")
 			(thermal_bridge_angle 90)
 			(uuid "dcac5b56-57f6-4bb8-bbe7-b2037fc72363")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "CustomFootprints:M3 Spade Hole"
-		(layer "F.Cu")
-		(uuid "65adcfaf-98dc-4ff7-a2f0-24e75a973232")
-		(at 104.2511 125.503605)
-		(property "Reference" "J18"
-			(at -3.60597 -4.51143 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "92c6ef38-c3f2-4c22-90c9-cc941c53f587")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "M3"
-			(at -3.5941 6.32079 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "054822f1-789a-4246-9e15-2b1fddc82cdd")
-			(effects
-				(font
-					(size 1.524 1.524)
-					(thickness 0.254)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6c3d2b93-7529-4f75-9f94-b79db10ed706")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "decf1bac-db54-4577-8198-3d9e4429b062")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/7f39222a-55e3-44a6-8580-38ca9834c838/b86deeb9-04b9-4c27-88ea-f56c7f29df8d")
-		(sheetname "Top\\Motor 1")
-		(sheetfile "Top\\Motor 1.kicad_sch")
-		(pad "1" thru_hole circle
-			(at -0.00002 -0.00005)
-			(size 7.5 7.5)
-			(drill 3.4)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 72 "SH_C_3")
-			(thermal_bridge_angle 90)
-			(uuid "24cc4b56-2dad-433b-b8ee-9a0e68bc6725")
 		)
 		(embedded_fonts no)
 	)
@@ -20017,77 +19804,6 @@
 			(solder_paste_margin -1)
 			(thermal_bridge_angle 90)
 			(uuid "3ed2937d-3a57-40e0-9f79-81e3f063073f")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "CustomFootprints:M3 Spade Hole"
-		(layer "F.Cu")
-		(uuid "8629e97d-9119-4699-8874-5fc880e1f4ea")
-		(at 182.7511 125.503605)
-		(property "Reference" "J13"
-			(at -3.5941 -4.5121 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "1382c673-2b73-4310-acdb-ae13e7bbf32b")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "M3"
-			(at -3.5941 6.32079 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "77a6af75-7671-4c9f-a07e-095088d0ffc7")
-			(effects
-				(font
-					(size 1.524 1.524)
-					(thickness 0.254)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d2477918-c85e-4fe3-adcf-8f73615e964b")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ae6f8339-d51c-42a4-acdd-11ebe4a36450")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/4acda995-23c3-43c5-8913-f2a661c515a6/230800aa-bb35-40fb-b41b-517d61811ad4")
-		(sheetname "Top\\Motor 0")
-		(sheetfile "Top\\Motor 0.kicad_sch")
-		(pad "1" thru_hole circle
-			(at 0 -0.00005)
-			(size 7.5 7.5)
-			(drill 3.4)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 7 "SH_C_2")
-			(thermal_bridge_angle 90)
-			(uuid "2bfa7593-5990-40fc-bf06-60db271cb70c")
 		)
 		(embedded_fonts no)
 	)
@@ -28628,77 +28344,6 @@
 			)
 		)
 	)
-	(footprint "CustomFootprints:M3 Spade Hole"
-		(layer "F.Cu")
-		(uuid "c20295a3-cb4c-4d85-b10e-a35a54cd4582")
-		(at 113.7511 125.503605)
-		(property "Reference" "J17"
-			(at -3.60537 -4.51143 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "f8abade3-691a-4999-acf6-8551b0a89cee")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "M3"
-			(at -3.5941 6.32079 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "4a8420e5-6ae7-4ce1-a533-d2d450238246")
-			(effects
-				(font
-					(size 1.524 1.524)
-					(thickness 0.254)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7d691a29-2c63-4d88-92a7-dcdc844e3a00")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "67454d8c-9204-4947-a543-074bbdd5eb4e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/73bf8c4e-1415-406f-b5b2-e8baaaaf6574/832df102-a94e-44dd-ba2b-067728f88923")
-		(sheetname "Top\\Motor 1")
-		(sheetfile "Top\\Motor 1.kicad_sch")
-		(pad "1" thru_hole circle
-			(at 0.00004 -0.00005)
-			(size 7.5 7.5)
-			(drill 3.4)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 73 "SH_B_3")
-			(thermal_bridge_angle 90)
-			(uuid "bd50f1c0-6a67-4082-b3ce-034e1cadba53")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "CustomFootprints:M3 Hole"
 		(layer "F.Cu")
 		(uuid "ce0169c7-a8e0-46ef-aa92-a53d5a5b0d92")
@@ -31735,77 +31380,6 @@
 				(xyz -0 -0 0)
 			)
 		)
-	)
-	(footprint "CustomFootprints:M3 Spade Hole"
-		(layer "F.Cu")
-		(uuid "e51075a2-f3e6-470c-a57f-9c288ef87b7f")
-		(at 201.7511 125.503605)
-		(property "Reference" "J11"
-			(at -3.5941 -4.5121 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "2c4ba0a1-c979-4360-9d38-18c85f8f5c64")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "M3"
-			(at -3.5941 6.32079 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d1bbbdcc-0faa-4519-84b6-f97cb2af53f2")
-			(effects
-				(font
-					(size 1.524 1.524)
-					(thickness 0.254)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "25aaffc5-3d2a-4ae6-afb1-fee964c849b8")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b9f35340-a2fb-4350-87c1-f3ab83ae5914")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/e0ad29eb-b5fb-40bd-b27f-6f137c503b1f/6bb983aa-2902-46d8-b218-7e52a370a749")
-		(sheetname "Top\\Motor 0")
-		(sheetfile "Top\\Motor 0.kicad_sch")
-		(pad "1" thru_hole circle
-			(at 0.00002 -0.00005)
-			(size 7.5 7.5)
-			(drill 3.4)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 75 "SH_A_2")
-			(thermal_bridge_angle 90)
-			(uuid "e881b963-b354-445b-bd61-fa728106155b")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "CustomFootprints:SO8FL"
 		(layer "F.Cu")
@@ -41279,6 +40853,82 @@
 			)
 		)
 	)
+	(footprint "BSR_Instrument:REDCUBE_WP-SMBU_M4_D7"
+		(layer "B.Cu")
+		(uuid "327961a5-f322-4738-a2c5-b8906df4f1d6")
+		(at 113.7511 124.503605)
+		(property "Reference" "J17"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(uuid "1646fa1e-1e05-405b-9695-8747b16ab1af")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "746600430"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(uuid "3a93b0be-c433-4257-a265-8151e51aae65")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f1f13d1d-2661-40b8-9e1e-e7470878a9d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2fee2d7c-83ae-43da-884e-746ea0c95caf")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_circle
+			(center 0 0)
+			(end 4.25 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "1b6a8e65-33f0-4e49-8743-8025105eddef")
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 8 8)
+			(drill 4.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 73 "SH_B_3")
+			(uuid "43dbb71e-8139-407a-8d6c-648f7ace6feb")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "SamacSys:GCM188"
 		(layer "B.Cu")
 		(uuid "328b3f1e-0ef2-4b4c-950b-0a6849f4b5b3")
@@ -44282,6 +43932,82 @@
 			(solder_paste_margin -2)
 			(thermal_bridge_angle 90)
 			(uuid "161cabcf-dc80-4f44-a6f5-61e17abb1d2a")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "BSR_Instrument:REDCUBE_WP-SMBU_M4_D7"
+		(layer "B.Cu")
+		(uuid "483e08b3-ce40-466f-81d9-e37b714d79bd")
+		(at 123.2511 124.503605)
+		(property "Reference" "J16"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(uuid "8b52b7b5-cf50-4fda-aaf8-d03427c0f1a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "746600430"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(uuid "c98b4434-5f8f-4d2e-ade8-75fae976021a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "da053888-7b44-4635-924c-83971ea3d473")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a724f36f-8921-4833-a2ab-902577540f95")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_circle
+			(center 0 0)
+			(end 4.25 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "7eeebe85-41fc-4aa6-89b8-cba9bf15a648")
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 8 8)
+			(drill 4.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 74 "SH_A_3")
+			(uuid "61df6a50-4d69-45dc-9863-7f56093e37f4")
 		)
 		(embedded_fonts no)
 	)
@@ -55706,6 +55432,82 @@
 			)
 		)
 	)
+	(footprint "BSR_Instrument:REDCUBE_WP-SMBU_M4_D7"
+		(layer "B.Cu")
+		(uuid "a12345cf-a1b1-4242-bac6-95e61db8ece4")
+		(at 104.2511 124.503605)
+		(property "Reference" "J18"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(uuid "2da7b166-a101-4886-9051-e85cb42333eb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "746600430"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(uuid "fb64fd11-91d9-4308-bcb8-8eb433ff55e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "aef54b20-30b3-4bf0-8d89-237bcff31bf0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7ec8772f-19bd-4038-b69d-761f78b3c6b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_circle
+			(center 0 0)
+			(end 4.25 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "ce12ef8b-a53d-48c9-9950-d09f0337b732")
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 8 8)
+			(drill 4.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 72 "SH_C_3")
+			(uuid "ac91a313-20f9-449c-a723-b2adc41da131")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "CustomFootprints:RESC1608X55N"
 		(layer "B.Cu")
 		(uuid "a12b6406-106a-4a35-a76f-baecea85f998")
@@ -56759,6 +56561,82 @@
 				(xyz 0 0 -0)
 			)
 		)
+	)
+	(footprint "BSR_Instrument:REDCUBE_WP-SMBU_M4_D7"
+		(layer "B.Cu")
+		(uuid "a4c16084-19b7-49a5-9652-4b96d28c9446")
+		(at 182.7511 124.503605)
+		(property "Reference" "J13"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(uuid "8870a772-71e3-4eab-b6eb-aed3b7b99498")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "746600430"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(uuid "3e417ef8-3417-451c-8dd1-dc15f47b95c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "363d5f33-0ea7-41c9-845d-4bedfa610baa")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cb5d9dba-3f6f-4903-a284-44ad420b0b64")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_circle
+			(center 0 0)
+			(end 4.25 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "5ee3ba5c-9ff9-4066-bd05-f2ebbb06a213")
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 8 8)
+			(drill 4.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 7 "SH_C_2")
+			(uuid "707b7726-af3f-4e4b-8b7f-fd054a49b422")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "CustomFootprints:RESC1608X06L"
 		(layer "B.Cu")
@@ -60050,6 +59928,82 @@
 				(xyz 0 0 -0)
 			)
 		)
+	)
+	(footprint "BSR_Instrument:REDCUBE_WP-SMBU_M4_D7"
+		(layer "B.Cu")
+		(uuid "d19831c2-c81f-4486-a223-7b2e5e1b81ff")
+		(at 192.2511 124.503605)
+		(property "Reference" "J12"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(uuid "5fc53012-f73a-48db-98b9-8e30c9d47c78")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "746600430"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(uuid "5c0a9ea6-cbb3-4523-8d59-0a81593fb641")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "782a7314-0e7e-4ab7-9f8f-578b0c62b438")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e6192cb3-0aeb-4545-9185-cd9052581862")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_circle
+			(center 0 0)
+			(end 4.25 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "d3c98aaf-4e3f-4347-b7d0-0d29a8d70a60")
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 8 8)
+			(drill 4.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 8 "SH_B_2")
+			(uuid "a07d4812-ce58-4a21-81e9-a5e3d3211e43")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "CustomFootprints:CAPC1608X09L"
 		(layer "B.Cu")
@@ -64140,6 +64094,82 @@
 				(xyz 0 0 -0)
 			)
 		)
+	)
+	(footprint "BSR_Instrument:REDCUBE_WP-SMBU_M4_D7"
+		(layer "B.Cu")
+		(uuid "f4d8c6d7-3b68-446d-9e85-d3896b2d5d3b")
+		(at 201.7511 124.503605)
+		(property "Reference" "J11"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(uuid "0be93269-4faa-44d9-83a6-fea88864450e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "746600430"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(uuid "876983ae-637d-4bb4-9335-5fcef90ef7e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ebdca61a-57e7-4fc1-8e5a-a70e81a70f59")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "76f79bf2-d263-4e52-a16e-1f9f43f780c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_circle
+			(center 0 0)
+			(end 4.25 0)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "3094a351-8209-4365-b7b3-a7cb7d105018")
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 8 8)
+			(drill 4.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 75 "SH_A_2")
+			(uuid "a064f30a-0a73-4c0a-a7c1-5dea6bd1e45d")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "NetTieLib:2waySolder_NO"
 		(layer "B.Cu")
