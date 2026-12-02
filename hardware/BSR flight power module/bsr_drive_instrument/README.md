@@ -39,6 +39,26 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Visserie (2 décembre 2026)
+
+Modélisée dans SolidWorks ([`carte_facade/outils/visserie.py`](../carte_facade/outils/visserie.py),
+[`v5_visserie.py`](../carte_facade/outils/v5_visserie.py), vues `carte_facade/doc/mecanique_V5/V5f_visserie_*.png`) :
+
+| Usage | Pièce | Qté |
+|---|---|---|
+| Drive sur les bossages du dissipateur (H2 à H12) | vis M3×8 ISO 7380 + rondelle isolante M3×7×1 | 10 + 10 |
+| Barrettes de phase sur les bornes REDCUBE M4 | vis M4×6 ISO 7380 | 6 |
+| Barrettes DC sur les bornes REDCUBE M4 | vis M4×6 ISO 7380 | 6 |
+| Barrettes de phase sur les goujons M6 des embases | écrou M6 mince DIN 439 laiton | 6 |
+| Barrettes DC sur les goujons M8 des embases | écrou M8 laiton | 2 |
+
+Les perçages des bossages du dissipateur passent de 3,5 à 8,5 mm de profondeur (à percer Ø2,5 et tarauder M3 sur
+6 mm), ce qui laisse 5,1 mm en prise pour la M3×8. Contrôle d'interférences : aucune vis ne touche le dissipateur ni les
+écrous. Les contacts restants viennent de la carte r02b encore dans l'assemblage : vis de phase dans le PCB, qui n'a pas
+de trou à cet endroit en r02b (r03 et suivantes ont un trou Ø4,5), et têtes M3 contre des passifs déplacés en r05.
+
+Guide de reprise du routage pour Halil (Word) : [`doc/BSR_Drive_r05_reprise_routage_Halil.docx`](doc/BSR_Drive_r05_reprise_routage_Halil.docx).
+
 ### État r05 dans l'instrument (2 décembre 2026)
 
 Vues : `carte_facade/doc/mecanique_V5/V5e_busdc_*.png`. Pièces : `carte_facade/outils/bus_dc_r05.py` (macros) et

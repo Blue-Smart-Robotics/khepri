@@ -110,7 +110,7 @@ p.extrude_dir("Usinage_3c_bossages_ODrive", 3.5, flip=True)
 p.sketch("top", loops(faces(1.0)), "Esquisse_Plaque_poches")
 p.cut_dir("Usinage_3d_poches", H_PL - 1.0, flip=True)
 p.sketch("top", loops([f for f in faces(3.0) if f["area"] < 50]), "Esquisse_Plaque_percages")
-p.cut_dir("Usinage_3e_percages_bossages", H_PL - 3.0, flip=True)
+p.cut_dir("Usinage_3e_percages_bossages", 8.5, flip=True)   # r05 : 8,5 de profondeur (avant 3,5) ; a percer D2,5 et tarauder M3 sur 6 mm (vis M3x8)
 # Usinage 3f : degagements pour la BSR Drive v3.7 (la plaque d'origine etait faite pour l'ODrive v3.6) :
 # deux composants de 6,8 x 6 x 2,65 mm (un par axe) debordent de 2,5 mm de leurs encoches dans le plateau,
 # et un petit composant de 0,6 mm tombe sous le bord d'un bossage. Reperes plaque, marge 0,5 mm.
