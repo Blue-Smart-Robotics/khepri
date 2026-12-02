@@ -30,7 +30,7 @@ components/           commun aux deux écrans et à la passerelle
   lvgl/, esp-now/, cmake_utilities/, esp_lcd_sh8601/, i2c_bsp/, qmi8658/
 gateway_sim/          passerelle de simulation (rôle du maître) + khepri_relay à copier dans le maître
 release/              binaires publiés et manifestes OTA (voir ci-dessous)
-tools/                publier_maj.py, aperçus PC (tools/preview)
+tools/                publier_maj.py, aperçus PC (tools/preview), écrans dans le navigateur (tools/navigateur)
 tests/                tests PC (protocole, modèle, autonomie, gestes)
 docs/apercus/         images des deux écrans (rond/, energie/, cote_a_cote.png)
 ```
@@ -132,4 +132,14 @@ l'écran énergie affiche SIMULATION et sa flèche de bilan bouge quand on roule
 ```
 make -C tests && ./tests/test_proto && ./tests/test_knob
 make -C tools/preview && ./tools/preview/preview docs/apercus/rond && ./tools/preview/preview_energie docs/apercus/energie
+```
+
+## Dans le navigateur
+
+`tools/navigateur` compile les deux écrans en WebAssembly (même code, sans ESP-IDF) : la page
+« L'instrument de vol » du site KHEPRI les fait tourner sur la maquette 3D et sur une façade à
+plat, tactiles, avec la bague du bouton pour la consigne. Voir [`tools/navigateur/README.md`](tools/navigateur/README.md).
+
+```
+make -C tools/navigateur SITE=<dossier du site>
 ```
