@@ -4,30 +4,35 @@
  "phases": [
   [
    "SLPHIRMTPSO1",
-   -83.0
+   -83.0,
+   -19.97
   ],
   [
    "SLPHIRMTPSB1",
-   -101.5
+   -144.5,
+   -19.97
   ],
   [
    "SLPHIRMTPSR1",
-   -126.0
+   -183.5,
+   -19.97
   ],
   [
    "SLPHIRMTPSO2",
-   -144.5
+   -91.5,
+   15.0
   ],
   [
    "SLPHIRMTPSB2",
-   -165.0
+   -114.5,
+   15.0
   ],
   [
    "SLPHIRMTPSR2",
-   -183.5
+   -137.5,
+   15.0
   ]
  ],
- "x_phase_dx": -19.97,
  "col_phase": {
   "d": 7.0,
   "y0": -31.0,
@@ -78,5 +83,6 @@
    0.0
   ]
  ],
- "note": "V5 : ventilateur juste derriere la facade (z -15 -> -40), dissipateur, Drive et pile reculés de 33 mm ; phases sous l'instrument (z decales de DZ), DC + Deutsch + prises de pression sur le fond arriere (dx, dy depuis l'axe de l'instrument). DC provisoire : liaison a la Drive a refaire avec le futur PCB."
+ "note": "V5 : ventilateur juste derriere la facade (z -15 -> -40), dissipateur, Drive et pile reculés de 33 mm ; phases sous l'instrument (z decales de DZ), DC + Deutsch + prises de pression sur le fond arriere (dx, dy depuis l'axe de l'instrument). DC provisoire : liaison a la Drive a refaire avec le futur PCB.",
+ "note_phases": "[nom, z, dx] : moteur gauche (clavette 20 deg) en rangee a gauche, fiches coudees sortant vers la gauche ; moteur droit (clavette 30 deg) en rangee a droite, fiches sortant vers la droite. Les tetes des fiches (diam. 21,2) imposent 22,5 mm mini entre embases d'une meme rangee."
 }

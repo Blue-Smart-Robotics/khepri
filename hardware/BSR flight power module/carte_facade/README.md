@@ -200,6 +200,15 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
     sur les côtés). Positions dans [`outils/connexions.json`](outils/connexions.json) ;
   - **phases** : restent sous l'instrument (6 SurLok 3,6 mm et colonnes de cuivre). Le dissipateur perd les poches
     DC et les fentes des Deutsch ;
+  - **fiches câble coudées** (SLPHPM10BS…, modèle simplifié d'encombrement [`outils/fiches_surlok.py`](outils/fiches_surlok.py),
+    STEP dans [`doc/connecteurs/fiches_surlok/`](doc/connecteurs/fiches_surlok/)) : tête Ø21,2, 26 mm sous la tôle,
+    presse-étoupe Ø16 à 38 mm de l'axe, câble 10 mm² montré sur 40 mm. Lues sur le catalogue (cotes A 21,2 / B 48,6 /
+    C 23,1 / D 16 non légendées, interprétation à vérifier). Avec les têtes Ø21,2, l'ancienne rangée unique au pas de
+    18,5 mm faisait se toucher les fiches : les phases sont maintenant **en deux rangées**, moteur gauche à gauche
+    (dx −20 ; z −83, −144,5, −183,5 ; câbles vers la gauche), moteur droit à droite (dx +15 ; z −91,5, −114,5, −137,5 ;
+    câbles vers la droite), placées entre le plateau MOSFET et les bossages. Plus aucune interférence entre fiches.
+    Sous la Drive, les colonnes de la rangée droite touchent des composants de la face MOSFET (45 et 13 mm³) : à
+    dégager quand on reprendra les pastilles de phase ;
   - **nappe façade → carte de contrôle** : passe dans un des 4 coins, à côté d'un crochet (jour de 3 mm entre le
     coin recoupé du ventilateur et le pan de la tôle, environ 8 mm de large). Le connecteur J101 de la carte
     façade (aujourd'hui en bas, au milieu) est à rapprocher d'un coin, de préférence en haut ;

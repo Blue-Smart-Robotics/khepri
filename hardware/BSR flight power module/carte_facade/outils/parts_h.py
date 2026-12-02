@@ -292,8 +292,8 @@ def tole(nom, vis_d, decoupes=False):
         CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))
         X = lambda dx: 2 * XI - (XI + dx)
         it = []
-        for _, z in CX["phases"]:
-            x = X(CX["x_phase_dx"]); it += [circ(x, 0, 6.25, z), circ(x - 6.5, 0, 1.6, z + 6.5), circ(x + 6.5, 0, 1.6, z - 6.5)]
+        for _, z, dx in CX["phases"]:
+            x = X(dx); it += [circ(x, 0, 6.25, z), circ(x - 6.5, 0, 1.6, z + 6.5), circ(x + 6.5, 0, 1.6, z - 6.5)]
         p.sketch("top", it, "Esquisse_Decoupes_Embases")
         p.cut_dir("Decoupes_embases_connecteurs", 45.0, flip=True)   # du plan de dessus vers la face plate (+y du repere de construction)
     done(p)

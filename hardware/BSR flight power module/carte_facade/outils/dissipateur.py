@@ -130,7 +130,7 @@ p.cut_dir("Usinage_3g_degagement_sous_bossage", 0.9, flip=True)
 # des embases SurLok, fentes oblongues pour les faisceaux Deutsch qui remontent a cote du bord de la Drive.
 CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))
 zl = lambda za: 1.5 + CX.get("DZ", 0.0) - za             # z assemblage -> z local (V5 : face avant du brut a z_ass 1,5 + DZ)
-ph = [(CX["x_phase_dx"], zl(z)) for _, z in CX["phases"]]
+ph = [(dx, zl(z)) for _, z, dx in CX["phases"]]
 p.sketch("top", [("C", (x, 0.0, z), 5.5) for x, z in ph], "Esquisse_Passages_Colonnes")
 p.cut_through("Usinage_4a_passages_colonnes")
 p.plane_offset("Plan_lamage_phases", "top", -1.5 - CX["col_phase"]["y0"] - 0.5)
