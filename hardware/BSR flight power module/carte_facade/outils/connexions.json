@@ -150,10 +150,6 @@
   "borne_y_altium": 5.5
  },
  "trous_drive": {
-  "H1": [
-   -20.97,
-   -199.0
-  ],
   "H2": [
    4.13,
    -154.5
@@ -194,5 +190,46 @@
    4.13,
    -73.5
   ]
+ },
+ "bus_dc": {
+  "bornes": {
+   "JDC1": {
+    "net": "PGND",
+    "dx": 18.53,
+    "z": -208.52
+   },
+   "JDC2": {
+    "net": "PGND",
+    "dx": 6.53,
+    "z": -208.52
+   },
+   "JDC3": {
+    "net": "DCBUS",
+    "dx": -7.47,
+    "z": -208.52
+   },
+   "JDC4": {
+    "net": "DCBUS",
+    "dx": -19.47,
+    "z": -208.52
+   }
+  },
+  "borne": "Wurth REDCUBE WP-SMBU 7466005 (M5, D9, h 5, 70 A)",
+  "languette": {
+   "z0": -201.5,
+   "z1": -215.5
+  },
+  "goujon_dc": {
+   "z_epaulement": -222.1,
+   "z_bout": -208.9,
+   "d": 8.0,
+   "y": 17.0
+  },
+  "barrette": {
+   "ep": 3.0,
+   "y0": 6.4,
+   "z_plaque0": -222.1
+  },
+  "note": "Languette de 14 mm ajoutee au bout de la Drive (cote oppose au XT60), 2 bornes M5 par polarite ; barrettes en L jusqu'aux goujons M8 des SurLok 8 mm du fond."
  }
 }

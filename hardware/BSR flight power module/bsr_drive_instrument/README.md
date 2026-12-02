@@ -34,8 +34,28 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 |---|---|---|
 | r00 | import brut | modèles 3D manquants |
 | r01 | modèles 3D de la bibliothèque KiCad | en-tête J3 mal orienté |
+| r04 | **Languette bus DC de 14 mm** au bout opposé au XT90 (Edge.Cuts prolongé, carte X 78,25 → 232,78), zones PGND / DCBUS sur F, B et couches internes ; **4 bornes REDCUBE WP-SMBU 7466005** (M5, Ø9, h 5, 70 A) côté pile : JDC1-JDC2 PGND, JDC3-JDC4 DCBUS (2 × 70 A par polarité). **20 zones keep-out** (pas de composant) autour des trous H2-H12 : Ø8 côté F (rondelle Ø7), Ø6,5 côté B (tête de vis). DRC : 808 violations (héritées), 0 non connecté. Script [`outils/r04c.py`](outils/r04c.py), analyse [`outils/analyse_r04.py`](outils/analyse_r04.py). | voir « État r04 » |
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
+
+### État r04 dans l'instrument (2 décembre 2026)
+
+Vues : `carte_facade/doc/mecanique_V5/V5d_busdc_*.png`. Pièces : `carte_facade/outils/bus_dc.py` (macros) et
+`v5_busdc.py` (placement SolidWorks). STEP r04 exporté mais pas importé (l'import de STEP ferme SolidWorks) :
+languette, bornes et barrettes placées comme pièces séparées.
+
+- **Rondelles isolantes** : les trous H2-H12 tombent pile sur les 10 bossages du dissipateur ; H1 n'a pas de
+  bossage en face → rondelle H1 supprimée (c'était le chevauchement H1/H5). 10 rondelles restent.
+- **Bus DC** : barrettes cuivre en L (3 mm) des bornes M5 jusqu'aux goujons M8 des embases SurLok 8 mm, écrou
+  laiton M8. Aucune interférence (languette, bornes, barrettes, écrous, embases).
+- **Composants dans les keep-out**, à déplacer à la main (pistes) à la prochaine passe KiCad :
+  - côté F (rondelle) : H9 C79, C40, FID3 ; H12 C55, C82 ; H5 R63, C85 ; H3 C44, R60 ; H2 R62 ;
+    H8 R71, R74, C97 ; H7 C92, R69 ; H6 R68, C87 ;
+  - côté B (tête de vis) : C11, C14, C21, C26 (H2) ; C16 (H12) ; C60, L2, C13 (H9) ; C18 (H3) ;
+    **J1 (USB-C ajouté par Halil) en plein sur H10**.
+- Le DRC ne signale pas ces conflits : les empreintes importées d'Altium n'ont pas de courtyard.
+- Courant : ~143 A DC estimé contre 2 × 70 A par polarité ; phases ~61 A contre 50 A (REDCUBE M4) : à revoir
+  avec le vrai profil de vol.
 
 ### État r03 dans l'instrument (2 décembre 2026)
 
