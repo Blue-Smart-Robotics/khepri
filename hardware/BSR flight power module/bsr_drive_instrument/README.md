@@ -34,9 +34,27 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 |---|---|---|
 | r00 | import brut | modèles 3D manquants |
 | r01 | modèles 3D de la bibliothèque KiCad | en-tête J3 mal orienté |
+| r05 | **25 composants déplacés hors des zones de vissage** (rondelles côté F, têtes de vis côté B), dont J1 USB-C (+2,5 mm le long du bord) et C79 (posé sur la languette). **Routage d'origine conservé**, repères sur User.Comments, liste dans [`REPRISE_ROUTAGE_r05.md`](REPRISE_ROUTAGE_r05.md). **Bus DC : languette de 16 mm, 6 bornes CMS REDCUBE 746600430 (M4, 50 A), 3 par polarité en triangle** (150 A par polarité), pastille Ø8 avec trou métallisé Ø4,5 au centre, 111 vias de couture. DRC : 27 non connectés (à router), courts-circuits volontaires listés. Scripts [`outils/r05.py`](outils/r05.py), [`outils/deplacements2.py`](outils/deplacements2.py). | voir « État r05 » |
 | r04 | **Languette bus DC de 14 mm** au bout opposé au XT90 (Edge.Cuts prolongé, carte X 78,25 → 232,78), zones PGND / DCBUS sur F, B et couches internes ; **4 bornes REDCUBE WP-SMBU 7466005** (M5, Ø9, h 5, 70 A) côté pile : JDC1-JDC2 PGND, JDC3-JDC4 DCBUS (2 × 70 A par polarité). **20 zones keep-out** (pas de composant) autour des trous H2-H12 : Ø8 côté F (rondelle Ø7), Ø6,5 côté B (tête de vis). DRC : 808 violations (héritées), 0 non connecté. Script [`outils/r04c.py`](outils/r04c.py), analyse [`outils/analyse_r04.py`](outils/analyse_r04.py). | voir « État r04 » |
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
+
+### État r05 dans l'instrument (2 décembre 2026)
+
+Vues : `carte_facade/doc/mecanique_V5/V5e_busdc_*.png`. Pièces : `carte_facade/outils/bus_dc_r05.py` (macros) et
+`v5_busdc_r05.py` (placement, interférences, vues). La carte r05 n'est pas importée dans SolidWorks, parce que l'import
+d'un STEP le ferme. La languette, les bornes, les vis et les barrettes sont des pièces séparées, aux cotes de r05.
+
+- **Barrettes cintrées** : cuivre de 3 mm, pli à 90° avec rayon intérieur 3 mm (= épaisseur) et rayon extérieur 6 mm.
+  - La partie horizontale repose sur les 3 bornes (y 4,4 à 7,4).
+  - La partie verticale est serrée contre l'épaulement du goujon M8 de l'embase SurLok.
+- **Bornes CMS M4 h3** plutôt que M5 h5 : avec des bornes de 5 mm, les têtes de vis seraient montées dans l'écrou M8.
+  - Avec h3 et des vis ISO 7380 M4×6, le haut des têtes est à y 9,6, sous le plat inférieur de l'écrou (posé plat en
+    bas, y 10,5) : il reste 0,9 mm.
+  - On passe de 2 × 70 A à **3 × 50 A = 150 A par polarité**, pour environ 143 A estimés.
+  - C'est la même référence que les bornes de phase.
+- **Interférences** : aucune entre la languette, les bornes, les vis, les barrettes, les écrous et les embases. Il n'y a
+  que des contacts de surface (tête de vis sur barrette, borne sur PCB).
 
 ### État r04 dans l'instrument (2 décembre 2026)
 

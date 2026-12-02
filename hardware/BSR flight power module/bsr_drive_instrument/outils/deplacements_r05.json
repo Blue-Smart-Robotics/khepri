@@ -1,0 +1,544 @@
+{
+ "C79": {
+  "dx": 12.3489,
+  "dy": 4.2964,
+  "rot": 180,
+  "d": 13.07,
+  "side": "F",
+  "val": "10uF",
+  "excl": "hors zone",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [
+   [
+    "languette",
+    "Top Layer"
+   ]
+  ],
+  "pousse_par": null,
+  "trous": [
+   "H9"
+  ],
+  "nets": [
+   "DCBUS",
+   "PGND"
+  ],
+  "note": "pose sur la languette (cote F) a l'entree du bus DC"
+ },
+ "C55": {
+  "dx": -2.15,
+  "dy": -0.82,
+  "rot": 0,
+  "d": 2.3,
+  "side": "F",
+  "val": "4.7uF",
+  "excl": "nominale",
+  "pistes_autres_nets": [
+   [
+    "CAN_L_1",
+    "Top Layer"
+   ],
+   [
+    "DCBUS",
+    "Top Layer"
+   ]
+  ],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H12"
+  ],
+  "nets": [
+   "DCBUS",
+   "PGND"
+  ]
+ },
+ "FID3": {
+  "dx": 1.05,
+  "dy": 0.33,
+  "rot": 0,
+  "d": 1.1,
+  "side": "F",
+  "val": "FIDUCIAL",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H9"
+  ],
+  "nets": []
+ },
+ "R63": {
+  "dx": 1.6,
+  "dy": 0.0,
+  "rot": 0,
+  "d": 1.6,
+  "side": "F",
+  "val": "10R",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H5"
+  ],
+  "nets": [
+   "DCBUS",
+   "NetC85_1"
+  ]
+ },
+ "C82": {
+  "dx": 0.0,
+  "dy": -0.4,
+  "rot": 0,
+  "d": 0.4,
+  "side": "F",
+  "val": "10uF",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H12"
+  ],
+  "nets": [
+   "DCBUS",
+   "PGND"
+  ]
+ },
+ "R65": {
+  "dx": -0.03,
+  "dy": 0.1,
+  "rot": 0,
+  "d": 0.1,
+  "side": "F",
+  "val": "10R",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H6"
+  ],
+  "nets": [
+   "DCBUS",
+   "NetC87_1"
+  ]
+ },
+ "R60": {
+  "dx": 0.3,
+  "dy": 0.02,
+  "rot": 0,
+  "d": 0.3,
+  "side": "F",
+  "val": "3.3k",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H3"
+  ],
+  "nets": [
+   "AUX_L_1",
+   "GND"
+  ]
+ },
+ "R62": {
+  "dx": 1.12,
+  "dy": -1.28,
+  "rot": 0,
+  "d": 1.7,
+  "side": "F",
+  "val": "10K",
+  "excl": "nominale",
+  "pistes_autres_nets": [
+   [
+    "M0_CH_1",
+    "Top Layer"
+   ],
+   [
+    "M0_CL_1",
+    "Top Layer"
+   ]
+  ],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H2"
+  ],
+  "nets": [
+   "M0_TEMP_1",
+   "VCC"
+  ]
+ },
+ "R71": {
+  "dx": 3.2,
+  "dy": 0.0,
+  "rot": 0,
+  "d": 3.2,
+  "side": "F",
+  "val": "10R",
+  "excl": "minimale",
+  "pistes_autres_nets": [
+   [
+    "NetC94_1",
+    "Top Layer"
+   ]
+  ],
+  "zones_a_remplir": [
+   [
+    "SH_C_3",
+    "Top Layer"
+   ]
+  ],
+  "pousse_par": null,
+  "trous": [
+   "H8"
+  ],
+  "nets": [
+   "DCBUS",
+   "NetC94_1"
+  ]
+ },
+ "C94": {
+  "dx": 1.5,
+  "dy": 0.0,
+  "rot": 0,
+  "d": 1.5,
+  "side": "F",
+  "val": "1nF",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": "R71",
+  "trous": [],
+  "nets": [
+   "NetC94_1",
+   "SH_C_3"
+  ]
+ },
+ "R74": {
+  "dx": 1.3,
+  "dy": 0.11,
+  "rot": 0,
+  "d": 1.3,
+  "side": "F",
+  "val": "10R",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [
+   [
+    "SH_C_3",
+    "Top Layer"
+   ]
+  ],
+  "pousse_par": null,
+  "trous": [
+   "H8"
+  ],
+  "nets": [
+   "NetC97_1",
+   "SH_C_3"
+  ]
+ },
+ "C85": {
+  "dx": 1.09,
+  "dy": -1.68,
+  "rot": 0,
+  "d": 2.0,
+  "side": "F",
+  "val": "1nF",
+  "excl": "minimale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H5"
+  ],
+  "nets": [
+   "NetC85_1",
+   "SH_A_2"
+  ]
+ },
+ "C92": {
+  "dx": 0.99,
+  "dy": -1.39,
+  "rot": 0,
+  "d": 1.71,
+  "side": "F",
+  "val": "1nF",
+  "excl": "minimale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H7"
+  ],
+  "nets": [
+   "NetC92_1",
+   "SH_A_3"
+  ]
+ },
+ "C97": {
+  "dx": -0.99,
+  "dy": -1.38,
+  "rot": 90,
+  "d": 1.7,
+  "side": "F",
+  "val": "1nF",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H8"
+  ],
+  "nets": [
+   "NetC97_1",
+   "SL_C_3"
+  ]
+ },
+ "R68": {
+  "dx": 5.49,
+  "dy": -0.34,
+  "rot": 0,
+  "d": 5.5,
+  "side": "F",
+  "val": "10R",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [
+   [
+    "SH_C_2",
+    "Top Layer"
+   ]
+  ],
+  "pousse_par": null,
+  "trous": [
+   "H6"
+  ],
+  "nets": [
+   "NetC91_1",
+   "SH_C_2"
+  ]
+ },
+ "R69": {
+  "dx": 1.6,
+  "dy": 0.0,
+  "rot": 0,
+  "d": 1.6,
+  "side": "F",
+  "val": "10R",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H7"
+  ],
+  "nets": [
+   "DCBUS",
+   "NetC92_1"
+  ]
+ },
+ "C87": {
+  "dx": -1.1,
+  "dy": 1.02,
+  "rot": 0,
+  "d": 1.5,
+  "side": "F",
+  "val": "1nF",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H6"
+  ],
+  "nets": [
+   "NetC87_1",
+   "SH_C_2"
+  ]
+ },
+ "C60": {
+  "dx": 1.77,
+  "dy": -1.91,
+  "rot": 90,
+  "d": 2.6,
+  "side": "B",
+  "val": "4.7uF",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H9"
+  ],
+  "nets": [
+   "DCBUS",
+   "GND"
+  ]
+ },
+ "C26": {
+  "dx": 0.4,
+  "dy": 0.03,
+  "rot": 0,
+  "d": 0.4,
+  "side": "B",
+  "val": "4.7uF",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H2"
+  ],
+  "nets": [
+   "DCBUS",
+   "PGND"
+  ]
+ },
+ "L2": {
+  "dx": -0.19,
+  "dy": -0.07,
+  "rot": 0,
+  "d": 0.2,
+  "side": "B",
+  "val": "22u",
+  "excl": "minimale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H9"
+  ],
+  "nets": [
+   "5V",
+   "NetC28_1"
+  ]
+ },
+ "C21": {
+  "dx": -0.8,
+  "dy": -0.06,
+  "rot": 0,
+  "d": 0.8,
+  "side": "B",
+  "val": "4.7uF",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H2"
+  ],
+  "nets": [
+   "AGND",
+   "AVCC"
+  ]
+ },
+ "J1": {
+  "dx": 0.0,
+  "dy": 2.5,
+  "rot": 0,
+  "d": 2.5,
+  "side": "B",
+  "val": "UJ20-C-H-G-SMT-4-P16-TR",
+  "excl": "nominale",
+  "pistes_autres_nets": [
+   [
+    "GND",
+    "Bottom Layer"
+   ],
+   [
+    "NetJ1_A5",
+    "Bottom Layer"
+   ],
+   [
+    "NetJ1_B5",
+    "Bottom Layer"
+   ],
+   [
+    "USB1_1_N",
+    "Bottom Layer"
+   ],
+   [
+    "USB1_1_P",
+    "Bottom Layer"
+   ]
+  ],
+  "zones_a_remplir": [
+   [
+    "GND",
+    "Layer GND"
+   ],
+   [
+    "VCC",
+    "Layer Power"
+   ]
+  ],
+  "pousse_par": null,
+  "trous": [],
+  "nets": [
+   "GND",
+   "NetJ1_A5",
+   "NetJ1_B5",
+   "USB1_1_N",
+   "USB1_1_P"
+  ]
+ },
+ "C18": {
+  "dx": 0.0,
+  "dy": 1.1,
+  "rot": 0,
+  "d": 1.1,
+  "side": "B",
+  "val": "100uF",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H3"
+  ],
+  "nets": [
+   "DCBUS",
+   "PGND"
+  ]
+ },
+ "C13": {
+  "dx": -0.0,
+  "dy": 1.0,
+  "rot": 0,
+  "d": 1.0,
+  "side": "B",
+  "val": "100uF",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H9"
+  ],
+  "nets": [
+   "DCBUS",
+   "PGND"
+  ]
+ },
+ "FID4": {
+  "dx": 0.37,
+  "dy": -0.34,
+  "rot": 0,
+  "d": 0.5,
+  "side": "B",
+  "val": "FIDUCIAL",
+  "excl": "nominale",
+  "pistes_autres_nets": [],
+  "zones_a_remplir": [],
+  "pousse_par": null,
+  "trous": [
+   "H9"
+  ],
+  "nets": []
+ }
+}

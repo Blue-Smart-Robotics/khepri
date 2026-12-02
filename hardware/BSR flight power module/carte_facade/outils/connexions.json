@@ -195,29 +195,39 @@
   "bornes": {
    "JDC1": {
     "net": "PGND",
-    "dx": 18.53,
-    "z": -208.52
+    "dx": 20.0,
+    "z": -212.5
    },
    "JDC2": {
     "net": "PGND",
-    "dx": 6.53,
-    "z": -208.52
+    "dx": 8.5,
+    "z": -212.5
    },
    "JDC3": {
-    "net": "DCBUS",
-    "dx": -7.47,
-    "z": -208.52
+    "net": "PGND",
+    "dx": 14.25,
+    "z": -204.5
    },
    "JDC4": {
     "net": "DCBUS",
-    "dx": -19.47,
-    "z": -208.52
+    "dx": -8.5,
+    "z": -212.5
+   },
+   "JDC5": {
+    "net": "DCBUS",
+    "dx": -20.0,
+    "z": -212.5
+   },
+   "JDC6": {
+    "net": "DCBUS",
+    "dx": -14.25,
+    "z": -204.5
    }
   },
-  "borne": "Wurth REDCUBE WP-SMBU 7466005 (M5, D9, h 5, 70 A)",
+  "borne": "Wurth REDCUBE WP-SMBU 746600430 (CMS, M4, D7, h 3, 50 A), 3 par polarite en triangle",
   "languette": {
    "z0": -201.5,
-   "z1": -215.5
+   "z1": -217.5
   },
   "goujon_dc": {
    "z_epaulement": -222.1,
@@ -227,9 +237,13 @@
   },
   "barrette": {
    "ep": 3.0,
-   "y0": 6.4,
-   "z_plaque0": -222.1
+   "y0": 4.4,
+   "z_plaque0": -222.1,
+   "r_int": 3.0,
+   "marge_bornes": 4.5
   },
-  "note": "Languette de 14 mm ajoutee au bout de la Drive (cote oppose au XT60), 2 bornes M5 par polarite ; barrettes en L jusqu'aux goujons M8 des SurLok 8 mm du fond."
+  "vis": "M4x6 ISO 7380 (tete D7,6 h 2,2)",
+  "ecrou": "M8 laiton, plat en bas (dessous a y 10,5)",
+  "note": "r05 : languette 16 mm, 3 bornes CMS M4 par polarite en triangle (2 vers le bout, 1 vers l'interieur) ; barrettes Cu 3 mm cintrees (r int 3, r ext 6) jusqu'aux goujons M8 des SurLok 8 mm."
  }
 }
