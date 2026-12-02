@@ -18,6 +18,9 @@ dissipateur.
   dépôt [bluesmart-robotics/Bsr-drive](https://github.com/bluesmart-robotics/Bsr-drive).
   Y vivent le firmware (fork ODrive), les GUI et la conception de la carte
   (`hardware/bsr-drive-v3.7/`).
+- **`bsr_drive_instrument/`** — variante KiCad de la BSR Drive pour l'instrument (importée du routage
+  Altium du 3 novembre 2026). C'est ici qu'on la modifie ; le sous-module `bsr-drive/` reste la
+  référence et n'est pas touché. Boucle KiCad → STEP → SolidWorks décrite dans son README.
 - **`carte_controle/`** — carte qui pilote le bus CAN entre la commande moteur
   et la façade : ESP32-WROOM-32UE, transceiver CAN SN65HVD230, centrale
   inertielle ICM-42688-P, multiplexeur I²C TCA9548A, deux abaisseurs MP2565 et
