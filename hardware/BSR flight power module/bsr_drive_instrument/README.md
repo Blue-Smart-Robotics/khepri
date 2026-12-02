@@ -34,8 +34,23 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 |---|---|---|
 | r00 | import brut | modèles 3D manquants |
 | r01 | modèles 3D de la bibliothèque KiCad | en-tête J3 mal orienté |
-| r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | en attente (SolidWorks fermé) |
+| r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
+
+### État r03 dans l'instrument (2 décembre 2026)
+
+Vues : `carte_facade/doc/mecanique_V5/V5c_triangle_*.png`. L'import du STEP r03 ferme SolidWorks (deux fois de
+suite) : le contrôle a été fait avec la Drive r02b déjà dans l'assemblage (même géométrie hors pastilles de phase),
+remontée de 0,91 mm ([`outils/sw_r03_move.py`](outils/sw_r03_move.py)).
+
+- **Embases, fiches, barrettes, entretoises, écrous, bornes REDCUBE, tôles : aucune interférence.** Les bornes ne
+  touchent le PCB que de 0,05 mm³ (tolérance d'épaisseur du modèle).
+- Rondelles M3×7×1 : H1 et H5 se chevauchent (trous à 4,7 mm l'un de l'autre, un seul des deux sert sans doute
+  de fixation) ; plusieurs rondelles Ø7 mordent des passifs 0603/1206 voisins des trous (0,1 à 2,4 mm³) :
+  rondelle Ø6 ou dégagement à vérifier sur la vraie carte.
+- Toujours au contact du relief du dissipateur : J2 (en-tête 6 broches, 1,7 mm³ par broche) et un C1210
+  (4,3 mm³) : DNP ou poche dans le relief, à décider.
+- Non modélisé : têtes des vis de fixation de la Drive (H6, H7 au voisinage des barrettes en biais).
 
 ### État r02 dans l'instrument
 
