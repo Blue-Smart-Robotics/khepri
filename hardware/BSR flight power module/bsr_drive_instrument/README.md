@@ -34,11 +34,62 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 |---|---|---|
 | r00 | import brut | modèles 3D manquants |
 | r01 | modèles 3D de la bibliothèque KiCad | en-tête J3 mal orienté |
-| r06 | **Liaison de pile sans XT60** : J9 (XT60 2+4) retirée ; **J30, barrette mâle 2 × 10 au pas de 2,54** au même endroit (face B, X 80,7 / 83,2, Y 103,5 → 126,4) : 8 broches PGND (côté USB-C), 8 DCBUS, une rangée CAN_L / CAN_H, une rangée GND. Puissance et CAN de la carte de contrôle passent par là ; la Drive est alimentée par les barrettes du bus DC. Pistes CAN de l'ancienne J9 supprimées : **CAN_H / CAN_L à router jusqu'à J30**. DRC : pas de nouveau court-circuit, 31 non connectés (27 de r05 + CAN). [`outils/r06_pile.py`](outils/r06_pile.py), [`outils/r06_pile_fill.py`](outils/r06_pile_fill.py). | voir « Pile r06 » |
+| r07 | **Pile tournée de 180° (fichier actuel)** : repart de r05. J9 (XT60 2+4) retirée avec ses 11 segments de pistes (CAN et GND vers les broches 1 à 3) ; **pas de J30** (la r06 est abandonnée). Le **CAN monte par J3** (barrette mâle 1 × 20 existante, broches 1 à 5 : VCC non repris, GND, CAN_H, CAN_L, GND) ; **la puissance de la carte de contrôle et de la PMP monte par l'épine du bus DC** (coudes en cuivre vissés, voir « Pile r07 »). DRC par rapport à r05 : aucun nouveau court-circuit, mêmes 27 non connectés ; seuls ajouts : 2 pistes et 1 via GND orphelins de l'ancienne J9 (à supprimer ou garder pour le plan). STEP [`step/bsr_drive_instrument_r07.step`](step/bsr_drive_instrument_r07.step) (origine utilisateur 78,2511 × 130,0036 mm comme les précédents). Scripts [`outils/r07_pile.py`](outils/r07_pile.py), [`outils/pile_r07.ps1`](outils/pile_r07.ps1). | voir « Pile r07 » |
+| r06 | *(abandonnée au profit de r07)* **Liaison de pile sans XT60** : J9 (XT60 2+4) retirée ; **J30, barrette mâle 2 × 10 au pas de 2,54** au même endroit (face B, X 80,7 / 83,2, Y 103,5 → 126,4) : 8 broches PGND (côté USB-C), 8 DCBUS, une rangée CAN_L / CAN_H, une rangée GND. Puissance et CAN de la carte de contrôle passent par là ; la Drive est alimentée par les barrettes du bus DC. Pistes CAN de l'ancienne J9 supprimées : **CAN_H / CAN_L à router jusqu'à J30**. DRC : pas de nouveau court-circuit, 31 non connectés (27 de r05 + CAN). [`outils/r06_pile.py`](outils/r06_pile.py), [`outils/r06_pile_fill.py`](outils/r06_pile_fill.py). | voir « Pile r06 » |
 | r05 | **25 composants déplacés hors des zones de vissage** (rondelles côté F, têtes de vis côté B), dont J1 USB-C (+2,5 mm le long du bord) et C79 (posé sur la languette). **Routage d'origine conservé**, repères sur User.Comments, liste dans [`REPRISE_ROUTAGE_r05.md`](REPRISE_ROUTAGE_r05.md). **Bus DC : languette de 16 mm, 6 bornes CMS REDCUBE 746600430 (M4, 50 A), 3 par polarité en triangle** (150 A par polarité), pastille Ø8 avec trou métallisé Ø4,5 au centre, 111 vias de couture. DRC : 27 non connectés (à router), courts-circuits volontaires listés. Scripts [`outils/r05.py`](outils/r05.py), [`outils/deplacements2.py`](outils/deplacements2.py). | voir « État r05 » |
 | r04 | **Languette bus DC de 14 mm** au bout opposé au XT90 (Edge.Cuts prolongé, carte X 78,25 → 232,78), zones PGND / DCBUS sur F, B et couches internes ; **4 bornes REDCUBE WP-SMBU 7466005** (M5, Ø9, h 5, 70 A) côté pile : JDC1-JDC2 PGND, JDC3-JDC4 DCBUS (2 × 70 A par polarité). **20 zones keep-out** (pas de composant) autour des trous H2-H12 : Ø8 côté F (rondelle Ø7), Ø6,5 côté B (tête de vis). DRC : 808 violations (héritées), 0 non connecté. Script [`outils/r04c.py`](outils/r04c.py), analyse [`outils/analyse_r04.py`](outils/analyse_r04.py). | voir « État r04 » |
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
+
+### Pile r07 : cartes de contrôle et PMP tournées de 180°, puissance par l'épine du bus DC (3 décembre 2026)
+
+**Principe.** La carte de contrôle et la PMP sont retournées de 180° autour de l'axe vertical au-dessus de la Drive
+(le repère KiCad local des deux cartes ne change pas). Seules les données passent par des barrettes noires au pas de
+2,54 ; la puissance arrive par le cuivre du bus DC.
+
+| Liaison | Côté Drive | Côté carte de contrôle | Côté PMP |
+|---|---|---|---|
+| CAN | J3 existant (mâle 1 × 20), broches 1-5 | **J3B** femelle 1 × 5 **haute (11 mm)**, face B, (120,27 ; 60,70 → 70,86) : 1 NC, 2 GND, 3 CANH, 4 CANL, 5 GND | — |
+| +36 V / BAT | languette DCBUS + 3 REDCUBE | **JB1** +36V (158,0 ; 146,0) | **JB3** BAT (158,0 ; 146,0), même verticale |
+| GND | languette PGND + 3 REDCUBE | **JB2** GND (115,5 ; 143,0) | **JB4** GND (124,5 ; 173,5) |
+| I²C / INT | — | J24 (inchangé, les deux cartes tournent ensemble) | J8 |
+
+**Correspondance de repère (cartes tournées)** : x_carte = 38,9714 + Y_drive ; y_carte = X_drive − 30,3489.
+Dans l'assemblage : x = 161,33 − x_carte ; z = −13,1 − y_carte.
+
+**Entrées de puissance JB1 à JB4** : trou métallisé Ø4,5, pastille Ø9 sur toutes les couches, pour vis M4.
+Emplacements cherchés par script : aucun composant à moins de 4,8 mm, aucune piste ni via d'un autre net sur les
+4 couches (JB1, JB3, JB4) ; JB2 est le seul point GND libre sur les 4 couches de la carte de contrôle, à 4 mm hors de la
+bande PGND de l'épine (le coude fait un petit décrochement).
+
+**Coudes et épine.**
+- L'**épine** est le prolongement vers le haut de la branche verticale de chaque barrette (plaque z −222,1 → −219,1),
+  jusqu'au-dessus de la PMP (y ≈ 34). Goujons à sertir M4 affleurants (type PEM FHS-M4) pointés vers l'avant : on
+  ne peut pas mettre d'écrou derrière, la plaque arrière est juste derrière.
+- **Coude carte de contrôle** (sous la carte) : cuivre **2 mm**, horizontal entre y 12,94 et 14,94, entre le dessus des
+  électrolytiques de la Drive (11,99) et la face B de la carte de contrôle (14,94) : **≈ 0,95 mm de jeu**. Vis M4 par
+  le dessus de la carte, taraudée dans le coude : 2 mm de cuivre = environ 3 filets ; serrer modérément
+  (≈ 0,9 N·m) ou prendre un coude en laiton / CuCrZr pour un filet plus solide.
+- **Coude PMP** (sur le dessus de la PMP, y 30,05 → 33,05), 3 mm ; vis M4 tête basse ISO 7380 par-dessous : la tête
+  (2,2 mm) reste dans les 12 mm entre carte de contrôle et PMP. Sous JB3, la vis de JB1 (tête vers le haut) laisse
+  ≈ 7,6 mm entre les deux têtes.
+- Sur les trajets des coudes : aucun composant face B de la carte de contrôle, aucun composant face F de la PMP.
+
+**Hauteurs.** Drive face B y 1,4 → carte de contrôle face B y 14,94 (J3 standard + femelle 11 mm, entretoises
+13,54 mm) → face haute 16,54 → **entretoises 12 mm** → PMP face B y 28,54 (dessus 30,05). Plus hauts composants
+du dessus de la carte de contrôle : C24 10,5, L16 ≈ 10 → 27,0, soit 1,5 mm sous la PMP.
+
+**Trous.** Carte de contrôle : H5 retiré (il tombait sur J3B) ; **H2 (139,88 ; 141,40), H7 (163,48 ; 102,90),
+H8 (163,48 ; 60,40)** ajoutés en face des entretoises de la Drive ; H3, H4, H6 gardés pour les entretoises vers la PMP
+(H15, H12, H14 de la PMP). H11 de la PMP n'a plus de vis-à-vis.
+
+**Ce qui reste à router** (détail dans les README des cartes) : piste +24V F.Cu coupée par H2 ; 3 pistes internes
+sous J3B (I2C_PMP_SDA et BAT_P en In1, BAT_MID en In2) ; CANH/CANL de J3B ; BAT de la PMP jusqu'à JB3 ;
+ESTOP_BSR n'a plus de broche (il n'était câblé à rien côté Drive : J9 broche 4 sans net).
+
+**SolidWorks** : STEP des 3 cartes importés ; la pose des cartes tournées et la modélisation de l'épine et des coudes
+sont scriptées ([`outils/sw_pile_r07.py`](outils/sw_pile_r07.py)) mais **pas encore faites** : SolidWorks s'est
+fermé sur une perte de licence 3DEXPERIENCE pendant l'import et doit être relancé depuis la plateforme.
 
 ### Pile r06 : BSR Drive ↔ carte de contrôle sans XT60 (3 décembre 2026)
 

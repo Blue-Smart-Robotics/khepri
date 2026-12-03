@@ -283,12 +283,32 @@ la BSR Drive (`bsr-drive/hardware/bsr-drive-v3.7/PCB.PcbDoc`, lu par script).
 - **Débord :** la BSR Drive dépasse de ≈ 9,5 mm au-dessus du bord haut de cette
   carte, et cette carte dépasse de ≈ 19 mm sous la BSR Drive.
 
-**Liaison à la BSR Drive (3 décembre 2026) : J17 = barrette femelle 2 × 10 au pas de 2,54, haute (corps 11 mm),
-sous la carte**, en face de J30 de la BSR Drive instrument r06 : 8 × +36V, 8 × GND, CANH / CANL, 2 × GND. Elle
-remplace la XT60 2+4 (13,5 mm entre cartes au lieu de 22,1 mm). Routage autour des nouvelles broches à reprendre (voir
-`../bsr_drive_instrument/README.md`, « Pile r06 »). Ancien brochage de la XT60, pour mémoire : P = +BUS, N = GND, 1 = CANL, 2 = CANH, 3 = GND,
-4 = ESTOP_OK via R121 (0 Ω, à ne monter que si la broche 4 est câblée côté BSR
-Drive pour couper EN_GATE).
+**Liaison à la BSR Drive, version r07 (3 décembre 2026) : carte tournée de 180°** au-dessus de la BSR Drive
+(repère KiCad inchangé ; x_carte = 38,9714 + Y_drive, y_carte = X_drive − 30,3489). Le haut de carte
+(capteurs de pression, USB-C de la PMP) passe côté façade, J26 et les entrées de puissance côté plaque arrière.
+- **J17 (XT60 2+4) retirée.** Plus aucun connecteur de puissance entre les cartes.
+- **J3B, barrette femelle 1 × 5 au pas de 2,54, haute (corps 11 mm), face B** en (120,27 ; 60,70 → 70,86),
+  enfichée sur les broches 1 à 5 de J3 de la BSR Drive : 1 NC (VCC de la Drive non repris), 2 GND, 3 CANH,
+  4 CANL, 5 GND. **CANH / CANL à router** jusqu'au réseau CAN existant (U3, J26, JP1). Sous J3B, trois pistes
+  internes sont coupées et à dévier : I2C_PMP_SDA et BAT_P (In1.Cu), BAT_MID (In2.Cu).
+- **JB1 (+36V) en (158,0 ; 146,0) et JB2 (GND) en (115,5 ; 143,0)** : trou métallisé Ø4,5, pastille Ø9, coude
+  en cuivre du bus DC **sous** la carte, vis M4 par le dessus. JB1 se raccorde à la zone +36V BUS_BOT (face B) ;
+  la petite zone BUS_TIGE (face F, ancienne pastille P de la XT60) est maintenant isolée : à relier ou supprimer.
+- **Trous** : H5 retiré (sous J3B) ; **H2 (139,88 ; 141,40), H7 (163,48 ; 102,90), H8 (163,48 ; 60,40)** en face des
+  entretoises de la BSR Drive. H2 coupe la piste +24V de F.Cu (à dévier). H3, H4, H6 restent pour les entretoises
+  de 12 mm vers la PMP.
+- **J25 (ventilateur) déplacé** de (107,75 ; 174,5) vers le bord avant, broche 1 en (168,0 ; 33,0), broches vers +x :
+  aucun conflit de cuivre à cet endroit, ses 4 pistes d'origine restent en place pour la reprise (repères sur
+  User.Comments).
+- **ESTOP_BSR** (ancienne broche 4 de la XT60, via R121) n'a plus de liaison vers la Drive ; elle n'était câblée à
+  rien côté Drive. Si la coupure matérielle d'EN_GATE est voulue, il faudra une 6ᵉ broche (J3 n'a pas
+  d'EN_GATE ; prendre par exemple une broche GPIO de J3 et un fil côté Drive).
+- **DRC** (fichier non rempli, comme livré) : nouvelles erreurs = les 3 pistes internes sous J3B, la piste +24V sous
+  H2, et des isolements de zones internes autour de J3B, J25, JB1, JB2 qui **disparaissent au remplissage des zones**
+  (contrôlé sur une copie remplie, `outils_pile/drc_ctrl_r07_rempli.json`). Script :
+  [`outils_pile/ctrl_r07_a.py`](outils_pile/ctrl_r07_a.py) puis `../bsr_drive_instrument/outils/r07_degage.py`.
+- L'ancienne version r06 (femelle 2 × 10) est abandonnée. Ancien brochage de la XT60, pour mémoire : P = +BUS,
+  N = GND, 1 = CANL, 2 = CANH, 3 = GND, 4 = ESTOP_OK via R121.
 
 **Faisceau des chaussettes : U43 LM5146 + Q18/Q19, +24V_EXT 10 A**
 - Valeurs de base :
@@ -329,12 +349,13 @@ Drive pour couper EN_GATE).
 | Réf. | Sérigraphie | Va vers |
 |---|---|---|
 | J14 | USB PROG | prise USB-C de programmation |
-| J17 (dessous) | XT60 -> BSR DRIVE | BSR Drive (bus + CAN) |
+| J3B (dessous) | — | BSR Drive J3 broches 1-5 (CAN) |
+| JB1 / JB2 | — | coudes du bus DC +36V / GND (vis M4) |
 | J20 | VERS FACADE | carte façade (smart knob + écran 1,64) |
 | J21 / J22 | CELL GAUCHE / CELL DROITE 1- 2+ | cellules de secours |
 | J23 | INTER SECOURS | interrupteur de secours du tableau |
 | J24 | to USB-C EPR (PMP) | carte de charge |
-| J25 | FAN 24V PWM | ventilateur 8038 |
+| J25 | FAN 24V PWM | ventilateur 8038 (bord avant depuis r07) |
 | J26 | FAISCEAU CHAUSSETTES 24V+CAN | DTM 6 voies |
 | J27 | ARRET URGENCE (NF) | bouton du tableau |
 | JP1 | TERM CAN | cavalier de terminaison |
