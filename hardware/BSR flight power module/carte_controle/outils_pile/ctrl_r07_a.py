@@ -35,6 +35,7 @@ for ref, xy in (("H2", (139.88, 141.40)), ("H7", (163.48, 102.90)), ("H8", (163.
 x0, y0 = 120.27, 60.70
 f = fp("J3B", "Femelle 1x5 2,54 haute 11 mm (CAN BSR Drive J3)", "Connector_PinSocket_2.54mm", "PinSocket_1x05_P2.54mm_Vertical", (x0, y0),
        "Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x05_P2.54mm_Vertical.wrl")
+f.Models()[0].m_Rotation = pcbnew.VECTOR3D(0, 0, 180)   # broches construites vers -y avant retournement (modele 3D : corps standard 8,5 mm, la piece reelle fait 11 mm)
 NETS = [None, "GND", "CANH", "CANL", "GND"]
 for k in range(5):
     pad(f, str(k + 1), (x0, y0 - 2.54 * k), 1.7, 1.0, net=NETS[k], shape=pcbnew.PAD_SHAPE_RECT if k == 0 else pcbnew.PAD_SHAPE_OVAL)

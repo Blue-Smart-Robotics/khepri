@@ -2870,67 +2870,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "KHEPRI:BusDC_M4_PTH4.5_D9"
-		(layer "F.Cu")
-		(uuid "0e305cc0-86cb-412e-bb9f-859e2a356c09")
-		(at 158 146)
-		(property "Reference" "JB3"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(uuid "ad57e607-e700-43c8-84b6-48935234cbe6")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "Entree bus DC BAT (coude cuivre dessus, vis M4)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "af505e31-ac61-4a33-88cb-571219c9f1e3")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "83c68ee4-e236-4fc5-a373-cb795116bcdc")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "367e4075-1d73-47a6-ad8d-3e3399b34357")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 9 9)
-			(drill 4.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 106 "BAT")
-			(uuid "e28cb98d-aaab-40be-ab33-fde03ba8bd77")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Vault:0402"
 		(layer "F.Cu")
 		(uuid "126ef944-1300-4e70-bf5a-cb1e748158b1")
@@ -12265,6 +12204,67 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "KHEPRI:BusDC_M4_PTH4.5_D9"
+		(layer "F.Cu")
+		(uuid "34a07a2e-c90e-4c21-b95c-92291e98361c")
+		(at 168 146)
+		(property "Reference" "JB3"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(uuid "dd5bb95d-e2b1-4b43-8793-eef359a653b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Entree bus DC BAT (coude cuivre dessus, vis M4)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "bef45e88-dea6-4570-bbb3-d0e8d42f1b10")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da9f3dd8-2d62-4d06-9763-41daca15dbbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "218c60c4-48f2-436e-a308-be1eeec742ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 9 9)
+			(drill 4.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 106 "BAT")
+			(uuid "fd76543d-9f75-4df0-b3e8-98fbb70d7ead")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Vault:0805_HV"
 		(layer "F.Cu")
 		(uuid "3985b36d-1732-4bc4-95a8-3f5e68ad12ef")
@@ -18097,6 +18097,67 @@
 			(remove_unused_layers no)
 			(net 93 "GND")
 			(uuid "761a7314-6c7f-4db4-8306-0e5d678d6f35")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "KHEPRI:BusDC_M4_PTH4.5_D9"
+		(layer "F.Cu")
+		(uuid "4d73dd57-3510-4b9b-ab30-ac837b926558")
+		(at 135 173.5)
+		(property "Reference" "JB4"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(uuid "5a891927-ca31-47a3-bc3a-31fb01618a47")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Entree bus DC GND (coude cuivre dessus, vis M4)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "2db0362c-4e0b-4d1b-a6af-df6439fa3438")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1a01a1e-ffd1-4e92-a8b3-4cdf853bd610")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed7c2684-ba4a-4e5b-afb8-0bdb6b809684")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 9 9)
+			(drill 4.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 93 "GND")
+			(uuid "aa7369a3-4fef-4200-aadf-70b2df1fad84")
 		)
 		(embedded_fonts no)
 	)
@@ -39853,67 +39914,6 @@
 			(net 93 "GND")
 			(thermal_bridge_angle 45)
 			(uuid "3354e0d0-edb2-4817-b86b-a2091615fb42")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "KHEPRI:BusDC_M4_PTH4.5_D9"
-		(layer "F.Cu")
-		(uuid "cd47dc89-6dec-480a-a50f-231c87701367")
-		(at 124.5 173.5)
-		(property "Reference" "JB4"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(uuid "a058b191-87c0-4643-a5a0-04790fcb5349")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "Entree bus DC GND (coude cuivre dessus, vis M4)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "a4075d7c-4284-4ff6-a6e4-00668ee171db")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "60955a71-68ff-4b70-9f85-bbd64f92b59d")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c64a3c1f-679d-47f3-b38d-525a75aaa39c")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 9 9)
-			(drill 4.5)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 93 "GND")
-			(uuid "38a4913e-e995-40d8-8e0f-a29bcda54149")
 		)
 		(embedded_fonts no)
 	)
@@ -63550,7 +63550,7 @@
 	(gr_text "r07 : PMP tournee de 180 deg avec la carte de controle. XT60 J7 retiree ; puissance par JB3 BAT / JB4 GND (coudes du bus DC dessus). H11 libre."
 		(at 144 25.5 0)
 		(layer "Cmts.User")
-		(uuid "e72c700c-2144-4416-8a3e-f5c25f53b729")
+		(uuid "4bf765dd-3a76-4cc7-a4fb-49e358c522b6")
 		(effects
 			(font
 				(size 0.8 0.8)

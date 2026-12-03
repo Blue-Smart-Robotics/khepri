@@ -8,7 +8,7 @@ b = pcbnew.LoadBoard(sys.argv[1]); FM, TM = pcbnew.FromMM, pcbnew.ToMM
 V = lambda x, y: pcbnew.VECTOR2I(FM(x), FM(y))
 f = b.FindFootprintByReference("J7")
 if f: print("J7 retiree", [(p.GetNumber(), p.GetNetname()) for p in f.Pads()]); b.Remove(f)
-for ref, net, xy in (("JB3", "BAT", (158.0, 146.0)), ("JB4", "GND", (124.5, 173.5))):
+for ref, net, xy in (("JB3", "BAT", (168.0, 146.0)), ("JB4", "GND", (135.0, 173.5))):
     f = pcbnew.FOOTPRINT(b); f.SetReference(ref); f.SetValue("Entree bus DC " + net + " (coude cuivre dessus, vis M4)")
     f.SetFPID(pcbnew.LIB_ID("KHEPRI", "BusDC_M4_PTH4.5_D9")); f.SetPosition(V(*xy))
     p = pcbnew.PAD(f); p.SetNumber("1"); p.SetAttribute(pcbnew.PAD_ATTRIB_PTH); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE)

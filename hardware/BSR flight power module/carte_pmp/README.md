@@ -44,16 +44,18 @@ BSR Drive. **Le dépôt `batterie` n'est pas modifié** (E-dolly garde sa versio
 ## Pile r07 (3 décembre 2026) : carte tournée de 180°, puissance par le bus DC
 
 - La PMP tourne de 180° avec la carte de contrôle (même repère KiCad) : l'USB-C J1 passe côté façade.
-- **J7 (XT60 2+4) retirée.** Puissance par deux **entrées pour coude du bus DC** : **JB3 BAT (158,0 ; 146,0)** (à la
-  verticale de JB1 +36V de la carte de contrôle) et **JB4 GND (124,5 ; 173,5)**, trou métallisé Ø4,5, pastille Ø9.
-  Coudes en cuivre 3 mm sur le dessus de la PMP, vis M4 tête basse par-dessous. Aucun composant ni cuivre d'un autre
-  net sur 4,8 mm autour ; aucun composant de la carte de contrôle sous les têtes de vis.
+- **J7 (XT60 2+4) retirée.** Puissance par deux **entrées pour coude du bus DC** : **JB3 BAT (168,0 ; 146,0)** et **JB4 GND (135,0 ; 173,5)**
+  (décalés pour que chaque coude ait sa place sur la semelle de l'épine), trou métallisé Ø4,5, pastille Ø9.
+  Barres plates en cuivre 2 mm sur le dessus de la PMP, vis M4 par le dessus, écrou dessous. Aucun composant ni cuivre
+  d'un autre net sur 4,8 mm autour ; sous les écrous, la carte de contrôle n'a que des composants bas.
 - **À router** : la piste BAT (B.Cu, ≈ 22 mm) et les pistes GND de l'ancienne J7 s'arrêtent maintenant dans le vide ;
   les prolonger (ou mieux, des zones) jusqu'à JB3 / JB4.
 - Entretoises de **12 mm** vers la carte de contrôle sur H12, H14, H15 ; **H11 sans vis-à-vis** (H5 de la carte de
   contrôle est retiré), H13 reste libre.
 - DRC : aucune nouvelle erreur, seulement les pistes orphelines ci-dessus. STEP : [`step/PMP_r07.step`](step/PMP_r07.step)
   (circuit nu, voir point 5 ci-dessous). Script : [`outils/pmp_r07_a.py`](outils/pmp_r07_a.py).
+- **⚠ Hauteur** : avec la PMP à 12 mm au-dessus de la carte de contrôle, ses condensateurs de 12,8 mm (C48, C51, C55, C57),
+  L2 et J8 sortent de l'octogone de la tôle (détail et pistes dans `../bsr_drive_instrument/README.md`, « Pile r07 »).
 - Les points 3 et 6 de « Ce qui a été fait » (XT60 J7, trou H11) sont remplacés par ceci.
 
 ## À reprendre par l'ingénieur

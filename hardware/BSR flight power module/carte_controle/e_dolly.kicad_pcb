@@ -74958,7 +74958,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -75117,7 +75117,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "Δp pitot"
+	(gr_text "ÃŽâ€p pitot"
 		(at 157.5 45.3 0)
 		(layer "F.SilkS")
 		(uuid "7dc5e507-50b4-40a9-a206-23ec8efb1030")

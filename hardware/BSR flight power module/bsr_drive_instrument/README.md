@@ -50,8 +50,8 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | Liaison | Côté Drive | Côté carte de contrôle | Côté PMP |
 |---|---|---|---|
 | CAN | J3 existant (mâle 1 × 20), broches 1-5 | **J3B** femelle 1 × 5 **haute (11 mm)**, face B, (120,27 ; 60,70 → 70,86) : 1 NC, 2 GND, 3 CANH, 4 CANL, 5 GND | — |
-| +36 V / BAT | languette DCBUS + 3 REDCUBE | **JB1** +36V (158,0 ; 146,0) | **JB3** BAT (158,0 ; 146,0), même verticale |
-| GND | languette PGND + 3 REDCUBE | **JB2** GND (115,5 ; 143,0) | **JB4** GND (124,5 ; 173,5) |
+| +36 V / BAT | languette DCBUS + 3 REDCUBE | **JB1** +36V (158,0 ; 146,0) | **JB3** BAT (168,0 ; 146,0) |
+| GND | languette PGND + 3 REDCUBE | **JB2** GND (115,5 ; 143,0) | **JB4** GND (135,0 ; 173,5) |
 | I²C / INT | — | J24 (inchangé, les deux cartes tournent ensemble) | J8 |
 
 **Correspondance de repère (cartes tournées)** : x_carte = 38,9714 + Y_drive ; y_carte = X_drive − 30,3489.
@@ -62,18 +62,27 @@ Emplacements cherchés par script : aucun composant à moins de 4,8 mm, aucune p
 4 couches (JB1, JB3, JB4) ; JB2 est le seul point GND libre sur les 4 couches de la carte de contrôle, à 4 mm hors de la
 bande PGND de l'épine (le coude fait un petit décrochement).
 
-**Coudes et épine.**
-- L'**épine** est le prolongement vers le haut de la branche verticale de chaque barrette (plaque z −222,1 → −219,1),
-  jusqu'au-dessus de la PMP (y ≈ 34). Goujons à sertir M4 affleurants (type PEM FHS-M4) pointés vers l'avant : on
-  ne peut pas mettre d'écrou derrière, la plaque arrière est juste derrière.
-- **Coude carte de contrôle** (sous la carte) : cuivre **2 mm**, horizontal entre y 12,94 et 14,94, entre le dessus des
-  électrolytiques de la Drive (11,99) et la face B de la carte de contrôle (14,94) : **≈ 0,95 mm de jeu**. Vis M4 par
-  le dessus de la carte, taraudée dans le coude : 2 mm de cuivre = environ 3 filets ; serrer modérément
-  (≈ 0,9 N·m) ou prendre un coude en laiton / CuCrZr pour un filet plus solide.
-- **Coude PMP** (sur le dessus de la PMP, y 30,05 → 33,05), 3 mm ; vis M4 tête basse ISO 7380 par-dessous : la tête
-  (2,2 mm) reste dans les 12 mm entre carte de contrôle et PMP. Sous JB3, la vis de JB1 (tête vers le haut) laisse
-  ≈ 7,6 mm entre les deux têtes.
-- Sur les trajets des coudes : aucun composant face B de la carte de contrôle, aucun composant face F de la PMP.
+**Épine et coudes (modélisés dans SolidWorks, [`../carte_facade/outils/bus_dc_r07.py`](../carte_facade/outils/bus_dc_r07.py)).**
+- **Épine** : la branche verticale de chaque barrette r05 est rallongée de y 26 à y 30,05 puis **pliée vers l'avant en
+  semelle horizontale** (Cu 3 mm, rayon intérieur 3, y 27,05 → 30,05, jusqu'à z −207). À fabriquer en une seule pièce
+  avec la barrette r05 (le modèle `Epine_DC_*_r07` recouvre le haut de la jambe de y 21,5 à 26, au-dessus du goujon M8).
+  Semelle + : x −11,17 → 13,33 ; semelle − : x 21,33 → 49,83. On ne pouvait pas visser sur la face avant de l'épine :
+  les écrous M8 des SurLok l'occupent jusqu'à y 23,5, et derrière il y a le corps des connecteurs.
+- **Coudes vers la carte de contrôle** (`Coude_Ctrl_*_r07`, Cu 2 mm, rayon intérieur 2) : posés sur la semelle
+  (y 30,05 → 32,05), ils descendent devant les écrous M8 (z −205 → −203) puis passent **sous** la carte de contrôle
+  (y 12,94 → 14,94) jusqu'à JB1 (x −1,67 → 8,33) et JB2 (x 33,83 → 49,83, 16 mm de large pour rattraper le décalage
+  de JB2). Jeu sous le coude : ≈ 0,95 mm au-dessus des électrolytiques de la Drive.
+- **Coudes vers la PMP** (`Coude_PMP_*_r07`, Cu 2 mm) : **barres plates** posées sur la semelle et sur le dessus de la
+  PMP (y 30,05 → 32,05) jusqu'à JB3 (x −11,17 → −2,17) et JB4 (x 21,33 → 31,33). Aucun pli.
+- **Visserie** : sur la semelle, vis M4 verticales par le dessus, taraudées dans les 3 mm de la semelle (≈ 4 filets).
+  JB3 / JB4 : vis M4 par le dessus du coude et écrou sous la PMP (les composants de la carte de contrôle en dessous
+  sont bas). JB1 / JB2 : vis M4 par le dessus de la carte de contrôle, taraudée dans les 2 mm du coude (≈ 3 filets,
+  pas de place pour un écrou dessous) : serrer modérément ou prendre un coude en laiton.
+- JB3 et JB4 ont été décalés (au lieu d'être à la verticale de JB1 / JB2) pour que chaque coude ait sa propre place
+  sur la semelle. Sections : 2 × 8 à 16 mm² de cuivre pour ≈ 6,5 A (carte de contrôle) et ≈ 7 A (PMP).
+- **Contrôle d'interférences SolidWorks** (cartes, épines, coudes, Drive r07) : rien d'autre que les contacts voulus
+  (barrette femelle J3B enfichée sur J3, vis dans leurs trous, épine sur la barrette r05). Vues :
+  [`../carte_facade/doc/mecanique_V5/`](../carte_facade/doc/mecanique_V5/) (`V5g_pile_r07_*.png`).
 
 **Hauteurs.** Drive face B y 1,4 → carte de contrôle face B y 14,94 (J3 standard + femelle 11 mm, entretoises
 13,54 mm) → face haute 16,54 → **entretoises 12 mm** → PMP face B y 28,54 (dessus 30,05). Plus hauts composants
@@ -87,9 +96,22 @@ H8 (163,48 ; 60,40)** ajoutés en face des entretoises de la Drive ; H3, H4, H6 
 sous J3B (I2C_PMP_SDA et BAT_P en In1, BAT_MID en In2) ; CANH/CANL de J3B ; BAT de la PMP jusqu'à JB3 ;
 ESTOP_BSR n'a plus de broche (il n'était câblé à rien côté Drive : J9 broche 4 sans net).
 
-**SolidWorks** : STEP des 3 cartes importés ; la pose des cartes tournées et la modélisation de l'épine et des coudes
-sont scriptées ([`outils/sw_pile_r07.py`](outils/sw_pile_r07.py)) mais **pas encore faites** : SolidWorks s'est
-fermé sur une perte de licence 3DEXPERIENCE pendant l'import et doit être relancé depuis la plateforme.
+**SolidWorks (fait)** : Drive r07, carte de contrôle et PMP r07 posées tournées dans
+`SmartKnob_KHEPRI_175_TDB.SLDASM` ([`outils/sw_pile_r07.py`](outils/sw_pile_r07.py)), épines et coudes posés
+([`outils/v5_busdc_r07.py`](outils/v5_busdc_r07.py)). Les STEP r07 des cartes ne sont pas versionnés ici (fichiers
+lourds générés : release ou drive, voir le handbook) ; ils sont sur le PC dans `BSR_Drive_KiCad\step_r07`.
+
+**⚠ Problème de hauteur qui reste (PMP dans l'octogone).** Le contour intérieur de la tôle impose
+|x − 17,33| + y ≤ 67,18 et y ≤ 40. Avec la PMP à y 28,54 → 30,05 :
+- ses 4 condensateurs polymère **PCR1J101MCL1GS (12,8 mm)**, C48, C51, C55, C57, monteraient à y ≈ 42,9 : au-dessus
+  du plafond (40) et en plein dans les pans coupés (ils sont au bord, |x − 17,33| ≈ 30 à 36) ; L2 (CMLB135T) aussi ;
+- J8 (JST PH, 7,6 mm) au bord opposé dépasse de ≈ 7,5 mm dans le pan coupé ;
+- les coins de la PMP (80 mm de large) touchent les pans coupés de ≈ 2,9 mm : il faudrait la réduire à
+  x 107 → 181 (repère KiCad).
+L'ancienne pile (PMP à y 36) avait le même défaut, masqué parce que les tôles sont cachées dans l'assemblage (donc
+ignorées par le contrôle d'interférences). Pistes : condensateurs plus bas (≤ 8 mm, ou céramiques), PMP retournée
+avec ses gros composants dessous si la carte de contrôle a la place en face, ou PMP sortie de la pile.
+
 
 ### Pile r06 : BSR Drive ↔ carte de contrôle sans XT60 (3 décembre 2026)
 

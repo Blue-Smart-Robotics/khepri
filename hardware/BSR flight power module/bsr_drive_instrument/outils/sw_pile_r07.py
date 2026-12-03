@@ -1,4 +1,4 @@
-﻿"""Pile r07 : cartes de controle et PMP tournees de 180 deg autour de l'axe vertical au-dessus de la BSR Drive r07.
+"""Pile r07 : cartes de controle et PMP tournees de 180 deg autour de l'axe vertical au-dessus de la BSR Drive r07.
 a : import des STEP r07 (SolidWorks : tout fermer avant) ; b : pose (ancienne transformation composee avec une rotation
 de 180 deg autour de y passant par le centre des cartes, puis hauteur) ; c : interferences ; d : releve."""
 import os, sys, time, win32com.client, pythoncom
@@ -38,6 +38,7 @@ step = sys.argv[1] if len(sys.argv) > 1 else "a"
 if step == "a":
     os.makedirs(PILE + r"\carte_controle_r07", exist_ok=True); os.makedirs(PILE + r"\carte_pmp_r07", exist_ok=True)
     for n, (stp, out) in CARTES.items():
+        if len(sys.argv) > 2 and n not in sys.argv[2].split(","): continue
         t = time.time(); imp = sw.GetImportFileData(stp); err = ref(); d = sw.LoadFile4(stp, "r", imp, err)
         P(n, "import", d is not None, err.value, round(time.time() - t, 1))
         if d is not None:
@@ -72,3 +73,60 @@ if step == "d":
         if nm.startswith(("carte_controle_r07", "carte_pmp_r07", "bsr_drive_instrument_r07")) and any(k in nm for k in sys.argv[2].split(",")):
             P(nm, box(c))
     P("RESULT OK")
+
+if step == "e":
+    """decale en hauteur : face B du circuit = y du composant (translation y) ; arguments carte=dy_mm,..."""
+    top = topdoc()
+    DY = dict(kv.split("=") for kv in sys.argv[2].split(","))
+    for c in top.GetComponents(True):
+        b = c.Name2.rsplit("-", 1)[0]
+        if b in DY and not c.IsSuppressed:
+            a = list(c.Transform2.ArrayData); a[10] += float(DY[b]) / 1000; xf(c, top, T(a))
+            P(c.Name2, "ty", round(a[10] * 1000, 2), box(c))
+    for c in top.GetComponents(False):
+        nm = c.Name2
+        if nm.startswith(("carte_controle_r07", "bsr_drive_instrument_r07")) and any(k in nm for k in ("PinSocket_1x05", "PinHeader_1x20", "JST_XH")) and not c.IsSuppressed:
+            P("  ", nm.split("/")[-1], box(c))
+    top.EditRebuild3; e, w = ref(), ref(); P("save", top.Save3(1, e, w), e.value); P("RESULT OK")
+
+if step == "c":
+    top = topdoc()
+    idm = top.InterferenceDetectionManager
+    idm.TreatCoincidenceAsInterference = False; idm.TreatSubAssembliesAsComponents = True; idm.IncludeMultibodyPartInterferences = False
+    idm.MakeInterferingPartsTransparent = False; idm.CreateFastenersFolder = False; idm.IgnoreHiddenBodies = True
+    res = idm.GetInterferences; P("interferences", len(res or []))
+    for it in (res or []):
+        try: comps = [c.Name2 for c in it.Components]
+        except Exception: comps = ["?"]
+        s = " <> ".join(comps)
+        if any(k in s for k in ("carte_controle_r07", "carte_pmp_r07", "bsr_drive_instrument_r07", "Coude", "Epine")):
+            P(f"  INT {it.Volume*1e9:9.2f} mm3  {s[:220]}")
+    idm.Done(); P("RESULT OK")
+
+if step == "v":
+    top = topdoc(); V4 = BASE + r"\V4_Carte_facade"
+    comps = {c.Name2: c for c in top.GetComponents(True)}
+    def vis(names, show):
+        top.ClearSelection2(True)
+        for n in names:
+            if n in comps: comps[n].Select4(True, NUL, False)
+        if show: top.ShowComponent2()
+        else: top.HideComponent2()
+        top.ClearSelection2(True)
+    H = [n for n in comps if n.startswith(("Tableau_de_bord", "Tole_Demi_Octo", "Fond_Arriere", "Capot", "Plaque_Fond", "Carte_facade", "Vis_F_M2", "Insert_M2"))]
+    PMP = [n for n in comps if n.startswith("carte_pmp_r07")]
+    CTRL = [n for n in comps if n.startswith("carte_controle_r07")]
+    def shot(name, view, hide, zoom_sel=None):
+        vis(hide, False); top.ShowNamedView2("", view); top.ViewZoomtofit2()
+        if zoom_sel:
+            top.ClearSelection2(True)
+            for n in comps:
+                if n.startswith(zoom_sel): comps[n].Select4(True, NUL, False)
+            top.ViewZoomToSelection(); top.ClearSelection2(True)
+        e, w = ref(), ref(); P("img", name, top.Extension.SaveAs3(V4 + "\\" + name, 0, 1, NUL, NUL, e, w), e.value); vis(hide, True)
+    shot("V5g_pile_r07_iso.png", 7, H)
+    shot("V5g_pile_r07_gauche.png", 3, H)
+    shot("V5g_pile_r07_coudes_iso_arriere.png", 8, H, ("Epine_DC", "Coude_", "Barrette_DC"))
+    shot("V5g_pile_r07_coudes_sans_pmp.png", 8, H + PMP, ("Epine_DC", "Coude_", "Barrette_DC"))
+    shot("V5g_pile_r07_dessous_ctrl_sans_pmp.png", 5, H + PMP)
+    top.ShowNamedView2("", 7); top.ViewZoomtofit2(); e, w = ref(), ref(); P("save", top.Save3(1, e, w)); P("RESULT OK")
