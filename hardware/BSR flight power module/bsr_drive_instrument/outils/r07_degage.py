@@ -3,7 +3,7 @@ coupent (a reprendre au routage), et degagement local des remplissages des autre
 import pcbnew, sys
 b = pcbnew.LoadBoard(sys.argv[1]); FM, TM = pcbnew.FromMM, pcbnew.ToMM
 V = lambda x, y: pcbnew.VECTOR2I(FM(x), FM(y))
-REFS = ("J3B", "JB1", "JB2", "JB3", "JB4", "H2", "H7", "H8", "J25")
+REFS = ("J3B", "J3C", "JB1", "JB2", "JB3", "JB4", "H2", "H7", "H8", "HD2", "HD4", "HD7", "HCAV", "HP3", "HP6", "HPAV", "J25", "J8")
 CLR = 0.25
 NEW = [f for f in b.GetFootprints() if f.GetReference() in REFS]
 PADS = [p for f in NEW for p in f.Pads()]

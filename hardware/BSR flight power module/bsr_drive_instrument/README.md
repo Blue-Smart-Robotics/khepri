@@ -41,6 +41,51 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Pile r08 : pile reculée, PMP retournée, barrettes en boucle, tôle en L (3 décembre 2026)
+
+**Pile reculée de 16,45 mm vers les connecteurs batterie** (bord arrière des cartes à z −208,4, 0,5 mm devant le bout
+des goujons M8 des SurLok ; à 19 mm la carte de contrôle les touchait). Repère KiCad des cartes inchangé ;
+dans l'assemblage z = −29,55 − Y, x = 161,33 − X.
+- **CAN** : la femelle J3B ne tombe plus en face de J3 (elle serait sous L10) → **câble court** : femelle 1×5 2,54 sur
+  J3 broches 1-5 de la Drive (VCC non câblé, GND, CAN_H, CAN_L, GND) → **J3C**, JST PH 4 voies CMS sur le dessus de la
+  carte de contrôle (126 ; 54,5) : 1 GND, 2 CANH, 3 CANL, 4 GND.
+- **Trous vers la Drive** : HD2 (139,87 ; 124,95), HD4 (121,47 ; 169,45), HD7 (163,47 ; 86,45) (trous H2, H4, H7 de la
+  Drive). À reprendre : via et pistes +24V sous HD2, via et pistes +3,3V sous HD4, IHM_RX1 (In1) sous HD7.
+
+**PMP retournée** (composants dessous, face à la carte de contrôle), [`../carte_pmp/outils/pmp_r08_a.py`](../carte_pmp/outils/pmp_r08_a.py) :
+tout le PCB est retourné autour de X = 144 (F↔B, In1↔In2, miroir gauche-droite) puis décalé de +18 mm ; contour réduit
+à X 123,2 → 173 (50 mm) pour tenir dans l'octogone. Dessous de la PMP à y 31,54 (entretoises de 15 mm : HP3/H3,
+HP6/H6, HPAV/HCAV à l'avant) ; dessus à 33,05. Les condensateurs de 12,8 mm pendent jusqu'à y 18,7, au-dessus de
+composants bas de la carte de contrôle (contrôlé par recoupement des positions, la PMP n'a pas de modèles 3D).
+J8 déplacé en (136,5 ; 145) entre les deux barrettes (pistes I²C à refaire).
+
+**Barrettes en boucle (une pièce par polarité, Cu 3 mm, r int 2)**, [`../carte_facade/outils/bus_dc_r08b.py`](../carte_facade/outils/bus_dc_r08b.py) :
+jambe r05 prolongée vers le haut → retour vers l'avant juste sous la PMP (dessus à y 31,54 : JB3 / JB4 de la PMP vissés
+dessus, vis M4 taraudée) → descente entre les deux cartes → pied qui revient vers l'arrière sur une borne CMS
+**REDCUBE 746600430 (M4, h 3)** de la carte de contrôle (dessous du pied à y 19,54). Un trou Ø9 dans la partie haute,
+au-dessus de chaque vis de pied, laisse passer vis et tournevis (à serrer avant de poser la PMP).
+
+| Barrette | x assemblage | Descente | Borne carte de contrôle | Pastille PMP |
+|---|---|---|---|---|
+| + (DCBUS, SurLok rouge) | −2,17 → 9,33 | Y 138,5 | JB1 +36V (158 ; 146) | JB3 BAT (157,5 ; 172) |
+| − (PGND, SurLok noir) | 30,33 → 41,83 | Y 151 | JB2 GND (127,5 ; 160), CMS Ø8 | JB4 GND (129 ; 172) |
+
+**Polarités vérifiées** ([`outils/polarite.py`](outils/polarite.py), lu dans les fichiers KiCad, pas dans le modèle) :
+retourner la PMP ne change aucun net (les pastilles sont posées après le retournement, avec leur net), et chaque
+pastille tombe sur la bonne barrette :
+- carte de contrôle : JB1 = +36V (U2, Q18, C3, C22, C23, C24…) → barrette + ; JB2 = GND → barrette − ;
+- PMP : JB3 = BAT (R33, R36, C60, C64…, ancienne broche P de la XT60 J7) → barrette + ; JB4 = GND → barrette − ;
+- Drive : barrette + = bornes JDC4-6 DCBUS et SurLok rouge, barrette − = JDC1-3 PGND et SurLok noir.
+Le câble CAN (J3 Drive → J3C) doit être câblé broche à broche selon le tableau ci-dessus.
+
+**3e tôle : `Tole_Encoche_Phases_L`** (1 mm), ferme l'encoche des 6 embases de phase : aile horizontale entre le dessous
+de la semelle du dissipateur (y −12,5) et les platines des embases (trous Ø13,2 + 2 × M3 par embase, serrée par les
+platines ; embases et fiches descendues de 1 mm), aile verticale contre la paroi de l'encoche (x −0,57), **joues avant
+et arrière découpées à 45° comme l'octogone** (0,5 mm de jeu). Le dissipateur n'est plus accessible depuis l'extérieur.
+
+**Contrôle d'interférences SolidWorks** (tôles comprises) : rien d'autre que le recouvrement voulu entre les barrettes
+r05 et les barrettes en boucle (même pièce à fabriquer). Vues : `../carte_facade/doc/mecanique_V5/V5h_*.png`.
+
 ### Pile r07 : cartes de contrôle et PMP tournées de 180°, puissance par l'épine du bus DC (3 décembre 2026)
 
 **Principe.** La carte de contrôle et la PMP sont retournées de 180° autour de l'axe vertical au-dessus de la Drive
