@@ -48,26 +48,26 @@ des goujons M8 des SurLok ; à 19 mm la carte de contrôle les touchait). Repèr
 dans l'assemblage z = −29,55 − Y, x = 161,33 − X.
 - **CAN** : la femelle J3B ne tombe plus en face de J3 (elle serait sous L10) → **câble court** : femelle 1×5 2,54 sur
   J3 broches 1-5 de la Drive (VCC non câblé, GND, CAN_H, CAN_L, GND) → **J3C**, JST PH 4 voies CMS sur le dessus de la
-  carte de contrôle (126 ; 54,5) : 1 GND, 2 CANH, 3 CANL, 4 GND.
+  carte de contrôle (126 ; 73,5) : 1 GND, 2 CANH, 3 CANL, 4 GND.
 - **Trous vers la Drive** : HD2 (139,87 ; 124,95), HD4 (121,47 ; 169,45), HD7 (163,47 ; 86,45) (trous H2, H4, H7 de la
   Drive). À reprendre : via et pistes +24V sous HD2, via et pistes +3,3V sous HD4, IHM_RX1 (In1) sous HD7.
 
 **PMP retournée** (composants dessous, face à la carte de contrôle), [`../carte_pmp/outils/pmp_r08_a.py`](../carte_pmp/outils/pmp_r08_a.py) :
 tout le PCB est retourné autour de X = 144 (F↔B, In1↔In2, miroir gauche-droite) puis décalé de +18 mm ; contour réduit
-à X 123,2 → 173 (50 mm) pour tenir dans l'octogone. Dessous de la PMP à y 31,54 (entretoises de 15 mm : HP3/H3,
-HP6/H6, HPAV/HCAV à l'avant) ; dessus à 33,05. Les condensateurs de 12,8 mm pendent jusqu'à y 18,7, au-dessus de
+à X 123,2 → 173 (50 mm) pour tenir dans l'octogone. Dessous de la PMP à y 32,0 (entretoises de 15 mm : HP3/H3,
+HP6/H6, HPAV/HCAV à l'avant) ; dessus à 33,51. Les condensateurs de 12,8 mm pendent jusqu'à y 18,7, au-dessus de
 composants bas de la carte de contrôle (contrôlé par recoupement des positions, la PMP n'a pas de modèles 3D).
 J8 déplacé en (136,5 ; 145) entre les deux barrettes (pistes I²C à refaire).
 
 **Barrettes en boucle (une pièce par polarité, Cu 3 mm, r int 2)**, [`../carte_facade/outils/bus_dc_r08b.py`](../carte_facade/outils/bus_dc_r08b.py) :
-jambe r05 prolongée vers le haut → retour vers l'avant juste sous la PMP (dessus à y 31,54 : JB3 / JB4 de la PMP vissés
+jambe r05 prolongée vers le haut → retour vers l'avant juste sous la PMP (dessus à y 32,0 : JB3 / JB4 de la PMP vissés
 dessus, vis M4 taraudée) → descente entre les deux cartes → pied qui revient vers l'arrière sur une borne CMS
-**REDCUBE 746600430 (M4, h 3)** de la carte de contrôle (dessous du pied à y 19,54). Un trou Ø9 dans la partie haute,
+**REDCUBE 746600430 (M4, h 3)** de la carte de contrôle (dessous du pied à y 20,0). Un trou Ø9 dans la partie haute,
 au-dessus de chaque vis de pied, laisse passer vis et tournevis (à serrer avant de poser la PMP).
 
 | Barrette | x assemblage | Descente | Borne carte de contrôle | Pastille PMP |
 |---|---|---|---|---|
-| + (DCBUS, SurLok rouge) | −2,17 → 9,33 | Y 138,5 | JB1 +36V (158 ; 146) | JB3 BAT (157,5 ; 172) |
+| + (DCBUS, SurLok rouge) | −1,67 → 9,33 | Y 138,5 | JB1 +36V (158 ; 146) | JB3 BAT (157,5 ; 172) |
 | − (PGND, SurLok noir) | 30,33 → 41,83 | Y 151 | JB2 GND (127,5 ; 160), CMS Ø8 | JB4 GND (129 ; 172) |
 
 **Polarités vérifiées** ([`outils/polarite.py`](outils/polarite.py), lu dans les fichiers KiCad, pas dans le modèle) :
@@ -78,13 +78,48 @@ pastille tombe sur la bonne barrette :
 - Drive : barrette + = bornes JDC4-6 DCBUS et SurLok rouge, barrette − = JDC1-3 PGND et SurLok noir.
 Le câble CAN (J3 Drive → J3C) doit être câblé broche à broche selon le tableau ci-dessus.
 
+**Entretoises hexagonales (mise à jour du 3 décembre, soir).** Les vis M3×8 de la Drive aux trous alignés avec la
+carte de contrôle (H2, H4, H7 de la Drive = HD2, HD4, HD7 de la carte) sont remplacées par des entretoises :
+
+| Étage | Pièce | Nb | Montage |
+|---|---|---|---|
+| Drive → carte de contrôle (en H7, six pans tourné de 9° : un plat face à la barrette de phase SO1) | Würth **971140321**, M3 mâle-femelle, corps 14 mm, goujon 6 mm, six pans 5,5, acier zingué | 3 | goujon à travers la Drive et sa rondelle isolante, vissé dans le taraudage du bossage du dissipateur ; carte de contrôle vissée dessus |
+| Carte de contrôle → PMP | Würth **970150321**, M3 femelle-femelle, corps 15 mm, six pans 5,5 | 4 | trous H3, H6, HM1 (136,5 ; 143,5), HM2 (156 ; 124,5) des deux cartes |
+| Vis | M3×6 ISO 7380 | 8 | 4 sous la carte de contrôle, 4 sur la PMP |
+
+Les autres trous de la Drive gardent leurs vis M3×8. **Point serré en H7** : le bord de la barrette de phase en biais
+SO1 passe à 2,79 mm de l'axe du trou (au-dessus de la Drive, y 4,4 → 6,4) ; l'entretoise est tournée de 9° pour lui
+présenter un plat (2,75 mm) : 0,04 mm de jeu seulement. Prévoir une encoche de 0,5 mm dans la barrette SO1 à cet
+endroit, ou une entretoise de 5 mm sur plats pour ce trou. Hauteurs (14 mm et 15 mm sont des longueurs standard, la pile
+monte de 0,46 mm) : carte de contrôle face B y 15,4, dessus 17,0 ; PMP face B (composants) y 32,0, dessus 33,51 ;
+barrettes : dessus de la partie haute y 32,0, dessous du pied y 20,0 (sur REDCUBE h 3).
+
+**PMP avancée de 12 mm (avec les vrais modèles 3D).** Le contrôle d'interférences avec les modèles STEP de la PMP a
+montré que trois condensateurs PCR1J101 (12,8 mm) touchaient L16 (XAL1510), l'ESP32 et J3C de la carte de contrôle.
+Recherche de position : en avançant la PMP de 12 mm (tout le fichier KiCad décalé de −12 mm en Y, repère toujours
+commun) il n'y a plus aucun contact. Conséquences : HCAV / HPAV supprimés (l'avant de la PMP est plein de composants,
+aucune place pour une entretoise sur 70 mm) ; entretoises sur H3, H6 et deux nouveaux trous HM1 (136,5 ; 143,5), HM2 (156 ; 124,5), choisis avec les boîtes
+3D réelles des composants des deux cartes ; J3C déplacé en (126 ; 73,5) (il touchait un condensateur de la PMP) ;
+JB3 en (157,5 ; 156), JB4 en (137 ; 160) ; barrette − élargie à toute la jambe (X 119,5 → 140). L'avant de la PMP
+(≈ 90 mm) est en porte-à-faux : à surveiller en vibration (cale ou équerre sur le cadre du ventilateur si besoin).
+Polarités recontrôlées après le décalage (`polarite.py`) : inchangées.
+
+**Modèles 3D des cartes** ([`outils/modeles_r08.py`](outils/modeles_r08.py)) : la PMP n'avait plus aucun modèle
+(import Altium) : les 29 modèles STEP embarqués dans le PcbDoc PMP41115 ont été extraits
+([`../carte_pmp/ALTIUM_EMBEDDED_MODELS/`](../carte_pmp/ALTIUM_EMBEDDED_MODELS/)) et les empreintes génériques
+(0201 à 1206, condensateurs radiaux, barrettes) ont reçu le modèle KiCad équivalent. Carte de contrôle : les modèles
+absents de la bibliothèque KiCad installée sont remplacés par l'équivalent le plus proche ; **encombrements
+simplifiés (pavés)** pour le Micro-Fit J26, le capteur Honeywell HSC (U26), les inductances 7,1 × 6,6 (L1, L2) et les
+bornes REDCUBE (JB1, JB2) — à remplacer par les modèles fabricant si besoin d'un rendu exact.
+
 **3e tôle : `Tole_Encoche_Phases_L`** (1 mm), ferme l'encoche des 6 embases de phase : aile horizontale entre le dessous
 de la semelle du dissipateur (y −12,5) et les platines des embases (trous Ø13,2 + 2 × M3 par embase, serrée par les
 platines ; embases et fiches descendues de 1 mm), aile verticale contre la paroi de l'encoche (x −0,57), **joues avant
 et arrière découpées à 45° comme l'octogone** (0,5 mm de jeu). Le dissipateur n'est plus accessible depuis l'extérieur.
 
-**Contrôle d'interférences SolidWorks** (tôles comprises) : rien d'autre que le recouvrement voulu entre les barrettes
-r05 et les barrettes en boucle (même pièce à fabriquer). Vues : `../carte_facade/doc/mecanique_V5/V5h_*.png`.
+**Contrôle d'interférences SolidWorks final** (`tout_r08.ps1`, tôles, entretoises, vis et modèles 3D réels des deux
+cartes compris, corps cachés inclus) : rien d'autre que le recouvrement voulu entre les barrettes r05 et les barrettes
+en boucle (même pièce à fabriquer). L'entretoise H7 ne touche plus la barrette SO1, HM2 ne touche plus le shunt WSL2512. Vues : `../carte_facade/doc/mecanique_V5/V5h_*.png`.
 
 ### Pile r07 : cartes de contrôle et PMP tournées de 180°, puissance par l'épine du bus DC (3 décembre 2026)
 

@@ -8,8 +8,8 @@ from win32com.client import VARIANT
 BASE = os.path.expandvars(r"%USERPROFILE%\Desktop\Smart Knob Facade")
 V4 = BASE + r"\V4_Carte_facade"; PILE = V4 + r"\09_pile_BSR"; TOP = V4 + r"\02_reconstruction\SmartKnob_KHEPRI_175_TDB.SLDASM"
 CO = V4 + r"\10_connecteurs\Colonnes"; NAT = V4 + r"\02_reconstruction"; MAC = BASE + r"\Outils\macros_busdc_r08"
-CARTES = {"carte_controle_r07": (BASE + r"\BSR_Drive_KiCad\step_r08\Carte_controle_r08.step", PILE + r"\carte_controle_r08\carte_controle_r08.SLDASM", 0.0),
-          "carte_pmp_r07": (BASE + r"\BSR_Drive_KiCad\step_r08\PMP_r08.step", PILE + r"\carte_pmp_r08\carte_pmp_r08.SLDASM", 3.0)}
+CARTES = {"carte_controle_r07": (BASE + r"\BSR_Drive_KiCad\step_r08\Carte_controle_r08.step", PILE + r"\carte_controle_r08\carte_controle_r08.SLDASM", 0.46),
+          "carte_pmp_r07": (BASE + r"\BSR_Drive_KiCad\step_r08\PMP_r08.step", PILE + r"\carte_pmp_r08\carte_pmp_r08.SLDASM", 3.46)}
 DZ = -16.45
 PARTS = {"Barrette_DC_Boucle_Plus_r08": CO, "Barrette_DC_Boucle_Moins_r08": CO, "Tole_Encoche_Phases_L": NAT}
 ANCIENS = ("Epine_DC_Plus_r08", "Epine_DC_Moins_r08", "Coude_Ctrl_Plus_r08", "Coude_Ctrl_Moins_r08", "Epine_DC_Plus_r07", "Epine_DC_Moins_r07", "Coude_Ctrl_Plus_r07", "Coude_Ctrl_Moins_r07", "Coude_PMP_Plus_r07", "Coude_PMP_Moins_r07")
@@ -126,3 +126,41 @@ if step == "v":
     shot("V5h_tole_L_encoche_face_arriere.png", 2, [n for n in comps if n.startswith(("Tableau_de_bord", "Fond_Arriere", "DTM", "SLPIRB", "Prise_"))])
     shot("V5h_instrument_iso.png", 7, [])
     top.ShowNamedView2("", 7); top.ViewZoomtofit2(); e, w = ref(), ref(); P("save", top.Save3(1, e, w)); P("RESULT OK")
+
+if step == "e":
+    """entretoises hexagonales : BSR Drive -> carte de controle (M-F 14 mm, a la place des vis M3x8 de la Drive aux trous
+    alignes H2, H4, H7) ; carte de controle -> PMP (F-F 15 mm + 2 vis M3x6 ISO 7380 aux trous H3, H6, HM1, HM2)."""
+    EP = ["Entretoise_M3_MF_14_Wurth_971140321", "Entretoise_M3_FF_15_Wurth_970150321", "Vis_M3x6_ISO7380"]
+    for n in EP:
+        err = ref(); ok = sw.RunMacro2(MAC + "\\" + n + ".swb", "", "main", 1, err)
+        e, w = ref(), ref(); d = sw.OpenDoc6(CO + "\\" + n + ".SLDPRT", 1, 1, "", e, w)
+        if d is None: P("ECHEC", n); continue
+        col = (0.72, 0.72, 0.75) if "Entretoise" in n else (0.25, 0.25, 0.28)
+        d.MaterialPropertyValues = VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, list(col) + [0.5, 0.8, 0.6, 0.4, 0.0, 0.0])
+        e1, w1 = ref(), ref(); d.Save3(1, e1, w1); P(n, ok); sw.CloseDoc(d.GetTitle)
+    top = topdoc()
+    suppr(top, tuple(EP))
+    DRIVE = {"H2": (21.46, -154.5), "H4": (39.86, -199.0), "H7": (-2.14, -116.0)}
+    CTRL = {"H3": (-5.17, -186.84), "H6": (13.23, -176.84), "HM1": (24.83, -173.05), "HM2": (5.33, -154.05)}
+    Y_DRIVE, Y_CTRL_B, Y_CTRL_H, Y_PMP_H = 1.4, 15.4, 17.0, 33.51
+    for c in list(top.GetComponents(True)):
+        if c.Name2.startswith("Vis_Drive_M3x8_ISO7380"):
+            b_ = box(c)
+            if not b_: continue
+            cx, cz = (b_[0] + b_[3]) / 2, (b_[2] + b_[5]) / 2
+            for h, (x, z) in DRIVE.items():
+                if abs(cx - x) < 1.5 and abs(cz - z) < 1.5:
+                    nm = c.Name2; c.Select4(False, NUL, False); top.EditDelete(); top.ClearSelection2(True); P("vis de la Drive retiree", h, nm)
+    UP = [1, 0, 0, 0, 0, -1, 0, 1, 0]; DOWN = [1, 0, 0, 0, 0, 1, 0, -1, 0]
+    def pose(n, rot, x, y, z):
+        p_ = CO + "\\" + n + ".SLDPRT"
+        sw.DocumentVisible(False, 1); e, w = ref(), ref(); sw.OpenDoc6(p_, 1, 1, "", e, w); sw.DocumentVisible(True, 1)
+        t = topdoc(); c = t.AddComponent5(p_, 0, "", False, "", 0, 0, 0)
+        xf(c, t, T(rot + [x / 1000, y / 1000, z / 1000, 1.0, 0, 0, 0])); P("pose", c.Name2, box(c))
+    UP9 = [0.98769, 0, -0.15643, -0.15643, 0, -0.98769, 0, 1, 0]   # H7 : six pans tourne de 9 deg, un plat face au bord de la barrette de phase SO1 (2,79 mm de l axe)
+    for h, (x, z) in DRIVE.items(): pose(EP[0], UP9 if h == "H7" else UP, x, Y_DRIVE, z)
+    for h, (x, z) in CTRL.items():
+        pose(EP[1], UP, x, Y_CTRL_H, z)
+        pose(EP[2], DOWN, x, Y_CTRL_B, z)          # vis par-dessous la carte de controle (tete vers le bas)
+        pose(EP[2], UP, x, Y_PMP_H, z)            # vis par-dessus la PMP
+    top = topdoc(); top.EditRebuild3; e, w = ref(), ref(); P("save", top.Save3(1, e, w), e.value); P("RESULT OK")

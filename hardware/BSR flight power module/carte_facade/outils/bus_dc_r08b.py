@@ -1,7 +1,7 @@
 """Bus DC r08b : une barrette continue par polarite, en boucle "carree" vue de cote (remplace epine + coude visses) :
-jambe r05 prolongee vers le haut (z -222,1 -> -219,1), retour vers l'avant sous la PMP retournee (dessus a y 31,54 =
+jambe r05 prolongee vers le haut (z -222,1 -> -219,1), retour vers l'avant sous la PMP retournee (dessus a y 32,0 =
 dessous de la PMP, pastille JB3 / JB4 de la PMP vissee dessus), descente entre les deux cartes, puis pied qui revient
-vers l'arriere sur la borne CMS REDCUBE M4 (h 3) de la carte de controle (dessous du pied a y 19,54).
+vers l'arriere sur la borne CMS REDCUBE M4 (h 3) de la carte de controle (dessous du pied a y 20,0).
 Cu 3 mm, rayon interieur 2. Trou O9 dans la partie haute au-dessus de chaque vis du pied (passage de la vis et du
 tournevis avant la pose de la PMP).
 + 3e tole en L de l'encoche des phases, avec joues avant et arriere decoupees a 45 deg comme l'octogone de l'instrument.
@@ -17,10 +17,10 @@ os.makedirs(OUT, exist_ok=True)
 XI = 17.33
 zY = lambda Y: -29.55 - Y
 xX = lambda X: 161.33 - X
-Y_HAUT, Y_PIED, T, R = 31.54, 19.54, 3.0, 2.0
+Y_HAUT, Y_PIED, T, R = 32.0, 20.0, 3.0, 2.0     # dessous de la PMP / dessus des bornes REDCUBE (pile r08 sur entretoises 14 + 15 mm)
 B = {  # bande X KiCad, Y de la face avant de la descente, Y du bout du pied, borne REDCUBE (X, Y), pastille PMP (X, Y)
-    "Plus":  dict(X=(152.0, 163.5), Yd=138.5, Yp=150.0, rc=(158.0, 146.0), pmp=(157.5, 172.0)),
-    "Moins": dict(X=(119.5, 131.0), Yd=151.0, Yp=165.0, rc=(127.5, 160.0), pmp=(129.0, 172.0))}
+    "Plus":  dict(X=(152.0, 163.0), Yd=138.5, Yp=150.0, rc=(158.0, 146.0), pmp=(157.5, 156.0)),
+    "Moins": dict(X=(119.5, 140.0), Yd=151.0, Yp=165.0, rc=(127.5, 160.0), pmp=(137.0, 160.0))}   # PMP avancee de 12 mm
 for pol, d in B.items():
     x0, x1 = sorted((xX(d["X"][0]), xX(d["X"][1])))
     prof = plie([(21.5, -222.1), (Y_HAUT, -222.1), (Y_HAUT, zY(d["Yd"])), (Y_PIED, zY(d["Yd"])), (Y_PIED, zY(d["Yp"]))], T, R)
