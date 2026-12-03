@@ -317,6 +317,9 @@ for _, dx, dy in CX["pression_ar"]:
     it.append(circ(XI + dx, dy, 2.5))
 p.sketch("front", it, "Esquisse_Decoupes_Connecteurs")
 p.cut_z("Decoupes_connecteurs_et_prises", Z_E - 1.0, Z_FO + 1.0)
+# r09 : logements O5,6 x 5,1 des inserts M4 a chaud sous les platines des embases DC (vis M4x8 ISO 7380 par l'arriere)
+p.sketch("front", [circ(XI + dx + sx * 10.5, dy + sy * 10.5, 2.8) for _, dx, dy in CX["dc_ar"] for sx in (1, -1) for sy in (1, -1)], "Esquisse_Inserts_M4_SurLok_DC")
+p.cut_z("Logements_inserts_M4_SurLok_DC", Z_E - 0.1, Z_E + 5.1)
 p.plane_offset("Plan_vis_fond", "front", abs(Z_VIS_AR), flip=True)
 for i, (pt, nrm) in enumerate(VIS_T):
     p.sketch("front", prof(pt, nrm, INS_T, ""), f"Esquisse_Insert_Tole_{i+1}", plane_feat="Plan_vis_fond")

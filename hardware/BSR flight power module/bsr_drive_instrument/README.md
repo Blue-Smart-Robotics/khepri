@@ -41,6 +41,89 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Pile r09 : barrettes DC d'une seule pièce, fixation des embases SurLok (3 décembre 2026, nuit)
+
+**Barrettes DC : une seule pièce par polarité, pleine largeur** ([`../carte_facade/outils/bus_dc_r09.py`](../carte_facade/outils/bus_dc_r09.py)).
+La barrette r05 (bornes de la Drive → goujon M8) et la barrette en boucle r08 (qui la recouvrait) sont remplacées par
+**une pièce unique** en cuivre de 3 mm, rayon intérieur de pliage 2, **20,5 mm de large pour + et −** (la + r08 n'en
+faisait que 11). Profil vu de côté : bornes REDCUBE de la Drive (dessous y 4,4) → jambe verticale contre l'épaulement
+du goujon M8 de l'embase SurLok (z −222,1 → −219,1) → partie haute sous la PMP (dessus y 32,0) → descente entre les
+deux cartes → pied qui revient vers l'arrière sur la borne REDCUBE de la carte de contrôle (dessous y 20,0).
+
+| Barrette | x assemblage | Descente (face avant) | Pied jusqu'à | Borne carte de contrôle | Pastille PMP |
+|---|---|---|---|---|---|
+| + (DCBUS, SurLok rouge) | −7,17 → 13,33 | Y 137,5 (z −167,05) | Y 150,5 | JB1 +36V (158 ; 146) | JB3 BAT (157,5 ; 156) |
+| − (PGND, SurLok noir) | 21,33 → 41,83 | Y 151 (z −180,55) | Y 166 | JB2 GND (127,5 ; 160) | JB4 GND (137 ; 160) |
+
+Perçages (tous à au moins 1,75 mm d'un bord) : 3 trous Ø4,5 pour les vis M4 de la Drive et, au-dessus dans la partie
+haute, 3 trous **Ø4,5 d'accès pour la clé mâle de 2,5** (la vis est présentée par le côté : 21,6 mm entre les deux
+niveaux) ; trou Ø8,5 du goujon M8 ; trou Ø4,5 du pied et accès Ø8,2 au-dessus (passage de la tête Ø7,6) ; taraudage M4
+(Ø3,3) pour la vis de la PMP. Barrette − : dégagement 5,7 × 2,3 mm au coin avant extérieur de la partie basse pour
+l'entretoise six pans de HD4 (elle mordait de 1,75 mm dans l'ancienne barrette r05, 21 mm³ : le filtre de noms du
+contrôle r08 ne l'affichait pas). Descente + avancée de 1 mm (tête de la vis du pied hors du pli ; L16 à 0,3 mm) ;
+pied + limité à Y 150,5 par le condensateur CP_Elec 10 × 10,5 de la carte de contrôle. Vis M4×6 ISO 7380 posées au
+pied (dans la borne REDCUBE) et sur la PMP (dans le taraudage de la barrette).
+
+**Conséquences sur la PMP** ([`../carte_pmp/outils/pmp_r09_a.py`](../carte_pmp/outils/pmp_r09_a.py)) : avec la barrette +
+pleine largeur, les trous HP3 / H3 et HP6 / H6 tombaient dessus → **HP3 et HP6 retirés de la PMP**, entretoises F-F de
+H3 / H6 supprimées. La PMP repose sur HM1, HM2 (entretoises F-F 15 mm) et sur les deux barrettes vissées à JB3 / JB4.
+Trois bouts de piste GND en l'air de la couche du dessous (héritage de l'import Altium, sans pastille ni via au bout)
+passaient sous la barrette + : supprimés, le quatrième raccourci à Y 134,5. DRC PMP : 1837 violations (1841 en r08),
+11 non connectés (inchangé). Les trous H3 / H6 de la carte de contrôle restent (inutilisés, sous la partie haute).
+Polarités recontrôlées (`polarite.py`) : inchangées.
+
+**Vis M3×6 des entretoises F-F** : en r08 elles étaient posées avec la tête dans l'épaisseur des cartes (15 mm³ par
+vis). En r09 chaque vis et chaque insert est recalé d'après sa boîte réelle : tête sous la carte de contrôle (y 13,75 →
+15,4), tête sur la PMP (33,51 → 35,16).
+
+**Embases SurLok : fixation complète.**
+- **Phases (6 × 3,6 mm)** : les avant-trous M3 du dissipateur sous les platines étaient **sur la mauvaise diagonale**
+  (le dissipateur est tourné de 180° autour de x dans l'assemblage, le script ne retournait pas z) : ils tombaient sous la
+  matière de la platine, d'où l'impression qu'il n'y avait pas de taraudage. Corrigé dans la pièce
+  ([`outils/sw_usinages_r09.py`](outils/sw_usinages_r09.py) : `Usinage_4c` supprimé, `Usinage_4c2` = 12 avant-trous
+  Ø2,5 × 6,5, taraudage M3 sur 6) et dans [`../carte_facade/outils/dissipateur.py`](../carte_facade/outils/dissipateur.py).
+  Empilage : platine (Ø3,2) → tôle en L (Ø3,4) → dissipateur taraudé M3. **12 vis M3×8 ISO 7380**, tête sous la platine.
+- **DC (2 × 8 mm, fond arrière plastique)** : platine 30 × 30, 4 trous à 21 × 21 (données Amphenol). Le fond avait les
+  trous Ø4,5 mais rien pour visser : **8 inserts laiton à chaud M4 (Ø5,6 × 5)** dans des logements Ø5,6 × 5,1 depuis la
+  face arrière, sous la platine (`Logements_inserts_M4_SurLok_DC`, aussi dans
+  [`../carte_facade/outils/parts_h.py`](../carte_facade/outils/parts_h.py)), et **8 vis M4×8 ISO 7380** par l'extérieur.
+- **Limite du modèle simplifié des embases 3,6 mm** (en attendant les STEP demandés à Amphenol) : ses 2 trous M3 en
+  diagonale à 9,19 mm de l'axe sont trop près du corps avant estimé (Ø14) : les têtes de vis M3 le mordent de 0,66 mm
+  (2,3 mm³ par vis), et la tête des fiches coudées estimées (Ø21,2, à 0,5 mm de la platine) recouvre les têtes de vis
+  (20,9 mm³ par vis). Ce perçage estimé n'est donc pas réaliste. La fiche technique SurLok Plus donne pour le 3,6 mm un
+  perçage de panneau **« A 24, ØC 12,9, vis M4 »**, soit 2 trous M4 à 24 mm (12 mm de l'axe, les têtes dégagent le
+  corps). Mais avec ce perçage les 6 embases au pas de 22,5 mm ne se fixent pas : quelle que soit l'orientation de
+  la platine, soit les têtes de deux embases voisines se touchent, soit un trou tombe à moins de 1,5 mm d'un
+  taraudage M2,5 des flancs du dissipateur (z −85,25 / −186,25), soit l'embase d'extrémité sort de l'encoche.
+  **Il faudra réespacer la rangée des phases (pas d'au moins 26 mm environ) quand le plan Amphenol sera confirmé.**
+
+**Montage (pièce unique)** : la barrette passe à la fois sous la carte de contrôle (partie basse, vis de la Drive) et
+au-dessus (pied sur JB1 / JB2). Ordre possible : Drive + entretoises M-F → carte de contrôle → barrette glissée par
+l'arrière (avant la pose du fond ; le pied passe à 0 mm au-dessus des bornes REDCUBE, rien d'autre de plus de 3 mm
+sur le trajet) → vis de pied → fond (goujon dans la jambe) et écrou M8. **Point bloquant** : les vis JDC6 / JDC3 de la
+Drive (z −204,5) sont sous la carte de contrôle (bord à z −208,4) et au-dessus il y a C3 et C13 : elles ne sont plus
+accessibles une fois la carte posée. Il faut soit percer la carte de contrôle au droit de ces vis (Ø8, déplacer C3 / C13),
+soit déplacer ces deux bornes de la Drive derrière z −212 : à décider.
+
+**Contrôle d'interférences complet r09** ([`outils/sw_interf_r09.py`](outils/sw_interf_r09.py), toutes les paires, sans
+filtre de noms ; résultat `_tmp/interferences_r09.txt`, 110 paires) :
+- barrettes r09 : aucune collision avec les cartes, les entretoises, les écrous de phase ni la Drive ; seuls restent les
+  filetages modélisés au diamètre de perçage (vis de PMP dans le taraudage Ø3,3, 12 mm³) et 0,003 mm³ entre la tête de la
+  vis de pied + et le pli ;
+- vis et inserts DC : aucune interférence ;
+- filetages voulus : vis M3×8 dans les avant-trous du dissipateur (9,7 mm³), vis M3×6 dans les entretoises F-F
+  (9,5 mm³), vis de pied dans le pavé d'encombrement plein de la borne REDCUBE (37,6 mm³) ;
+- **embases de phase** : têtes de vis contre le corps avant estimé (2,3 mm³) et contre la tête des fiches estimées
+  (20,9 mm³), voir ci-dessus ;
+- **déjà présents avant r09, à traiter à part** : la barrette − r05 mordait l'entretoise de HD4 (corrigé), les têtes des
+  vis M3×6 étaient dans les cartes (corrigé) ; restent les 6 barrettes mâles PinHeader 1×06 de la Drive qui touchent le
+  dissipateur (1,66 mm³ chacune) et les contacts normaux (inserts M2,5 pressés, vis à former du tableau, bornes
+  REDCUBE et entretoises sur le PCB de la Drive : 0,04 à 0,05 mm³).
+Le rapport r08 « rien d'autre que le recouvrement voulu » était faux : le script r08 n'affichait que les paires dont un
+nom contenait « _r08 », « Tole », « SLPH » ou « Fiche ».
+
+Vues : [`V5i_barrettes_r09_iso.png`](../carte_facade/doc/mecanique_V5/V5i_barrettes_r09_iso.png), [`V5i_barrettes_r09_seules_gauche.png`](../carte_facade/doc/mecanique_V5/V5i_barrettes_r09_seules_gauche.png), [`V5i_pile_r09_gauche.png`](../carte_facade/doc/mecanique_V5/V5i_pile_r09_gauche.png), [`V5i_embases_phases_dessous_vis.png`](../carte_facade/doc/mecanique_V5/V5i_embases_phases_dessous_vis.png), [`V5i_embases_DC_arriere_vis.png`](../carte_facade/doc/mecanique_V5/V5i_embases_DC_arriere_vis.png). Chaîne : [`outils/r09_tout.ps1`](outils/r09_tout.ps1) (KiCad PMP → STEP → SolidWorks), reprise [`outils/r09_suite.ps1`](outils/r09_suite.ps1) ; [`outils/sw_pile_r09.py`](outils/sw_pile_r09.py) (a import, d démontage, m pièces, b pose avec recalage des vis sur leur boîte, v vues).
+
 ### Pile r08 : pile reculée, PMP retournée, barrettes en boucle, tôle en L (3 décembre 2026)
 
 **Pile reculée de 16,45 mm vers les connecteurs batterie** (bord arrière des cartes à z −208,4, 0,5 mm devant le bout
@@ -117,7 +200,7 @@ de la semelle du dissipateur (y −12,5) et les platines des embases (trous Ø13
 platines ; embases et fiches descendues de 1 mm), aile verticale contre la paroi de l'encoche (x −0,57), **joues avant
 et arrière découpées à 45° comme l'octogone** (0,5 mm de jeu). Le dissipateur n'est plus accessible depuis l'extérieur.
 
-**Contrôle d'interférences SolidWorks final** (`tout_r08.ps1`, tôles, entretoises, vis et modèles 3D réels des deux
+**Contrôle d'interférences SolidWorks final r08 — inexact, voir r09** (`tout_r08.ps1`, tôles, entretoises, vis et modèles 3D réels des deux
 cartes compris, corps cachés inclus) : rien d'autre que le recouvrement voulu entre les barrettes r05 et les barrettes
 en boucle (même pièce à fabriquer). L'entretoise H7 ne touche plus la barrette SO1, HM2 ne touche plus le shunt WSL2512. Vues : `../carte_facade/doc/mecanique_V5/V5h_*.png`.
 

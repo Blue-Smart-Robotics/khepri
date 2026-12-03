@@ -144,8 +144,11 @@ p.sketch("top", loop([(EN["dx0"], zl(EN["z0"])), (EN["dx1"], zl(EN["z0"])), (EN[
 p.cut_dir("Usinage_4a_encoche_embases_phases", 35.0, flip=True)
 p.sketch("top", [("C", (x, 0.0, z), 6.5) for x, z in ph], "Esquisse_Alesages_Embases")
 p.cut_through("Usinage_4b_alesages_corps_embases")
-p.sketch("top", [("C", (x + sx * 6.5, 0.0, z + sx * 6.5), 1.25) for x, z in ph for sx in (1, -1)], "Esquisse_Taraudages_Platines", plane_feat="Plan_dessous_semelle")
-p.cut_dir("Usinage_4c_taraudages_M3_platines", 6.0)
+# r09 : le repere du dissipateur est tourne de 180 deg autour de x (z local = -31,5 - z assemblage) : pour tomber sous les
+# percages des platines (x +- 6,5 ; z +- 6,5 dans l'assemblage) il faut (x +- 6,5 ; z local -+ 6,5). Avant r09 les avant-trous
+# etaient sur l'autre diagonale (corrige dans la piece par sw_usinages_r09.py : Usinage_4c supprime, Usinage_4c2).
+p.sketch("top", [("C", (x + sx * 6.5, 0.0, z - sx * 6.5), 1.25) for x, z in ph for sx in (1, -1)], "Esquisse_Taraudages_Platines", plane_feat="Plan_dessous_semelle")
+p.cut_dir("Usinage_4c2_taraudages_M3_platines", 6.5)
 # V5 : DC et Deutsch passent sur le fond arriere -> plus de poches DC ni de fentes de faisceaux dans les ailettes
 
 print("plaque bbox", x0, x1, y0, y1, "faces z1", len(faces(1.0)), "trous", len([f for f in faces(3.0) if f["area"] < 50]))
