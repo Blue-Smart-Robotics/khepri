@@ -283,8 +283,10 @@ la BSR Drive (`bsr-drive/hardware/bsr-drive-v3.7/PCB.PcbDoc`, lu par script).
 - **Débord :** la BSR Drive dépasse de ≈ 9,5 mm au-dessus du bord haut de cette
   carte, et cette carte dépasse de ≈ 19 mm sous la BSR Drive.
 
-**Liaison à la BSR Drive : XT60 2+4 J17, inchangée** (même empreinte que la
-BSR Drive, sous la carte). P = +BUS, N = GND, 1 = CANL, 2 = CANH, 3 = GND,
+**Liaison à la BSR Drive (3 décembre 2026) : J17 = barrette femelle 2 × 10 au pas de 2,54, haute (corps 11 mm),
+sous la carte**, en face de J30 de la BSR Drive instrument r06 : 8 × +36V, 8 × GND, CANH / CANL, 2 × GND. Elle
+remplace la XT60 2+4 (13,5 mm entre cartes au lieu de 22,1 mm). Routage autour des nouvelles broches à reprendre (voir
+`../bsr_drive_instrument/README.md`, « Pile r06 »). Ancien brochage de la XT60, pour mémoire : P = +BUS, N = GND, 1 = CANL, 2 = CANH, 3 = GND,
 4 = ESTOP_OK via R121 (0 Ω, à ne monter que si la broche 4 est câblée côté BSR
 Drive pour couper EN_GATE).
 

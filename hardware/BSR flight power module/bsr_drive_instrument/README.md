@@ -34,10 +34,32 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 |---|---|---|
 | r00 | import brut | modèles 3D manquants |
 | r01 | modèles 3D de la bibliothèque KiCad | en-tête J3 mal orienté |
+| r06 | **Liaison de pile sans XT60** : J9 (XT60 2+4) retirée ; **J30, barrette mâle 2 × 10 au pas de 2,54** au même endroit (face B, X 80,7 / 83,2, Y 103,5 → 126,4) : 8 broches PGND (côté USB-C), 8 DCBUS, une rangée CAN_L / CAN_H, une rangée GND. Puissance et CAN de la carte de contrôle passent par là ; la Drive est alimentée par les barrettes du bus DC. Pistes CAN de l'ancienne J9 supprimées : **CAN_H / CAN_L à router jusqu'à J30**. DRC : pas de nouveau court-circuit, 31 non connectés (27 de r05 + CAN). [`outils/r06_pile.py`](outils/r06_pile.py), [`outils/r06_pile_fill.py`](outils/r06_pile_fill.py). | voir « Pile r06 » |
 | r05 | **25 composants déplacés hors des zones de vissage** (rondelles côté F, têtes de vis côté B), dont J1 USB-C (+2,5 mm le long du bord) et C79 (posé sur la languette). **Routage d'origine conservé**, repères sur User.Comments, liste dans [`REPRISE_ROUTAGE_r05.md`](REPRISE_ROUTAGE_r05.md). **Bus DC : languette de 16 mm, 6 bornes CMS REDCUBE 746600430 (M4, 50 A), 3 par polarité en triangle** (150 A par polarité), pastille Ø8 avec trou métallisé Ø4,5 au centre, 111 vias de couture. DRC : 27 non connectés (à router), courts-circuits volontaires listés. Scripts [`outils/r05.py`](outils/r05.py), [`outils/deplacements2.py`](outils/deplacements2.py). | voir « État r05 » |
 | r04 | **Languette bus DC de 14 mm** au bout opposé au XT90 (Edge.Cuts prolongé, carte X 78,25 → 232,78), zones PGND / DCBUS sur F, B et couches internes ; **4 bornes REDCUBE WP-SMBU 7466005** (M5, Ø9, h 5, 70 A) côté pile : JDC1-JDC2 PGND, JDC3-JDC4 DCBUS (2 × 70 A par polarité). **20 zones keep-out** (pas de composant) autour des trous H2-H12 : Ø8 côté F (rondelle Ø7), Ø6,5 côté B (tête de vis). DRC : 808 violations (héritées), 0 non connecté. Script [`outils/r04c.py`](outils/r04c.py), analyse [`outils/analyse_r04.py`](outils/analyse_r04.py). | voir « État r04 » |
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
+
+### Pile r06 : BSR Drive ↔ carte de contrôle sans XT60 (3 décembre 2026)
+
+- **Pourquoi pas J3 pour le CAN :** sur la carte de contrôle, les broches 1 à 5 de J3 (VCC, GND, CAN_H, CAN_L, GND)
+  tombent exactement sous le convertisseur 24 V du faisceau (U43, L16 XAL1510, Q18, C76/C77). Une barrette
+  traversante y est impossible sans déplacer ce bloc. Le CAN passe donc par le même connecteur que la puissance, là où il
+  arrivait déjà sur les deux cartes (anciennes broches 1/2 de la XT60).
+- **Connecteur :** une seule famille au pas de 2,54 mm. Mâle 2 × 10 standard sur la Drive (isolant 2,54, broche 6 mm) ;
+  femelle 2 × 10 **haute (corps 11 mm)** sur la carte de contrôle, soit **13,5 mm entre cartes au lieu de 22,1 mm**
+  avec la XT60. Le plus haut composant de la Drive côté pile est un électrolytique 10 × 10,5 (dessus à 10,5 mm) ;
+  il reste environ 1,4 mm sous les pattes traversantes de la carte de contrôle (≈ 1,6 mm).
+- **Courant :** 8 broches par polarité, 3 A par broche au catalogue courant → 24 A nominaux, environ 12 A en déclassant de
+  moitié pour 8 broches voisines chargées. Besoin de la carte de contrôle : environ 6,5 A au pire (24 V / 10 A du
+  faisceau à 44 V et le reste).
+- **Carte de contrôle :** J17 XT60 2+4 remplacée par une barrette femelle 2 × 10 à la position miroir
+  ([`../carte_controle/outils_pile/`](../carte_controle/outils_pile/), repère vérifié sur les 4 trous communs :
+  x_ctrl = 249,03 − Y_drive, y_ctrl = 238,05 − X_drive). Le routage d'origine passait entre les broches de la
+  XT60 : 14 courts-circuits avec des pistes (+24V, CANH, FAN_TACH, +3.3V, ESTOP_BSR) et R121 sont à reprendre. Le
+  signal ESTOP_BSR (ancienne broche 4) n'a plus de broche : il n'était de toute façon câblé à rien côté Drive.
+- **Carte PMP :** sa XT60 J7, à la même position, n'a plus de vis-à-vis. Il faudra la même barrette, ou une barrette
+  « stacking » sur la carte de contrôle si la PMP doit prendre le bus à travers elle.
 
 ### Import de la r05 dans SolidWorks (3 décembre 2026)
 
