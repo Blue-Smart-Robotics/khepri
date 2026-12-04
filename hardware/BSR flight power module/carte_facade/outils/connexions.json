@@ -68,14 +68,19 @@
  ],
  "pression_ar": [
   [
-   "Prise_statique",
-   -36.5,
-   0.0
+   "Prise_pitot_Pt",
+   -14.33,
+   36.0
   ],
   [
-   "Prise_energie_totale",
-   36.5,
-   0.0
+   "Prise_energie_totale_TE",
+   -4.33,
+   36.0
+  ],
+  [
+   "Prise_statique_Ps",
+   5.67,
+   36.0
   ]
  ],
  "note": "V5 : ventilateur juste derriere la facade (z -15 -> -40), dissipateur, Drive et pile reculés de 33 mm ; phases sous l'instrument (z decales de DZ), DC + Deutsch + prises de pression sur le fond arriere (dx, dy depuis l'axe de l'instrument). DC provisoire : liaison a la Drive a refaire avec le futur PCB.",
@@ -245,5 +250,6 @@
   "vis": "M4x6 ISO 7380 (tete D7,6 h 2,2)",
   "ecrou": "M8 laiton, plat en bas (dessous a y 10,5)",
   "note": "r05 : languette 16 mm, 3 bornes CMS M4 par polarite en triangle (2 vers le bout, 1 vers l'interieur) ; barrettes Cu 3 mm cintrees (r int 3, r ext 6) jusqu'aux goujons M8 des SurLok 8 mm."
- }
+ },
+ "note_pression": "r12 : 3 traversees de cloison (pneumatique_r12.py) en haut du fond, x 3 / 13 / 23, y 36 ; percage O4,3, ecrou M4 mince dedans. Avant r12 : 2 raccords M5 sur les cotes (y 0)."
 }

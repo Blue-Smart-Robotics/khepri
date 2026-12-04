@@ -1577,7 +1577,7 @@
 			(uuid "f81c2edc-10b4-4510-ada0-9b9dbe31e3ef")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/Bibliotheque_kicad/edolly_3D/Honeywell_HSC_SMT_RR_encombrement.step"
+		(model "${KIPRJMOD}/Bibliotheque_kicad/edolly_3D/Honeywell_HSC_SMT_RR.step"
 			(offset
 				(xyz 0 -0 0)
 			)

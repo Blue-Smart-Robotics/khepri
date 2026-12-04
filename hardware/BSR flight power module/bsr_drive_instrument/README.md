@@ -41,6 +41,55 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Pile r12 : pneumatique — traversées du fond, cloches des MS5611, modèle 3D du HSC (4 décembre 2026, nuit)
+
+**Diamètres.** Dehors, les lignes du planeur sont en tuyau d'instrument de **5 mm intérieur** (PVC 5 × 8 Winter 9001,
+silicone 5 × 8 ; les raccords du commerce sont en 3/16" ou 5 mm). Dedans, tout est en **silicone 1/16" (1,6 × 3,2 mm)** :
+Honeywell conseille 1,68 mm intérieur pour ses embouts radiaux Ø1,93 (note TN 008283), et toutes les cannelures
+intérieures (traversées, cloches) sont au même Ø1,93 que celles du HSC. Pièces : [`../carte_facade/outils/pneumatique_r12.py`](../carte_facade/outils/pneumatique_r12.py).
+
+**Trois traversées de cloison** au lieu des deux raccords M5 sans embout intérieur (`Raccord_Pression_M5`, retirés, trous
+des côtés rebouchés) : **Pt (x 3), TE (x 13), Ps (x 23)**, en haut du fond (y 36), au-dessus des embases DC ; vu de l'arrière, de gauche à droite : Ps, TE, Pt. Laiton
+décolleté : embout Ø5,6 / Ø4,6 à deux crans sur 10 mm dehors, collerette six pans 7 sur plats, joint plat nitrile
+Ø7,4 × Ø4,2 × 0,8, filetage M4 à travers le fond (perçage Ø4,3, 6,1 mm), écrou M4 mince (DIN 439) dedans, épaulement,
+embout Ø1,93 dedans ; perçage Ø2,5 puis Ø0,8. Les six pans et les écrous (7 mm de haut) tiennent entre les embases DC
+(y 32) et la tôle du haut (y 40).
+
+**Cloches des MS5611** (`Cloche_MS5611_Statique`, `Cloche_MS5611_TE`), à imprimer en résine (SLA) et à **coller au
+Sikaflex** sur le vernis, dans les zones `CAPOT_STATIQUE` / `CAPOT_TE` (11 × 12, sans vias) : pied de collage
+8,6 × 10,9 × 0,6 avec **gorge à colle** 0,6 × 0,4 sous le pied (0,5 mm de portée côté chambre pour que la colle
+n'atteigne pas le capteur), logement 3,7 × 5,7 × 1,3 (capteur 3 × 5 × 1,0 maxi), toit 0,6, bossage d'embouts à
+l'avant. Embouts Ø1,93 vers le bord avant de la carte (axe à 2,3 mm du circuit) : statique **2 embouts** (entrée depuis la
+traversée Ps, sortie vers le port P-stat du HSC : la cloche sert de raccord en T), TE 1 embout.
+La hauteur est imposée par la PMP au-dessus : son condensateur PCR 100 µF descend à **2,19 mm** du circuit et le
+CP 10 × 10,5 à 4,5 mm. Cloche à 1,9 mm (jeu **0,29 mm** sous le PCR), bossage à 3,5 mm (jeu 1,0 mm sous le CP).
+C'est serré : si Halil peut déplacer ces deux condensateurs de la PMP, on gagne de la marge.
+
+**HSC** (`HSC_SMT_RR_Honeywell`, devenu le modèle 3D de U26 : `Bibliotheque_kicad/edolly_3D/Honeywell_HSC_SMT_RR.step`) :
+corps 10 × 10, hauteur 6,99, axe des ports à 4,80, **embouts 2 × Ø1,93**, saillie 4,6 ; l'ancien bloc d'encombrement
+(ports carrés, 8 mm de saillie au-delà du bord de la carte) est remplacé. Entraxe 4,0 et saillie 4,6 lus sur le plan
+Honeywell « SMT RR » sans légende : **à vérifier sur le plan** avant de figer l'empreinte (toujours PROVISOIRE).
+
+**Passage des tuyaux** (non modélisés) : les embouts des cloches et du HSC sortent vers l'avant, au-delà du bord de la
+carte de contrôle ; chaque tuyau remonte dans la fente de 4,5 mm entre le bord avant de la PMP (z −46,4) et le
+ventilateur (z −41,9), file vers l'arrière au-dessus de la PMP (4,5 mm libres sous la tôle du haut) et redescend sur
+la traversée. Pt → P-tot du HSC, TE → cloche TE, Ps → cloche statique (entrée), cloche statique (sortie) → P-stat du HSC
+en boucle devant la carte (z ≈ −50).
+
+**Contrôle d'interférences r12** ([`outils/sw_interf_r12.py`](outils/sw_interf_r12.py)) : 85 paires dans chaque
+configuration, comme en r11 ; aucune ne touche les traversées, joints, écrous, cloches ou le HSC.
+DRC de la carte de contrôle inchangée hors un doublon de rapport (369 / 38).
+
+Vues : [`V5l_fond_traversees_arriere.png`](../carte_facade/doc/mecanique_V5/V5l_fond_traversees_arriere.png),
+[`V5l_traversees_interieur_iso.png`](../carte_facade/doc/mecanique_V5/V5l_traversees_interieur_iso.png),
+[`V5l_capteurs_pression_iso.png`](../carte_facade/doc/mecanique_V5/V5l_capteurs_pression_iso.png),
+[`V5l_capteurs_pression_dessus.png`](../carte_facade/doc/mecanique_V5/V5l_capteurs_pression_dessus.png),
+[`V5l_capteurs_pression_zoom_iso.png`](../carte_facade/doc/mecanique_V5/V5l_capteurs_pression_zoom_iso.png),
+[`V5l_cloches_sous_PMP_gauche.png`](../carte_facade/doc/mecanique_V5/V5l_cloches_sous_PMP_gauche.png) ; pièces seules et STEP
+dans [`../carte_facade/pneumatique/`](../carte_facade/pneumatique/).
+Chaîne : [`outils/r12_tout.ps1`](outils/r12_tout.ps1), [`outils/sw_pneu_r12.py`](outils/sw_pneu_r12.py) (m pièces, f fond,
+a import, r assemblage, v vues).
+
 ### Pile r11 : carte de contrôle encochée, embases SurLok 3,6 mm élargies, tôle en L intégrée à la tôle du bas (4 décembre 2026, soir)
 
 **Carte de contrôle encochée** ([`../carte_controle/outils_pile/ctrl_r11_a.py`](../carte_controle/outils_pile/ctrl_r11_a.py)).

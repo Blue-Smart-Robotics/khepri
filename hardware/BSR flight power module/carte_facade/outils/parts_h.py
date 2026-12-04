@@ -300,7 +300,8 @@ tole("Tole_Demi_Octo_Haut", VIS_D_HAUT, encoche=((XI + _E["dx0"], _E["y0"], XI +
 tole("Tole_Demi_Octo_Bas", VIS_D_BAS, encoche=((XI - _E["dx1"], -_E["y1"], XI - _E["dx0"], -_E["y0"]), _ZE))   # repere tourne de 180 deg
 
 # ---------------- Fond arriere (plastique, octogone) : V5, face arriere de l'instrument ----------------
-# DC (2 SurLok 8 mm) en haut, 3 Deutsch en bas, 2 prises de pression sur les cotes ; plus de ventilateur ni de fentes
+# DC (2 SurLok 8 mm) en haut, 3 Deutsch en bas, 3 traversees pneumatiques (Pt, TE, Ps) au-dessus des DC (r12, avant :
+# 2 prises de pression sur les cotes) ; plus de ventilateur ni de fentes
 # (l'air chaud sort par les fentes des toles entre le dissipateur et le fond).
 CX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "connexions.json")))
 p = PartGen("Fond_Arriere_Octo")
@@ -314,7 +315,7 @@ for _, dx, dy, kind in CX["dtm_ar"]:
     hx, hy = (7.0, 13.0) if kind == "long" else (7.0, 9.0)
     it += rect(XI + dx - hx, dy - hy, XI + dx + hx, dy + hy)
 for _, dx, dy in CX["pression_ar"]:
-    it.append(circ(XI + dx, dy, 2.5))
+    it.append(circ(XI + dx, dy, 2.15))           # r12 : O4,3 pour le filetage M4 des traversees (pneumatique_r12.py)
 p.sketch("front", it, "Esquisse_Decoupes_Connecteurs")
 p.cut_z("Decoupes_connecteurs_et_prises", Z_E - 1.0, Z_FO + 1.0)
 # r09 : logements O5,6 x 5,1 des inserts M4 a chaud sous les platines des embases DC (vis M4x8 ISO 7380 par l'arriere)
@@ -364,7 +365,8 @@ for i, (pt, nrm) in enumerate(VIS_T):
     p.revolve(f"Logement_insert_tole_{i+1}", cut=True)
 done(p)
 
-# ---------------- Prise de pression (raccord cannele M5, tube 4 mm) ----------------
+# ---------------- Prise de pression (raccord cannele M5, tube 4 mm) : REMPLACEE en r12 par Traversee_Pneumatique ----------------
+# (pneumatique_r12.py : embout 5 mm dehors, embout O1,93 dedans, ecrou M4). Gardee pour reconstruire les revisions anterieures.
 q = PartGen("Raccord_Pression_M5")
 q.sketch("front", [("POLY", (0, 0, 0), (0, 8.0 / math.sqrt(3), 0), 6)], "Esquisse_Six_Pans")
 q.extrude_z("Six_pans_8", -4.0, 0.0)
