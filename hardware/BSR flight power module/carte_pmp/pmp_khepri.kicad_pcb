@@ -385,7 +385,7 @@
 	(footprint "KHEPRI:BusDC_M4_PTH4.5_D9"
 		(layer "F.Cu")
 		(uuid "b112f459-f7d0-4bd5-a6a2-4ef29ff98950")
-		(at 157.5 156)
+		(at 163.5 152)
 		(property "Reference" "JB3"
 			(at 0 0 0)
 			(layer "F.SilkS")
