@@ -41,6 +41,49 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Pile r11 : carte de contrôle encochée, embases SurLok 3,6 mm élargies, tôle en L intégrée à la tôle du bas (4 décembre 2026, soir)
+
+**Carte de contrôle encochée** ([`../carte_controle/outils_pile/ctrl_r11_a.py`](../carte_controle/outils_pile/ctrl_r11_a.py)).
+Les vis JDC6 (X 158,25) et JDC3 (X 129,75) de la Drive, à Y 174,95, sont sous la carte de contrôle (point bloquant
+depuis r09). Deux **encoches R 4,25** (Ø8,5) dans le bord arrière, ouvertes sur Y 178,85 : la vis passe dans l'encoche
+(tête Ø7,6) et se serre à la clé mâle par le trou d'accès Ø4,5 de la barrette. **C3, C4, C23** (+36V), **C13, C11**
+(+24V) déplacés hors des encoches ; **10 pistes coupées** (+24V B.Cu, +3,3V In1.Cu Y 174,26, +36V F.Cu autour de
+(155,6 ; 171), CANL In1.Cu Y 170,06) : à re-router, liste transmise à Halil. DRC 366 violations / 38 non connectés
+(r10 : 353 / 27) ; les nouveaux non connectés sont les condensateurs déplacés et les pistes coupées.
+STEP avec corps PCB renommé `e_dolly_PCB_r11` (même piège qu'en r10).
+
+**Embases SurLok 3,6 mm : platine 21 × 21, trous à ± 7,5** (« ce qui est logique » en l'absence de réponse
+d'Amphenol ; à confirmer sur le plan). Les têtes M3 (Ø5,7) tombaient sur le corps avant Ø14 de l'embase et sous la tête
+de la fiche. Avec les trous à 10,6 mm de l'axe, les têtes sont à l'extérieur du corps avant ; les **fiches démarrent
+0,5 mm au-dessus des têtes de vis** : 3,6 mm Z0 4,65 (2,5 platine + 1,65 tête + 0,5), 8 mm Z0 5,7 (3,0 + 2,2 + 0,5).
+Nouvelles pièces `SLPHIRMTPS<c><k>_r11` et `Fiche_*_r11` ([`connecteurs_surlok.py`](../carte_facade/outils/connecteurs_surlok.py),
+[`fiches_surlok.py`](../carte_facade/outils/fiches_surlok.py), [`fiches_r10.py`](../carte_facade/outils/fiches_r10.py)) ;
+les 12 vis M3×8 sont reposées à (x ± 7,5 ; z ± 7,5) ; avant-trous du dissipateur déplacés (Usinage_4c3), perçages Ø3,4
+de l'aile de la tôle du bas au même endroit.
+
+**Tôle en L intégrée à la tôle du bas** : la pièce `Tole_Encoche_Phases_L` est retirée de l'assemblage ; paroi, aile
+sous le dissipateur et deux joues sont des bords tombés de `Tole_Demi_Octo_Bas` (coins des joues coupés suivant le pan
+à 45°, perçages de l'aile Ø13,2 + Ø3,4). Le dissipateur est encoché jusqu'à x 1,53 (Usinage_4e) : la paroi traversait
+une ailette (3 166 mm³ ; la première reprise Usinage_4d était fausse et a été supprimée).
+
+**Contrôle d'interférences r11** ([`outils/sw_interf_r11.py`](outils/sw_interf_r11.py)) : « Fiches coudées » 85 paires,
+« Fiches droites » 85 paires (r10 : 117 chacune), **plus aucune fiche contre une tête de vis** (20,9 / 14,2 mm³ en r10), plus de tête M3
+dans le corps des embases, tôle du bas / dissipateur libres. Restent les filetages modélisés au diamètre de perçage (vis
+M3×8 dans le dissipateur 9,7 mm³, vis de pile dans les REDCUBE et les barrettes, entretoises), les inserts M2,5 et les
+barrettes mâles 1×06 de la Drive contre le dissipateur (inchangé).
+
+Vues : [`V5k_ctrl_encoches_dessus.png`](../carte_facade/doc/mecanique_V5/V5k_ctrl_encoches_dessus.png),
+[`V5k_pile_r11_iso.png`](../carte_facade/doc/mecanique_V5/V5k_pile_r11_iso.png),
+[`V5k_embases_phases_dessous.png`](../carte_facade/doc/mecanique_V5/V5k_embases_phases_dessous.png),
+[`V5k_tole_bas_bord_tombe.png`](../carte_facade/doc/mecanique_V5/V5k_tole_bas_bord_tombe.png),
+[`V5k_fiches_coudees_iso.png`](../carte_facade/doc/mecanique_V5/V5k_fiches_coudees_iso.png),
+[`V5k_fiches_droites_iso.png`](../carte_facade/doc/mecanique_V5/V5k_fiches_droites_iso.png),
+[`V5k_fiches_phases_droites_dessous.png`](../carte_facade/doc/mecanique_V5/V5k_fiches_phases_droites_dessous.png).
+Chaîne : [`outils/r11_tout.ps1`](outils/r11_tout.ps1) (KiCad → STEP → SolidWorks a / m / r / k × 5 → interférences →
+vues), pièces : [`outils/sw_usinages_r11.py`](outils/sw_usinages_r11.py), [`outils/sw_tole_fix_r11.py`](outils/sw_tole_fix_r11.py),
+dissipateur [`outils/sw_diss_r11c.py`](outils/sw_diss_r11c.py) / [`r11e`](outils/sw_diss_r11e.py), reprise
+[`outils/r11_suite.ps1`](outils/r11_suite.ps1).
+
 ### Pile r10 : barrettes fendues en deux, fiches SurLok droites ou coudées au choix (4 décembre 2026)
 
 **Barrettes DC fendues** ([`../carte_facade/outils/bus_dc_r10.py`](../carte_facade/outils/bus_dc_r10.py)). Chaque

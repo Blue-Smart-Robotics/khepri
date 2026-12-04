@@ -6,10 +6,11 @@ a l'angle du code (3,6 mm : 1 = 20 deg, 2 = 30 deg ; 8 mm : 0 = 90, 1 = 180 deg)
 import math, json, os
 from swgen import PartGen
 from geo import loop, rect, circ
-OUT = "/mnt/user-data/outputs/macros_conn"
+OUT = "/mnt/user-data/outputs/macros_conn_r11"
+REV36 = "_r11"   # r11 : platine 3,6 mm elargie -> nouveaux noms de pieces (evite les ID internes / documents en memoire)
 BASE = r"C:\Users\amass\Desktop\Smart Knob Facade\V4_Carte_facade\10_connecteurs\SurLok_simplifies"
 os.makedirs(OUT, exist_ok=True)
-S36 = dict(flange_w=18.0, flange_l=18.0, flange_t=2.5, holes=[(6.5, 6.5), (-6.5, -6.5)], hole_d=3.2,     # platine estimee : carree 18, 2 trous en diagonale
+S36 = dict(flange_w=21.0, flange_l=21.0, flange_t=2.5, holes=[(7.5, 7.5), (-7.5, -7.5)], hole_d=3.2,   # r11 : platine 21, trous a 10,6 mm de l axe (tetes M3 hors du corps avant O14)     # platine estimee : carree 18, 2 trous en diagonale
            od=14.0, bore=9.6, pin=3.6, front=14.0, rear_od=12.0, rear_body=10.0,
            stud=(6.0, 12.5), bus=(10.0, 2.0, 14.5, 6.5), keys={"1": 20.0, "2": 30.0})
 S80 = dict(flange_w=30.0, flange_l=30.0, flange_t=3.0, holes=[(sx * 10.5, sy * 10.5) for sx in (1, -1) for sy in (1, -1)], hole_d=4.5,
@@ -59,7 +60,7 @@ liste = []
 for term in ("B", "T"):
     for k in ("1", "2"):
         for c in ("O", "B", "R"):
-            n = f"SLPHIRM{term}PS{c}{k}"; piece(n, S36, term, S36["keys"][k]); liste.append([n, c, term, "3.6"])
+            n = f"SLPHIRM{term}PS{c}{k}{REV36}"; piece(n, S36, term, S36["keys"][k]); liste.append([n, c, term, "3.6"])
     for c, k in (("R", "0"), ("B", "1")):
         n = f"SLPIRB{term}PS{c}{k}"; piece(n, S80, term, S80["keys"][k]); liste.append([n, c, term, "8.0"])
 json.dump(liste, open(OUT + "/liste.json", "w"))

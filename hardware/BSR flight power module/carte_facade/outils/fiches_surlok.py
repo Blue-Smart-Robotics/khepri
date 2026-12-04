@@ -6,15 +6,15 @@ Repere identique aux embases : panneau a z 0, la fiche coiffe le corps avant (di
 import os, json
 from swgen import PartGen
 from geo import circ
-OUT = "/mnt/user-data/outputs/macros_fiches"
+OUT = "/mnt/user-data/outputs/macros_fiches_r11"
 BASE = r"C:\Users\amass\Desktop\Smart Knob Facade\V4_Carte_facade\10_connecteurs\SurLok_simplifies"
 os.makedirs(OUT, exist_ok=True)
-A, B, C, D, Z0, CAB, LCAB = 21.2, 48.6, 23.1, 16.0, 3.0, 8.0, 40.0
+A, B, C, D, Z0, CAB, LCAB = 21.2, 48.6, 23.1, 16.0, 4.65, 8.0, 40.0   # r11 : tete a 0,5 mm au-dessus des tetes de vis M3 de la platine (2,5 + 1,65 + 0,5)
 ZC = Z0 + C - D / 2                       # axe du presse-etoupe
 L_PE = B - A / 2                          # longueur du presse-etoupe depuis l'axe de la fiche
 liste = []
 for c in ("O", "B", "R"):
-    n = f"Fiche_SLPHPM10BS{c}_coudee"
+    n = f"Fiche_SLPHPM10BS{c}_coudee_r11"
     p = PartGen(n, base=BASE)
     p.sketch("front", [circ(0, 0, A / 2)], "Esquisse_Tete")
     p.extrude_z("Tete", Z0, Z0 + C)

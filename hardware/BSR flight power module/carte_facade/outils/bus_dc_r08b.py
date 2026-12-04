@@ -41,6 +41,7 @@ X_COTE, Y_BAS = XI - 40.0 + 0.5, -40.0 + 0.5
 Y_PL = -12.5
 Z0, Z1 = EN["z0"], EN["z1"]
 K = 47.5 * 2 ** 0.5 - 0.5 * 2 ** 0.5           # pans coupes interieurs de la tole, 0,5 mm de jeu
+# r11 : piece abandonnee (retiree de l'assemblage) -> paroi, aile et joues pliees dans Tole_Demi_Octo_Bas (bords tombes)
 p = PartGen("Tole_Encoche_Phases_L", base=NAT)
 prof = plie([(Y_PL, X_COTE), (Y_PL, XW), (Y_BAS, XW)], TL, 1.0)
 prof_xy = [((q[1], q[0]) if not isinstance(q[0], str) else (q[0], (q[1][1], q[1][0]), (q[2][1], q[2][0]))) for q in prof]
