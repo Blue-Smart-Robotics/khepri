@@ -41,6 +41,85 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Pile r10 : barrettes fendues en deux, fiches SurLok droites ou coudées au choix (4 décembre 2026)
+
+**Barrettes DC fendues** ([`../carte_facade/outils/bus_dc_r10.py`](../carte_facade/outils/bus_dc_r10.py)). Chaque
+barrette reste d'une pièce depuis les bornes de la Drive et le goujon M8 jusqu'à la partie haute, puis se **fend en deux
+dans sa largeur** (fente 0,5 mm, trou de décharge Ø1,6 au fond) :
+- **demi-barrette PMP** : reste en haut (dessus y 32,0), pastille de la PMP vissée dessus (taraudage M4) ;
+- **demi-barrette carte de contrôle** : descend en **L** (descente puis pied vers l'**avant**, dessous y 20,0) sur la
+  borne REDCUBE de la carte de contrôle. Il n'y a plus de U : au-dessus de la vis du pied il n'y a que la PMP.
+
+| Barrette | x commun | Demi PMP (x) | Demi carte (x) | Descente (face avant) | Vis du pied | Vis PMP |
+|---|---|---|---|---|---|---|
+| + (DCBUS) | −7,17 → 13,33 | −7,17 → 2,83 | 3,33 → 13,33 | Y 147 (z −176,55) | JB1 (153 ; 141) | JB3 (163,5 ; 152) |
+| − (PGND) | 19,83 → 41,83 | 19,83 → 28,83 | 29,33 → 41,83 | Y 166 (z −195,55) | JB2 (127,5 ; 160) | JB4 (137 ; 160) |
+
+JB1 et JB3 étaient au même x : **JB1 déplacé de (158 ; 146) à (153 ; 141)** sur la carte de contrôle (ses défauts
+d'isolement avec les zones GND / +VSYS disparaissent ; une connexion +36V à refaire),
+**JB3 de (157,5 ; 156) à (163,5 ; 152)** sur la PMP. **H3 / H6 retirés de la carte de contrôle** (plus d'entretoise
+depuis r09, H6 gênait JB1). La barrette − est élargie de 1,5 mm vers le + (x 19,83) pour que JB4 ait sa demi-barrette ;
+6,5 mm entre les deux barrettes. Toutes les pastilles sont à ≥ 2,25 mm d'un bord. Polarités recontrôlées : inchangées.
+DRC carte de contrôle 353 violations (370 en r08), 27 non connectés (26) ; PMP 1837 / 11.
+
+**Montage** : Drive + entretoises M-F → carte de contrôle → barrettes glissées par l'arrière (avant le fond) → vis
+des pieds (rien au-dessus) → PMP sur HM1 / HM2 et les demi-barrettes PMP → fond et écrous M8. Les trous dans la PMP
+proposés au-dessus des vis de pied ne sont donc pas nécessaires (celui du − tomberait sur le bord de la PMP).
+**Reste bloquant** (inchangé depuis r09) : les vis JDC6 / JDC3 de la Drive (z −204,5) sont sous la carte de contrôle et
+sous C3 / C4 / C23 (+36V) et C13 / C11 : à décider (déplacer ces deux bornes de la Drive, ou trous dans la carte de
+contrôle en déplaçant ces condensateurs).
+
+**Fiches SurLok droites et coudées, au choix par configuration**
+([`../carte_facade/outils/fiches_r10.py`](../carte_facade/outils/fiches_r10.py), modèles d'encombrement estimés en
+attendant les STEP Amphenol).
+
+| Embase | Fiche coudée | Fiche droite |
+|---|---|---|
+| Phases 3,6 mm `SLPHIRMTPS<couleur><clavette>` | `SLPHPM10BS<couleur><clavette>` (10 mm², sortie vers la gauche) | `SLPHIPM10BS<couleur><clavette>` (vers le bas) |
+| Batterie + 8 mm `SLPIRBTPSR0` | `SLPPB35BSR0` (35 mm², sortie latérale vers l'extérieur) | `SLPIPB35BSR0` (vers l'arrière) |
+| Batterie − 8 mm `SLPIRBTPSB1` | `SLPPB35BSB1` | `SLPIPB35BSB1` |
+
+Codification Amphenol : `HP` / `P` = coudée, `HIP` / `IP` = droite ; `M` = 3,6 mm, `B` = 8 mm ; `10` / `35` = section
+du câble ; `B` = avec capots ; `S` = IP67 ; couleur `O` / `B` / `R` ; dernier chiffre = clavette, identique à l'embase
+(phases 1 = 20°, 2 = 30° ; DC 0 = 90°, 1 = 180°). À vérifier sur le catalogue avant commande (le câble 35 mm² peut
+passer à 50 mm² : `50` au lieu de `35`).
+
+Configurations de l'assemblage `SmartKnob_KHEPRI_175_TDB` (gestionnaire de configurations) : **« Fiches coudées »**,
+**« Fiches droites »**, **« Phases droites, DC coudées »**, **« Phases coudées, DC droites »** ; la configuration
+d'origine reste en fiches coudées. Les nouvelles pièces ajoutées plus tard apparaissent dans toutes les configurations.
+
+**Corrections faites en r10** :
+- **Cartes périmées dans SolidWorks** : le corps du circuit imprimé des STEP KiCad s'appelle toujours `<carte>_PCB` ;
+  SolidWorks réutilisait en mémoire celui d'une révision précédente du même nom. Dans l'assemblage, les PCB r09 et r10
+  avaient encore H3 / H6 / HP3 / HP6 et JB1 / JB3 à l'ancienne place. Les STEP r10b ont un PCB renommé `*_PCB_r10`
+  (`r10_suite2.ps1`), les anciennes cartes supprimées gardées comme repères (r05, r07) sont retirées de l'assemblage ;
+  vérifié par lecture des trous dans SolidWorks ([`outils/sw_diag2_r10.py`](outils/sw_diag2_r10.py)).
+- **Vis M3×6 des entretoises F-F** : la tête était encore dans les cartes (le second positionnement par l'API n'était
+  pas enregistré) ; reposées en un seul positionnement : tête sous la carte de contrôle (y 13,75 → 15,4), sur la PMP
+  (33,51 → 35,16).
+- **Fiches DC coudées** : vers le bas elles traversaient les DTM04 du fond (4 400 mm³) ; sortie latérale vers
+  l'extérieur (rouge vers la gauche, noire vers la droite).
+
+**Contrôle d'interférences r10** ([`outils/sw_interf_r10.py`](outils/sw_interf_r10.py), configurations « Fiches
+coudées » et « Fiches droites », 117 paires chacune) : barrettes, cartes, vis et fiches sans collision, sauf
+- les filetages modélisés au diamètre de perçage (vis dans les bornes REDCUBE, la barrette, le dissipateur, les
+  entretoises) ;
+- **les têtes de fiche sur les têtes de vis des platines** : 20,9 mm³ par vis M3 (phases), 14,2 mm³ par vis M4 (DC),
+  en droites comme en coudées : les fiches estimées démarrent à 0,5 mm de la platine. À reprendre avec les plans
+  Amphenol (cote réelle entre platine et fiche, perçage 3,6 mm à 24 mm) ;
+- inchangé : barrettes mâles 1×06 de la Drive contre le dissipateur.
+
+Vues : [`V5j_barrettes_r10_iso.png`](../carte_facade/doc/mecanique_V5/V5j_barrettes_r10_iso.png),
+[`V5j_barrettes_r10_seules_gauche.png`](../carte_facade/doc/mecanique_V5/V5j_barrettes_r10_seules_gauche.png),
+[`V5j_fiches_coudees_iso.png`](../carte_facade/doc/mecanique_V5/V5j_fiches_coudees_iso.png),
+[`V5j_fiches_droites_iso.png`](../carte_facade/doc/mecanique_V5/V5j_fiches_droites_iso.png),
+[`V5j_fiches_DC_coudees_arriere.png`](../carte_facade/doc/mecanique_V5/V5j_fiches_DC_coudees_arriere.png),
+[`V5j_fiches_DC_droites_arriere.png`](../carte_facade/doc/mecanique_V5/V5j_fiches_DC_droites_arriere.png),
+[`V5j_fiches_phases_droites_dessous.png`](../carte_facade/doc/mecanique_V5/V5j_fiches_phases_droites_dessous.png).
+Chaîne : [`outils/r10_tout.ps1`](outils/r10_tout.ps1) puis reprises `r10_suite*.ps1` ;
+[`outils/sw_pile_r10.py`](outils/sw_pile_r10.py) (a / a2 import, d démontage, m pièces, b pose, r / r2 cartes r10b,
+k configurations, v vues).
+
 ### Pile r09 : barrettes DC d'une seule pièce, fixation des embases SurLok (3 décembre 2026, nuit)
 
 **Barrettes DC : une seule pièce par polarité, pleine largeur** ([`../carte_facade/outils/bus_dc_r09.py`](../carte_facade/outils/bus_dc_r09.py)).

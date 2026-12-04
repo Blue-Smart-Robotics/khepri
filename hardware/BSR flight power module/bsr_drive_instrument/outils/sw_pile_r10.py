@@ -154,6 +154,26 @@ if step == "r":
             top, f = ajoute(top, SL + f"\\Fiche_SLPPB35BS{col}_coudee.SLDPRT", x + y + list(z) + a[9:]); P("fiche DC coudee", base, box(f) if f else None)
     top = topdoc(); top.EditRebuild3; e, w = ref(), ref(); P("save", top.Save3(1, e, w), e.value)
     sw.CloseAllDocuments(True); P("RESULT OK")
+if step == "r2":
+    # suite de r : vis M3x6 (entretoises F-F HM1 / HM2) et fiches DC coudees laterales, si absentes
+    top = topdoc(); noms = [c.Name2.rsplit("-", 1)[0] for c in comps(top)]
+    DOWN = [1, 0, 0, 0, 0, 1, 0, -1, 0]
+    if "Vis_M3x6_ISO7380" not in noms:
+        for x, z in ((24.83, -173.05), (5.33, -154.05)):
+            for y, rot in ((13.75, DOWN), (35.16, UP)):
+                c = None
+                for path in (V4 + r"\02_reconstruction\Vis_M3x6_ISO7380.SLDPRT", CO + r"\Vis_M3x6_ISO7380.SLDPRT"):
+                    top, c = ajoute(top, path, rot + [x / 1000, y / 1000, z / 1000, 1.0, 0, 0, 0])
+                    if c is not None: break
+                P("vis M3x6", c.Name2 if c else None, box(c) if c else None)
+    if not any(n.startswith(DC_C) for n in noms):
+        for c in comps(top):
+            base = c.Name2.rsplit("-", 1)[0]; a = list(c.Transform2.ArrayData)
+            if base.startswith("SLPIRBTPS"):
+                col = base[-2]; z = a[6:9]; x = [-1.0, 0.0, 0.0] if col == "R" else [1.0, 0.0, 0.0]
+                y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]]
+                top, f = ajoute(top, SL + f"\\Fiche_SLPPB35BS{col}_coudee.SLDPRT", x + y + list(z) + a[9:]); P("fiche DC coudee", base, box(f) if f else None)
+    top = topdoc(); top.EditRebuild3; e, w = ref(), ref(); P("save", top.Save3(1, e, w), e.value); P("RESULT OK")
 if step == "k":
     # une configuration par appel (argument 2 = cle) : SolidWorks a plante en enchainant deux ajouts de configuration
     CLE = {"defaut": None, "coudees": "Fiches coudées", "droites": "Fiches droites", "ph_droites": "Phases droites, DC coudées", "dc_droites": "Phases coudées, DC droites"}
