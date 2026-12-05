@@ -58,6 +58,29 @@ BSR Drive. **Le dépôt `batterie` n'est pas modifié** (E-dolly garde sa versio
   L2 et J8 sortent de l'octogone de la tôle (détail et pistes dans `../bsr_drive_instrument/README.md`, « Pile r07 »).
 - Les points 3 et 6 de « Ce qui a été fait » (XT60 J7, trou H11) sont remplacés par ceci.
 
+## Pile r13 (5 décembre 2026) : USB-C déporté en façade
+
+- L'USB-C **J1 n'est plus monté** (attribut DNP, hors BOM ; empreinte gardée) : la prise est sur la carte façade (J105) et
+  arrive par un faisceau de 6 fils. Détail : [`../carte_facade/usb_c/README.md`](../carte_facade/usb_c/README.md).
+- **J10** (`KHEPRI:Pastilles_Faisceau_USB_C_2x3`, côté dessous : fils insérés par-dessous, soudure sur le dessus) au coin
+  avant droit, dans la bande avant libre de tout cuivre (Y 17 → 24) :
+
+  | J10 | Net | Position | Trou | Fil |
+  |---|---|---|---|---|
+  | 1 | VBUS_C | (125,0 ; 18,7) | 1,2 | AWG20 |
+  | 2 | GND | (127,8 ; 18,7) | 1,2 | AWG20 |
+  | 3 | C_CC1 | (130,4 ; 18,7) | 0,8 | AWG26 |
+  | 4 | C_CC2 | (125,0 ; 21,5) | 0,8 | AWG26 |
+  | 5 | PD_D_P | (127,6 ; 21,5) | 0,8 | AWG26 |
+  | 6 | PD_D_N | (130,2 ; 21,5) | 0,8 | AWG26 |
+
+- **À router** : VBUS_C (5 A, zone ou piste large) vers C3-C5 / L1, C_CC1 / C_CC2 vers U2 (TPD4S480, qui reste la
+  protection CC du connecteur), PD_D_P / PD_D_N vers R17 / R19.
+- DRC : une violation de plus (`lib_footprint_issues` sur J10, comme les autres empreintes KHEPRI), 5 non connectés de
+  plus (pastilles de J10). Script : [`outils/pmp_r13_a.py`](outils/pmp_r13_a.py).
+- **Contour réel** (le point 3 de « Ce qui a été fait » n'est plus à jour) : X 123,2 → 173,0, Y 16,85 → 166,85
+  (80 × 150 mm, même repère que la carte de contrôle) ; J1 est en (167,0 ; 23,8), tourné de −32°.
+
 ## À reprendre par l'ingénieur
 
 1. **Schéma** : il reste en Altium dans le dépôt `batterie`. J7, J8, H11–H15 et

@@ -107,6 +107,8 @@ def octo(off=0.0, cx=XI, cy=0.0, r=None):
 BIG = rect(XI - 80, -80, XI + 80, 80)
 
 # ---------------- Capot (octogone) ----------------
+# r13 : bossage, logement du surmoulage et ouverture de la prise USB-C (34 ; -27) ajoutes a la piece existante par
+# usbc_r13.py (macro d'edition) : a reporter ici si le capot est regenere depuis cette macro.
 p = PartGen("Capot_Facade_Octo")
 p.sketch("front", octo(), "Esquisse_Contour_Octogone")
 p.extrude_z("Corps", Z_PLATE0, Z_PLATE1)
@@ -184,6 +186,7 @@ done(p)
 # ---------------- Plaque de fond (octogone) ----------------
 Z_PL0, Z_PL1 = -5.2, -3.7
 Z_APPUI = -T_PCB
+# r13 : passage des fils de J106 (rrect 30,4 ; -36,6 -> 41,0 ; -30,9) ajoute par usbc_r13.py (macro d'edition)
 p = PartGen("Plaque_Fond_Octo")
 p.sketch("front", octo(), "Esquisse_Plaque")
 p.extrude_z("Plaque", Z_PL0, Z_PL1)

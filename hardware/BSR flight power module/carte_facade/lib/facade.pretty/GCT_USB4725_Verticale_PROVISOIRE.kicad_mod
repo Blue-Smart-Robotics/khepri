@@ -1,0 +1,289 @@
+(footprint "GCT_USB4725_Verticale_PROVISOIRE"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "J105"
+		(at 0 -4.6 0)
+		(layer "F.SilkS")
+		(uuid "32b08911-bcea-45c2-93a5-bd476d8f46f0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "GCT USB4725 (provisoire)"
+		(at 0 4.6 0)
+		(layer "F.Fab")
+		(uuid "bae4b357-90ee-44e7-96ac-d21b633d1124")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "77b64b32-abe4-47be-9545-93def8db07ed")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "54603a8b-a145-4a2c-bf6a-9e9629c6168d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -5.85 -3.9)
+		(end -5.85 -2.6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "e18656fe-81d4-4314-970e-e11a883bf6e1")
+	)
+	(fp_line
+		(start -5.85 -3.9)
+		(end -4.35 -3.9)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a93ac766-192c-4914-ab8e-8e8b3d345017")
+	)
+	(fp_line
+		(start -5.85 3.9)
+		(end -5.85 2.6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "7800ecca-6f64-4e35-89fd-2e0dd8955e84")
+	)
+	(fp_line
+		(start -5.85 3.9)
+		(end -4.35 3.9)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "4a121140-6966-4db6-98c7-30bc25453c8e")
+	)
+	(fp_line
+		(start 5.85 -3.9)
+		(end 4.35 -3.9)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "fee7b296-5152-4063-ba01-bc212cb7ee8c")
+	)
+	(fp_line
+		(start 5.85 -3.9)
+		(end 5.85 -2.6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "7348660a-1a3d-45f5-9388-ddc707cbd0c1")
+	)
+	(fp_line
+		(start 5.85 3.9)
+		(end 4.35 3.9)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f56c688c-393d-47a5-afe5-debc08a7638c")
+	)
+	(fp_line
+		(start 5.85 3.9)
+		(end 5.85 2.6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "31fba06a-a16e-4c4c-a7f9-916a467f9a59")
+	)
+	(fp_line
+		(start -6 -4.05)
+		(end 6 -4.05)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "ffad8305-dc48-44bc-9563-fe57ca369cc5")
+	)
+	(fp_line
+		(start -6 4.05)
+		(end -6 -4.05)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "f50159d9-f8c9-470a-80c2-b14934f11650")
+	)
+	(fp_line
+		(start 6 -4.05)
+		(end 6 4.05)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "da0ed635-6ae3-4c5f-a36f-b8d55ab496c5")
+	)
+	(fp_line
+		(start 6 4.05)
+		(end -6 4.05)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "0ea0520c-ae7f-490a-9e35-886e3b90d87c")
+	)
+	(fp_line
+		(start -5.7 -3.75)
+		(end 5.7 -3.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "74ccd8e0-194e-4093-8492-7c490dbeb53d")
+	)
+	(fp_line
+		(start -5.7 3.75)
+		(end -5.7 -3.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "0f5c1902-53fd-464f-926f-f35604b8b9c1")
+	)
+	(fp_line
+		(start -2.84 -1.63)
+		(end 2.84 -1.63)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6cf2b6dc-46da-4da6-948b-4f518e288cd3")
+	)
+	(fp_line
+		(start -2.84 1.63)
+		(end 2.84 1.63)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "76aaa67c-d0bf-4110-bd72-8dbeaa00f6af")
+	)
+	(fp_line
+		(start 5.7 -3.75)
+		(end 5.7 3.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "944b2509-9a97-4af8-bbb5-cd0240dfc3dd")
+	)
+	(fp_line
+		(start 5.7 3.75)
+		(end -5.7 3.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "f4b03678-fb43-4c70-b350-209997920b09")
+	)
+	(fp_arc
+		(start -2.84 1.63)
+		(mid -4.47 0)
+		(end -2.84 -1.63)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6e557dc6-b9f4-4dbd-ad04-b6f01300b2b0")
+	)
+	(fp_arc
+		(start 2.84 -1.63)
+		(mid 4.47 0)
+		(end 2.84 1.63)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "24b63902-2d8d-401e-96e5-2a3be8a73ef6")
+	)
+	(fp_text user "EMPREINTE PROVISOIRE"
+		(at 0 -2.4 0)
+		(layer "F.Fab")
+		(uuid "99c23a70-6c04-4820-9f0d-4eb3e6a67601")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "importer l'empreinte GCT"
+		(at 0 2.4 0)
+		(layer "F.Fab")
+		(uuid "a44c4f68-05f5-43e3-b859-d1234edad521")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/usbc.3dshapes/GCT_USB4725_encombrement.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

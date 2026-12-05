@@ -41,6 +41,40 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Pile r13 : USB-C de la PMP en façade (5 décembre 2026)
+
+L'USB-C J1 de la PMP n'est plus atteignable une fois l'instrument fermé : **prise USB-C sur la carte façade** (J105, GCT
+USB4725 verticale IP67, 240 W) et **faisceau de 6 fils** jusqu'à la PMP (2 × AWG20 VBUS / GND pour 5 A sous 48 V,
+4 × AWG26 CC1, CC2, D+, D-), avec un **Nano-Fit 2 × 3** fil à fil pour séparer la façade. Détail, choix et trajet :
+[`../carte_facade/usb_c/README.md`](../carte_facade/usb_c/README.md).
+
+- **Façade** ([`../carte_facade/outils/facade_usbc_r13.py`](../carte_facade/outils/facade_usbc_r13.py), `facade_usbc_r13b.py`) :
+  J105 en (166,67 ; 127) côté avant, **empreinte provisoire sans pastilles** (plan GCT incomplet) ; TVS D118 (SOD-123F) en
+  (167 ; 120,5) ; pastilles J106 (trous 1,2 pour VBUS / GND, 0,8 pour les signaux) entre J105, D103 et les pistes RXD / TXD
+  de J3 ; masse **GND_USB** séparée de la GND façade (pas de boucle par J101). Une via GND de couture retirée.
+  DRC : 82 violations comme avant, 2 non connectés de plus (D118 ↔ J106, à router avec l'empreinte GCT).
+- **PMP** ([`../carte_pmp/outils/pmp_r13_a.py`](../carte_pmp/outils/pmp_r13_a.py)) : pastilles **J10** au coin avant droit,
+  dans la bande avant libre (Y 17 → 24) ; **J1 non monté** (DNP, hors BOM). DRC : une `lib_footprint_issues` de plus (J10,
+  bibliothèque KHEPRI absente comme pour les autres), 5 non connectés de plus (J10 → C3-C5 / L1, U2, R17 / R19, à router).
+- **Capot** repris : bossage sous le plateau autour de la prise, lèvre de 0,7 mm percée 10 × 4 (le joint IP67 de la prise
+  appuie dessous), logement de 12,8 × 7 pour le surmoulage de la fiche. **Plaque de fond** : passage des fils 10,6 × 5,7.
+- **Trajet** : derrière la plaque de fond, entre les bossages de vis du pan bas droit et du flanc droit, plongée dans le
+  haut du coin bas droit (entre le crochet du cadre et la vis du flanc), remontée du flanc droit dans la fente de 11 mm
+  entre ventilateur et dissipateur (Nano-Fit en y −1 → 22, accessible tôle du haut retirée), puis sous le coin avant
+  droit de la PMP jusqu'à J10.
+- **Interférences** ([`outils/sw_interf_r13.py`](outils/sw_interf_r13.py)) : 85 paires dans chaque configuration, **liste
+  identique à r12** ; rien sur la prise, le capot, la plaque, le Nano-Fit ou le faisceau.
+
+Vues : [`V5m_prise_usbc_facade.png`](../carte_facade/doc/mecanique_V5/V5m_prise_usbc_facade.png),
+[`V5m_prise_usbc_sous_capot_iso.png`](../carte_facade/doc/mecanique_V5/V5m_prise_usbc_sous_capot_iso.png),
+[`V5m_faisceau_iso_sans_toles.png`](../carte_facade/doc/mecanique_V5/V5m_faisceau_iso_sans_toles.png),
+[`V5m_faisceau_droite_sans_toles.png`](../carte_facade/doc/mecanique_V5/V5m_faisceau_droite_sans_toles.png),
+[`V5m_faisceau_dessus_sans_toles.png`](../carte_facade/doc/mecanique_V5/V5m_faisceau_dessus_sans_toles.png),
+[`V5m_faisceau_coin_arriere_facade.png`](../carte_facade/doc/mecanique_V5/V5m_faisceau_coin_arriere_facade.png) (vue de
+l'arrière, le faisceau longe le flanc droit, à gauche sur l'image).
+Chaîne : [`outils/r13_tout.ps1`](outils/r13_tout.ps1), [`outils/sw_usbc_r13.py`](outils/sw_usbc_r13.py) (m pièces et
+reprises — les reprises du capot et de la plaque ne s'exécutent qu'une fois —, r assemblage, v vues).
+
 ### Pile r12 : pneumatique — traversées du fond, cloches des MS5611, modèle 3D du HSC (4 décembre 2026, nuit)
 
 **Diamètres.** Dehors, les lignes du planeur sont en tuyau d'instrument de **5 mm intérieur** (PVC 5 × 8 Winter 9001,

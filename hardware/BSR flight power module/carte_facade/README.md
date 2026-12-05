@@ -265,6 +265,26 @@ Points mécaniques encore ouverts :
 | 9 | STM_NRST | Reset du STM32 piloté par la carte de contrôle |
 | 10 | STM_BOOT0 | BOOT0 du STM32 (mise à jour par UART) |
 
+### J105 / J106 — USB-C de charge en façade (r13)
+
+Prise **J105** (GCT USB4725 verticale IP67, PD EPR 240 W) en (166,67 ; 127), côté avant, sortie par le capot sous l'écran
+1,64". **Empreinte provisoire sans pastilles** (`facade:GCT_USB4725_Verticale_PROVISOIRE`, plan GCT incomplet), modèle 3D
+d'encombrement `lib/usbc.3dshapes/GCT_USB4725_encombrement.step`. TVS **D118** (SOD-123F, SMF54A à confirmer) en
+(167 ; 120,5) côté arrière. Pastilles **J106** (`facade:Pastilles_Faisceau_USB_C_6`, fils insérés par l'arrière) :
+
+| J106 | Net | Trou | Fil | Vers la PMP (J10) |
+|---|---|---|---|---|
+| 1 | VBUS_USB | 1,2 | AWG20 | VBUS_C |
+| 2 | GND_USB | 1,2 | AWG20 | GND |
+| 3 | USB_CC1 | 0,8 | AWG26 | C_CC1 |
+| 4 | USB_CC2 | 0,8 | AWG26 | C_CC2 |
+| 5 | USB_DP | 0,8 | AWG26 | PD_D_P |
+| 6 | USB_DN | 0,8 | AWG26 | PD_D_N |
+
+**GND_USB n'est pas reliée à la GND de la façade** (coque et GND de la prise uniquement) : sinon une partie des 5 A
+reviendrait par J101 et la carte de contrôle. À router avec l'empreinte GCT : J105 → D118 → J106, VBUS / GND en pistes
+de 2 mm ou en zones. Faisceau, Nano-Fit et trajet : [`usb_c/README.md`](usb_c/README.md).
+
 ### J102 — vers l'écran rond 1,75" (JST PH 4 points, J2 de la carte 1,75")
 
 | Broche | Signal |
