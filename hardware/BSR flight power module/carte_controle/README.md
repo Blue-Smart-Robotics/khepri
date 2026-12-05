@@ -332,6 +332,28 @@ la BSR Drive (`bsr-drive/hardware/bsr-drive-v3.7/PCB.PcbDoc`, lu par script).
   et le faisceau sont alors coupés, même si l'ESP32 est planté.
 - **Arrêt logiciel :** Q16 (SOFT_STOP) force ESTOP_OK bas.
 
+**Inverseurs de la façade (r14)** — **J29** (JST GH 6 vertical CMS, `BM06B-GHS-TBT`, face avant, en (161,5 ; 64)),
+câble GH 1:1 vers J107 de la carte façade ([`../carte_facade/README.md`](../carte_facade/README.md), § SW101 à SW103) :
+
+| J29 | Net | Rôle |
+|---|---|---|
+| 1 | GND | commun des 3 inverseurs |
+| 2 | /Alimentation secours/SW_SEC | MARCHE / ARRÊT de l'instrument, en parallèle de J23 |
+| 3 | SW_VOL | U42 IO0_4 |
+| 4 | SW_SOL | U42 IO0_5 |
+| 5 | SW_PROP_MARCHE | U42 IO0_6 |
+| 6 | SW_PROP_COUPE | U42 IO0_7 |
+
+- **MARCHE / ARRÊT coupe tout l'instrument.** Contact fermé = SW_SEC à la masse = Q14 branche la batterie de secours
+  (comme J23). **Reste au schéma** : l'EN de U2 (TPS54560, bus → +24V) doit suivre SW_SEC, par exemple un NMOS qui tire
+  EN à la masse quand SW_SEC est ouvert, son rappel alimenté à la fois par le bus et par la batterie (sinon, batterie
+  absente, l'arrêt ne coupe plus rien).
+- **La coupure propulsion ne coupe pas la Drive** : le logiciel lit SW_PROP_* (interruption INT_PWR) et envoie une trame
+  CAN au BMS et au MPPT ; l'instrument reste alimenté, sur le secours si le bus tombe, pour surveiller les défauts.
+- Ajouté sur le PCB seul ([`outils_pile/ctrl_r14_a.py`](outils_pile/ctrl_r14_a.py)) : J29 et les 4 nets sont à reporter
+  au schéma. DRC ([`outils_pile/drc_ctrl_r14.json`](outils_pile/drc_ctrl_r14.json)) : aucune violation nouvelle ;
+  5 non connectés de plus (J29.2 → SW_SEC, J29.3 à 6 → U42, à router).
+
 **Expandeur U42 PCA9555** (0x20, canal 4) :
 
 | Broche | Fonction |
@@ -340,9 +362,16 @@ la BSR Drive (`bsr-drive/hardware/bsr-drive-v3.7/PCB.PcbDoc`, lu par script).
 | IO0_1 | SOFT_STOP (sortie, pull-down) |
 | IO0_2 | lecture ESTOP_OK |
 | IO0_3 | lecture EXT_PGOOD |
+| IO0_4 | lecture SW_VOL (inverseur VOL / SOL de la façade, r14) |
+| IO0_5 | lecture SW_SOL |
+| IO0_6 | lecture SW_PROP_MARCHE (coupure propulsion, r14) |
+| IO0_7 | lecture SW_PROP_COUPE |
 
 - Son ~INT est sur la ligne commune INT_PWR.
-- IO0_4–7 et IO1_x sont libres : les configurer en sorties dans le logiciel.
+- IO0_4–7 (r14) : entrées, rappels internes de 100 k ; l'inverseur ferme le contact vers la GND (commun SW_COM via
+  J29.1). VOL / SOL et la coupure sont lus sur leurs deux contacts : les deux à 1 = fil coupé ou inverseur
+  défaillant.
+- IO1_x sont libres : les configurer en sorties dans le logiciel.
 
 **Connecteurs** : tous verticaux et repérés en sérigraphie :
 
@@ -358,6 +387,7 @@ la BSR Drive (`bsr-drive/hardware/bsr-drive-v3.7/PCB.PcbDoc`, lu par script).
 | J25 | FAN 24V PWM | ventilateur 8038 (bord avant depuis r07) |
 | J26 | FAISCEAU CHAUSSETTES 24V+CAN | DTM 6 voies |
 | J27 | ARRET URGENCE (NF) | bouton du tableau |
+| J29 (r14) | INVERSEURS FACADE | J107 de la carte façade (GH 6, câble 1:1) |
 | JP1 | TERM CAN | cavalier de terminaison |
 
 ## 10. Plans de cuivre

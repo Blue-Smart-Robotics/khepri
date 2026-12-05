@@ -265,25 +265,75 @@ Points mécaniques encore ouverts :
 | 9 | STM_NRST | Reset du STM32 piloté par la carte de contrôle |
 | 10 | STM_BOOT0 | BOOT0 du STM32 (mise à jour par UART) |
 
-### J105 / J106 — USB-C de charge en façade (r13)
+### J105 / J106 — USB-C de charge en façade (r13, déplacée en r14)
 
-Prise **J105** (GCT USB4725 verticale IP67, PD EPR 240 W) en (166,67 ; 127), côté avant, sortie par le capot sous l'écran
-1,64". **Empreinte provisoire sans pastilles** (`facade:GCT_USB4725_Verticale_PROVISOIRE`, plan GCT incomplet), modèle 3D
-d'encombrement `lib/usbc.3dshapes/GCT_USB4725_encombrement.step`. TVS **D118** (SOD-123F, SMF54A à confirmer) en
-(167 ; 120,5) côté arrière. Pastilles **J106** (`facade:Pastilles_Faisceau_USB_C_6`, fils insérés par l'arrière) :
+Prise **J105** (GCT USB4725 verticale IP67, PD EPR 240 W) en **(145,67 ; 134,8)** KiCad = (13 ; −34,8) assemblage depuis r14
+(en bas, 4 mm à gauche de l'axe de l'instrument), côté avant. **Empreinte provisoire sans pastilles**
+(`facade:GCT_USB4725_Verticale_PROVISOIRE`, plan GCT incomplet), modèle 3D d'encombrement
+`lib/usbc.3dshapes/GCT_USB4725_encombrement.step`. TVS **D118** (SOD-123F, SMF54A à confirmer) en (141,5 ; 128) côté
+arrière. Pastilles **J106** (`facade:Pastilles_Faisceau_USB_C_3x2`, 2 colonnes × 3 rangées au pas de 2,8, fils insérés
+par l'arrière, soudés côté avant) au-dessus de SW102, pastille 1 en **(169 ; 116)** = (36,33 ; −16) :
 
-| J106 | Net | Trou | Fil | Vers la PMP (J10) |
-|---|---|---|---|---|
-| 1 | VBUS_USB | 1,2 | AWG20 | VBUS_C |
-| 2 | GND_USB | 1,2 | AWG20 | GND |
-| 3 | USB_CC1 | 0,8 | AWG26 | C_CC1 |
-| 4 | USB_CC2 | 0,8 | AWG26 | C_CC2 |
-| 5 | USB_DP | 0,8 | AWG26 | PD_D_P |
-| 6 | USB_DN | 0,8 | AWG26 | PD_D_N |
+| J106 | Position KiCad | Net | Trou | Fil | Vers la PMP (J10) |
+|---|---|---|---|---|---|
+| 1 | (169 ; 116) | VBUS_USB | 1,2 | AWG20 | VBUS_C |
+| 2 | (171,8 ; 116) | GND_USB | 1,2 | AWG20 | GND |
+| 3 | (169 ; 118,8) | USB_CC1 | 0,8 | AWG26 | C_CC1 |
+| 4 | (171,8 ; 118,8) | USB_CC2 | 0,8 | AWG26 | C_CC2 |
+| 5 | (169 ; 121,6) | USB_DP | 0,8 | AWG26 | PD_D_P |
+| 6 | (171,8 ; 121,6) | USB_DN | 0,8 | AWG26 | PD_D_N |
 
 **GND_USB n'est pas reliée à la GND de la façade** (coque et GND de la prise uniquement) : sinon une partie des 5 A
 reviendrait par J101 et la carte de contrôle. À router avec l'empreinte GCT : J105 → D118 → J106, VBUS / GND en pistes
-de 2 mm ou en zones. Faisceau, Nano-Fit et trajet : [`usb_c/README.md`](usb_c/README.md).
+de 2,5 mm ou en zones (≈ 30 mm entre la prise et J106 depuis r14 : ≈ 7 mΩ et 0,2 W par conducteur à 5 A en cuivre 35 µm).
+Faisceau, Nano-Fit et trajet : [`usb_c/README.md`](usb_c/README.md).
+
+### SW101 à SW103 / J107 — commandes physiques (r14)
+
+Inverseurs **C&K série 7000, 7101** (unipolaire, 2 positions verrouillées), **levier verrouillable K12** (tirer le levier
+pour le basculer : pas de changement d'état involontaire), **bornes PC verticales AV2** (pas de 3,81), soudés côté avant.
+Le corps (6,9 × 13 × 8,9 estimés) est logé sous le capot ; seuls le canon 1/4-40 (Ø6,35, 4 mm au-dessus de la face) et
+le levier sortent, dans le disque de 79,6. Empreinte `facade:CK_7101_K12_AV2_Vertical`, modèle 3D d'encombrement
+`lib/inverseurs.3dshapes/CK_7101_K12_encombrement.step` (levier dessiné en bas). **Dimensions estimées : à caler sur le
+plan C&K** (corps, canon, levier, sens levier / borne).
+
+| Réf. | Fonction | KiCad | Assemblage | Borne 1 (haut) | 2 | Borne 3 (bas) |
+|---|---|---|---|---|---|---|
+| SW101 | MARCHE / ARRÊT de l'instrument | (157,57 ; 130,4) | (24,9 ; −30,4) | — | SW_COM | SW_MARCHE |
+| SW102 | VOL / SOL | (168,32 ; 130,4) | (35,65 ; −30,4) | SW_SOL | SW_COM | SW_VOL |
+| SW103 | COUPURE PROPULSION, **capot rouge** | (162,3 ; 68) | (29,63 ; 32) | SW_PROP_MARCHE | SW_COM | SW_PROP_COUPE |
+
+Sur un inverseur, le levier en bas ferme le commun avec la borne du haut. Donc : SW101 levier en haut = MARCHE ;
+SW102 en haut = VOL, en bas = SOL ; SW103 en bas = MARCHE (capot fermé), en haut = COUPURE. SW102 et SW103 sont lus sur
+leurs deux contacts : les deux ouverts = fil coupé ou inverseur défaillant.
+
+**J107** (JST GH 6 vertical CMS, `BM06B-GHS-TBT`, côté arrière, en (150 ; 126,5)), câble GH 1:1 vers **J29** de la
+carte de contrôle :
+
+| J107 / J29 | Façade | Carte de contrôle |
+|---|---|---|
+| 1 | SW_COM (commun des 3 inverseurs, **non relié à la GND façade**) | GND |
+| 2 | SW_MARCHE | /Alimentation secours/SW_SEC (en parallèle de J23) |
+| 3 | SW_VOL | U42 IO0_4 |
+| 4 | SW_SOL | U42 IO0_5 |
+| 5 | SW_PROP_MARCHE | U42 IO0_6 |
+| 6 | SW_PROP_COUPE | U42 IO0_7 |
+
+- **MARCHE / ARRÊT coupe tout l'instrument** : contact fermé = SW_SEC à la masse = batterie de secours branchée (Q14,
+  comme J23) ; au schéma de la carte de contrôle (Halil), l'EN de U2 doit aussi suivre SW_SEC pour que l'arrêt coupe le
+  bus.
+- **La coupure propulsion ne coupe pas la Drive** : l'ESP32 de la carte de contrôle lit SW_PROP_* sur le PCA9555 et
+  envoie une trame CAN au BMS et au MPPT ; l'instrument reste alimenté (secours) pour surveiller les défauts. La coupure
+  dépend donc du logiciel : CS 22.1353 / annexe A § 5 recommandent une coupure directe. Option pour plus tard : 7201
+  (bipolaire), le second contact ouvrant une ligne câblée vers le BMS.
+- **Capot rouge** de SW103 (encombrement `Capot_Rouge_SW103`, SolidWorks) : embase serrée sur le canon par l'écrou avant,
+  charnière en haut ; il ne se ferme que levier en bas (MARCHE) et y ramène le levier en se fermant. Son coin haut droit
+  dépasse le disque de 79,6 d'environ 3 mm : il se monte (écrou avant) une fois l'instrument dans le tableau.
+- Le bout du levier de SW102 en bas dépasse le disque d'environ 2 mm en projection (à 18 mm devant la façade) :
+  introduire l'instrument dans le tableau levier en haut.
+- Pour faire la place : vis de tôle du dessus déplacée de x 33 à x 38 (capot, tôle du haut), **J101 décalé de 5 mm vers
+  la gauche** (145 ; 134,5), **U102 (TMC6300) et ses 7 condensateurs** (C101, C102, C128 à C132) déplacés sous l'écran
+  1,64" autour de (173,2 ; 108) : placement grossier, à reprendre au routage.
 
 ### J102 — vers l'écran rond 1,75" (JST PH 4 points, J2 de la carte 1,75")
 
@@ -354,6 +404,19 @@ relancer ailleurs. Ils régénèrent le PCB : **ne pas les relancer une fois que
 ont été faites à la main dans KiCad**.
 
 ## Ce qui reste à faire
+
+### 0. Routage r14 (commandes physiques, USB-C déplacée)
+
+DRC r14 ([`outils/drc_facade_r14.json`](outils/drc_facade_r14.json)) : aucune nouvelle violation d'isolement, de
+courtyard ou de trou par rapport à l'état d'avant r14 ; 105 violations (82 avant) dont 23 bouts de pistes et vias
+« en l'air » laissés par les déplacements de J101 et de U102, et 3 « thermique insuffisant » sur U102 à sa
+nouvelle place (2 avant) ; 61 non connectés (21 avant). À faire :
+- J107 → SW101, SW102, SW103 (8 liaisons ; SW_COM en commun) ;
+- J101 : reprendre ses 10 liaisons après le décalage de 5 mm (VCC, CTRL_TX1 / RX1, RXD, TXD, STM_NRST, STM_BOOT0) ;
+  supprimer les bouts restants ;
+- U102 et ses condensateurs : finir le placement autour de (173,2 ; 108), puis TMC_*, MOT_*, VCC, 3V3, TMC_1V8 ;
+  vias thermiques et liaison GND des pastilles 9, 14 et du pad central ;
+- J105 → D118 → J106 (USB-C, voir plus haut).
 
 ### 1. Finir le routage à la main (16 liaisons)
 

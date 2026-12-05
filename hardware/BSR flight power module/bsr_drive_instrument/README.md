@@ -41,6 +41,75 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Pile r14 : commandes physiques en façade (5 décembre 2026, soir)
+
+Demande : inverseurs à levier verrouillé (« pull-to-unlock », il faut tirer le levier pour le basculer), fonctions
+critiques sous capot à relever (rouge pour les coupures majeures, jaune zébré noir pour les actions lourdes), au minimum
+a) marche / arrêt de l'instrument, b) VOL / SOL, c) coupure de la propulsion sous capot rouge. Implantation choisie par
+Antoine : MARCHE / ARRÊT et VOL / SOL en bas à droite, coupure en haut un peu à droite, USB-C en bas décalée, de la place
+pour les doigts autour de l'écran ; seuls le canon et le levier sortent de la face (dans le disque de 79,6), le corps et
+l'écrou peuvent rester sous le capot, hors du disque mais dans le carré.
+
+- **Inverseurs** : C&K série 7000, **7101** (unipolaire, 2 positions verrouillées), **levier verrouillable K12**, bornes
+  PC verticales **AV2**. SW101 MARCHE / ARRÊT (24,9 ; −30,4), SW102 VOL / SOL (35,65 ; −30,4), SW103 COUPURE PROPULSION
+  (29,63 ; 32). Encombrement estimé (corps 6,9 × 13 × 8,9, canon 1/4-40 de 7,1 mm, levier de 18,6 mm incliné de 18°) :
+  **à caler sur le plan C&K**. Détail, brochage et logique :
+  [`../carte_facade/README.md`](../carte_facade/README.md) (§ SW101 à SW103).
+- **Coupure propulsion** : ne coupe pas la Drive ; l'ESP32 de la carte de contrôle envoie une trame CAN au BMS et au MPPT,
+  l'instrument reste alimenté (secours) pour surveiller. **MARCHE / ARRÊT** coupe tout l'instrument (bus et secours).
+- **Façade** ([`../carte_facade/outils/facade_inter_r14.py`](../carte_facade/outils/facade_inter_r14.py), `_r14b`, `_r14c`) :
+  SW101 à SW103, **J107** (GH 6 vertical, arrière) vers J29 de la carte de contrôle ; USB-C **J105 en (13 ; −34,8)**, D118
+  à côté, pastilles **J106 au-dessus de SW102** ; **J101 décalé de 5 mm vers la gauche** ; **U102 (TMC6300) et 7
+  condensateurs** déplacés sous l'écran 1,64". DRC : aucune nouvelle violation d'isolement, de courtyard ou de trou ;
+  105 violations / 61 non connectés (avant : 82 / 21), le reste étant des pistes en l'air et des liaisons à refaire.
+- **Carte de contrôle** ([`../carte_controle/outils_pile/ctrl_r14_a.py`](../carte_controle/outils_pile/ctrl_r14_a.py)) :
+  **J29** (GH 6 vertical) en (161,5 ; 64) : GND, SW_SEC (en parallèle de J23), SW_VOL, SW_SOL, SW_PROP_MARCHE,
+  SW_PROP_COUPE ; **U42 IO0_4 à IO0_7** lisent les quatre derniers. DRC : aucune violation nouvelle, 5 non connectés de
+  plus. Au schéma : J29, et l'EN de U2 piloté par SW_SEC.
+- **Capot** (repris depuis son état d'avant r13, [`../carte_facade/outils/inverseurs_r14.py`](../carte_facade/outils/inverseurs_r14.py)) :
+  prise USB-C à sa nouvelle place (bossage, lèvre de 0,7 mm percée 10 × 4, logement du surmoulage, logement du corps hors
+  allègement) ; logements des corps des inverseurs (z 3,4 → 9, jeu 0,2) et trous des canons Ø6,6 dans les 3 mm de
+  plateau restants (hors du disque, les logements de SW102 et SW103 traversent la semelle de 1,8 mm du capot, derrière
+  le tableau) ; **vis de tôle du dessus (avant) déplacée de x 33 à x 38** (ancien logement d'insert rebouché).
+  Pas d'écrou caché (il laisserait moins de 1 mm de plateau) : le dessus du corps arrive à 0,1 mm sous le plateau,
+  l'écrou avant (fourni avec l'inverseur) le serre contre le plateau ; il est facultatif, sauf sur SW103 (capot rouge).
+- **Plaque de fond** (reprise depuis son état d'avant r13) : ouverture de J101 décalée de 5 mm (arrêtée avant le plot de
+  H102) et prolongée jusqu'à la fiche de J107 ; fentes sous les bornes des inverseurs ; passage des fils de J106 (6,3 ×
+  8,8).
+- **Tôle du haut** : trou fraisé de la vis avant du dessus déplacé de x 33 à x 38 (vis et insert déplacés dans
+  l'assemblage) ; les vis du cadre du ventilateur et du fond restent à x 33. Développés DXF et STEP des deux tôles refaits
+  ([`../carte_facade/doc/toles/`](../carte_facade/doc/toles/)) : ceux du dépôt dataient du 2 décembre, ils rattrapent
+  aussi les trois trous des vis du dissipateur déplacés depuis.
+- **Capot rouge** `Capot_Rouge_SW103` (encombrement) : embase serrée sur le canon de SW103 par l'écrou avant, charnière en
+  haut, capot fermé de 12,6 × 15 × 24 ; il ne se ferme que levier en bas (MARCHE) et l'y ramène. Son coin haut droit
+  dépasse d'environ 3 mm le disque de 79,6 : il se monte une fois l'instrument dans le tableau. Pièce à dessiner pour de
+  bon (impression) ou à acheter (capot pour canon 1/4-40).
+- **Faisceau USB-C** régénéré : sortie à la nouvelle place de J106, descente derrière la plaque jusqu'à y −29,7, puis même
+  trajet qu'en r13.
+- **Assemblage** : la carte façade est remplacée par le STEP KiCad r14 (`Carte_facade_octo_r14`, inverseurs et prise
+  USB-C compris, la prise GCT posée à part en r13 est retirée) ; capot rouge posé sur SW103.
+- **Interférences** ([`outils/sw_interf_r14.py`](outils/sw_interf_r14.py)) : 85 paires dans chaque configuration, **liste
+  identique à r13** ; rien sur les inverseurs, le capot rouge, le capot et la plaque repris, la carte façade r14 ou le
+  faisceau (un premier passage trouvait 4 contacts de volume nul entre le faisceau et les coins du passage de la plaque :
+  faisceau rétréci de 0,2 mm).
+
+Vues : [`V5n_facade_inverseurs.png`](../carte_facade/doc/mecanique_V5/V5n_facade_inverseurs.png),
+[`V5n_facade_inverseurs_iso.png`](../carte_facade/doc/mecanique_V5/V5n_facade_inverseurs_iso.png),
+[`V5n_inverseurs_sous_capot_iso.png`](../carte_facade/doc/mecanique_V5/V5n_inverseurs_sous_capot_iso.png),
+[`V5n_capot_avant.png`](../carte_facade/doc/mecanique_V5/V5n_capot_avant.png),
+[`V5n_carte_facade_avant.png`](../carte_facade/doc/mecanique_V5/V5n_carte_facade_avant.png),
+[`V5n_carte_facade_arriere.png`](../carte_facade/doc/mecanique_V5/V5n_carte_facade_arriere.png),
+[`V5n_plaque_fond_arriere.png`](../carte_facade/doc/mecanique_V5/V5n_plaque_fond_arriere.png),
+[`V5n_faisceau_arriere.png`](../carte_facade/doc/mecanique_V5/V5n_faisceau_arriere.png),
+[`V5n_tole_dessus_vis_avant.png`](../carte_facade/doc/mecanique_V5/V5n_tole_dessus_vis_avant.png).
+Chaîne : [`outils/r14_tout.ps1`](outils/r14_tout.ps1), [`outils/sw_inter_r14.py`](outils/sw_inter_r14.py) (m pièces et
+reprises, f carte façade, r assemblage, v et w vues).
+
+**Ouvert** : plan C&K (corps, canon, levier, sens levier / borne) ; capot rouge définitif ; bout du levier de SW102 en bas
+à 2 mm hors du disque en projection (introduire l'instrument levier en haut) ; logiciel (lecture PCA9555, trame CAN de
+coupure) ; la coupure dépend du logiciel alors que CS 22.1353 / annexe A § 5 recommandent une coupure directe (option :
+7201 bipolaire, second contact sur une ligne câblée vers le BMS).
+
 ### Pile r13 : USB-C de la PMP en façade (5 décembre 2026)
 
 L'USB-C J1 de la PMP n'est plus atteignable une fois l'instrument fermé : **prise USB-C sur la carte façade** (J105, GCT

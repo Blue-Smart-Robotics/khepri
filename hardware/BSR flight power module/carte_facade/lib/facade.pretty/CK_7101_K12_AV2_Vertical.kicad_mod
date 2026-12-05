@@ -1,0 +1,232 @@
+(footprint "CK_7101_K12_AV2_Vertical"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "SW?"
+		(at 0 -7.6 0)
+		(layer "F.Fab")
+		(uuid "aee6f9c6-394b-4157-9e17-a47953a7d343")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.098)
+			)
+		)
+	)
+	(property "Value" "C&K 7101 K12 AV2"
+		(at 0 7.6 0)
+		(layer "F.Fab")
+		(uuid "a47c594e-818c-4d4a-8394-d033d0a2b136")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.098)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "390df02f-a413-456e-b9cd-2ece840237ac")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7ef031ae-df7c-47f0-b3f2-c75a04817b3e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -3.6 -6.65)
+		(end 3.6 -6.65)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "c14217b5-cdd4-4346-923b-e72fe950703f")
+	)
+	(fp_line
+		(start -3.6 6.65)
+		(end -3.6 -6.65)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "5ce1373e-0513-4658-a7c1-29c1db210fc6")
+	)
+	(fp_line
+		(start 3.6 -6.65)
+		(end 3.6 6.65)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "c7003cc0-dbd1-481b-aeb0-3c4bacbc16a4")
+	)
+	(fp_line
+		(start 3.6 6.65)
+		(end -3.6 6.65)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "3cfa847a-3ac6-4921-bd78-e0e8815ca1dc")
+	)
+	(fp_line
+		(start -3.75 -6.8)
+		(end 3.75 -6.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "249f7bdf-8d5b-41bb-b72a-542a201e5806")
+	)
+	(fp_line
+		(start -3.75 6.8)
+		(end -3.75 -6.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "e65d28e5-7b8b-41b0-a50f-0c7eeb795d2b")
+	)
+	(fp_line
+		(start 3.75 -6.8)
+		(end 3.75 6.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "e21817c3-148c-4584-9a93-7a119a653cb1")
+	)
+	(fp_line
+		(start 3.75 6.8)
+		(end -3.75 6.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "e6a2535f-14b7-4f1b-bdbe-b47a82b4e14b")
+	)
+	(fp_line
+		(start -3.45 -6.5)
+		(end 3.45 -6.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "dc81435d-f6b6-4f84-8348-a32fd89fdf19")
+	)
+	(fp_line
+		(start -3.45 6.5)
+		(end -3.45 -6.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "620e3190-4b74-41e9-89a6-5522b6ce0e4e")
+	)
+	(fp_line
+		(start 3.45 -6.5)
+		(end 3.45 6.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9b775b06-ba96-4097-aedc-ca097c7f8a99")
+	)
+	(fp_line
+		(start 3.45 6.5)
+		(end -3.45 6.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "7279ed03-cf2c-4422-94db-17ca70582121")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 3.18 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "20dcfddb-a3a7-40cf-a0c0-99d6611ad306")
+	)
+	(fp_text user "C&K 7101 K12"
+		(at 0 -5.4 0)
+		(layer "F.Fab")
+		(uuid "11488bb5-9699-4e0a-9944-39f4946b5bb8")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 -3.81)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "3dde7806-76b3-474c-8553-f677e629cbe4")
+	)
+	(pad "2" thru_hole circle
+		(at 0 0)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3ebc4ed9-c713-416a-bc20-618b37100253")
+	)
+	(pad "3" thru_hole circle
+		(at 0 3.81)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e5fbfe6f-2145-4ec0-b80f-9734d5c06aca")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/inverseurs.3dshapes/CK_7101_K12_encombrement.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

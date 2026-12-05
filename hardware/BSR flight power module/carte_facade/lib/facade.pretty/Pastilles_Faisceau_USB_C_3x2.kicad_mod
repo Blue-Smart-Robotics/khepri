@@ -1,0 +1,183 @@
+(footprint "Pastilles_Faisceau_USB_C_3x2"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "J106"
+		(at 0 -8 0)
+		(layer "F.SilkS")
+		(uuid "01907cf4-1b6f-4d7c-8bbd-f5b8b87b3092")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Faisceau USB-C vers PMP"
+		(at 0 -9 0)
+		(layer "F.Fab")
+		(uuid "1dd10cd0-7919-45e9-b63f-e0e714809356")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0c4d5146-4fc0-4c17-85bf-14e94b393bad")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a300c705-5212-4f55-8e5e-7f84983b3b2a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.35 -6.6)
+		(end 4.15 -6.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "12e2d40f-5092-46b1-b78b-dfc6a167cbfa")
+	)
+	(fp_line
+		(start -1.35 1.35)
+		(end -1.35 -6.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "b9d806f6-0c26-49bc-a610-583a8bd46d8f")
+	)
+	(fp_line
+		(start 4.15 -6.6)
+		(end 4.15 1.35)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "fbd262c2-78ef-4b55-8fbf-b98a39808740")
+	)
+	(fp_line
+		(start 4.15 1.35)
+		(end -1.35 1.35)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "a536dc1f-e3c7-48ab-82d4-9b87a58508db")
+	)
+	(fp_line
+		(start -1.1 -6.35)
+		(end 3.9 -6.35)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8e8aa2d1-a5d7-46da-8602-efebf0279823")
+	)
+	(fp_line
+		(start -1.1 1.1)
+		(end -1.1 -6.35)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "fab86b5f-855d-4b07-ab32-aac423937dca")
+	)
+	(fp_line
+		(start 3.9 -6.35)
+		(end 3.9 1.1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ef3bd32e-522c-49c9-85a2-d2bf6828b0e0")
+	)
+	(fp_line
+		(start 3.9 1.1)
+		(end -1.1 1.1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "abf9333e-8a65-4cc3-b240-6a0599507a2c")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.2 2.2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "80e5f2ba-ce47-4325-b358-dc15fbbb0aaf")
+	)
+	(pad "2" thru_hole circle
+		(at 2.8 0)
+		(size 2.2 2.2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5369b783-0db4-49b2-80fa-ebc9b07973b5")
+	)
+	(pad "3" thru_hole circle
+		(at 0 -2.8)
+		(size 1.5 1.5)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ab45777a-230a-4782-955a-62d926e073f1")
+	)
+	(pad "4" thru_hole circle
+		(at 2.8 -2.8)
+		(size 1.5 1.5)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "df9761bd-ff89-429c-b496-4617c535f047")
+	)
+	(pad "5" thru_hole circle
+		(at 0 -5.6)
+		(size 1.5 1.5)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4f44fa5e-ce51-4885-912f-e58135c9841f")
+	)
+	(pad "6" thru_hole circle
+		(at 2.8 -5.6)
+		(size 1.5 1.5)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "32bd8211-3111-4f70-9701-dbd45bc222bf")
+	)
+	(embedded_fonts no)
+)
