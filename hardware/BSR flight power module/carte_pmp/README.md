@@ -75,11 +75,26 @@ BSR Drive. **Le dépôt `batterie` n'est pas modifié** (E-dolly garde sa versio
   | 6 | PD_D_N | (130,2 ; 21,5) | 0,8 | AWG26 |
 
 - **À router** : VBUS_C (5 A, zone ou piste large) vers C3-C5 / L1, C_CC1 / C_CC2 vers U2 (TPD4S480, qui reste la
-  protection CC du connecteur), PD_D_P / PD_D_N vers R17 / R19.
+  protection CC du connecteur) ; ~~PD_D_P / PD_D_N vers R17 / R19~~ (plus utile depuis r16, voir plus bas).
 - DRC : une violation de plus (`lib_footprint_issues` sur J10, comme les autres empreintes KHEPRI), 5 non connectés de
   plus (pastilles de J10). Script : [`outils/pmp_r13_a.py`](outils/pmp_r13_a.py).
 - **Contour réel** (le point 3 de « Ce qui a été fait » n'est plus à jour) : X 123,2 → 173,0, Y 16,85 → 166,85
   (80 × 150 mm, même repère que la carte de contrôle) ; J1 est en (167,0 ; 23,8), tourné de −32°.
+
+## Pile r16 (6 décembre 2026) : D+ / D− de la prise de façade gardés sur la façade
+
+- La prise USB-C de façade transporte maintenant des données USB vers les microcontrôleurs de l'instrument (isolateur et
+  hub sur la carte façade : [`../carte_facade/README.md`](../carte_facade/README.md), § « USB de données par la prise de
+  façade »). Ses D+ / D− **ne viennent plus sur la PMP** : faisceau à **4 fils** (VBUS, GND, CC1, CC2) ; les pastilles
+  5 et 6 de J10 restent sur le circuit mais ne reçoivent plus de fil.
+- **R17 et R19** (0 Ω 0201 entre PD_D_P / PD_D_N et GPIO4 / GPIO5 du TPS26750) passent **non montés** (DNP, hors BOM
+  et hors fichier de placement) ; plus rien à router entre J10.5 / J10.6 et R17 / R19. Script :
+  [`outils/pmp_usb_r16.py`](outils/pmp_usb_r16.py). Pas de DRC refait (seuls les attributs ont changé).
+- **Configuration du TPS26750** (fichier de l'outil TI) : ne plus utiliser GPIO4 / GPIO5 pour la détection BC1.2 ni
+  pour D+ / D− (ils restent en l'air) ; la négociation PD passe uniquement par CC1 / CC2.
+- Un PC branché en façade se présente comme une source USB-C (5 V, ou plus s'il sait le PD) : il peut alimenter ou
+  charger l'instrument. CHG_EN (J8.6, depuis IO12 de la carte de contrôle) reste à raccorder pour que le logiciel puisse
+  couper la charge dans ce cas.
 
 ## À reprendre par l'ingénieur
 

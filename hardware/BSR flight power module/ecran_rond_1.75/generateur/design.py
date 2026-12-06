@@ -92,6 +92,11 @@ def mcu(sh):
     sh.add(TPt('TP1', 'GPIO16'))
     sh.add(TPt('TP3', 'U0TXD', 'Console UART0 TX'))
     sh.add(TPt('TP4', 'U0RXD', 'Console UART0 RX'))
+    # r16 : paire USB vers le hub de la carte façade (port 2), fils torsadés soudés sur deux pastilles à côté de J2
+    sh.add(Comp('TP5', 'Connector:TestPoint', 'USB_P', 'TestPoint:TestPoint_Pad_1.5x1.5mm', {'1': 'USB_P'},
+                'Fil D+ du faisceau vers J102.2 de la façade (hub, port 2)'))
+    sh.add(Comp('TP6', 'Connector:TestPoint', 'USB_N', 'TestPoint:TestPoint_Pad_1.5x1.5mm', {'1': 'USB_N'},
+                'Fil D- du faisceau vers J102.1 de la façade (hub, port 2)'))
 
 # ------------------------------------------------------------------ ÉCRAN
 def ecran(sh):

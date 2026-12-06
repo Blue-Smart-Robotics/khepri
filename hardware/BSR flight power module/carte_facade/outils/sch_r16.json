@@ -1,0 +1,372 @@
+{
+ "usb_sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+ "cmd_sheet": "09c94c1c-5ef5-43fc-90ea-b5928bcce635",
+ "symbols": {
+  "J105": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "c506b24a-9187-4db8-8d11-f78b4db5bd70",
+   "value": "GCT USB4725 (provisoire)",
+   "footprint": "facade:GCT_USB4725_Verticale_PROVISOIRE",
+   "nets": {
+    "A1": "GND_USB",
+    "A12": "GND_USB",
+    "B1": "GND_USB",
+    "B12": "GND_USB",
+    "S1": "GND_USB",
+    "A4": "VBUS_USB",
+    "A9": "VBUS_USB",
+    "B4": "VBUS_USB",
+    "B9": "VBUS_USB",
+    "A5": "USB_CC1",
+    "B5": "USB_CC2",
+    "A6": "USB_DP",
+    "B6": "USB_DP",
+    "A7": "USB_DN",
+    "B7": "USB_DN",
+    "A8": null,
+    "B8": null
+   }
+  },
+  "D118": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "98f98716-194d-432c-a75e-c7e602b11d55",
+   "value": "SMF54A (à confirmer)",
+   "footprint": "Diode_SMD:D_SOD-123F",
+   "nets": {
+    "1": "VBUS_USB",
+    "2": "GND_USB"
+   }
+  },
+  "J106": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "06ef0a38-7a22-42be-b659-233cfe14529d",
+   "value": "Faisceau USB-C vers PMP (4 fils)",
+   "footprint": "facade:Pastilles_Faisceau_USB_C_2x2",
+   "nets": {
+    "1": "VBUS_USB",
+    "2": "GND_USB",
+    "3": "USB_CC1",
+    "4": "USB_CC2"
+   }
+  },
+  "U204": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "02aeeba1-7b4d-4b9d-b3b8-254a8a023fb8",
+   "value": "USBLC6-2P6",
+   "footprint": "Package_TO_SOT_SMD:SOT-666",
+   "nets": {
+    "1": "USB_DN",
+    "6": "USB_DN",
+    "3": "USB_DP",
+    "4": "USB_DP",
+    "2": "GND_USB",
+    "5": "3V3_USB"
+   }
+  },
+  "R201": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "9ce5b09a-adf1-48e0-96f3-1f42d2ebb2d6",
+   "value": "0R (ISOUSB111) / 24R 1% (ADuM3160)",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "USB_DP",
+    "2": "USB_ISO_UDP"
+   }
+  },
+  "R202": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "7f6b2bc0-66b9-49b9-8886-91d8892be669",
+   "value": "0R (ISOUSB111) / 24R 1% (ADuM3160)",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "USB_DN",
+    "2": "USB_ISO_UDN"
+   }
+  },
+  "R207": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "f6d3e2fa-712b-48a0-b9c9-e07ac6e8e38d",
+   "value": "47R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VBUS_USB",
+    "2": "USB_LDO_IN"
+   }
+  },
+  "C201": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "1b4d20b1-c5d9-4ff7-8544-fcf6be8561d3",
+   "value": "1uF 100V X7S",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "USB_LDO_IN",
+    "2": "GND_USB"
+   }
+  },
+  "U202": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "ba3c341f-5e80-4cc0-b496-dde1eba10955",
+   "value": "TPS7A1633DGNR",
+   "footprint": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm",
+   "nets": {
+    "8": "USB_LDO_IN",
+    "5": "USB_LDO_IN",
+    "7": null,
+    "6": null,
+    "1": "3V3_USB",
+    "2": null,
+    "3": null,
+    "4": "GND_USB",
+    "9": "GND_USB"
+   }
+  },
+  "C202": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "474fd0de-085e-4f96-a1a3-c1333965d6dc",
+   "value": "4.7uF 10V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "3V3_USB",
+    "2": "GND_USB"
+   }
+  },
+  "C203": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "398a9d9b-2c7d-4b7a-8c6d-bddab09c8025",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3_USB",
+    "2": "GND_USB"
+   }
+  },
+  "C204": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "168b492a-e247-4ae4-8b8a-595ccaed8bc5",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3_USB",
+    "2": "GND_USB"
+   }
+  },
+  "U201": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "f62fb75a-43a1-4ce7-a0f5-efb322447903",
+   "value": "ISOUSB111DWR (ou ADuM3160BRWZ)",
+   "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+   "nets": {
+    "1": "3V3_USB",
+    "3": "3V3_USB",
+    "4": "3V3_USB",
+    "5": "3V3_USB",
+    "7": "USB_ISO_UDP",
+    "6": "USB_ISO_UDN",
+    "2": "GND_USB",
+    "8": "GND_USB",
+    "16": "3V3",
+    "14": "3V3",
+    "12": "3V3",
+    "13": "3V3",
+    "10": "USB_ISO_DDP",
+    "11": "USB_ISO_DDN",
+    "9": "GND",
+    "15": "GND"
+   }
+  },
+  "C205": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "a65321af-0e92-4acf-891c-8a1eb41cac22",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "C206": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "5884d328-b3aa-408b-93e0-a762cfc8edd5",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "R203": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "b230e14d-7a92-4795-8e33-2f30d263d2d9",
+   "value": "0R (ISOUSB111) / 24R 1% (ADuM3160)",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "USB_ISO_DDP",
+    "2": "HUB_UDP"
+   }
+  },
+  "R204": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "d2c7eba5-ff0e-476e-857c-a7c6e213d43a",
+   "value": "0R (ISOUSB111) / 24R 1% (ADuM3160)",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "USB_ISO_DDN",
+    "2": "HUB_UDN"
+   }
+  },
+  "U203": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "d6e3a925-397e-4c04-885b-4cb31c0b115a",
+   "value": "CH334R",
+   "footprint": "Package_SO:SSOP-16_3.9x4.9mm_P0.635mm",
+   "nets": {
+    "11": "HUB_UDP",
+    "10": "HUB_UDN",
+    "12": "3V3",
+    "13": "3V3",
+    "9": null,
+    "16": "HUB_XI",
+    "15": "HUB_XO",
+    "14": "GND",
+    "8": "HUB_DP1",
+    "7": "HUB_DM1",
+    "6": "S175_USB_DP",
+    "5": "S175_USB_DN",
+    "4": "STM_USB_DP",
+    "3": "STM_USB_DM",
+    "2": "USB_CTRL_DP",
+    "1": "USB_CTRL_DN"
+   }
+  },
+  "Y201": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "86eac30a-9b21-4cf9-b7b2-b3214fc39b14",
+   "value": "12MHz 3225",
+   "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "nets": {
+    "1": "HUB_XI",
+    "3": "HUB_XO",
+    "2": "GND",
+    "4": "GND"
+   }
+  },
+  "C210": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "8fb861f7-b61b-492c-9569-6994455b4536",
+   "value": "18pF C0G",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "HUB_XI",
+    "2": "GND"
+   }
+  },
+  "C211": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "d09f4dd1-aa36-44ac-9ee4-717fe4c22a06",
+   "value": "18pF C0G",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "HUB_XO",
+    "2": "GND"
+   }
+  },
+  "C207": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "eb146019-1cfb-4a81-bbee-8a749f20926d",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "C208": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "0b676e70-652b-4a55-be7d-a524ffb10de9",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "C209": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "319b4dda-3be0-448b-98f1-89ad6c7387d0",
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  "R205": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "ebcd7084-e168-4ec6-9351-54268901f4df",
+   "value": "22R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "ESP_USB_DP",
+    "2": "HUB_DP1"
+   }
+  },
+  "R206": {
+   "sheet": "aa28cc0f-dc4d-4944-8ff9-735481c3e690",
+   "uuid": "a55ebddd-4250-4344-a23d-abbb4ec1ebd8",
+   "value": "22R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "nets": {
+    "1": "ESP_USB_DN",
+    "2": "HUB_DM1"
+   }
+  },
+  "SW101": {
+   "sheet": "09c94c1c-5ef5-43fc-90ea-b5928bcce635",
+   "uuid": "cd85af45-32b6-4bd0-b1f6-bc85ffd5a1c0",
+   "value": "MARCHE/ARRET  C&K 7101 K12 AV2",
+   "footprint": "facade:CK_7101_K12_AV2_Vertical",
+   "nets": {
+    "1": null,
+    "2": "SW_COM",
+    "3": "SW_MARCHE"
+   }
+  },
+  "SW102": {
+   "sheet": "09c94c1c-5ef5-43fc-90ea-b5928bcce635",
+   "uuid": "ff2ce588-9471-4748-a79c-4a1f2a04dbef",
+   "value": "VOL/SOL  C&K 7101 K12 AV2",
+   "footprint": "facade:CK_7101_K12_AV2_Vertical",
+   "nets": {
+    "1": "SW_SOL",
+    "2": "SW_COM",
+    "3": "SW_VOL"
+   }
+  },
+  "SW103": {
+   "sheet": "09c94c1c-5ef5-43fc-90ea-b5928bcce635",
+   "uuid": "df304246-5f67-4bd2-87b3-b0181e8c320d",
+   "value": "COUPURE PROPULSION  C&K 7101 K12 AV2 (capot rouge)",
+   "footprint": "facade:CK_7101_K12_AV2_Vertical",
+   "nets": {
+    "1": "SW_PROP_MARCHE",
+    "2": "SW_COM",
+    "3": "SW_PROP_COUPE"
+   }
+  },
+  "J107": {
+   "sheet": "09c94c1c-5ef5-43fc-90ea-b5928bcce635",
+   "uuid": "4564c2d3-ccde-4ac9-9087-953ce1e624ee",
+   "value": "INVERSEURS vers J29 controle (GH 6)",
+   "footprint": "Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical",
+   "nets": {
+    "1": "SW_COM",
+    "2": "SW_MARCHE",
+    "3": "SW_VOL",
+    "4": "SW_SOL",
+    "5": "SW_PROP_MARCHE",
+    "6": "SW_PROP_COUPE",
+    "MP": null
+   }
+  }
+ }
+}

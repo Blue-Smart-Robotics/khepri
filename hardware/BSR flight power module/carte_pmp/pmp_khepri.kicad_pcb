@@ -2974,7 +2974,7 @@
 				(justify left bottom mirror)
 			)
 		)
-		(property "Value" "CRCW02010000Z0ED"
+		(property "Value" "DNP (r16 : D+/D- vers la façade)"
 			(at -2.9337 0.0889 0)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -3014,6 +3014,7 @@
 				(justify mirror)
 			)
 		)
+		(attr exclude_from_pos_files exclude_from_bom dnp)
 		(fp_line
 			(start 0.6 -0.3)
 			(end -0.6 -0.3)
@@ -33996,7 +33997,7 @@
 				(justify left bottom mirror)
 			)
 		)
-		(property "Value" "CRCW02010000Z0ED"
+		(property "Value" "DNP (r16 : D+/D- vers la façade)"
 			(at -2.9337 0.0889 0)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -34036,6 +34037,7 @@
 				(justify mirror)
 			)
 		)
+		(attr exclude_from_pos_files exclude_from_bom dnp)
 		(fp_line
 			(start 0.59999 -0.29999)
 			(end -0.6 -0.29999)

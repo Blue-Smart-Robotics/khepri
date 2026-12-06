@@ -34,12 +34,58 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 |---|---|---|
 | r00 | import brut | modèles 3D manquants |
 | r01 | modèles 3D de la bibliothèque KiCad | en-tête J3 mal orienté |
-| r07 | **Pile tournée de 180° (fichier actuel)** : repart de r05. J9 (XT60 2+4) retirée avec ses 11 segments de pistes (CAN et GND vers les broches 1 à 3) ; **pas de J30** (la r06 est abandonnée). Le **CAN monte par J3** (barrette mâle 1 × 20 existante, broches 1 à 5 : VCC non repris, GND, CAN_H, CAN_L, GND) ; **la puissance de la carte de contrôle et de la PMP monte par l'épine du bus DC** (coudes en cuivre vissés, voir « Pile r07 »). DRC par rapport à r05 : aucun nouveau court-circuit, mêmes 27 non connectés ; seuls ajouts : 2 pistes et 1 via GND orphelins de l'ancienne J9 (à supprimer ou garder pour le plan). STEP [`step/bsr_drive_instrument_r07.step`](step/bsr_drive_instrument_r07.step) (origine utilisateur 78,2511 × 130,0036 mm comme les précédents). Scripts [`outils/r07_pile.py`](outils/r07_pile.py), [`outils/pile_r07.ps1`](outils/pile_r07.ps1). | voir « Pile r07 » |
+| r16 | **Fichier actuel** = r07 + **J29**, JST GH 4 vertical face B en (100,9 ; 101,0) : USB du F405 (USB1_1_P / N, côté prise de J1) vers J30 de la carte de contrôle, pour l'USB de façade. Zones non remplies. DRC : 6 non connectés de plus (pastilles de J29, à router), sérigraphie. Script [`outils/drive_usb_r16.py`](outils/drive_usb_r16.py). | voir « Pile r16 » |
+| r07 | **Pile tournée de 180° (base du fichier actuel)** : repart de r05. J9 (XT60 2+4) retirée avec ses 11 segments de pistes (CAN et GND vers les broches 1 à 3) ; **pas de J30** (la r06 est abandonnée). Le **CAN monte par J3** (barrette mâle 1 × 20 existante, broches 1 à 5 : VCC non repris, GND, CAN_H, CAN_L, GND) ; **la puissance de la carte de contrôle et de la PMP monte par l'épine du bus DC** (coudes en cuivre vissés, voir « Pile r07 »). DRC par rapport à r05 : aucun nouveau court-circuit, mêmes 27 non connectés ; seuls ajouts : 2 pistes et 1 via GND orphelins de l'ancienne J9 (à supprimer ou garder pour le plan). STEP [`step/bsr_drive_instrument_r07.step`](step/bsr_drive_instrument_r07.step) (origine utilisateur 78,2511 × 130,0036 mm comme les précédents). Scripts [`outils/r07_pile.py`](outils/r07_pile.py), [`outils/pile_r07.ps1`](outils/pile_r07.ps1). | voir « Pile r07 » |
 | r06 | *(abandonnée au profit de r07)* **Liaison de pile sans XT60** : J9 (XT60 2+4) retirée ; **J30, barrette mâle 2 × 10 au pas de 2,54** au même endroit (face B, X 80,7 / 83,2, Y 103,5 → 126,4) : 8 broches PGND (côté USB-C), 8 DCBUS, une rangée CAN_L / CAN_H, une rangée GND. Puissance et CAN de la carte de contrôle passent par là ; la Drive est alimentée par les barrettes du bus DC. Pistes CAN de l'ancienne J9 supprimées : **CAN_H / CAN_L à router jusqu'à J30**. DRC : pas de nouveau court-circuit, 31 non connectés (27 de r05 + CAN). [`outils/r06_pile.py`](outils/r06_pile.py), [`outils/r06_pile_fill.py`](outils/r06_pile_fill.py). | voir « Pile r06 » |
 | r05 | **25 composants déplacés hors des zones de vissage** (rondelles côté F, têtes de vis côté B), dont J1 USB-C (+2,5 mm le long du bord) et C79 (posé sur la languette). **Routage d'origine conservé**, repères sur User.Comments, liste dans [`REPRISE_ROUTAGE_r05.md`](REPRISE_ROUTAGE_r05.md). **Bus DC : languette de 16 mm, 6 bornes CMS REDCUBE 746600430 (M4, 50 A), 3 par polarité en triangle** (150 A par polarité), pastille Ø8 avec trou métallisé Ø4,5 au centre, 111 vias de couture. DRC : 27 non connectés (à router), courts-circuits volontaires listés. Scripts [`outils/r05.py`](outils/r05.py), [`outils/deplacements2.py`](outils/deplacements2.py). | voir « État r05 » |
 | r04 | **Languette bus DC de 14 mm** au bout opposé au XT90 (Edge.Cuts prolongé, carte X 78,25 → 232,78), zones PGND / DCBUS sur F, B et couches internes ; **4 bornes REDCUBE WP-SMBU 7466005** (M5, Ø9, h 5, 70 A) côté pile : JDC1-JDC2 PGND, JDC3-JDC4 DCBUS (2 × 70 A par polarité). **20 zones keep-out** (pas de composant) autour des trous H2-H12 : Ø8 côté F (rondelle Ø7), Ø6,5 côté B (tête de vis). DRC : 808 violations (héritées), 0 non connecté. Script [`outils/r04c.py`](outils/r04c.py), analyse [`outils/analyse_r04.py`](outils/analyse_r04.py). | voir « État r04 » |
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
+
+### Pile r16 : USB de données par la prise de façade (6 décembre 2026, nuit)
+
+Un PC branché sur la prise USB-C de façade atteint les cinq microcontrôleurs de l'instrument : ESP32-S3 de l'écran 1,64"
+et STM32G431 du bouton (carte façade), ESP32-S3 de l'écran rond, ESP32 de la carte de contrôle (par son CP2102N) et
+STM32F405 de cette carte. Chaîne : prise → ESD → **isolateur USB** (la masse de la prise reste celle de la PMP) → **hub
+4 ports** sur la façade → port 4 par J101 / J20 → **second hub** sur la carte de contrôle → port 1 par **J30 → J29** ici.
+Principe, composants, programmation de chaque cible : [`../carte_facade/README.md`](../carte_facade/README.md),
+§ « USB de données par la prise de façade » ([`schéma de principe`](../carte_facade/doc/usb_r16_architecture.png)).
+
+| Carte | Modification r16 (placée, **à router**) | Contrôles |
+|---|---|---|
+| Façade | feuille 9 `usb.kicad_sch` (U201 ISOUSB111 / ADuM3160, U202 TPS7A1633, U203 CH334R, U204 USBLC6-2P6, Y201) et feuille 10 `commandes.kicad_sch` ; J101 GH 12 → GH 14, J102 PH 4 → PH 6, J106 3 × 2 → 2 × 2 ; îlot GND_USB | ERC 0 / 0 ; DRC sans nouvelle violation d'isolement ni de courtyard |
+| Carte de contrôle | J20 GH 12 → GH 14 ; hub U45 CH334R ; ponts JP2 à JP4 (CP2102N sur le hub ou sur J14) ; reset auto Q20 ; **J30** GH 4 à entrée latérale | DRC sans nouvelle violation d'isolement |
+| Écran rond | TP5 / TP6 (USB_P / USB_N) à côté de J2 | ERC 0 ; DRC : sérigraphie seulement |
+| PMP | R17 / R19 non montés (D+ / D− ne viennent plus sur la PMP), faisceau à 4 fils | — |
+| BSR Drive | **J29** GH 4 (ci-dessous) | voir ci-dessous |
+
+**J29** (JST GH 4 vertical CMS, `BM04B-GHS-TBT`, face B = côté carte de contrôle, en **(100,9 ; 101,0)**, hors des
+zones d'exclusion des têtes de vis H12), script [`outils/drive_usb_r16.py`](outils/drive_usb_r16.py) :
+
+| J29 | Position | Net |
+|---|---|---|
+| 1 | (99,03 ; 99,05) | GND |
+| 2 | (100,28 ; 99,05) | USB1_1_P (D+) |
+| 3 | (101,53 ; 99,05) | USB1_1_N (D−) |
+| 4 | (102,78 ; 99,05) | GND |
+| ergots | (97,17 / 104,62 ; 102,4) | GND |
+
+- J29 est sur les nets côté prise de J1 (avant l'ESD U7 et la self de mode commun L1) : il profite des mêmes protections
+  que J1. **À router** : deux pistes d'environ 15 mm vers J1 / U7, et les GND de J29 vers le plan (vias). **Ne pas
+  brancher J1 et le câble de J29 en même temps.**
+- Câble **GH 4 1:1** vers **J30 de la carte de contrôle** (face B, (124 ; 70,55) dans le repère de la carte de contrôle,
+  entrée latérale tournée vers J29, qui s'y projette en (139,97 ; 70,55)). Les deux faces B se regardent à 14 mm
+  (Drive y 1,4, carte de contrôle y 15,4) : la fiche verticale de J29 monte d'environ 5,7 mm, le câble se couche et
+  entre à plat dans J30, ≈ 2 mm sous la carte de contrôle. Montage : câble sur J29, puis sur J30 (carte de contrôle en
+  main), poser la carte de contrôle.
+- **Zones non remplies** par le script : un remplissage par pcbnew change les remplissages issus d'Altium (essai : 1 719
+  → 1 210 violations, 27 → 46 non connectés). Les remplissages d'origine sont gardés ; remplir dans KiCad au routage.
+- DRC ([`outils/drc_drive_r16.json`](outils/drc_drive_r16.json) contre
+  [`outils/drc_drive_avant_r16.json`](outils/drc_drive_avant_r16.json)) : 1 723 violations (1 719 avant) = 3 de
+  sérigraphie (J29, repère de C56) et un isolement de zone de plus, signalé autrement (le fichier ne diffère que par
+  J29 et aucune violation ne touche le cuivre de J29) ; 33 non connectés (27 avant) = les 6 pastilles de J29.
+- Firmware de la Drive (ODrive) : `odrivetool` par l'USB natif du F405, mises à jour par `odrivetool dfu`.
+- Pas encore repris dans SolidWorks (maquette, interférences, trajet du câble J29 → J30).
 
 ### Pile r15 / r15b : nappe de la dalle 1,64" jusqu'à la carte façade (6 décembre 2026)
 

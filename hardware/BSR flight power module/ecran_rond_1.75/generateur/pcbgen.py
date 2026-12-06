@@ -45,6 +45,7 @@ near(['C43'], 'U6', 'auto')
 near(['Y2', 'C44', 'C45', 'C46', 'R18'], 'U7', 'auto')
 near(['R19', 'R20', 'R21', 'C47', 'C48'], 'J6', 'B')
 near(['C49'], 'J7', 'auto')
+near(['TP5', 'TP6'], 'J2', 'F')   # r16 : pastilles USB du faisceau de la façade (dans le PCB : (112,4 ; 114,1) et (111,6 ; 116,6))
 
 # ---- géométrie
 _cy = {}

@@ -1,17 +1,20 @@
-# USB-C de charge en façade (r13, déplacée en r14)
+# USB-C de charge en façade (r13, déplacée en r14, faisceau à 4 fils en r16)
 
 L'USB-C de la PMP (J1, chargeur PD EPR 240 W TPS26750 + BQ25756) n'est plus accessible une fois l'instrument monté.
 Il est remplacé par une **prise USB-C sur la carte façade**, reliée à la PMP par un **faisceau de 6 fils** qui contourne
 le ventilateur. Pièces générées par [`../outils/usbc_r13.py`](../outils/usbc_r13.py) (macros SolidWorks), STEP dans
 [`step/`](step/). **r14** : la prise descend en bas de la façade (13 ; −34,8) pour laisser la place aux inverseurs
 (voir [`../README.md`](../README.md), § SW101 à SW103) ; J106, le capot, la plaque de fond et le début du faisceau sont
-repris par [`../outils/inverseurs_r14.py`](../outils/inverseurs_r14.py).
+repris par [`../outils/inverseurs_r14.py`](../outils/inverseurs_r14.py). **r16** : D+ / D− ne vont plus à la PMP ; ils restent
+sur la façade (isolateur et hub USB, voir [`../README.md`](../README.md), § « USB de données par la prise de façade ») :
+le faisceau passe à **4 fils** et J106 à 2 × 2 pastilles.
 
 ## Chaîne électrique
 
 ```
-prise J105 (façade) ── J106 (pastilles) ══ 6 fils ══ Nano-Fit 2×3 ══ J10 (pastilles PMP) ── C3-C5 / L1, U2, R17 / R19
+prise J105 (façade) ── J106 (pastilles) ══ 4 fils ══ Nano-Fit 2×3 ══ J10 (pastilles PMP) ── C3-C5 / L1, U2
      │  TVS D118 (VBUS_USB → GND_USB)
+     ├─ D+ / D− : ESD U204 → isolateur U201 → hub U203 (façade, r16)
      └─ masse GND_USB séparée de la GND façade
 ```
 
@@ -21,8 +24,9 @@ prise J105 (façade) ── J106 (pastilles) ══ 6 fils ══ Nano-Fit 2×3 
 | 2 | GND_USB | GND | AWG20 PTFE | 5 A |
 | 3 | USB_CC1 | C_CC1 | AWG26 PTFE (Ø ≈ 0,85) | signal PD |
 | 4 | USB_CC2 | C_CC2 | AWG26 PTFE | signal PD |
-| 5 | USB_DP | PD_D_P | AWG26 PTFE | USB 2.0 |
-| 6 | USB_DN | PD_D_N | AWG26 PTFE | USB 2.0 |
+
+(r13 à r15 : deux fils de plus, USB_DP → PD_D_P et USB_DN → PD_D_N, retirés en r16 ; pastilles 5 et 6 de J10 inutilisées,
+R17 / R19 de la PMP non montées.)
 
 - **Pourquoi des fils et pas une nappe FFC** : 5 A permanents sous 48 V ; une nappe FFC au pas de 1 mm tient ≈ 1 A par
   conducteur, il faudrait 5 conducteurs ou plus par polarité et des contacts à l'avenant. Deux AWG20 (≈ 33 mΩ/m) font chacun ≈ 0,8 W/m à 5 A, sans souci
@@ -32,10 +36,12 @@ prise J105 (façade) ── J106 (pastilles) ══ 6 fils ══ Nano-Fit 2×3 
 - **Masse GND_USB séparée** : la coque et les broches GND de la prise ne sont reliées qu'au fil 2, donc à la GND de la PMP.
   Les relier aussi à la GND de la façade ferait une boucle de masse (façade → J101 → carte de contrôle → PMP) parcourue
   par une partie des 5 A.
-- La protection des lignes CC / D± reste sur la PMP (U2, TPD4S480, tient un court-circuit CC-VBUS en 48 V). Sur la façade,
-  seulement le TVS de VBUS (D118, SMF54A à confirmer selon la tenue de la PMP).
+- La protection des lignes CC reste sur la PMP (U2, TPD4S480, tient un court-circuit CC-VBUS en 48 V). Sur la façade :
+  le TVS de VBUS (D118, SMF54A à confirmer selon la tenue de la PMP) et, depuis r16, l'ESD U204 sur D+ / D− suivie de
+  l'isolateur U201, qui encaisse un court-circuit VBUS-D± à la place des microcontrôleurs.
 - Le connecteur Nano-Fit 2 × 3 (Molex 105307-2206 fiche / 105308-2206 embase, contacts sertis 20-26 AWG) est annoncé
-  6,5 A par Heilind pour la version 2 × 3 ; seuls 2 circuits portent du courant.
+  6,5 A par Heilind pour la version 2 × 3 ; seuls 2 circuits portent du courant. Depuis r16, 4 positions sur 6 servent
+  (le 2 × 3 est gardé pour ne pas reprendre la maquette ; un 2 × 2 de la même série irait aussi).
 
 ## Pièces
 
@@ -60,7 +66,7 @@ réduire si besoin en amincissant la lèvre.
 
 ## Trajet du faisceau
 
-1. **Sortie de J106** (r14 : pastilles en x 36,3 / 39,1 ; y −16 → −21,6, au-dessus de SW102), fils insérés par
+1. **Sortie de J106** (r16 : pastilles en x 36,3 / 39,1 ; y −18,8 → −21,6, au-dessus de SW102 ; r14 : y −16 → −21,6), fils insérés par
    l'arrière de la façade, soudure côté capot (3,5 mm libres entre circuit et capot), à travers le passage de la plaque de
    fond (6,3 × 8,8), puis **descente derrière la plaque** jusqu'à y −29,7.
 2. **Devant le ventilateur** (z −5,4 → −9,1, entre la plaque de fond et le cerceau du cadre) : le faisceau, entre y −29,7
@@ -94,5 +100,8 @@ passe derrière ce bord (z ≤ −47), au-dessus de la boucle statique (y ≈ 19
 - **Empreinte GCT USB4725** : le plan reçu est incomplet (pas de pastilles cotées) ; J105 est une empreinte provisoire
   sans pastilles. Importer l'empreinte GCT, vérifier ses ergots traversants contre J101 (dessous, au même endroit depuis
   r14) et les vias de couture GND sous la prise.
-- **Routage** façade (J105 → D118 → J106, VBUS / GND en ≥ 2 mm) et PMP (J10 → C3-C5 / L1, U2, R17 / R19) : Halil.
+- **Routage** façade (J105 → D118 → J106, VBUS / GND en ≥ 2 mm ; D+ / D− vers U204 et U201, r16) et PMP (J10 → C3-C5 / L1,
+  U2 ; plus de PD_D_P / PD_D_N depuis r16) : Halil.
+- **Faisceau r16** : 4 fils au lieu de 6 ; le passage de la plaque de fond (6,3 × 8,8) couvre toujours la sortie de J106,
+  2,8 mm plus bas. Maquette SolidWorks du faisceau à mettre à jour (4 fils).
 - Valeur du TVS (SMF54A provisoire) à caler sur la tenue de VBUS côté PMP.

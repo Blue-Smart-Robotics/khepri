@@ -1,0 +1,311 @@
+{
+ "parts": [
+  {
+   "ref": "J101",
+   "lib": "Connector_JST",
+   "name": "JST_GH_BM14B-GHS-TBT_1x14-1MP_P1.25mm_Vertical",
+   "side": "B",
+   "x": 145.25,
+   "y": 134.5,
+   "a": 180
+  },
+  {
+   "ref": "J102",
+   "lib": "Connector_JST",
+   "name": "JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical",
+   "side": "F",
+   "x": 146.0,
+   "y": 66.5,
+   "a": 0
+  },
+  {
+   "ref": "U201",
+   "lib": "Package_SO",
+   "name": "SOIC-16W_7.5x10.3mm_P1.27mm",
+   "side": "F",
+   "x": 166.0,
+   "y": 108.3,
+   "a": 90
+  },
+  {
+   "ref": "J106",
+   "lib": "facade",
+   "name": "Pastilles_Faisceau_USB_C_2x2",
+   "side": "B",
+   "x": 169.0,
+   "y": 118.8,
+   "a": 0
+  },
+  {
+   "ref": "R202",
+   "lib": "Resistor_SMD",
+   "name": "R_0402_1005Metric",
+   "side": "F",
+   "x": 167.905,
+   "y": 115.4,
+   "a": 90
+  },
+  {
+   "ref": "R201",
+   "lib": "Resistor_SMD",
+   "name": "R_0402_1005Metric",
+   "side": "F",
+   "x": 169.175,
+   "y": 115.4,
+   "a": 90
+  },
+  {
+   "ref": "U204",
+   "lib": "Package_TO_SOT_SMD",
+   "name": "SOT-666",
+   "side": "F",
+   "x": 166.6,
+   "y": 118.6,
+   "a": 90
+  },
+  {
+   "ref": "U202",
+   "lib": "Package_SO",
+   "name": "HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm",
+   "side": "F",
+   "x": 162.4,
+   "y": 118.4,
+   "a": 270
+  },
+  {
+   "ref": "C202",
+   "lib": "Capacitor_SMD",
+   "name": "C_0603_1608Metric",
+   "side": "F",
+   "x": 159.9,
+   "y": 116.0,
+   "a": 90
+  },
+  {
+   "ref": "C204",
+   "lib": "Capacitor_SMD",
+   "name": "C_0402_1005Metric",
+   "side": "F",
+   "x": 162.0,
+   "y": 114.8,
+   "a": 0
+  },
+  {
+   "ref": "C203",
+   "lib": "Capacitor_SMD",
+   "name": "C_0402_1005Metric",
+   "side": "F",
+   "x": 164.4,
+   "y": 115.4,
+   "a": 90
+  },
+  {
+   "ref": "C201",
+   "lib": "Capacitor_SMD",
+   "name": "C_0805_2012Metric",
+   "side": "F",
+   "x": 164.1,
+   "y": 122.6,
+   "a": 0
+  },
+  {
+   "ref": "R207",
+   "lib": "Resistor_SMD",
+   "name": "R_0603_1608Metric",
+   "side": "F",
+   "x": 162.8,
+   "y": 124.4,
+   "a": 0
+  },
+  {
+   "ref": "C206",
+   "lib": "Capacitor_SMD",
+   "name": "C_0402_1005Metric",
+   "side": "F",
+   "x": 161.6,
+   "y": 101.3,
+   "a": 0
+  },
+  {
+   "ref": "C205",
+   "lib": "Capacitor_SMD",
+   "name": "C_0402_1005Metric",
+   "side": "F",
+   "x": 164.1,
+   "y": 101.3,
+   "a": 0
+  },
+  {
+   "ref": "U203",
+   "lib": "Package_SO",
+   "name": "SSOP-16_3.9x4.9mm_P0.635mm",
+   "side": "B",
+   "x": 166.0,
+   "y": 94.6,
+   "a": 0
+  },
+  {
+   "ref": "Y201",
+   "lib": "Crystal",
+   "name": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "side": "B",
+   "x": 165.0,
+   "y": 100.3,
+   "a": 0
+  },
+  {
+   "ref": "C210",
+   "lib": "Capacitor_SMD",
+   "name": "C_0402_1005Metric",
+   "side": "B",
+   "x": 162.4,
+   "y": 100.3,
+   "a": 90
+  },
+  {
+   "ref": "C211",
+   "lib": "Capacitor_SMD",
+   "name": "C_0402_1005Metric",
+   "side": "B",
+   "x": 167.6,
+   "y": 101.6,
+   "a": 90
+  },
+  {
+   "ref": "C207",
+   "lib": "Capacitor_SMD",
+   "name": "C_0402_1005Metric",
+   "side": "B",
+   "x": 170.4,
+   "y": 95.1,
+   "a": 0
+  },
+  {
+   "ref": "C208",
+   "lib": "Capacitor_SMD",
+   "name": "C_0402_1005Metric",
+   "side": "B",
+   "x": 168.0,
+   "y": 98.0,
+   "a": 0
+  },
+  {
+   "ref": "C209",
+   "lib": "Capacitor_SMD",
+   "name": "C_0603_1608Metric",
+   "side": "B",
+   "x": 164.0,
+   "y": 102.8,
+   "a": 0
+  },
+  {
+   "ref": "R203",
+   "lib": "Resistor_SMD",
+   "name": "R_0402_1005Metric",
+   "side": "B",
+   "x": 169.4,
+   "y": 99.2,
+   "a": 90
+  },
+  {
+   "ref": "R204",
+   "lib": "Resistor_SMD",
+   "name": "R_0402_1005Metric",
+   "side": "B",
+   "x": 169.3,
+   "y": 101.2,
+   "a": 90
+  },
+  {
+   "ref": "R205",
+   "lib": "Resistor_SMD",
+   "name": "R_0402_1005Metric",
+   "side": "B",
+   "x": 172.2,
+   "y": 67.4,
+   "a": 90
+  },
+  {
+   "ref": "R206",
+   "lib": "Resistor_SMD",
+   "name": "R_0402_1005Metric",
+   "side": "B",
+   "x": 171.1,
+   "y": 67.4,
+   "a": 90
+  }
+ ],
+ "removed_vias": [
+  [
+   148.0,
+   66.0
+  ],
+  [
+   156.0,
+   134.0
+  ],
+  [
+   164.0,
+   94.0
+  ],
+  [
+   164.0,
+   102.0
+  ],
+  [
+   164.0,
+   122.0
+  ],
+  [
+   168.0,
+   102.0
+  ],
+  [
+   168.0,
+   114.0
+  ]
+ ],
+ "removed_segments": [
+  [
+   153.12,
+   136.45,
+   152.66,
+   135.32,
+   "GND"
+  ]
+ ],
+ "zone_gnd_usb": [
+  [
+   158.8,
+   110.6
+  ],
+  [
+   171.0,
+   110.6
+  ],
+  [
+   171.0,
+   114.3
+  ],
+  [
+   173.4,
+   114.3
+  ],
+  [
+   173.4,
+   123.2
+  ],
+  [
+   164.3,
+   123.2
+  ],
+  [
+   164.3,
+   125.4
+  ],
+  [
+   158.8,
+   125.4
+  ]
+ ]
+}

@@ -141,8 +141,10 @@ arrêt d'urgence) passent par l'expandeur PCA9555 (§ 9).
 
 - **IMU U4 ICM-42688-P** (accéléromètre et gyroscope 6 axes, SPI) : fusion
   avec les capteurs de pression pour le vario.
-- **USB U7 CP2102N** : programmation de l'ESP32 par J14 (JST PH 6 vers une
-  prise USB-C déportée), LED TX/RX D3/D4, reset automatique.
+- **USB U7 CP2102N** : programmation de l'ESP32, LED TX/RX D3/D4. **r16** : par défaut il est branché sur le port 2
+  du hub U45 (USB de la façade, § 5) ; J14 (JST PH 6 vers une prise USB-C déportée, banc) reste utilisable en basculant
+  JP2 à JP4. Le **reset automatique** annoncé n'était pas câblé (DTR / RTS de U7 en l'air) : r16 ajoute Q20 (MMDT3904)
+  et R122 / R123, montage classique vers EN et IO0.
 - **SW1** = EN (reset), **SW2** = IO0 (boot).
 
 ---
@@ -168,7 +170,7 @@ arrêt d'urgence) passent par l'expandeur PCA9555 (§ 9).
 
 ## 5. Liaison façade (`liaison_ihm.kicad_sch`, bord droit)
 
-Une seule nappe **J20 JST-GH 12 voies** vers la carte façade (smart knob
+Une seule nappe **J20 JST-GH 14 voies** (12 voies jusqu'à r15) vers la carte façade (smart knob
 STM32 + écran 1,64" ESP32-S3 fusionnés ; l'écran 1,75" est raccordé à la
 façade). Tout est en 3,3 V.
 
@@ -182,6 +184,8 @@ façade). Tout est en 3,3 V.
 | 8 | RX2 ← TX de l'ESP32-S3 | IO35 |
 | 9 | NRST du STM32 | IO21 |
 | 10 | BOOT0 du STM32 | IO14 |
+| 13 | USB_FACADE_DN (r16) | — (amont du hub U45) |
+| 14 | USB_FACADE_DP (r16) | — (amont du hub U45) |
 
 - **Côté façade, croiser TX et RX.** Prendre l'USART1 du STM32 (PA9/PA10)
   pour que le reflash par BOOT0 fonctionne.
@@ -191,6 +195,40 @@ façade). Tout est en 3,3 V.
 - Alimentation : U30 AP63205. Son EN est tiré à +VSYS (R52) ; Q10 le met à la
   masse quand IO13 est haut. La façade est donc alimentée par défaut, et
   l'ESP32 peut la redémarrer à froid.
+
+**USB de données depuis la façade (r16)** — principe, isolateur et hub de la façade :
+[`../carte_facade/README.md`](../carte_facade/README.md), § « USB de données par la prise de façade ». Sur cette carte,
+placé sur le PCB seul par [`outils_pile/ctrl_usb_r16.py`](outils_pile/ctrl_usb_r16.py) puis
+[`outils_pile/ctrl_usb_r16b.py`](outils_pile/ctrl_usb_r16b.py) (**à reporter au schéma, à router**) :
+
+| Réf. | Pièce | Face, position | Nets / rôle |
+|---|---|---|---|
+| J20 | JST GH 14 vertical (`BM14B-GHS-TBT`) | F, (180,7 ; 86,75), 90° | broches 1 à 12 inchangées ; 13 USB_FACADE_DN, 14 USB_FACADE_DP (port 4 du hub de la façade) |
+| U32 | TPD4E05U06 (existant) | | ses deux voies libres (pastilles 4 et 5) protègent USB_FACADE_DN / DP |
+| U45 | hub USB 4 ports **CH334R** (QSOP-16, LCSC C4154405) | B, (152 ; 95) | amont 10 / 11 = USB_FACADE_DN / DP ; V5 et VDD33 (12, 13) sur +3.3V ; port 1 (7 / 8) = DRIVE_USB_DN / DP ; port 2 (5 / 6) = HUB2_DM2 / DP2 ; ports 3 et 4 libres |
+| Y1, C88, C89 | quartz 12 MHz 3225, 2 × 18 pF C0G | B, (152 ; 100) | HUB2_XI / HUB2_XO |
+| C85, C86, C87 | 100 nF, 1 µF, 10 µF | B, à droite de U45 | découplage +3.3V du hub |
+| JP2, JP3 | ponts de soudure 3 plots, **1-2 pontés d'origine** | F, (120,3 ; 119) et (117,8 ; 123,1) | D+ / D− du CP2102N : 1-2 = port 2 du hub (HUB2_DP2 / DM2), 2-3 = J14 (J14_DP / J14_DN) |
+| JP4 | pont de soudure 3 plots, 1-2 ponté | F, (117,9 ; 127,7) | VBUS du CP2102N : 1-2 = +3.3V (auto-alimenté, toujours « branché » côté hub), 2-3 = VBUS de J14 |
+| Q20, R122, R123 | MMDT3904 (SOT-363), 2 × 10 k | F, (127,7 ; 110,8) | reset automatique : DTR (CP_DTR, U7.28) → R122 → base Q20a, émetteur sur RTS, collecteur sur /EN ; RTS (CP_RTS, U7.24) → R123 → base Q20b, émetteur sur DTR, collecteur sur /IO0 |
+| J30 | JST GH 4 **à entrée latérale** (`SM04B-GHS-TB`) | B, (124 ; 70,55), ouverture vers +x | 1 GND, 2 DRIVE_USB_DP, 3 DRIVE_USB_DN, 4 GND ; câble GH 4 1:1 vers **J29 de la BSR Drive** |
+
+- Les pistes d'origine /D+, /D− et /VBUS_USB entre J14 et U7 ont été retirées (29 éléments) : les ponts JP2 à JP4
+  s'intercalent ; les pastilles de J14 sont passées sur J14_DP, J14_DN, J14_VBUS.
+- **J30 face à la Drive** : la face B de cette carte (y 15,4) regarde la face B de la Drive (y 1,4), 14 mm plus bas ;
+  J29 de la Drive (GH 4 vertical) se projette ici en (139,97 ; 70,55). En r16, J30 était lui aussi un GH 4 vertical, en
+  (131 ; 62) : avec ≈ 5,7 mm de fiche de chaque côté il ne restait que 2 à 3 mm pour retourner le câble. r16b le passe
+  en entrée latérale, ouverture vers J29 : le câble sort à plat sous la carte, file 9 mm vers +x et plonge dans J29
+  (un coude de ≈ 6 mm de rayon). Montage : câble sur J29 (Drive posée), puis sur J30 (carte tenue en main), poser la carte.
+- DRC : r16 ([`outils_pile/drc_ctrl_r16.json`](outils_pile/drc_ctrl_r16.json)) par rapport à l'état d'avant
+  ([`outils_pile/drc_ctrl_avant_r16.json`](outils_pile/drc_ctrl_avant_r16.json)) : aucune nouvelle violation d'isolement,
+  de court-circuit ou de courtyard ; 409 violations (366 avant) = 39 de sérigraphie et 5 « thermique insuffisant » sur
+  les nouvelles pastilles GND (zones remplies avant routage) ; 78 non connectés (43 avant) = les liaisons USB à router.
+  r16b ([`outils_pile/drc_ctrl_r16b.json`](outils_pile/drc_ctrl_r16b.json)) : mêmes 409 violations et 78 non connectés.
+- **À router** : J20.13 / 14 → U32.4 / 5 → U45.10 / 11 ; U45.7 / 8 → J30.3 / 2 ; U45.5 / 6 → JP3.1 / JP2.1 ;
+  JP2.2 / JP3.2 → U7 D+ / D− ; JP2.3 / JP3.3 / JP4.3 → J14 ; JP4.2 → U7 VBUS ; Q20, R122, R123 → U7.24 / 28, /EN, /IO0 ;
+  Y1, C85 à C89 au plus près de U45.
+- **Ne pas brancher J14 en même temps** que la façade si JP2 à JP4 sont en 2-3 (deux hôtes) ; en 1-2, J14 est isolé.
 
 ---
 
@@ -380,7 +418,7 @@ câble GH 1:1 vers J107 de la carte façade ([`../carte_facade/README.md`](../ca
 | J14 | USB PROG | prise USB-C de programmation |
 | J3B (dessous) | — | BSR Drive J3 broches 1-5 (CAN) |
 | JB1 / JB2 | — | coudes du bus DC +36V / GND (vis M4) |
-| J20 | VERS FACADE | carte façade (smart knob + écran 1,64) |
+| J20 | VERS FACADE | carte façade (smart knob + écran 1,64), GH 14 depuis r16 (13 / 14 = USB) |
 | J21 / J22 | CELL GAUCHE / CELL DROITE 1- 2+ | cellules de secours |
 | J23 | INTER SECOURS | interrupteur de secours du tableau |
 | J24 | to USB-C EPR (PMP) | carte de charge |
@@ -388,6 +426,7 @@ câble GH 1:1 vers J107 de la carte façade ([`../carte_facade/README.md`](../ca
 | J26 | FAISCEAU CHAUSSETTES 24V+CAN | DTM 6 voies |
 | J27 | ARRET URGENCE (NF) | bouton du tableau |
 | J29 (r14) | INVERSEURS FACADE | J107 de la carte façade (GH 6, câble 1:1) |
+| J30 (r16) | USB DRIVE | J29 de la BSR Drive (GH 4 à entrée latérale ici, vertical sur la Drive, câble 1:1) |
 | JP1 | TERM CAN | cavalier de terminaison |
 
 ## 10. Plans de cuivre

@@ -15,19 +15,23 @@ L'écran rond 1,75" n'est **pas** sur cette carte : il vit sous le bouton, sur s
 
 État : **v0.1 — schéma complet (ERC : 0 erreur, 0 avertissement), PCB 4 couches placé et routé à
 environ 95 %. Il reste 16 liaisons à finir à la main** (liste au § « Ce qui reste à faire »).
-Rien n'a encore été fabriqué.
+Rien n'a encore été fabriqué. **r16** : la prise USB-C de façade transporte aussi les données USB, vers les 3 ESP32 et
+les 2 STM32 de l'instrument (isolateur + hub 4 ports, § « USB de données par la prise de façade ») : schéma fait,
+composants placés, **à router**.
 
 ## Contenu
 
 | Fichier | Rôle |
 |---|---|
-| `carte_facade.kicad_pro` / `.kicad_sch` | Projet KiCad 9.0.6 ; feuille racine + 8 sous-feuilles |
-| `connecteurs_facade.kicad_sch` | J101 vers la carte de contrôle, J102 vers l'écran 1,75", TVS, trous de fixation |
+| `carte_facade.kicad_pro` / `.kicad_sch` | Projet KiCad 9.0.6 ; feuille racine + 10 sous-feuilles |
+| `connecteurs_facade.kicad_sch` | J101 vers la carte de contrôle (GH 14 depuis r16), J102 vers l'écran 1,75" (PH 6 depuis r16), TVS, trous de fixation |
+| `usb.kicad_sch` | (r16) prise USB-C J105, TVS D118, pastilles J106, ESD U204, isolateur U201, régulateur U202, hub U203 |
+| `commandes.kicad_sch` | (r16, report au schéma des pièces posées en r14) inverseurs SW101 à SW103, J107 |
 | `stm32.kicad_sch` | STM32G431CBU6, découplage, VDDA filtré, LED d'état, SWD (J103) |
 | `haptique.kicad_sch` | TMC6300 + connecteur moteur, MT6701, HX711 + 4 jauges en pont, alimentation analogique |
 | `leds.kicad_sch` | 8 × SK6812-SIDE-A, adaptateur de niveau SN74LV1T34, VEML7700 |
 | `abaisseur.kicad_sch`, `module.kicad_sch`, `ecran.kicad_sch`, `programmation.kicad_sch` | Feuilles reprises telles quelles de la carte 1,64" (TLV62569, ESP32-S3-MINI-1U, nappe dalle/tactile, TC2030) |
-| `carte_facade.kicad_pcb` | PCB octogonal 80 mm / 95 mm, 4 couches, 103 empreintes |
+| `carte_facade.kicad_pcb` | PCB octogonal 80 mm / 95 mm, 4 couches, 133 empreintes (r16) |
 | `lib/` | Symboles, empreintes et modèles 3D propres (`facade` : SmartKnob ; `edolly` : carte 1,64") |
 | `netlist.xml`, `erc.rpt` | Netlist exportée par KiCad et rapport ERC |
 | `doc/` | Rendus 3D des deux faces, cuivre routé, plan de placement, STEP de la carte, vues de la maquette V4 |
@@ -266,7 +270,10 @@ La queue (7,2 mm de large, raidisseur de 8,6 mm) passe dans le vide du capot sou
 
 ## Liaisons avec le reste de l'instrument (câblage en étoile par la façade)
 
-### J101 — vers la carte de contrôle (JST GH 12 points, même brochage que J20 de la carte de contrôle)
+### J101 — vers la carte de contrôle (JST GH 14 points depuis r16, même brochage que J20 de la carte de contrôle)
+
+Câble GH 14 1:1. Broches 1 à 12 inchangées depuis la version GH 12 ; 13 et 14 ajoutées en r16 (port 4 du hub USB).
+Face arrière en (145,25 ; 134,5), broche 1 en x 153,375 (0,25 mm à droite de l'ancienne), broche 14 en x 137,125.
 
 | Broche | Signal | Rôle |
 |---|---|---|
@@ -277,7 +284,9 @@ La queue (7,2 mm de large, raidisseur de 8,6 mm) passe dans le vide du capot sou
 | 7 | RXD | UART0 de l'ESP32, en direct depuis la carte de contrôle |
 | 8 | TXD | UART0 de l'ESP32 |
 | 9 | STM_NRST | Reset du STM32 piloté par la carte de contrôle |
-| 10 | STM_BOOT0 | BOOT0 du STM32 (mise à jour par UART) |
+| 10 | STM_BOOT0 | BOOT0 du STM32 (mise à jour par UART ou par USB DFU) |
+| 13 | USB_CTRL_DN | (r16) D− du port 4 du hub U203, vers le hub U45 de la carte de contrôle |
+| 14 | USB_CTRL_DP | (r16) D+ du port 4 |
 
 ### J105 / J106 — USB-C de charge en façade (r13, déplacée en r14)
 
@@ -285,17 +294,17 @@ Prise **J105** (GCT USB4725 verticale IP67, PD EPR 240 W) en **(145,67 ; 134,8)*
 (en bas, 4 mm à gauche de l'axe de l'instrument), côté avant. **Empreinte provisoire sans pastilles**
 (`facade:GCT_USB4725_Verticale_PROVISOIRE`, plan GCT incomplet), modèle 3D d'encombrement
 `lib/usbc.3dshapes/GCT_USB4725_encombrement.step`. TVS **D118** (SOD-123F, SMF54A à confirmer) en (141,5 ; 128) côté
-arrière. Pastilles **J106** (`facade:Pastilles_Faisceau_USB_C_3x2`, 2 colonnes × 3 rangées au pas de 2,8, fils insérés
-par l'arrière, soudés côté avant) au-dessus de SW102, pastille 1 en **(169 ; 116)** = (36,33 ; −16) :
+arrière. Pastilles **J106** (fils insérés par l'arrière, soudés côté avant) au-dessus de SW102. **Depuis r16, 4 fils
+seulement** : D+ / D− restent sur la façade (ESD U204 puis isolateur U201, § « USB de données ») et ne vont plus à la
+PMP. Empreinte `facade:Pastilles_Faisceau_USB_C_2x2` (2 × 2 au pas de 2,8), descendue de 2,8 mm pour laisser la
+place à l'isolateur : pastille 1 en **(169 ; 118,8)** = (36,33 ; −18,8) (r14 : 3 × 2 depuis (169 ; 116)) :
 
 | J106 | Position KiCad | Net | Trou | Fil | Vers la PMP (J10) |
 |---|---|---|---|---|---|
-| 1 | (169 ; 116) | VBUS_USB | 1,2 | AWG20 | VBUS_C |
-| 2 | (171,8 ; 116) | GND_USB | 1,2 | AWG20 | GND |
-| 3 | (169 ; 118,8) | USB_CC1 | 0,8 | AWG26 | C_CC1 |
-| 4 | (171,8 ; 118,8) | USB_CC2 | 0,8 | AWG26 | C_CC2 |
-| 5 | (169 ; 121,6) | USB_DP | 0,8 | AWG26 | PD_D_P |
-| 6 | (171,8 ; 121,6) | USB_DN | 0,8 | AWG26 | PD_D_N |
+| 1 | (169 ; 118,8) | VBUS_USB | 1,2 | AWG20 | VBUS_C |
+| 2 | (171,8 ; 118,8) | GND_USB | 1,2 | AWG20 | GND |
+| 3 | (169 ; 121,6) | USB_CC1 | 0,8 | AWG26 | C_CC1 |
+| 4 | (171,8 ; 121,6) | USB_CC2 | 0,8 | AWG26 | C_CC2 |
 
 **GND_USB n'est pas reliée à la GND de la façade** (coque et GND de la prise uniquement) : sinon une partie des 5 A
 reviendrait par J101 et la carte de contrôle. À router avec l'empreinte GCT : J105 → D118 → J106, VBUS / GND en pistes
@@ -349,17 +358,137 @@ carte de contrôle :
   la gauche** (145 ; 134,5), **U102 (TMC6300) et ses 7 condensateurs** (C101, C102, C128 à C132) déplacés sous l'écran
   1,64" autour de (173,2 ; 108) : placement grossier, à reprendre au routage.
 
-### J102 — vers l'écran rond 1,75" (JST PH 4 points, J2 de la carte 1,75")
+### J102 — vers l'écran rond 1,75" (JST PH 6 points depuis r16)
 
-| Broche | Signal |
-|---|---|
-| 1 | VCC (5 V) |
-| 2 | GND |
-| 3 | S175_TX (STM32 USART1 TX, PB6) |
-| 4 | S175_RX (STM32 USART1 RX, PB7) |
+Face avant en (146 ; 66,5) : les broches 3 à 6 tombent exactement sur les anciennes broches 1 à 4 du PH 4 (routage
+conservé), les broches 1 et 2 (USB) sont les deux nouvelles, à gauche. Côté écran rond, J2 reste un PH 4 (face F pleine
+autour) et la paire USB arrive sur deux pastilles TP5 / TP6 à côté ([`../ecran_rond_1.75/README.md`](../ecran_rond_1.75/README.md)).
+Faisceau :
+
+| J102 (façade) | Signal | Carte ronde |
+|---|---|---|
+| 1 | S175_USB_DN (D−, port 2 du hub U203) | TP6 (USB_N), torsadé avec le fil 2 |
+| 2 | S175_USB_DP (D+) | TP5 (USB_P) |
+| 3 | VCC (5 V) | J2.1 (+5V_IN) |
+| 4 | GND | J2.2 |
+| 5 | S175_TX (STM32 USART1 TX, PB6) | J2.4 (IHM_RX, GPIO18) |
+| 6 | S175_RX (STM32 USART1 RX, PB7) | J2.3 (IHM_TX, GPIO17) |
 
 Le STM32 sert de **relais** : la carte de contrôle lui parle en USART2, il renvoie vers l'écran
 1,75" (USART1) et vers l'ESP32 de l'écran 1,64" (USART3).
+
+## USB de données par la prise de façade (r16)
+
+La prise USB-C de façade (J105) ne servait qu'à la charge. Depuis r16, un PC branché en façade voit aussi, à travers
+deux hubs, **les cinq microcontrôleurs de l'instrument** : les trois ESP32 (écran 1,64" de la façade, écran rond 1,75",
+carte de contrôle) et les deux STM32 (bouton de la façade, BSR Drive), pour les flasher et lire leurs consoles sans
+démonter l'instrument. Schéma : feuille 9 [`usb.kicad_sch`](usb.kicad_sch) ; principe :
+[`doc/usb_r16_architecture.png`](doc/usb_r16_architecture.png).
+
+```
+PC ── J105 ── U204 (ESD) ── R201/R202 ── U201 isolateur ── R203/R204 ── U203 hub CH334R (façade)
+      côté prise : GND_USB, VBUS 5 à 48 V      ║                          │
+      U202 TPS7A1633 : 3V3_USB ───────────────┘║ barrière                 ├─ port 1 ─ R205/R206 ─ U4 ESP32-S3 (IO19/IO20)
+                                                                         ├─ port 2 ─ J102.1/2 ─ fils ─ TP6/TP5 écran rond (ESP32-S3)
+                                                                         ├─ port 3 ─ U101 STM32G431 (PA11/PA12)
+                                                                         └─ port 4 ─ J101.13/14 ─ J20 carte de contrôle ─ U45 hub CH334R
+                                                                                       ├─ port 1 ─ J30 ─ câble GH 4 ─ J29 BSR Drive (STM32F405)
+                                                                                       ├─ port 2 ─ JP2/JP3 ─ U7 CP2102N ─ UART0 de l'ESP32
+                                                                                       └─ ports 3 et 4 libres
+```
+
+**Choix de conception**
+- **Pourquoi un isolateur** : la masse de la prise (GND_USB) n'est reliée qu'à la PMP, par le faisceau (§ J105 / J106),
+  pour que le retour des 5 A de charge ne passe pas par la façade et la carte de contrôle. Les données traversent donc
+  une barrière : U201 **ISOUSB111DWR** (TI, répéteur USB 2.0 basse / pleine vitesse isolé) ou **ADuM3160BRWZ** (ADI),
+  même empreinte SOIC-16W. L'isolement est **fonctionnel** (les deux masses se rejoignent à la PMP) ; il protège aussi
+  l'instrument si un câble ou un chargeur défaillant met VBUS (jusqu'à 48 V en EPR) sur D+ / D− : c'est l'isolateur qui
+  encaisse, pas les cinq microcontrôleurs.
+- **Côté prise de l'isolateur alimenté par la prise** : U202 **TPS7A1633** (60 V, 100 mA) tire 3V3_USB de VBUS (5 à
+  48 V) à travers R207 47 Ω / C201 1 µF 100 V ; VBUS1 et V3P3V1 de l'ISOUSB111 sur 3V3_USB (alimentation en 3,3 V). À
+  48 V, U202 dissipe ≈ 45 V × le courant du côté 1 (quelques mA, de l'ordre de 0,1 à 0,3 W) : soigner le cuivre du pad
+  thermique.
+- **R201 à R204** : 0 Ω pour l'ISOUSB111, **24 Ω 1 %** si l'on monte l'ADuM3160 (séries demandées par ADI). Broches
+  4 / 5 / 13 (PDEN, SPU, SPD de l'ADuM3160, non connectées sur l'ISOUSB111) au 3,3 V de leur côté : pleine vitesse.
+- **Pleine vitesse (12 Mbit/s) seulement** : l'isolateur ne passe pas la haute vitesse. Suffisant : les cinq cibles
+  sont des périphériques pleine vitesse (USB-Serial/JTAG des ESP32-S3, USB FS des STM32G431 et F405, CP2102N).
+- **Hub U203 CH334R** (WCH, 4 ports, QSOP-16 ; son amont étant en pleine vitesse, il fonctionne en pleine vitesse) :
+  V5 et VDD33 sur le 3,3 V (régulateur interne inutilisé), quartz Y201 12 MHz (CL 12 pF) avec C210 / C211 18 pF,
+  RESET#/CDP en l'air (rappel interne). Avec le second hub de la carte de contrôle : 2 hubs en cascade entre le PC et la
+  Drive (la norme en permet 5).
+- **ESD** : U204 USBLC6-2P6 sur D+ / D− côté prise (référence 3V3_USB) ; sur la carte de contrôle, les deux voies
+  libres de U32 (TPD4E05U06) sur USB_FACADE_DP / DN.
+
+**Composants** (feuille 9 ; références LCSC relevées le 6 décembre 2026)
+
+| Réf. | Valeur | Boîtier | LCSC | Rôle |
+|---|---|---|---|---|
+| U201 | ISOUSB111DWR (ou ADuM3160BRWZ) | SOIC-16W | C5216549 (ADuM3160BRWZ : C108501) | isolateur USB pleine vitesse |
+| U202 | TPS7A1633DGNR | HVSSOP-8 | C181239 | 3V3_USB depuis VBUS (60 V max) |
+| U203 | CH334R | QSOP-16 | C4154405 | hub 4 ports |
+| U204 | USBLC6-2P6 (ST) | SOT-666 | équivalent TECH PUBLIC : C2827693 | ESD D+ / D− |
+| Y201 | 12 MHz ±20 ppm, CL 12 pF | 3225 | — | quartz du hub |
+| R201 à R204 | 0 Ω (ISOUSB111) ou 24 Ω 1 % (ADuM3160) | 0402 | | séries de l'isolateur |
+| R205, R206 | 22 Ω | 0402 | | séries de l'ESP32-S3 |
+| R207 | 47 Ω | 0603 | | entrée de U202 |
+| C201 | 1 µF 100 V X7S | 0805 | | entrée de U202 |
+| C202 | 4,7 µF 10 V | 0603 | | sortie de U202 |
+| C203, C204 | 100 nF | 0402 | | 3V3_USB (U201 côté 1, U204) |
+| C205, C206 | 100 nF, 1 µF | 0402 | | U201 côté 2 |
+| C207, C208, C209 | 100 nF, 1 µF, 10 µF (0603) | 0402 / 0603 | | hub |
+| C210, C211 | 18 pF C0G | 0402 | | quartz |
+
+**Placement** ([`doc/usb_r16_placement_avant.png`](doc/usb_r16_placement_avant.png),
+[`doc/usb_r16_placement_arriere.png`](doc/usb_r16_placement_arriere.png)) — script
+[`outils/facade_usb_r16.py`](outils/facade_usb_r16.py) (plan [`outils/pcb_r16_plan.json`](outils/pcb_r16_plan.json)),
+finitions [`outils/facade_usb_r16_fin.py`](outils/facade_usb_r16_fin.py), schéma [`outils/usb_r16_sch.py`](outils/usb_r16_sch.py) :
+- face avant, sous l'écran 1,64" : **U201** en (166 ; 108,3), tourné de 90° (rangée basse y 112,95 = côté prise,
+  rangée haute y 103,65 = côté instrument) ; U202, U204, R201 / R202, R207, C201 à C204 sur l'**îlot GND_USB** (zone
+  F.Cu `ILOT_GND_USB`, priorité 1, de (158,8 ; 110,6) à (173,4 ; 125,4), tracée aussi en F.Fab) ; C205 / C206 au-dessus
+  de U201 ;
+- face arrière, à droite du STM32 : **U203** en (166 ; 94,6), Y201, C207 à C211, R203 / R204 ;
+- face arrière, au-dessus de l'ESP32 : R205 / R206 devant IO20 / IO19 ;
+- 7 vias de la grille de couture GND retirés (sous l'îlot et sous le hub), ainsi qu'un bout de piste GND laissé par le
+  déplacement de J101 en r14.
+
+**Nets** : USB_DP / USB_DN (prise) → USB_ISO_UDP / UDN → U201 → USB_ISO_DDP / DDN → HUB_UDP / UDN (amont du hub) ;
+ports : HUB_DP1 / DM1 → ESP_USB_DP / DN (après R205 / R206), S175_USB_DP / DN, STM_USB_DP / DM, USB_CTRL_DP / DN ;
+alimentations 3V3_USB, USB_LDO_IN, VBUS_USB, GND_USB ; quartz HUB_XI / HUB_XO.
+
+**Contrôles** : ERC 0 erreur, 0 avertissement ([`erc.rpt`](erc.rpt)). DRC r16
+([`outils/drc_facade_r16.json`](outils/drc_facade_r16.json)) par rapport à r15b : **aucune nouvelle violation
+d'isolement, de court-circuit, de courtyard ou de trou** ; 112 violations (105 avant) dont 3 « thermique insuffisant »
+sur les pastilles de l'îlot GND_USB (avant routage) et 4 de sérigraphie ; 111 non connectés (61 avant) : les liaisons
+USB à router ; parité schéma / PCB : 21 écarts, dont 17 pastilles de l'empreinte provisoire de J105 (sans cuivre).
+
+**Programmation par la prise de façade**
+
+| Cible | Où sur l'arbre USB | Comment | Conditions |
+|---|---|---|---|
+| ESP32-S3 de l'écran 1,64" (U4) | hub façade, port 1 | `idf.py flash` / `esptool` sur l'USB-Serial/JTAG intégré (port série + JTAG), reset et mode téléchargement automatiques | ne pas réaffecter IO19 / IO20 ni couper l'USB-Serial/JTAG dans le firmware |
+| ESP32-S3 de l'écran rond | hub façade, port 2 | idem | ne pas brancher en même temps l'USB-C J1 de la carte ronde |
+| STM32G431 du bouton (U101) | hub façade, port 3 | DFU du bootloader système (STM32CubeProgrammer, `dfu-util`) : BOOT0 (STM_BOOT0, J101.10) et reset (STM_NRST, J101.9) pilotés par la carte de contrôle, ou saut au bootloader depuis l'application ; sans quartz, le bootloader USB du G431 tourne sur HSI48 + CRS (AN2606) | l'application peut aussi exposer une console CDC |
+| ESP32 de la carte de contrôle | hub carte de contrôle, port 2, CP2102N | `esptool` par le port série du CP2102N, reset automatique par DTR / RTS (Q20, r16) | JP2 / JP3 / JP4 de la carte de contrôle en position 1-2 (d'origine) |
+| STM32F405 de la BSR Drive | hub carte de contrôle, port 1, J30 → J29 | firmware ODrive : `odrivetool` par l'USB natif, mise à jour `odrivetool dfu` (ou DFU système avec BOOT0) | ne pas brancher en même temps l'USB-C J1 de la Drive |
+
+- **Ne pas brancher deux hôtes sur une même cible** : les prises USB d'origine (J1 de la carte ronde, J1 de la Drive,
+  J14 de la carte de contrôle) sont en parallèle des ports du hub (J14 seulement si JP2 à JP4 sont basculés en 2-3).
+- **Un PC branché en façade est aussi une source PD** : il peut alimenter ou charger l'instrument par la PMP ; si ce
+  n'est pas voulu, le firmware de la carte de contrôle coupe la charge (PMP_CHG_EN, IO12 ; côté PMP, CHG_EN reste à
+  raccorder, voir [`../carte_pmp/README.md`](../carte_pmp/README.md)).
+- Les ports libres (3 et 4 du hub de la carte de contrôle) peuvent servir plus tard (par exemple GPS ou carte SD) sans
+  toucher à la façade.
+
+**Points mécaniques ouverts (r16)**
+- **J101 GH 14** : 2,5 mm plus long que le GH 12, vers la gauche (bout gauche du corps vers x 134,65 KiCad) : agrandir
+  l'ouverture de la plaque de fond vers la gauche (jusqu'à x ≈ 1,75 de l'assemblage pour Y ≤ −31,4) en évitant le plot
+  de H102 (rayon 2,3).
+- **J102 PH 6** : 4 mm plus large que le PH 4, vers la gauche (broches 1 et 2 en x 146 et 148) : vérifier l'ouverture
+  du capot au-dessus de J102.
+- **J106** : les fils partent 2,8 mm plus bas ; ils restent dans le passage de la plaque de fond (6,3 × 8,8).
+- **Hauteur sous le capot** (3,5 mm libres) : les nouveaux composants de la face avant font au plus 2,65 mm (SOIC-16W
+  de U201) ; à confirmer dans l'allègement du capot.
+- Maquette SolidWorks et contrôle d'interférences : pas encore refaits pour r16.
 
 ## Brochage du STM32G431
 
@@ -379,6 +508,7 @@ Le STM32 sert de **relais** : la carte de contrôle lui parle en USART2, il renv
 | PC13 | LED d'état |
 | PA0 | Mesure de VCC (pont diviseur) |
 | PG10 / PB8 | NRST / BOOT0, reliés à J101 |
+| PA11 / PA12 | (r16) USB pleine vitesse D− / D+ (STM_USB_DM / STM_USB_DP), port 3 du hub : DFU et console CDC |
 
 ## Alimentation
 
@@ -389,6 +519,9 @@ Le STM32 sert de **relais** : la carte de contrôle lui parle en USART2, il renv
 - **VDDA** du STM32 : 3V3 filtré par une perle de ferrite.
 - **GNDA** : masse analogique du pont de jauges et du HX711, reliée à GND en un point par NT101.
 - **HX_AVDD** : alimentation analogique du HX711 régulée par son transistor PNP (MMBT4403).
+- **3V3_USB** (r16) : côté prise de l'isolateur U201 et ESD U204, référencé à GND_USB, fourni par U202 (TPS7A1633)
+  depuis VBUS_USB de la prise ; n'existe que lorsqu'un câble alimenté est branché en façade. Le hub U203 et le côté
+  instrument de U201 sont sur le 3V3 de la carte.
 
 ## PCB
 
@@ -432,6 +565,21 @@ nouvelle place (2 avant) ; 61 non connectés (21 avant). À faire :
   vias thermiques et liaison GND des pastilles 9, 14 et du pad central ;
 - J105 → D118 → J106 (USB-C, voir plus haut).
 
+### 0 bis. Routage r16 (USB de données)
+
+- **Côté prise, tout sur l'îlot GND_USB** : J105 (D+ / D− des deux faces déjà réunies dans la prise) → U204 → R201 /
+  R202 → U201 rangée basse ; U202 (entrée par R207 / C201 depuis VBUS_USB, sortie 3V3_USB vers U201.1 / U201.3 à 5,
+  U204.5, C202 à C204) ; pastilles GND_USB reliées à la zone de l'îlot, **aucune via GND de l'instrument dans l'îlot**.
+- **Côté instrument** : U201 rangée haute → R203 / R204 → via vers la face B → U203 (amont 10 / 11) ; découplage
+  C205 / C206 au plus près de U201.14 / 16 ; quartz Y201 et C210 / C211 serrés contre U203.15 / 16.
+- **Ports** : U203.7 / 8 → R205 / R206 → U4.23 / 24 (IO19 / IO20) ; U203.5 / 6 → J102.1 / 2 ; U203.3 / 4 →
+  U101.33 / 34 (PA11 / PA12) ; U203.1 / 2 → J101.13 / 14.
+- Paires D+ / D− : à 12 Mbit/s une impédance approchée suffit (90 Ω différentiel si le stackup le permet sans peine),
+  pistes appariées à 2 mm près, sans stub, au-dessus d'un plan continu. Les plans internes GND / 3V3 peuvent passer sous
+  l'îlot (isolement fonctionnel) ; garder sur F.Cu l'isolement de la zone (0,3 mm) entre GND_USB et le reste.
+- Contrôle après routage : DRC sans non connecté sur les nets USB_*, HUB_*, ESP_USB_*, STM_USB_*, S175_USB_*,
+  USB_CTRL_*, 3V3_USB, USB_LDO_IN.
+
 ### 1. Finir le routage à la main (16 liaisons)
 
 DRC actuel : **0 violation d'isolement, 0 court-circuit, 19 éléments non connectés.**
@@ -466,9 +614,13 @@ liaisons inachevées ; ils disparaissent quand les liaisons sont finies.
 ### 3. Mécanique
 
 - Points ouverts de la V4 SolidWorks (voir § Intégration mécanique).
+- Points r16 (§ « USB de données par la prise de façade ») : ouverture de la plaque de fond pour J101 GH 14, ouverture
+  du capot pour J102 PH 6, faisceau USB-C à 4 fils, hauteur des nouveaux composants de la face avant sous le capot.
 
 ### 4. Firmware
 
 - STM32 : FOC du bouton (base SmartKnob, portée du ESP32 vers le STM32G431), relais des trois UART,
   lecture HX711 et MT6701, LED.
 - ESP32 de l'écran 1,64" : code existant de la carte 1,64", liaison série avec le STM32 sur IO1/IO2.
+- (r16) Garder l'USB-Serial/JTAG des deux ESP32-S3 actif (IO19 / IO20) ; STM32 : USB DFU par BOOT0 ou saut au
+  bootloader depuis l'application, console CDC facultative (voir « Programmation par la prise de façade »).
