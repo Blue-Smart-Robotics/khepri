@@ -25276,64 +25276,20 @@
 		(uuid "f5c21fb3-aa59-4dca-bf57-849297fbb17d")
 	)
 	(gr_rect
-		(start 160.07 98.76)
-		(end 180.51 115.4)
+		(start 167.04 86.7)
+		(end 175.64 101.5)
 		(stroke
 			(width 0.12)
 			(type default)
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "26b6ecf8-1775-48d8-877e-3410af8580e0")
+		(uuid "aac73d4e-1cb6-4f40-9e35-41a6a97142ba")
 	)
-	(gr_rect
-		(start 162.529999 115.4)
-		(end 177.839999 120.3)
-		(stroke
-			(width 0.12)
-			(type default)
-		)
-		(fill no)
+	(gr_text "NAPPE ECRAN 1,64 EN Z (queue -> J9)"
+		(at 171.339999 85.6 0)
 		(layer "F.Fab")
-		(uuid "4717cbb3-2427-4ac0-af1a-6a3f76b1b5a2")
-	)
-	(gr_rect
-		(start 163.839999 102)
-		(end 178.839999 112)
-		(stroke
-			(width 0.12)
-			(type default)
-		)
-		(fill no)
-		(layer "F.Fab")
-		(uuid "6726f78f-e35e-4209-bc6f-c758b9a6f4ad")
-	)
-	(gr_rect
-		(start 167.04 95.73)
-		(end 175.64 100.53)
-		(stroke
-			(width 0.12)
-			(type default)
-		)
-		(fill no)
-		(layer "F.Fab")
-		(uuid "ae620bd3-972c-434e-b480-8b58d43119ec")
-	)
-	(gr_text "NAPPE ECRAN 1,64 (z 4,6 a 5,75)"
-		(at 170.269999 117.9 0)
-		(layer "F.Fab")
-		(uuid "0ff49bc4-3ff3-48f9-aeef-b72879a2d0e5")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "CALE MOUSSE 4,5 mm"
-		(at 171.37 107 0)
-		(layer "F.Fab")
-		(uuid "e9912b4e-c6fc-44a9-914c-ceba68cbd219")
+		(uuid "972203e8-edac-4277-a63b-64c50e11cc5d")
 		(effects
 			(font
 				(size 0.8 0.8)

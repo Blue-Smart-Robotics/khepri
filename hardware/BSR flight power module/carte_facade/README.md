@@ -44,8 +44,8 @@ Rien n'a encore été fabriqué.
   avant ; les 8 LED et leurs condensateurs reprennent exactement le cercle du SmartKnob d'origine.
 - **Écran 1,64"** : décalé vers la droite. Son connecteur de nappe **J9** (Panasonic AXE530127,
   30 points au pas de 0,4 mm) est en **(171,35 ; 97,73)**, face avant, sous la dalle.
-  La nappe de la dalle s'y branche directement (r15, § « Nappe de la dalle 1,64" ») : position gardée, avec
-  ≈ 1,8 mm de mou d'après le modèle 3D de la dalle. ⚠️ **À confirmer sur la vraie dalle** (longueur de la nappe).
+  La queue de la nappe de la dalle s'y branche directement, en Z (§ « Nappe de la dalle 1,64" ») : **position
+  confirmée** sur la vraie dalle (même place que sur le module 1,64" seul, le Z est simplement moins serré).
 - **Trous** : M2 en (132,67 ; 70,2), (132,67 ; 129,8), (185 ; 82) et (184 ; 118) ; ce sont les 4 vis qui
   serrent plaque de fond, PCB et capot. Trois trous M1,6 pour le moteur autour de l'axe, comme sur le
   SmartKnob. Avec le passage à l'octogone, H103 et H104 ont quitté les coins, et le VEML7700 (U106,
@@ -61,7 +61,7 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
 
 - la carte (STEP exporté de KiCad, [`doc/carte_facade.step`](doc/carte_facade.step)) remplace le PCB du
   SmartKnob **et** la carte du module Waveshare 1,64" ; il ne reste que la dalle 1,64", dont la nappe
-  descend jusqu'à J9 (dessinée en r15, `Nappe_Dalle_164`) ;
+  part en Z jusqu'à J9 (queue dessinée en r15b, `Nappe_Dalle_164`) ;
 - **contour octogonal** (80 mm entre côtés droits, 95 mm entre pans coupés) pour le capot, la carte et
   la plaque de fond ; la tôle de l'instrument vient fermer les côtés. La façade reste un disque de
   79,6 mm qui affleure dans le trou de 80 mm du tableau ;
@@ -250,27 +250,19 @@ Points mécaniques encore ouverts :
 9. V5 : surface des fentes d'air (environ 1 000 mm² en admission et autant en sortie) à valider par un essai
    thermique ; si c'est juste, allonger les fentes ou percer le fond entre les connecteurs.
 
-### Nappe de la dalle 1,64" (r15)
+### Nappe de la dalle 1,64" (r15b)
 
-Il n'y a plus de carte entre la dalle et la carte façade : la nappe de la dalle (avec sa fiche Panasonic A4S) se branche
-directement sur **J9**. Sur le module Waveshare, cette nappe est repliée à plat derrière la dalle et se branche sur la
-carte du module, collée derrière ; ici la carte façade est 8,35 mm plus bas. Trajet retenu
-([`doc/coupe_nappe_164.png`](doc/coupe_nappe_164.png), pièces [`nappe_164/step/`](nappe_164/step/), générées par
-[`outils/nappe_164_r15.py`](outils/nappe_164_r15.py)) :
+Il n'y a plus de carte entre la dalle et la carte façade : la nappe de la dalle (fiche Panasonic A4S) se branche
+directement sur **J9**. Vérifié par Antoine sur la vraie dalle : toute la partie de la nappe qui porte des composants
+(pilote, alimentation, tactile) **reste collée au dos de la dalle** ; seul le dernier morceau, la **queue d'environ
+32 mm** (raidisseur et fiche au bout), part **en Z** jusqu'au connecteur. Sur le module 1,64" seul, ce Z est très serré
+et la queue est collée au circuit ; ici la carte façade est 8,35 mm plus loin, le Z est simplement moins serré. **J9
+reste à sa place** ([`doc/coupe_nappe_164.png`](doc/coupe_nappe_164.png), pièces [`nappe_164/step/`](nappe_164/step/),
+générées par [`outils/nappe_164_r15b.py`](outils/nappe_164_r15b.py)).
 
-- la nappe sort au **bas de la dalle**, descend à la verticale (par une fente du plancher du capot), tourne et revient
-  **à plat sous l'écran, à 5,6 mm au-dessus de la carte**, composants (pilote, alimentation, tactile) tournés vers la
-  carte ;
-- la queue (raidisseur et fiche, 8,6 mm de large) descend sur **J9, qui ne bouge pas** : il reste environ 1,8 mm de
-  mou ;
-- une **cale mousse de 4,5 mm** collée sur la carte, sous la zone à composants, la soutient ;
-- tout cela tient dans le vide du capot sous l'écran : rien ne touche la carte, hormis J9 et la cale.
-
-Longueurs estimées sur le modèle 3D Waveshare de la dalle (nappe repliée, simplifiée) : ≈ 32 mm entre le bas de la
-dalle et le centre de la fiche. **À confirmer sur la vraie dalle**, ainsi que la partie de la nappe qui porte des
-composants (si elle ne peut pas se décoller de la dalle, il faut une petite nappe de rallonge A4S, ou rapprocher la
-carte). Zone de la nappe et de la cale tracées en F.Fab ([`outils/facade_nappe_r15.py`](outils/facade_nappe_r15.py)) :
-rien de plus haut que 4,5 mm sur la face avant à cet endroit (aujourd'hui seul J9 y est).
+La queue (7,2 mm de large, raidisseur de 8,6 mm) passe dans le vide du capot sous l'écran ; zone tracée en F.Fab
+([`outils/facade_nappe_r15b.py`](outils/facade_nappe_r15b.py)) : rien d'autre que J9 sur la face avant sous la queue.
+(Un premier essai, r15, dépliait toute la nappe avec une cale mousse : abandonné après examen de la vraie dalle.)
 
 ## Liaisons avec le reste de l'instrument (câblage en étoile par la façade)
 
@@ -473,7 +465,6 @@ liaisons inachevées ; ils disparaissent quand les liaisons sont finies.
 
 ### 3. Mécanique
 
-- Nappe de la dalle 1,64" : mesurer la vraie nappe (longueur, partie souple) et confirmer J9 et la cale mousse.
 - Points ouverts de la V4 SolidWorks (voir § Intégration mécanique).
 
 ### 4. Firmware
