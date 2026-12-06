@@ -41,6 +41,31 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
 
+### Pile r15 : nappe de la dalle 1,64" jusqu'à la carte façade (6 décembre 2026)
+
+La carte 1,64" est fusionnée dans la carte façade depuis la v0.1 (ESP32-S3, 3,3 V, programmation, connecteur de nappe
+J9) et la carte du module Waveshare a disparu de la maquette en V4. Il restait la nappe : dans la maquette, elle était
+encore repliée à plat derrière la dalle, comme sur le module Waveshare, sa fiche 8,35 mm au-dessus de J9.
+
+- **Nappe** `Nappe_Dalle_164` (encombrement, [`../carte_facade/outils/nappe_164_r15.py`](../carte_facade/outils/nappe_164_r15.py)) :
+  sortie au bas de la dalle, descente verticale, retour à plat sous l'écran à 5,6 mm au-dessus de la carte (composants
+  vers la carte), queue sur **J9, qui ne bouge pas** (≈ 1,8 mm de mou), cale mousse de 4,5 mm sous la zone à
+  composants. Longueurs estimées sur le modèle 3D Waveshare : **à confirmer sur la vraie dalle**. Détail :
+  [`../carte_facade/README.md`](../carte_facade/README.md) (§ « Nappe de la dalle 1,64" »),
+  [`../carte_facade/doc/coupe_nappe_164.png`](../carte_facade/doc/coupe_nappe_164.png).
+- **Dalle** (`MS-DO0164FMST02`) : nappe repliée retirée (fonction `Retrait_nappe_repliee_r15`).
+- **Capot** : fente de 16,2 × 1,9 dans le plancher sous le bas de la dalle (`Fente_nappe_164`).
+- **Carte façade** : zone de la nappe et de la cale tracées en F.Fab ; DRC inchangé (105 / 61).
+- **Interférences** ([`outils/sw_interf_r15.py`](outils/sw_interf_r15.py)) : 87 paires dans chaque configuration =
+  les 85 de r14 + 2 contacts de volume quasi nul (0,008 et 0,002 mm³) entre la dalle et la nappe, à leur jonction
+  (c'est la même nappe). Rien ne touche la carte, le capot, les inverseurs ou le faisceau USB-C.
+
+Vues : [`V5o_nappe_164_profil.png`](../carte_facade/doc/mecanique_V5/V5o_nappe_164_profil.png),
+[`V5o_nappe_164_iso.png`](../carte_facade/doc/mecanique_V5/V5o_nappe_164_iso.png),
+[`V5o_nappe_164_arriere.png`](../carte_facade/doc/mecanique_V5/V5o_nappe_164_arriere.png),
+[`V5o_nappe_164_capot_profil.png`](../carte_facade/doc/mecanique_V5/V5o_nappe_164_capot_profil.png).
+Chaîne : [`outils/r15_tout.ps1`](outils/r15_tout.ps1), [`outils/sw_nappe_r15.py`](outils/sw_nappe_r15.py).
+
 ### Pile r14 : commandes physiques en façade (5 décembre 2026, soir)
 
 Demande : inverseurs à levier verrouillé (« pull-to-unlock », il faut tirer le levier pour le basculer), fonctions
