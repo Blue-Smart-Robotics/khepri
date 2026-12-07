@@ -1,0 +1,101 @@
+{
+ "repere": "assemblage SolidWorks SmartKnob_KHEPRI_175_TDB, mm ; x droite, y haut, z vers le pilote ; face en z = 12",
+ "texture": {
+  "fichier": "marquage_facade_r17.png",
+  "x_min": -52.7,
+  "x_max": 87.3,
+  "y_min": -70.0,
+  "y_max": 70.0,
+  "px_par_mm": 25,
+  "taille_px": [
+   3500,
+   3500
+  ],
+  "fond": "transparent",
+  "texte": "blanc"
+ },
+ "plan": {
+  "centre_mm": [
+   17.299999999999997,
+   0.0,
+   12.05
+  ],
+  "largeur_mm": 140.0,
+  "hauteur_mm": 140.0,
+  "normale": [
+   0,
+   0,
+   1
+  ]
+ },
+ "reperes_de_controle_mm": {
+  "SW101": [
+   24.9,
+   -30.4
+  ],
+  "SW102": [
+   35.65,
+   -30.4
+  ],
+  "SW103": [
+   29.63,
+   32.0
+  ]
+ },
+ "libelles": [
+  {
+   "texte": "ALIM",
+   "x": 24.9,
+   "y": -42.0,
+   "hauteur_majuscules": 1.8
+  },
+  {
+   "texte": "▲ MARCHE",
+   "x": 24.9,
+   "y": -44.5,
+   "hauteur_majuscules": 1.6
+  },
+  {
+   "texte": "▼ ARRÊT",
+   "x": 24.9,
+   "y": -47.0,
+   "hauteur_majuscules": 1.6
+  },
+  {
+   "texte": "MODE",
+   "x": 35.65,
+   "y": -42.0,
+   "hauteur_majuscules": 1.8
+  },
+  {
+   "texte": "▲ VOL",
+   "x": 35.65,
+   "y": -44.5,
+   "hauteur_majuscules": 1.6
+  },
+  {
+   "texte": "▼ SOL",
+   "x": 35.65,
+   "y": -47.0,
+   "hauteur_majuscules": 1.6
+  },
+  {
+   "texte": "PROPULSION",
+   "x": 29.63,
+   "y": 48.5,
+   "hauteur_majuscules": 1.8
+  },
+  {
+   "texte": "▲ MARCHE",
+   "x": 29.63,
+   "y": 46.0,
+   "hauteur_majuscules": 1.6
+  },
+  {
+   "texte": "▼ COUPURE",
+   "x": 29.63,
+   "y": 43.5,
+   "hauteur_majuscules": 1.6
+  }
+ ]
+}
