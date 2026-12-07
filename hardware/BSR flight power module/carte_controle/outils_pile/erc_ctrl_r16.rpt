@@ -1,0 +1,51 @@
+Rapport ERC (2026-12-07T09:45:50+0100, Encodage UTF8)
+
+***** Feuille /
+[pin_to_pin]: Les pins de type Bidirectional et Power output sont connectées
+    ; warning
+    @(105,41 mm, 128,27 mm): Symbol U4 Pin 9 [INT2/FSYNC/CLKIN, Bidirectional, Line]
+    @(40,64 mm, 250,19 mm): Symbol #FLG01 Pin 1 [Power output, Line]
+[footprint_link_issues]: Empreinte 'L_7.1x6.6mm' introuvable dans la librairie 'Inductor_SMD'.
+    ; warning
+    @(44,45 mm, 212,09 mm): Symbole L1 [L]
+[footprint_link_issues]: Empreinte 'L_7.1x6.6mm' introuvable dans la librairie 'Inductor_SMD'.
+    ; warning
+    @(147,32 mm, 181,61 mm): Symbole L2 [L]
+[footprint_link_issues]: Empreinte 'SOT-323-3_2P2X1P35_ONS' introuvable dans la librairie 'edolly_empreinte'.
+    ; warning
+    @(234,95 mm, 147,32 mm): Symbole D7 [BAT54WT1G]
+[lib_symbol_issues]: La configuration actuelle n'inclut pas la librairie de symboles 'BAT54WT1G'
+    ; warning
+    @(234,95 mm, 147,32 mm): Symbole D7 [BAT54WT1G]
+[pin_to_pin]: Les pins de type Unspecified et Passive sont connectées
+    ; warning
+    @(234,95 mm, 147,32 mm): Symbol D7 Pin 1 [ANODE, Unspecified, Line]
+    @(231,14 mm, 149,86 mm): Symbol C25 Pin 2 [Passive, Line]
+[pin_to_pin]: Les pins de type Unspecified et Power input sont connectées
+    ; warning
+    @(285,75 mm, 147,32 mm): Symbol D7 Pin 3 [CATHODE, Unspecified, Line]
+    @(288,29 mm, 147,32 mm): Symbol #PWR071 Pin 1 [Power input, Line]
+[footprint_link_issues]: La configuration actuelle n'inclut pas la librairie d'empreintes 'KHEPRI'.
+    ; warning
+    @(95,25 mm, 233,68 mm): Symbole JB1 [Conn_01x01]
+[footprint_link_issues]: La configuration actuelle n'inclut pas la librairie d'empreintes 'KHEPRI'.
+    ; warning
+    @(134,62 mm, 233,68 mm): Symbole JB2 [Conn_01x01]
+
+***** Feuille /Capteurs pression/
+
+***** Feuille /Liaison IHM/
+
+***** Feuille /Alimentation secours/
+
+***** Feuille /Mesures env/
+
+***** Feuille /Interface PMP41115/
+
+***** Feuille /Ventilation/
+
+***** Feuille /Faisceau AU tiges/
+
+***** Feuille /USB façade (r16) : hub, CP2102N, Drive/
+
+** messages ERC: 9  Erreurs 0  Avertissements 9

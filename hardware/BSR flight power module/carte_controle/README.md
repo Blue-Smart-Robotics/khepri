@@ -53,7 +53,8 @@ proposer des consignes, que l'ESP32 valide.
 | `mesures_env.kicad_sch` | température d'air, courant et tension consommés par l'instrument |
 | `interface_pmp.kicad_sch` | liaison vers la carte de charge USB-C EPR (PMP41115) |
 | `ventilation.kicad_sch` | commande du ventilateur de la BSR Drive |
-| `faisceau_au.kicad_sch` | XT60 J17, trous de fixation, liaison BSR Drive, faisceau chaussettes 24 V, arrêt d'urgence, expandeur I²C |
+| `faisceau_au.kicad_sch` | trous de fixation et de la pile, pieds du bus DC (JB1, JB2), CAN vers la BSR Drive (J31), inverseurs de façade (J29), faisceau chaussettes 24 V, arrêt d'urgence, expandeur I²C (XT60 J17 retirée en r16, comme sur le PCB depuis r07) |
+| `usb_hub.kicad_sch` | (r16) hub USB U45 de la liaison façade, aiguillage du CP2102N (JP2 à JP4), reset automatique Q20, J30 vers la BSR Drive |
 
 ---
 
@@ -198,8 +199,9 @@ façade). Tout est en 3,3 V.
 
 **USB de données depuis la façade (r16)** — principe, isolateur et hub de la façade :
 [`../carte_facade/README.md`](../carte_facade/README.md), § « USB de données par la prise de façade ». Sur cette carte,
-placé sur le PCB seul par [`outils_pile/ctrl_usb_r16.py`](outils_pile/ctrl_usb_r16.py) puis
-[`outils_pile/ctrl_usb_r16b.py`](outils_pile/ctrl_usb_r16b.py) (**à reporter au schéma, à router**) :
+posé sur le PCB par [`outils_pile/ctrl_usb_r16.py`](outils_pile/ctrl_usb_r16.py), [`outils_pile/ctrl_usb_r16b.py`](outils_pile/ctrl_usb_r16b.py)
+et [`outils_pile/ctrl_usb_r16c.py`](outils_pile/ctrl_usb_r16c.py), reporté au schéma (feuille 9 `usb_hub.kicad_sch`, voir plus bas
+« Schéma remis en parité ») ; **reste à router** :
 
 | Réf. | Pièce | Face, position | Nets / rôle |
 |---|---|---|---|
@@ -211,20 +213,31 @@ placé sur le PCB seul par [`outils_pile/ctrl_usb_r16.py`](outils_pile/ctrl_usb_
 | JP2, JP3 | ponts de soudure 3 plots, **1-2 pontés d'origine** | F, (120,3 ; 119) et (117,8 ; 123,1) | D+ / D− du CP2102N : 1-2 = port 2 du hub (HUB2_DP2 / DM2), 2-3 = J14 (J14_DP / J14_DN) |
 | JP4 | pont de soudure 3 plots, 1-2 ponté | F, (117,9 ; 127,7) | VBUS du CP2102N : 1-2 = +3.3V (auto-alimenté, toujours « branché » côté hub), 2-3 = VBUS de J14 |
 | Q20, R122, R123 | MMDT3904 (SOT-363), 2 × 10 k | F, (127,7 ; 110,8) | reset automatique : DTR (CP_DTR, U7.28) → R122 → base Q20a, émetteur sur RTS, collecteur sur /EN ; RTS (CP_RTS, U7.24) → R123 → base Q20b, émetteur sur DTR, collecteur sur /IO0 |
-| J30 | JST GH 4 **à entrée latérale** (`SM04B-GHS-TB`) | B, (124 ; 70,55), ouverture vers +x | 1 GND, 2 DRIVE_USB_DP, 3 DRIVE_USB_DN, 4 GND ; câble GH 4 1:1 vers **J29 de la BSR Drive** |
+| J30 | JST GH 4 **à entrée latérale** (`SM04B-GHS-TB`) | B, (128,5 ; 54,10), ouverture vers +x | 1 GND, 2 DRIVE_USB_DP, 3 DRIVE_USB_DN, 4 GND ; câble GH 4 1:1 vers **J29 de la BSR Drive** |
 
 - Les pistes d'origine /D+, /D− et /VBUS_USB entre J14 et U7 ont été retirées (29 éléments) : les ponts JP2 à JP4
   s'intercalent ; les pastilles de J14 sont passées sur J14_DP, J14_DN, J14_VBUS.
-- **J30 face à la Drive** : la face B de cette carte (y 15,4) regarde la face B de la Drive (y 1,4), 14 mm plus bas ;
-  J29 de la Drive (GH 4 vertical) se projette ici en (139,97 ; 70,55). En r16, J30 était lui aussi un GH 4 vertical, en
-  (131 ; 62) : avec ≈ 5,7 mm de fiche de chaque côté il ne restait que 2 à 3 mm pour retourner le câble. r16b le passe
-  en entrée latérale, ouverture vers J29 : le câble sort à plat sous la carte, file 9 mm vers +x et plonge dans J29
-  (un coude de ≈ 6 mm de rayon). Montage : câble sur J29 (Drive posée), puis sur J30 (carte tenue en main), poser la carte.
+- **J30 face à la Drive** : la face B de cette carte (y 15,4) regarde la face B de la Drive (y 1,4), 14 mm plus bas.
+  Correspondance de repère actuelle (depuis r08, vérifiée sur HD2 / HD7 et dans l'assemblage SolidWorks) :
+  **x_carte = 38,9714 + y_drive ; y_carte = x_drive − 46,8011** (coordonnées KiCad) ; celle de r07 (§ 9) est périmée.
+  J29 de la Drive (GH 4 vertical, (100,9 ; 101,0) sur la Drive) se projette ici en **(139,97 ; 54,10)**.
+  - r16 : J30 GH 4 vertical en (131 ; 62) : deux embases verticales face à face, fiches de ≈ 7 mm de chaque côté
+    (plan JST) dans 14 mm, plus de place pour retourner le câble ;
+  - r16b : J30 en entrée latérale, mais calé sur la correspondance de r07 (en (124 ; 70,55), 16,45 mm à côté de J29,
+    et au-dessus de la barrette J3 de la Drive, qui suit ici la ligne x 120,27) ;
+  - **r16c (actuel)** : J30 en (128,5 ; 54,10), ouverture vers +x, broches à la même hauteur que celles de J29 ; la fiche
+    sort vers J29, le câble file ≈ 6 mm sous la carte et plonge dans la fiche de J29 (un coude de ≈ 4,5 mm de rayon,
+    4,6 mm de dénivelé entre la fiche de J30 et le dessus de celle de J29). Dessous, côté Drive : seulement des CMS
+    bas (U1, R1, R3, C50, C52). Montage : câble sur J29 (Drive posée), puis sur J30 (carte tenue en main), poser la
+    carte. Maquette du câble et contrôle d'interférences : [`../bsr_drive_instrument/README.md`](../bsr_drive_instrument/README.md), pile r16.
+- STEP de la carte r16c (J30 compris), celui de l'assemblage SolidWorks : [`step/Carte_controle_r16.step`](step/Carte_controle_r16.step).
 - DRC : r16 ([`outils_pile/drc_ctrl_r16.json`](outils_pile/drc_ctrl_r16.json)) par rapport à l'état d'avant
   ([`outils_pile/drc_ctrl_avant_r16.json`](outils_pile/drc_ctrl_avant_r16.json)) : aucune nouvelle violation d'isolement,
   de court-circuit ou de courtyard ; 409 violations (366 avant) = 39 de sérigraphie et 5 « thermique insuffisant » sur
   les nouvelles pastilles GND (zones remplies avant routage) ; 78 non connectés (43 avant) = les liaisons USB à router.
-  r16b ([`outils_pile/drc_ctrl_r16b.json`](outils_pile/drc_ctrl_r16b.json)) : mêmes 409 violations et 78 non connectés.
+  r16b ([`outils_pile/drc_ctrl_r16b.json`](outils_pile/drc_ctrl_r16b.json)) et r16c
+  ([`outils_pile/drc_ctrl_r16c.json`](outils_pile/drc_ctrl_r16c.json), parité schéma comprise) : mêmes 409 violations et
+  78 non connectés, 0 écart de parité.
 - **À router** : J20.13 / 14 → U32.4 / 5 → U45.10 / 11 ; U45.7 / 8 → J30.3 / 2 ; U45.5 / 6 → JP3.1 / JP2.1 ;
   JP2.2 / JP3.2 → U7 D+ / D− ; JP2.3 / JP3.3 / JP4.3 → J14 ; JP4.2 → U7 VBUS ; Q20, R122, R123 → U7.24 / 28, /EN, /IO0 ;
   Y1, C85 à C89 au plus près de U45.
@@ -322,7 +335,8 @@ la BSR Drive (`bsr-drive/hardware/bsr-drive-v3.7/PCB.PcbDoc`, lu par script).
   carte, et cette carte dépasse de ≈ 19 mm sous la BSR Drive.
 
 **Liaison à la BSR Drive, version r07 (3 décembre 2026) : carte tournée de 180°** au-dessus de la BSR Drive
-(repère KiCad inchangé ; x_carte = 38,9714 + Y_drive, y_carte = X_drive − 30,3489). Le haut de carte
+(repère KiCad inchangé ; x_carte = 38,9714 + Y_drive, y_carte = X_drive − 30,3489 ; **depuis r08 : y_carte = X_drive −
+46,8011**, voir § 5). Le haut de carte
 (capteurs de pression, USB-C de la PMP) passe côté façade, J26 et les entrées de puissance côté plaque arrière.
 - **J17 (XT60 2+4) retirée.** Plus aucun connecteur de puissance entre les cartes.
 - **J3B, barrette femelle 1 × 5 au pas de 2,54, haute (corps 11 mm), face B** en (120,27 ; 60,70 → 70,86),
@@ -388,8 +402,8 @@ câble GH 1:1 vers J107 de la carte façade ([`../carte_facade/README.md`](../ca
   absente, l'arrêt ne coupe plus rien).
 - **La coupure propulsion ne coupe pas la Drive** : le logiciel lit SW_PROP_* (interruption INT_PWR) et envoie une trame
   CAN au BMS et au MPPT ; l'instrument reste alimenté, sur le secours si le bus tombe, pour surveiller les défauts.
-- Ajouté sur le PCB seul ([`outils_pile/ctrl_r14_a.py`](outils_pile/ctrl_r14_a.py)) : J29 et les 4 nets sont à reporter
-  au schéma. DRC ([`outils_pile/drc_ctrl_r14.json`](outils_pile/drc_ctrl_r14.json)) : aucune violation nouvelle ;
+- Ajouté sur le PCB par [`outils_pile/ctrl_r14_a.py`](outils_pile/ctrl_r14_a.py), reporté au schéma en r16 (feuille
+  `faisceau_au.kicad_sch` ; SW_SEC devient une étiquette globale). DRC ([`outils_pile/drc_ctrl_r14.json`](outils_pile/drc_ctrl_r14.json)) : aucune violation nouvelle ;
   5 non connectés de plus (J29.2 → SW_SEC, J29.3 à 6 → U42, à router).
 
 **Expandeur U42 PCA9555** (0x20, canal 4) :
@@ -416,7 +430,7 @@ câble GH 1:1 vers J107 de la carte façade ([`../carte_facade/README.md`](../ca
 | Réf. | Sérigraphie | Va vers |
 |---|---|---|
 | J14 | USB PROG | prise USB-C de programmation |
-| J3B (dessous) | — | BSR Drive J3 broches 1-5 (CAN) |
+| J31 (ex-J3C) | — | câble CAN vers J3 de la BSR Drive (broches 1-5), JST PH 4 CMS ; remplace J3B (r07) depuis r08 |
 | JB1 / JB2 | — | coudes du bus DC +36V / GND (vis M4) |
 | J20 | VERS FACADE | carte façade (smart knob + écran 1,64), GH 14 depuis r16 (13 / 14 = USB) |
 | J21 / J22 | CELL GAUCHE / CELL DROITE 1- 2+ | cellules de secours |
@@ -522,12 +536,27 @@ et de tout refaire à la main.
 4. **Avertissements de sérigraphie** (≈ 250) : textes qui se chevauchent ou
    débordent sur le cuivre ; à ranger avant fabrication.
 
-### Étape 3 : corriger le schéma (sinon F8 défait le PCB)
+### Étape 3 : corriger le schéma (sinon F8 défait le PCB) — **fait en r16**
 
-- **U43 (LM5146), pastille centrale 21** : sans net dans le schéma. Elle a été
-  mise à GND directement dans le PCB. Ajouter la broche EP/PGND au symbole et
-  la relier à GND, sinon la mise à jour schéma → PCB (F8) la remet sans net
-  et les pistes GND qui la traversent deviennent des courts-circuits.
+**Schéma remis en parité (r16)** par [`outils_pile/ctrl_sch_r16.py`](outils_pile/ctrl_sch_r16.py) puis
+[`outils_pile/ctrl_pcb_sync_r16.py`](outils_pile/ctrl_pcb_sync_r16.py) : DRC avec parité schéma
+([`outils_pile/drc_ctrl_r16_parite.json`](outils_pile/drc_ctrl_r16_parite.json)) : **0 écart** (45 avant) ; ERC
+([`outils_pile/erc_ctrl_r16.rpt`](outils_pile/erc_ctrl_r16.rpt)) : 0 erreur, 9 avertissements déjà présents (L1 / L2 :
+empreinte `L_7.1x6.6mm` absente de la bibliothèque KiCad 9 ; D7 : symbole et empreinte hors bibliothèques du projet ;
+JB1 / JB2 : bibliothèque d'empreintes `KHEPRI` non déclarée ; U4 / #FLG01). « Mettre à jour le PCB depuis le schéma »
+ne défait plus rien. Ce qui a été reporté :
+- feuille 9 `usb_hub.kicad_sch` (r16) : U45, Y1, C85 à C89, JP2 à JP4 (hors nomenclature, comme leurs empreintes), Q20,
+  R122, R123, J30 ; à la racine, J14 débranché du CP2102N (/J14_DP, /J14_DN, /J14_VBUS), DTR / RTS de U7 sur
+  /CP_DTR, /CP_RTS, 10 broches de feuille ; `liaison_ihm` : J20 en GH 14 (symbole `khepri:JST_GH_14`), voies 3 et 4
+  de U32 sur USB_FACADE_DN / DP ;
+- `faisceau_au` : J17 (XT60) et H3, H5, H6 retirés (absents du PCB depuis r07 à r10) ; ajout de HD2, HD4, HD7, HM1,
+  HM2 (hors nomenclature), JB1, JB2, **J31** (le J3C du PCB : une référence qui finit par une lettre passe pour « non
+  annotée » dans KiCad et bloque la mise à jour du PCB), J29 (r14) ; U42 IO0_4 à 7 sur SW_VOL, SW_SOL,
+  SW_PROP_MARCHE, SW_PROP_COUPE ; **U43 : broche 21 (EP) ajoutée au symbole et reliée à GND** ;
+- R121 : sa broche 1 (ESTOP_BSR, vers l'ancienne XT60) ne va plus nulle part : non connectée au schéma. Ses 3 bouts de
+  piste sur le PCB (net unconnected-(R121-Pad1), dont un trop près de JB2) sont **à supprimer** au routage ;
+- PCB : 7 nets renommés comme au schéma (/J14_DP, /J14_DN, /J14_VBUS, /CP_DTR, /CP_RTS, SW_SEC, R121) et chemins
+  symbole ↔ empreinte posés pour les 250 empreintes.
 
 ### Étape 4 : règles et choix à valider
 

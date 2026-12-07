@@ -54,7 +54,7 @@ Principe, composants, programmation de chaque cible : [`../carte_facade/README.m
 | Carte | Modification r16 (placée, **à router**) | Contrôles |
 |---|---|---|
 | Façade | feuille 9 `usb.kicad_sch` (U201 ISOUSB111 / ADuM3160, U202 TPS7A1633, U203 CH334R, U204 USBLC6-2P6, Y201) et feuille 10 `commandes.kicad_sch` ; J101 GH 12 → GH 14, J102 PH 4 → PH 6, J106 3 × 2 → 2 × 2 ; îlot GND_USB | ERC 0 / 0 ; DRC sans nouvelle violation d'isolement ni de courtyard |
-| Carte de contrôle | J20 GH 12 → GH 14 ; hub U45 CH334R ; ponts JP2 à JP4 (CP2102N sur le hub ou sur J14) ; reset auto Q20 ; **J30** GH 4 à entrée latérale | DRC sans nouvelle violation d'isolement |
+| Carte de contrôle | J20 GH 12 → GH 14 ; hub U45 CH334R ; ponts JP2 à JP4 (CP2102N sur le hub ou sur J14) ; reset auto Q20 ; **J30** GH 4 à entrée latérale ; schéma remis en parité avec le PCB (0 écart, J3C → J31) | DRC sans nouvelle violation d'isolement ; ERC 0 erreur |
 | Écran rond | TP5 / TP6 (USB_P / USB_N) à côté de J2 | ERC 0 ; DRC : sérigraphie seulement |
 | PMP | R17 / R19 non montés (D+ / D− ne viennent plus sur la PMP), faisceau à 4 fils | — |
 | BSR Drive | **J29** GH 4 (ci-dessous) | voir ci-dessous |
@@ -73,11 +73,13 @@ zones d'exclusion des têtes de vis H12), script [`outils/drive_usb_r16.py`](out
 - J29 est sur les nets côté prise de J1 (avant l'ESD U7 et la self de mode commun L1) : il profite des mêmes protections
   que J1. **À router** : deux pistes d'environ 15 mm vers J1 / U7, et les GND de J29 vers le plan (vias). **Ne pas
   brancher J1 et le câble de J29 en même temps.**
-- Câble **GH 4 1:1** vers **J30 de la carte de contrôle** (face B, (124 ; 70,55) dans le repère de la carte de contrôle,
-  entrée latérale tournée vers J29, qui s'y projette en (139,97 ; 70,55)). Les deux faces B se regardent à 14 mm
-  (Drive y 1,4, carte de contrôle y 15,4) : la fiche verticale de J29 monte d'environ 5,7 mm, le câble se couche et
-  entre à plat dans J30, ≈ 2 mm sous la carte de contrôle. Montage : câble sur J29, puis sur J30 (carte de contrôle en
-  main), poser la carte de contrôle.
+- Câble **GH 4 1:1** vers **J30 de la carte de contrôle** (face B, entrée latérale, en (128,5 ; 54,10) dans le repère de
+  la carte de contrôle, ouverture tournée vers J29). Correspondance de repère actuelle (depuis r08) : x_carte = 38,9714 +
+  y_drive ; y_carte = x_drive − 46,8011 : J29 se projette en (139,97 ; 54,10), broches à la même hauteur que celles de
+  J30. Les deux faces B se regardent à 14 mm (Drive y 1,4, carte de contrôle y 15,4) : la fiche verticale de J29 monte
+  d'environ 7 mm (plan JST), le câble se couche et entre à plat dans J30, ≈ 2 mm sous la carte de contrôle. Montage :
+  câble sur J29, puis sur J30 (carte de contrôle en main), poser la carte de contrôle. (r16b avait calé J30 sur la
+  correspondance de r07, périmée : 16,45 mm à côté ; corrigé en r16c.)
 - **Zones non remplies** par le script : un remplissage par pcbnew change les remplissages issus d'Altium (essai : 1 719
   → 1 210 violations, 27 → 46 non connectés). Les remplissages d'origine sont gardés ; remplir dans KiCad au routage.
 - DRC ([`outils/drc_drive_r16.json`](outils/drc_drive_r16.json) contre
@@ -85,7 +87,23 @@ zones d'exclusion des têtes de vis H12), script [`outils/drive_usb_r16.py`](out
   sérigraphie (J29, repère de C56) et un isolement de zone de plus, signalé autrement (le fichier ne diffère que par
   J29 et aucune violation ne touche le cuivre de J29) ; 33 non connectés (27 avant) = les 6 pastilles de J29.
 - Firmware de la Drive (ODrive) : `odrivetool` par l'USB natif du F405, mises à jour par `odrivetool dfu`.
-- Pas encore repris dans SolidWorks (maquette, interférences, trajet du câble J29 → J30).
+- **SolidWorks (r16)** : cartes façade, contrôle et Drive remplacées par leurs STEP r16 (mêmes transformations que
+  r14 / r12 / r07), câble GH 4 modélisé en encombrement (`Cable_GH4_USB_Drive`, dans le repère de la carte de contrôle :
+  fiches hors des embases, nappe de 4 fils de 3,6 × 1 mm en L, fiche de J29 prise à 7,3 mm de haut). Chaîne
+  [`outils/r16_tout.ps1`](outils/r16_tout.ps1) → [`outils/sw_usb_r16.py`](outils/sw_usb_r16.py) (a, d, m, b, v) →
+  [`outils/sw_interf_r16.py`](outils/sw_interf_r16.py). Interférences
+  ([`outils/interferences_r16_coudees.txt`](outils/interferences_r16_coudees.txt),
+  [`outils/interferences_r16_droites.txt`](outils/interferences_r16_droites.txt)) : 90 paires dans chaque configuration =
+  les 86 de r15b + 4 contacts du câble avec ses deux embases ; **rien d'autre ne touche le câble, J29 ou J30**.
+  STEP : [`step/bsr_drive_instrument_r16.step`](step/bsr_drive_instrument_r16.step),
+  [`step/Cable_GH4_USB_Drive.step`](step/Cable_GH4_USB_Drive.step) ; vues
+  [`V5q_cable_J30_J29_iso.png`](../carte_facade/doc/mecanique_V5/V5q_cable_J30_J29_iso.png) (carte de contrôle masquée :
+  face B de la Drive, J29, sa fiche et la nappe ; le bloc du haut, à droite, est la fiche de J30),
+  [`V5q_cable_J30_J29_cote.png`](../carte_facade/doc/mecanique_V5/V5q_cable_J30_J29_cote.png) (les deux cartes de profil),
+  [`V5q_pile_r16_iso.png`](../carte_facade/doc/mecanique_V5/V5q_pile_r16_iso.png).
+  Hauteur accouplée de la fiche de J29 : 7,3 mm pris sur le plan JST, pas retrouvé dans le catalogue eGH (qui ne donne que
+  les empreintes) ; ce n'est pas bloquant : la nappe reste à 1,6 mm sous la carte de contrôle et le dessus de la fiche
+  à 6,7 mm, il faudrait une fiche de plus de 11 mm pour toucher la carte. À mesurer sur une fiche GHR-04V-S montée.
 
 ### Pile r15 / r15b : nappe de la dalle 1,64" jusqu'à la carte façade (6 décembre 2026)
 
@@ -475,7 +493,7 @@ Vues : [`V5i_barrettes_r09_iso.png`](../carte_facade/doc/mecanique_V5/V5i_barret
 des goujons M8 des SurLok ; à 19 mm la carte de contrôle les touchait). Repère KiCad des cartes inchangé ;
 dans l'assemblage z = −29,55 − Y, x = 161,33 − X.
 - **CAN** : la femelle J3B ne tombe plus en face de J3 (elle serait sous L10) → **câble court** : femelle 1×5 2,54 sur
-  J3 broches 1-5 de la Drive (VCC non câblé, GND, CAN_H, CAN_L, GND) → **J3C**, JST PH 4 voies CMS sur le dessus de la
+  J3 broches 1-5 de la Drive (VCC non câblé, GND, CAN_H, CAN_L, GND) → **J3C** (renommé **J31** en r16), JST PH 4 voies CMS sur le dessus de la
   carte de contrôle (126 ; 73,5) : 1 GND, 2 CANH, 3 CANL, 4 GND.
 - **Trous vers la Drive** : HD2 (139,87 ; 124,95), HD4 (121,47 ; 169,45), HD7 (163,47 ; 86,45) (trous H2, H4, H7 de la
   Drive). À reprendre : via et pistes +24V sous HD2, via et pistes +3,3V sous HD4, IHM_RX1 (In1) sous HD7.

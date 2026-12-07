@@ -843,7 +843,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-323-3_2P2X1P35_ONS"
+			(property "Footprint" "edolly_empreinte:SOT-323-3_2P2X1P35_ONS"
 				(at 0 0 0)
 				(effects
 					(font
@@ -9244,12 +9244,6 @@
 		(uuid "8b959e84-6db3-4095-b591-ba55ceb2cbdf")
 	)
 	(junction
-		(at 372.11 247.65)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "97f81c18-eea7-4cd2-937d-bc835b368767")
-	)
-	(junction
 		(at 162.56 243.84)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9454,10 +9448,6 @@
 		(uuid "235a91f4-7657-4e3b-ad9e-5ac0c4b62d65")
 	)
 	(no_connect
-		(at 312.42 190.5)
-		(uuid "259937a0-9fcb-485c-8358-bb5d2cc3c4a7")
-	)
-	(no_connect
 		(at 312.42 200.66)
 		(uuid "2bd8841c-35f4-4b79-acd7-26157a5c71f7")
 	)
@@ -9508,10 +9498,6 @@
 	(no_connect
 		(at 312.42 223.52)
 		(uuid "700fd090-141e-4084-a6c8-4e5c04cdbc74")
-	)
-	(no_connect
-		(at 312.42 198.12)
-		(uuid "7089d849-b57b-4628-8a74-c800943eb1dd")
 	)
 	(no_connect
 		(at 151.13 88.9)
@@ -9852,16 +9838,6 @@
 			(type default)
 		)
 		(uuid "1d2d7582-6e86-4272-969d-e8472b51d4f0")
-	)
-	(wire
-		(pts
-			(xy 372.11 247.65) (xy 368.3 247.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1de4aed0-5638-4b1b-af8f-849d093e8f58")
 	)
 	(wire
 		(pts
@@ -10252,16 +10228,6 @@
 			(type default)
 		)
 		(uuid "446a453a-3284-4547-a5c2-5356bc149db9")
-	)
-	(wire
-		(pts
-			(xy 368.3 247.65) (xy 368.3 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "450a2d25-d2ec-4b34-b045-b535171a6693")
 	)
 	(wire
 		(pts
@@ -12233,7 +12199,7 @@
 		)
 		(uuid "879b250d-bddb-46ab-aea6-22bbf4207233")
 	)
-	(label "D-"
+	(label "J14_DN"
 		(at 368.3 238.76 0)
 		(effects
 			(font
@@ -12343,7 +12309,7 @@
 		)
 		(uuid "b88ce39a-9655-4ab3-a157-2038a1a84494")
 	)
-	(label "D+"
+	(label "J14_DP"
 		(at 368.3 236.22 0)
 		(effects
 			(font
@@ -17984,7 +17950,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SOT-323-3_2P2X1P35_ONS"
+		(property "Footprint" "edolly_empreinte:SOT-323-3_2P2X1P35_ONS"
 			(at 234.95 147.32 0)
 			(effects
 				(font
@@ -33372,6 +33338,30 @@
 	(global_label "CANH" (shape bidirectional) (at 179.07 86.36 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "910ccc0a-7ffe-4677-acf4-6e06432c1717") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 179.07 86.36 0) (effects (font (size 1.27 1.27)) (hide yes))))
 	(wire (pts (xy 171.45 88.9) (xy 179.07 88.9)) (stroke (width 0) (type default)) (uuid "ce1d036a-8b4f-4ba9-b8c6-5de25343e77d"))
 	(global_label "CANL" (shape bidirectional) (at 179.07 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "58b1f00b-5c56-4881-8341-d193756ca447") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 179.07 88.9 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(label "J14_VBUS" (at 368.3 246.38 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "97bb3f8d-5fd1-4fd4-b536-bb366f1fb8a1"))
+(label "CP_DTR" (at 312.42 198.12 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "11b68915-06f2-4c23-b271-9f5f000a71e1"))
+(label "CP_RTS" (at 312.42 190.5 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ca425bba-5d5d-45ca-a715-57d6cb01e3b5"))
+(wire (pts (xy 215.9 114.3) (xy 210.82 114.3)) (stroke (width 0) (type default)) (uuid "ac64b9bb-10fa-46d4-9838-6388007929cf"))
+(label "D+" (at 210.82 114.3 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d812310f-9002-4a8f-a8e1-808de04a0c8f"))
+(wire (pts (xy 215.9 116.84) (xy 210.82 116.84)) (stroke (width 0) (type default)) (uuid "5795b8bd-575b-4cab-8f51-d22c663467fe"))
+(label "D-" (at 210.82 116.84 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cc74c007-962b-4bef-a919-f33326968203"))
+(wire (pts (xy 215.9 119.38) (xy 210.82 119.38)) (stroke (width 0) (type default)) (uuid "f70d0327-5bc4-4bf9-bdde-7bc021ca213b"))
+(label "VBUS_USB" (at 210.82 119.38 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2546bdde-cfa2-47ba-bff7-ba78a026108b"))
+(wire (pts (xy 215.9 121.92) (xy 210.82 121.92)) (stroke (width 0) (type default)) (uuid "daabc696-270f-486c-8b77-c143065ee367"))
+(label "EN" (at 210.82 121.92 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cb2ef90e-b06f-4d99-87af-31595ec645cc"))
+(wire (pts (xy 215.9 124.46) (xy 210.82 124.46)) (stroke (width 0) (type default)) (uuid "eaae02a4-f8e0-486c-bf9c-082d9c96dc8f"))
+(label "IO0" (at 210.82 124.46 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "bec09c42-0c31-4fcc-8838-92ef552843b2"))
+(wire (pts (xy 215.9 127.0) (xy 210.82 127.0)) (stroke (width 0) (type default)) (uuid "f4329971-4fca-41d0-94f3-e46182fe1017"))
+(label "CP_DTR" (at 210.82 127.0 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d3bd089d-0ec2-4ce9-8d20-b7491ef6b2df"))
+(wire (pts (xy 215.9 129.54) (xy 210.82 129.54)) (stroke (width 0) (type default)) (uuid "bb41a917-87bb-4c12-be26-8dfd1d76013d"))
+(label "CP_RTS" (at 210.82 129.54 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2feb59bd-4861-4196-a926-f4cbddfc3310"))
+(wire (pts (xy 215.9 132.08) (xy 210.82 132.08)) (stroke (width 0) (type default)) (uuid "b9c1bdff-cc8a-4e13-872c-75e49c9e933e"))
+(label "J14_DP" (at 210.82 132.08 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "335bd378-2080-4f11-ab83-e7dfa957453c"))
+(wire (pts (xy 215.9 134.62) (xy 210.82 134.62)) (stroke (width 0) (type default)) (uuid "795d1434-1edf-4564-9816-ec735c9cef03"))
+(label "J14_DN" (at 210.82 134.62 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "97eb5ca8-ce6f-42ef-9e19-05b8285efb90"))
+(wire (pts (xy 215.9 137.16) (xy 210.82 137.16)) (stroke (width 0) (type default)) (uuid "7c1431fd-13d7-4c09-8e30-1e4b4f3f738d"))
+(label "J14_VBUS" (at 210.82 137.16 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a08ef6d7-6e69-45b7-84c1-bfb7f7f0c1cd"))
+(sheet (at 215.9 111.76) (size 40.64 30.48) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "c91240f5-2a43-4641-ad3d-a31c005563e6") (property "Sheetname" "USB façade (r16) : hub, CP2102N, Drive" (at 215.9 111.05000000000001 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Sheetfile" "usb_hub.kicad_sch" (at 215.9 142.83 0) (effects (font (size 1.27 1.27)) (justify left top))) (pin "CP_DP" bidirectional (at 215.9 114.3 180) (uuid "797783b8-0d15-42f6-9fc8-a179355baf72") (effects (font (size 1.27 1.27)) (justify left))) (pin "CP_DN" bidirectional (at 215.9 116.84 180) (uuid "6b4215a2-c549-4e47-90c7-82a379c82a21") (effects (font (size 1.27 1.27)) (justify left))) (pin "CP_VBUS" bidirectional (at 215.9 119.38 180) (uuid "c8a8db00-a9f0-4446-814b-e26fa7488978") (effects (font (size 1.27 1.27)) (justify left))) (pin "ESP_EN" bidirectional (at 215.9 121.92 180) (uuid "d3f67876-f1ba-417e-89b6-b940658cffee") (effects (font (size 1.27 1.27)) (justify left))) (pin "ESP_IO0" bidirectional (at 215.9 124.46 180) (uuid "b453d85c-0538-4291-afff-e5ba41c6af58") (effects (font (size 1.27 1.27)) (justify left))) (pin "CP_DTR" bidirectional (at 215.9 127.0 180) (uuid "5d61f2d6-725d-40d6-a153-73eb53646b62") (effects (font (size 1.27 1.27)) (justify left))) (pin "CP_RTS" bidirectional (at 215.9 129.54 180) (uuid "4d9907fd-ecc6-4b67-ba7a-33baa0ac0062") (effects (font (size 1.27 1.27)) (justify left))) (pin "J14_DP" bidirectional (at 215.9 132.08 180) (uuid "0bff4ed9-fa4d-48cb-a9d1-eb266f9d9e3d") (effects (font (size 1.27 1.27)) (justify left))) (pin "J14_DN" bidirectional (at 215.9 134.62 180) (uuid "97926fa8-010a-4a8c-9f89-4c82572ed0c8") (effects (font (size 1.27 1.27)) (justify left))) (pin "J14_VBUS" bidirectional (at 215.9 137.16 180) (uuid "532f396a-1e67-44b0-a976-3f1055958f68") (effects (font (size 1.27 1.27)) (justify left))) (instances (project "e_dolly" (path "/24f972fb-293c-4f12-be82-724e412ef80b" (page "9")))))
 	(sheet_instances
 		(path "/"
 			(page "1")

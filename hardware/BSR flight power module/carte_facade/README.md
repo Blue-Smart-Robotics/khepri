@@ -479,16 +479,26 @@ USB à router ; parité schéma / PCB : 21 écarts, dont 17 pastilles de l'empre
 - Les ports libres (3 et 4 du hub de la carte de contrôle) peuvent servir plus tard (par exemple GPS ou carte SD) sans
   toucher à la façade.
 
-**Points mécaniques ouverts (r16)**
-- **J101 GH 14** : 2,5 mm plus long que le GH 12, vers la gauche (bout gauche du corps vers x 134,65 KiCad) : agrandir
-  l'ouverture de la plaque de fond vers la gauche (jusqu'à x ≈ 1,75 de l'assemblage pour Y ≤ −31,4) en évitant le plot
-  de H102 (rayon 2,3).
-- **J102 PH 6** : 4 mm plus large que le PH 4, vers la gauche (broches 1 et 2 en x 146 et 148) : vérifier l'ouverture
-  du capot au-dessus de J102.
-- **J106** : les fils partent 2,8 mm plus bas ; ils restent dans le passage de la plaque de fond (6,3 × 8,8).
-- **Hauteur sous le capot** (3,5 mm libres) : les nouveaux composants de la face avant font au plus 2,65 mm (SOIC-16W
-  de U201) ; à confirmer dans l'allègement du capot.
-- Maquette SolidWorks et contrôle d'interférences : pas encore refaits pour r16.
+**Mécanique r16 (maquette SolidWorks à jour, contrôle d'interférences fait)** — chaîne
+[`../bsr_drive_instrument/outils/r16_tout.ps1`](../bsr_drive_instrument/outils/r16_tout.ps1) : STEP KiCad des cartes façade,
+contrôle et Drive, [`../bsr_drive_instrument/outils/sw_usb_r16.py`](../bsr_drive_instrument/outils/sw_usb_r16.py), macros
+[`outils/usb_r16_meca.py`](outils/usb_r16_meca.py) :
+- **J101 GH 14** : le corps (20,75 mm) dépasse à gauche jusqu'en x 2,21 de l'assemblage : ouverture de la plaque de
+  fond prolongée à gauche jusqu'en x 1,75, seulement pour y ≤ −31,4 pour rester hors du plot d'appui de H102
+  ([`usb_c/step/Plaque_Fond_Octo.step`](usb_c/step/Plaque_Fond_Octo.step)).
+- **J102 PH 6**, **U201** (SOIC-16W, 2,65 mm) et les autres CMS de la face avant : aucune interférence avec le capot
+  (le PH 6 tient dans l'allègement du capot, à 36,8 mm du centre de l'instrument pour 37,8 de rayon libre) : capot
+  inchangé.
+- **J106 2 × 2 et faisceau à 4 fils** : faisceau régénéré ([`usb_c/step/Faisceau_USB_C.step`](usb_c/step/Faisceau_USB_C.step)),
+  il part 2,8 mm plus bas et passe toujours dans le passage de la plaque de fond.
+- **Contrôle d'interférences** (configurations « Fiches coudées » et « Fiches droites ») : 90 paires = les 86 de r15b
+  + 4 contacts du nouveau câble GH 4 de la Drive avec ses embases (fiches posées sur J29 et J30, 0,05 à 0,29 mm³).
+  Aucune interférence nouvelle pour les cartes façade, contrôle et Drive r16.
+- Vues : [`doc/mecanique_V5/V5q_plaque_fond_J101_GH14.png`](doc/mecanique_V5/V5q_plaque_fond_J101_GH14.png),
+  [`V5q_carte_facade_arriere_r16.png`](doc/mecanique_V5/V5q_carte_facade_arriere_r16.png),
+  [`V5q_carte_facade_avant_r16.png`](doc/mecanique_V5/V5q_carte_facade_avant_r16.png),
+  [`V5q_faisceau_4_fils.png`](doc/mecanique_V5/V5q_faisceau_4_fils.png).
+- Non modélisés : les faisceaux J101 → J20 (GH 14) et J102 → écran rond (PH 6 → PH 4 + 2 fils).
 
 ## Brochage du STM32G431
 
@@ -614,8 +624,8 @@ liaisons inachevées ; ils disparaissent quand les liaisons sont finies.
 ### 3. Mécanique
 
 - Points ouverts de la V4 SolidWorks (voir § Intégration mécanique).
-- Points r16 (§ « USB de données par la prise de façade ») : ouverture de la plaque de fond pour J101 GH 14, ouverture
-  du capot pour J102 PH 6, faisceau USB-C à 4 fils, hauteur des nouveaux composants de la face avant sous le capot.
+- r16 : plaque de fond reprise pour J101 GH 14, faisceau à 4 fils, capot inchangé (contrôlé dans SolidWorks, § « USB de
+  données par la prise de façade »).
 
 ### 4. Firmware
 
