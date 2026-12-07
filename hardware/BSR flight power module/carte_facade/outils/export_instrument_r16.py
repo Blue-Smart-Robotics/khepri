@@ -150,3 +150,10 @@ if step == "p":     # mêmes apparences posées dans les pièces (faces), pour q
         sw.CloseDoc(d.GetTitle)
     e = ref(); sw.ActivateDoc3("SmartKnob_KHEPRI_175_TDB.SLDASM", False, 0, e); t = sw.ActiveDoc
     t.EditRebuild3; e, w = ref(), ref(); P("save asm", t.Save3(1, e, w)); P("RESULT OK")
+if step == "a":     # réaffiche les pièces cachées (le cache rond du bouton, Bague_Rotative_175_TDB, l'était)
+    for c in t.GetComponents(False):
+        if c.IsSuppressed: continue
+        if c.Visible == 0:
+            t.ClearSelection2(True); c.Select4(False, NUL, False); t.ShowComponent2(); t.ClearSelection2(True); P("affiche", c.Name2, c.Visible)
+    P("encore caches", [c.Name2 for c in t.GetComponents(False) if not c.IsSuppressed and c.Visible == 0])
+    t.EditRebuild3; e, w = ref(), ref(); P("save", t.Save3(1, e, w)); P("RESULT OK")
