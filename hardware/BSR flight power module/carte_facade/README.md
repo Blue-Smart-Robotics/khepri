@@ -324,10 +324,11 @@ plan C&K** (corps, canon, levier, sens levier / borne).
 |---|---|---|---|---|---|---|
 | SW101 | MARCHE / ARRÊT de l'instrument | (157,57 ; 130,4) | (24,9 ; −30,4) | — | SW_COM | SW_MARCHE |
 | SW102 | VOL / SOL | (168,32 ; 130,4) | (35,65 ; −30,4) | SW_SOL | SW_COM | SW_VOL |
-| SW103 | COUPURE PROPULSION, **capot rouge** | (162,3 ; 68) | (29,63 ; 32) | SW_PROP_MARCHE | SW_COM | SW_PROP_COUPE |
+| SW103 | COUPURE PROPULSION, **capot rouge** | (162,3 ; 68), **180° depuis r17** | (29,63 ; 32) | SW_PROP_COUPE | SW_COM | SW_PROP_MARCHE |
 
 Sur un inverseur, le levier en bas ferme le commun avec la borne du haut. Donc : SW101 levier en haut = MARCHE ;
-SW102 en haut = VOL, en bas = SOL ; SW103 en bas = MARCHE (capot fermé), en haut = COUPURE. SW102 et SW103 sont lus sur
+SW102 en haut = VOL, en bas = SOL ; SW103 (tourné de 180° en r17, bornes 1 et 3 permutées en place, nets inchangés)
+en haut = MARCHE (capot fermé), en bas = COUPURE. SW102 et SW103 sont lus sur
 leurs deux contacts : les deux ouverts = fil coupé ou inverseur défaillant.
 
 **J107** (JST GH 6 vertical CMS, `BM06B-GHS-TBT`, côté arrière, en (150 ; 126,5)), câble GH 1:1 vers **J29** de la
@@ -349,6 +350,24 @@ carte de contrôle :
   envoie une trame CAN au BMS et au MPPT ; l'instrument reste alimenté (secours) pour surveiller les défauts. La coupure
   dépend donc du logiciel : CS 22.1353 / annexe A § 5 recommandent une coupure directe. Option pour plus tard : 7201
   (bipolaire), le second contact ouvrant une ligne câblée vers le BMS.
+- **r17, règles de D. Colin (7 déc. 2026) pour les interrupteurs à verrouillage** (CS-23/25, AC 20-175 de la FAA ; pour
+  le CS-23 actuel, normes ASTM associées, F3117) : OFF en bas sur la face avant, ON en haut ; une seule logique sur tout
+  le tableau ; fonctions lisibles sans ambiguïté (rétroéclairées si vol de nuit) ; encoche de détrompage dans la face ;
+  pas de levier personnalisé.
+  - **Interrupteur :** les 7101 **K12** sont déjà à levier verrouillable (« lift to actuate » : il faut tirer le levier pour
+    le basculer, il se verrouille au relâcher). On les garde ; référence complète à figer avec Halil (canon D 1/4-40 à
+    rainure, bornes AV2, contacts or ou argent), anneau de verrouillage et rondelle livrés.
+  - **Orientation vérifiée :** SW101 MARCHE en haut, SW102 VOL en haut : conformes. SW103 donnait COUPURE en haut :
+    non conforme, **retourné en r17** (empreinte à 180°, capot rouge charnière en bas : fermé, il tient le levier en haut
+    sur MARCHE). Le modèle 3D de la carte dans l'assemblage SolidWorks est encore celui de r16 (levier de SW103 en bas) :
+    le capot rouge retourné le traverse (32,8 mm³), à réimporter avec `doc/carte_facade.step` (r17).
+  - **Encoches :** trou d'ergot O2,4, borgne de 1,5 mm, dans la face du capot (`Capot_Facade_Octo`, fonction
+    `Ergots_inverseurs_r17`), à 7,2 mm de l'axe du canon : au-dessus pour SW101 et SW102, en dessous pour SW103 (au-dessus
+    il tombait hors de la face, et sur le côté ceux de SW101 et SW102 mordraient le trou voisin). **Cotes provisoires**,
+    à caler sur l'anneau livré. Le tableau de bord n'est pas touché (les inverseurs passent dans son ouverture de O79,6).
+    Scripts `outils/encoches_inverseurs_r17.py`, `outils/sw_r17.py`, `outils/facade_sw103_r17.py` ; DRC r17 inchangé
+    (11 erreurs `starved_thermal` comme en r16).
+  - **Marquage :** aucun pour l'instant ; à prévoir (sérigraphie ou plaque gravée, rétroéclairage si vol de nuit).
 - **Capot rouge** de SW103 (encombrement `Capot_Rouge_SW103`, SolidWorks) : embase serrée sur le canon par l'écrou avant,
   charnière en haut ; il ne se ferme que levier en bas (MARCHE) et y ramène le levier en se fermant. Son coin haut droit
   dépasse le disque de 79,6 d'environ 3 mm : il se monte (écrou avant) une fois l'instrument dans le tableau.
