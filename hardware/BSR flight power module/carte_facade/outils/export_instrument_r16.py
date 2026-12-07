@@ -157,3 +157,24 @@ if step == "a":     # réaffiche les pièces cachées (le cache rond du bouton, 
             t.ClearSelection2(True); c.Select4(False, NUL, False); t.ShowComponent2(); t.ClearSelection2(True); P("affiche", c.Name2, c.Visible)
     P("encore caches", [c.Name2 for c in t.GetComponents(False) if not c.IsSuppressed and c.Visible == 0])
     t.EditRebuild3; e, w = ref(), ref(); P("save", t.Save3(1, e, w)); P("RESULT OK")
+if step == "droites":   # même export avec les fiches droites (configuration « Fiches droites »), suffixe _droites
+    P("config", t.ShowConfiguration2("Fiches droites"), t.ConfigurationManager.ActiveConfiguration.Name)
+    for c in t.GetComponents(False):
+        if not c.IsSuppressed and c.Visible == 0:
+            t.ClearSelection2(True); c.Select4(False, NUL, False); t.ShowComponent2(); t.ClearSelection2(True); P("affiche", c.Name2)
+    t.EditRebuild3
+    sw.SetUserPreferenceIntegerValue(75, 214); sw.SetUserPreferenceToggle(787, True); sw.SetUserPreferenceToggle(397, True)
+    N = NOM + "_droites"
+    for ext in (".step", ".glb"):
+        tt = time.time(); e, w = ref(), ref(); ok = t.Extension.SaveAs3(OUT + "\\" + N + ext, 0, 3, NUL, NUL, e, w)
+        P(ext, ok, e.value, round(time.time() - tt, 1), os.path.getsize(OUT + "\\" + N + ext) if ok else None)
+    old = (sw.GetUserPreferenceIntegerValue(6), sw.GetUserPreferenceIntegerValue(9), sw.GetUserPreferenceToggle(28))
+    sw.SetUserPreferenceIntegerValue(6, 1); sw.SetUserPreferenceIntegerValue(9, 200); sw.SetUserPreferenceToggle(28, True)
+    for nom, view, roty in (("_iso_avant.png", 7, 0.0), ("_iso_arriere.png", 7, math.pi)):
+        t.ShowNamedView2("", view)
+        if roty: t.ActiveView.RotateAboutCenter(0.0, roty)
+        t.ViewZoomtofit2(); mv = t.ActiveView; mv.Scale2 = mv.Scale2 * 0.85; t.GraphicsRedraw2()
+        e, w = ref(), ref(); P("img", t.Extension.SaveAs3(OUT + "\\" + N + nom, 0, 3, NUL, NUL, e, w))
+    sw.SetUserPreferenceIntegerValue(6, old[0]); sw.SetUserPreferenceIntegerValue(9, old[1]); sw.SetUserPreferenceToggle(28, old[2])
+    P("retour", t.ShowConfiguration2("Fiches coudées")); t.ShowNamedView2("", 7); t.ViewZoomtofit2()
+    e, w = ref(), ref(); P("save", t.Save3(1, e, w)); P("RESULT OK")
