@@ -1,0 +1,255 @@
+(footprint "CK_7211_K12_AV2_Vertical"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "SW?"
+		(at 0 -7.6 0)
+		(layer "F.Fab")
+		(uuid "d67f96b2-45d5-4dfe-bb0f-55a670ddbaa4")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.098)
+			)
+		)
+	)
+	(property "Value" "C&K 7211 K12 AV2 (ON-ON-ON)"
+		(at 0 7.6 0)
+		(layer "F.Fab")
+		(uuid "71385fab-440c-46d5-961e-d26be2c24d3a")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.098)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "710d7f42-1439-4bee-a67a-c6aa75891baf")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d46dec94-73bd-4379-a13c-d2da6c456816")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -5.15 -6.65)
+		(end 5.15 -6.65)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "7a3b63d2-793b-4496-b498-fe2e5527344a")
+	)
+	(fp_line
+		(start -5.15 6.65)
+		(end -5.15 -6.65)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "5128ddf1-c23b-480e-a9fb-09da3c408fff")
+	)
+	(fp_line
+		(start 5.15 -6.65)
+		(end 5.15 6.65)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a768a867-c72f-4074-80eb-1e56c64ab8bc")
+	)
+	(fp_line
+		(start 5.15 6.65)
+		(end -5.15 6.65)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "dfe9cee7-872c-4997-8c7e-3c5de52dd496")
+	)
+	(fp_line
+		(start -5.3 -6.8)
+		(end 5.3 -6.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "3eb59d99-e59a-4a01-a410-a289c6c33be8")
+	)
+	(fp_line
+		(start -5.3 6.8)
+		(end -5.3 -6.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "48848a55-ea75-4317-b4ce-480d8e663b98")
+	)
+	(fp_line
+		(start 5.3 -6.8)
+		(end 5.3 6.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "c3ce7903-da1a-4171-8cb0-4017f83be671")
+	)
+	(fp_line
+		(start 5.3 6.8)
+		(end -5.3 6.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "4c0f2093-0921-4c8c-affe-7277481c85ef")
+	)
+	(fp_line
+		(start -5.0 -6.5)
+		(end 5.0 -6.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a419da49-8964-46e9-af7a-1a577292d301")
+	)
+	(fp_line
+		(start -5.0 6.5)
+		(end -5.0 -6.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "88ee8fa3-eafd-432b-9dde-9e590626c0d4")
+	)
+	(fp_line
+		(start 5.0 -6.5)
+		(end 5.0 6.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "affd7e46-caa2-47e5-8a51-0f2d30b2d69a")
+	)
+	(fp_line
+		(start 5.0 6.5)
+		(end -5.0 6.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "48edfec8-e9ae-404c-ae03-aec6e8c7ea5a")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 3.18 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d09febb1-1cce-4f45-b6f2-96be4b0cbcf8")
+	)
+	(fp_text user "C&K 7211 K12"
+		(at 0 -5.4 0)
+		(layer "F.Fab")
+		(uuid "718185b6-5736-43b3-9bc4-53e01643e977")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -2.54 -3.81)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "905c2307-9759-4f96-8517-b60290912a23")
+	)
+	(pad "2" thru_hole circle
+		(at -2.54 0)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6d0a0070-98cd-43ff-b8a5-b5fb69adff8d")
+	)
+	(pad "3" thru_hole circle
+		(at -2.54 3.81)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a1ede428-ab1d-4f34-9978-2b5cc735c958")
+	)
+	(pad "4" thru_hole circle
+		(at 2.54 -3.81)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "724473d7-fecd-40ad-81c5-cf666c783205")
+	)
+	(pad "5" thru_hole circle
+		(at 2.54 0)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b0986fc1-b807-483d-9560-cc0937ff5ad5")
+	)
+	(pad "6" thru_hole circle
+		(at 2.54 3.81)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1e2143b6-ac12-4bed-8be2-240f3d5c6ddd")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/inverseurs.3dshapes/CK_7211_K12_encombrement.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

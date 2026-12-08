@@ -26,7 +26,7 @@ composants placés, **à router**.
 | `carte_facade.kicad_pro` / `.kicad_sch` | Projet KiCad 9.0.6 ; feuille racine + 10 sous-feuilles |
 | `connecteurs_facade.kicad_sch` | J101 vers la carte de contrôle (GH 14 depuis r16), J102 vers l'écran 1,75" (PH 6 depuis r16), TVS, trous de fixation |
 | `usb.kicad_sch` | (r16) prise USB-C J105, TVS D118, pastilles J106, ESD U204, isolateur U201, régulateur U202, hub U203 |
-| `commandes.kicad_sch` | (r16, report au schéma des pièces posées en r14) inverseurs SW101 à SW103, J107 |
+| `commandes.kicad_sch` | (r16, report au schéma des pièces posées en r14 ; r19 : SW101 + SW102 → un 7211 à trois positions) inverseurs SW101, SW103, J107 |
 | `stm32.kicad_sch` | STM32G431CBU6, découplage, VDDA filtré, LED d'état, SWD (J103) |
 | `haptique.kicad_sch` | TMC6300 + connecteur moteur, MT6701, HX711 + 4 jauges en pont, alimentation analogique |
 | `leds.kicad_sch` | 8 × SK6812-SIDE-A, adaptateur de niveau SN74LV1T34, VEML7700 |
@@ -311,7 +311,7 @@ reviendrait par J101 et la carte de contrôle. À router avec l'empreinte GCT : 
 de 2,5 mm ou en zones (≈ 30 mm entre la prise et J106 depuis r14 : ≈ 7 mΩ et 0,2 W par conducteur à 5 A en cuivre 35 µm).
 Faisceau, Nano-Fit et trajet : [`usb_c/README.md`](usb_c/README.md).
 
-### SW101 à SW103 / J107 — commandes physiques (r14)
+### SW101, SW103 / J107 — commandes physiques (r14, inverseur à trois positions depuis r19)
 
 Inverseurs **C&K série 7000, 7101** (unipolaire, 2 positions verrouillées), **levier verrouillable K12** (tirer le levier
 pour le basculer : pas de changement d'état involontaire), **bornes PC verticales AV2** (pas de 3,81), soudés côté avant.
@@ -320,23 +320,29 @@ le levier sortent, dans le disque de 79,6. Empreinte `facade:CK_7101_K12_AV2_Ver
 `lib/inverseurs.3dshapes/CK_7101_K12_encombrement.step` (levier dessiné en bas). **Dimensions estimées : à caler sur le
 plan C&K** (corps, canon, levier, sens levier / borne).
 
-| Réf. | Fonction | KiCad | Assemblage | Borne 1 (haut) | 2 | Borne 3 (bas) |
-|---|---|---|---|---|---|---|
-| SW101 | MARCHE / ARRÊT de l'instrument | (157,57 ; 130,4) | (24,9 ; −30,4) | — | SW_COM | SW_MARCHE |
-| SW102 | VOL / SOL | (168,32 ; 130,4) | (35,65 ; −30,4) | SW_SOL | SW_COM | SW_VOL |
-| SW103 | COUPURE PROPULSION, **capot rouge** | (162,3 ; 68), **180° depuis r17** | (29,63 ; 32) | SW_PROP_COUPE | SW_COM | SW_PROP_MARCHE |
+**Depuis r19, SW101 et SW102 ne font plus qu'un :** un **C&K 7211 K12 AV2** (bipolaire, trois positions ON-ON-ON,
+levier verrouillable K12, verrouillé à chaque cran, même canon et même anneau de verrouillage que les 7101) : **ARRÊT en
+bas, SOL au milieu, VOL en haut**. Empreinte `facade:CK_7211_K12_AV2_Vertical` (deux rangées de 3 bornes, rangées à
+5,08, corps 10 × 13 : **estimés, à caler sur le plan C&K du 7211 avant routage**), symbole `facade:SW_DPDT_ON-ON-ON`
+(deux unités), modèle 3D `lib/inverseurs.3dshapes/CK_7211_K12_encombrement.step`. Contacts d'après la fiche C&K
+(haut 2-3 / 5-6, milieu 2-3 / 5-4, bas 2-1 / 5-4 ; ordre haut / bas à confirmer sur le plan) :
 
-Sur un inverseur, le levier en bas ferme le commun avec la borne du haut. Donc : SW101 levier en haut = MARCHE ;
-SW102 en haut = VOL, en bas = SOL ; SW103 (tourné de 180° en r17, bornes 1 et 3 permutées en place, nets inchangés)
-en haut = MARCHE (capot fermé), en bas = COUPURE. SW102 et SW103 sont lus sur
-leurs deux contacts : les deux ouverts = fil coupé ou inverseur défaillant.
+| Réf. | Fonction | KiCad | Assemblage | Bornes |
+|---|---|---|---|---|
+| SW101 | ARRÊT / SOL / VOL (7211) | (162,95 ; 130,4) | (30,28 ; −30,4) | 1 —, 2 SW_COM, 3 SW_MARCHE ; 4 SW_SOL, 5 SW_COM, 6 SW_VOL |
+| SW103 | COUPURE PROPULSION, **capot rouge** (7101) | (162,3 ; 68), **180° depuis r17** | (29,63 ; 32) | 1 SW_PROP_COUPE, 2 SW_COM, 3 SW_PROP_MARCHE |
+
+Pôle 1 : MARCHE au milieu et en haut (l'instrument est alimenté en SOL et en VOL), ARRÊT en bas. Pôle 2 : VOL en haut,
+SOL au milieu (et en bas, instrument éteint). Les nets sont ceux d'avant (SW_MARCHE, SW_VOL, SW_SOL) : J107, la carte de
+contrôle et le logiciel ne changent pas. SW103 levier en haut = MARCHE (capot fermé), en bas = COUPURE. VOL / SOL et
+SW103 sont lus sur leurs deux contacts : les deux ouverts = fil coupé ou inverseur défaillant.
 
 **J107** (JST GH 6 vertical CMS, `BM06B-GHS-TBT`, côté arrière, en (150 ; 126,5)), câble GH 1:1 vers **J29** de la
 carte de contrôle :
 
 | J107 / J29 | Façade | Carte de contrôle |
 |---|---|---|
-| 1 | SW_COM (commun des 3 inverseurs, **non relié à la GND façade**) | GND |
+| 1 | SW_COM (commun des inverseurs, **non relié à la GND façade**) | GND |
 | 2 | SW_MARCHE | /Alimentation secours/SW_SEC (en parallèle de J23) |
 | 3 | SW_VOL | U42 IO0_4 |
 | 4 | SW_SOL | U42 IO0_5 |
@@ -367,12 +373,29 @@ carte de contrôle :
     à caler sur l'anneau livré. Le tableau de bord n'est pas touché (les inverseurs passent dans son ouverture de O79,6).
     Scripts `outils/encoches_inverseurs_r17.py`, `outils/sw_r17.py`, `outils/facade_sw103_r17.py` ; DRC r17 inchangé
     (11 erreurs `starved_thermal` comme en r16).
-  - **Marquage :** aucun pour l'instant ; à prévoir (sérigraphie ou plaque gravée, rétroéclairage si vol de nuit).
+  - **Marquage :** fonction puis ▲ position haute, ▼ position basse, sur le tableau à côté de chaque levier ; KHEPRI ne vole pas de nuit, pas de rétroéclairage. Fourni en texture pour la maquette 3D (`hardware/models 3d/instrument/r16/marquage/`) ; sérigraphie ou gravure du tableau à faire.
+- **r19 (8 déc. 2026) : SW101 et SW102 remplacés par un inverseur à trois positions** (proposition d'Antoine) : ARRÊT en
+  bas, SOL au milieu, VOL en haut, verrouillé à chaque cran. Le mode SOL est un mode de maintenance, de dépannage et
+  d'export des données, sélectionné au sol seulement ; la position VOL est vérifiée à la check-list avant décollage, et
+  l'écran passe sur fond bleu en mode SOL (logiciel). Pour couper l'instrument depuis VOL, il faut deux gestes
+  verrouillés (AC 20-175 § 2-10c(9)) ; une coupure en vol ne fait que couper la propulsion (le planeur reste planeur).
+  - **Placement :** centré entre les anciennes places, (30,28 ; −30,4) : à la place de SW101, son corps bipolaire serait
+    à 0,3 mm du logement du surmoulage de la prise USB-C (0,8 mm centré).
+  - **Capot :** logements, trous de canon et trous d'ergot de SW101 / SW102 rebouchés ; logement du 7211 (10,4 × 13,4),
+    trou de canon O6,6, trou d'ergot O2,4 borgne à 7,2 mm au-dessus de l'axe. **Plaque de fond :** fente de 8 × 10,6 sous
+    les bornes. Aucune interférence (capot, plaque, carte, tableau, capot rouge).
+  - **PCB :** pistes et vias des nets SW_COM / SW_MARCHE / SW_SOL / SW_VOL supprimés (à router de nouveau vers J107) ;
+    pistes MOT_U, VCC, GND, TMC_1V8 qui passaient sous la borne 1 du 7211 supprimées (à reprendre) ; R207 déplacé en
+    (160,2 ; 122,75) (son courtyard chevauchait le corps du 7211). ERC 0 ; DRC : 11 erreurs `starved_thermal` comme
+    avant, aucune autre ; parité schéma / PCB inchangée (21 écarts anciens : J105, J103, NT101, U103, U4).
+  - Scripts `outils/inverseur_3pos_r19.py` (empreinte, symbole, schéma), `outils/inverseur_3pos_r19_pcb.py`,
+    `outils/inverseur_3pos_r19b_pcb.py`, `outils/inverseur_3pos_r19_meca.py` (SolidWorks) ; vues
+    `doc/mecanique_V5/V5t_inverseur_3_positions_*.png`.
 - **Capot rouge** de SW103 (encombrement `Capot_Rouge_SW103`, SolidWorks) : embase serrée sur le canon par l'écrou avant,
   charnière en haut ; il ne se ferme que levier en bas (MARCHE) et y ramène le levier en se fermant. Son coin haut droit
   dépasse le disque de 79,6 d'environ 3 mm : il se monte (écrou avant) une fois l'instrument dans le tableau.
-- Le bout du levier de SW102 en bas dépasse le disque d'environ 2 mm en projection (à 18 mm devant la façade) :
-  introduire l'instrument dans le tableau levier en haut.
+- (r14) Le bout du levier de SW102 en bas dépassait le disque d'environ 2 mm en projection ; le 7211 de r19, centré
+  en x 30,28, est plus à l'intérieur du disque.
 - Pour faire la place : vis de tôle du dessus déplacée de x 33 à x 38 (capot, tôle du haut), **J101 décalé de 5 mm vers
   la gauche** (145 ; 134,5), **U102 (TMC6300) et ses 7 condensateurs** (C101, C102, C128 à C132) déplacés sous l'écran
   1,64" autour de (173,2 ; 108) : placement grossier, à reprendre au routage.
@@ -587,7 +610,7 @@ DRC r14 ([`outils/drc_facade_r14.json`](outils/drc_facade_r14.json)) : aucune no
 courtyard ou de trou par rapport à l'état d'avant r14 ; 105 violations (82 avant) dont 23 bouts de pistes et vias
 « en l'air » laissés par les déplacements de J101 et de U102, et 3 « thermique insuffisant » sur U102 à sa
 nouvelle place (2 avant) ; 61 non connectés (21 avant). À faire :
-- J107 → SW101, SW102, SW103 (8 liaisons ; SW_COM en commun) ;
+- J107 → SW101 (7211, 5 bornes reliées) et SW103 (8 liaisons ; SW_COM en commun) ;
 - J101 : reprendre ses 10 liaisons après le décalage de 5 mm (VCC, CTRL_TX1 / RX1, RXD, TXD, STM_NRST, STM_BOOT0) ;
   supprimer les bouts restants ;
 - U102 et ses condensateurs : finir le placement autour de (173,2 ; 108), puis TMC_*, MOT_*, VCC, 3V3, TMC_1V8 ;

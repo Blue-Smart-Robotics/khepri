@@ -1,0 +1,25 @@
+Rapport ERC (2026-12-08T22:51:48+0100, Encodage UTF8)
+
+***** Feuille /
+
+***** Feuille /1. Connecteurs façade : J20 vers carte de contrôle, J102 vers écran 1,75 po/
+
+***** Feuille /2. STM32G431 : FOC du bouton, relais UART des écrans/
+
+***** Feuille /3. Bouton haptique : TMC6300, MT6701, jauges HX711/
+
+***** Feuille /4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/
+
+***** Feuille /5. Abaisseur 3,3 V (repris du 1,64 po)/
+
+***** Feuille /6. ESP32-S3 écran 1,64 po (repris)/
+
+***** Feuille /7. Dalle AMOLED 1,64 po et tactile (repris)/
+
+***** Feuille /8. Programmation ESP32-S3 (TC2030)/
+
+***** Feuille /9. USB façade : isolateur et hub 4 ports (r16)/
+
+***** Feuille /10. Commandes physiques : inverseurs C&K 7101 K12 et J107 (r14)/
+
+** messages ERC: 0  Erreurs 0  Avertissements 0

@@ -1,4 +1,4 @@
-"""Texture de marquage des inverseurs de l'instrument KHEPRI (r17) : PNG transparent, texte blanc, à poser sur la face avant.
+"""Texture de marquage des inverseurs de l'instrument KHEPRI (r19 : un inverseur à trois positions + la coupure propulsion) : PNG transparent, texte blanc, à poser sur la face avant.
 
 Repère : assemblage SolidWorks SmartKnob_KHEPRI_175_TDB (mm), vue de face : x vers la droite, y vers le haut, z vers le
 pilote. La face du capot et le dessus du tableau de bord sont tous deux en z = 12. La texture couvre exactement le tableau
@@ -15,16 +15,16 @@ F = "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"
 def px(x, y): return ((x - X0) * PX, (Y0 + L - y) * PX)
 def police(h): return ImageFont.truetype(F, round(h / 0.73 * PX))
 H, H_FN, PAS = 1.6, 1.8, 2.5                 # hauteur des majuscules (positions, fonction), interligne, mm
-SW = {"SW101": (24.9, -30.4), "SW102": (35.65, -30.4), "SW103": (29.63, 32.0)}
-BLOCS = [  # inverseur, fonction, position haute, position basse, y de la 1re ligne
-    ("SW101", "ALIM", "MARCHE", "ARRÊT", -42.0),
-    ("SW102", "MODE", "VOL", "SOL", -42.0),
-    ("SW103", "PROPULSION", "MARCHE", "COUPURE", 48.5),
+SW = {"SW101": (30.28, -30.4), "SW103": (29.63, 32.0)}
+BLOCS = [  # inverseur, fonction, positions de haut en bas, y de la 1re ligne
+    ("SW101", "INSTRUMENT", [("▲", "VOL"), ("●", "SOL"), ("▼", "ARRÊT")], -42.0),
+    ("SW103", "PROPULSION", [("▲", "MARCHE"), ("▼", "COUPURE")], 48.5),
 ]
 LIB = []
-for k, fn, hautp, basp, y in BLOCS:
+for k, fn, pos, y in BLOCS:
     x = SW[k][0]
-    LIB += [(fn, x, y, H_FN), ("▲ " + hautp, x, y - PAS, H), ("▼ " + basp, x, y - 2 * PAS, H)]
+    LIB.append((fn, x, y, H_FN))
+    LIB += [(sym + " " + t, x, y - (i + 1) * PAS, H) for i, (sym, t) in enumerate(pos)]
 def dessine(fond):
     im = Image.new("RGBA", (N, N), (0, 0, 0, 0) if not fond else (52, 52, 56, 255)); d = ImageDraw.Draw(im)
     if fond:   # contrôle : ouverture du tableau, bague, écran 1,64", trous de canon, capot rouge, vis du tableau
@@ -40,13 +40,13 @@ def dessine(fond):
     for t, x, y, h in LIB:
         d.text(px(x, y), t, font=police(h), fill=(255, 255, 255, 255), anchor="mm")
     return im
-dessine(False).save("marquage_facade_r17.png")
-c = dessine(True); c.crop((int(20 * PX), int(10 * PX), int(110 * PX), int(130 * PX))).resize((900, 1200)).save("marquage_facade_r17_controle.png")
+dessine(False).save("marquage_facade_r19.png")
+c = dessine(True); c.crop((int(20 * PX), int(10 * PX), int(110 * PX), int(130 * PX))).resize((900, 1200)).save("marquage_facade_r19_controle.png")
 json.dump({"repere": "assemblage SolidWorks SmartKnob_KHEPRI_175_TDB, mm ; x droite, y haut, z vers le pilote ; face en z = 12",
-           "texture": {"fichier": "marquage_facade_r17.png", "x_min": X0, "x_max": X0 + L, "y_min": Y0, "y_max": Y0 + L,
+           "texture": {"fichier": "marquage_facade_r19.png", "x_min": X0, "x_max": X0 + L, "y_min": Y0, "y_max": Y0 + L,
                        "px_par_mm": PX, "taille_px": [N, N], "fond": "transparent", "texte": "blanc"},
            "plan": {"centre_mm": [X0 + L / 2, Y0 + L / 2, 12.05], "largeur_mm": L, "hauteur_mm": L, "normale": [0, 0, 1]},
            "reperes_de_controle_mm": {k: list(v) for k, v in SW.items()},
            "libelles": [{"texte": t, "x": x, "y": y, "hauteur_majuscules": h} for t, x, y, h in LIB]},
-          open("marquage_facade_r17.json", "w"), ensure_ascii=False, indent=1)
+          open("marquage_facade_r19.json", "w"), ensure_ascii=False, indent=1)
 print("ok", N)

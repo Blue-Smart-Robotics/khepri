@@ -1,0 +1,5166 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T22:58:40+0100",
+    "kicad_version": "9.0.6",
+    "schematic_parity": [
+        {
+            "description": "Les attributs de l'empreinte ne correspondent pas au symbole: les paramètres 'Exclure de la liste du matériel' diffèrent.",
+            "items": [
+                {
+                    "description": "Empreinte J103",
+                    "pos": {
+                        "x": 125.35,
+                        "y": 128.9
+                    },
+                    "uuid": "508043a6-ab4b-4e92-9fc3-9617fb0eb043"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Les attributs de l'empreinte ne correspondent pas au symbole: les paramètres 'Exclure de la liste du matériel' diffèrent.",
+            "items": [
+                {
+                    "description": "Empreinte NT101",
+                    "pos": {
+                        "x": 120.5086,
+                        "y": 111.8181
+                    },
+                    "uuid": "b532c3de-b312-49fd-a6bc-cec8f8a7ce5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Le net (unconnected-(U103-ANALOG/PWM-Pad3)) du pad ne correspond pas à celui donné par la schématique (unconnected-(U103-ANALOG{slash}PWM-Pad3)).",
+            "items": [
+                {
+                    "description": "Pad 3 [unconnected-(U103-ANALOG/PWM-Pad3)] de U103 sur F.Cu",
+                    "pos": {
+                        "x": 135.145,
+                        "y": 99.365
+                    },
+                    "uuid": "99916ff8-b702-4209-9701-816e4d010dc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Le net (unconnected-(U4-IO4/ADC1_CH3-Pad8)) du pad ne correspond pas à celui donné par la schématique (unconnected-(U4-IO4{slash}ADC1_CH3-Pad8)).",
+            "items": [
+                {
+                    "description": "Pad 8 [unconnected-(U4-IO4/ADC1_CH3-Pad8)] de U4 sur B.Cu",
+                    "pos": {
+                        "x": 164.35,
+                        "y": 76.95
+                    },
+                    "uuid": "ec415cb9-6b57-4c10-804b-fcade807c343"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin A1 (GND_USB) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin A12 (GND_USB) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin B1 (GND_USB) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin B12 (GND_USB) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin S1 (GND_USB) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin A5 (USB_CC1) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin B5 (USB_CC2) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin A7 (USB_DN) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin B7 (USB_DN) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin A6 (USB_DP) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin B6 (USB_DP) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin A4 (VBUS_USB) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin A9 (VBUS_USB) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin B4 (VBUS_USB) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin B9 (VBUS_USB) du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin A8 du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Aucun pad trouvé pour la pin B8 du schéma.",
+            "items": [
+                {
+                    "description": "Empreinte J105",
+                    "pos": {
+                        "x": 145.67,
+                        "y": 134.8
+                    },
+                    "uuid": "60d46046-96ec-41db-81d0-7c58f61e8a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "carte_facade.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 3 [VCC] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 150.875,
+                        "y": 136.45
+                    },
+                    "uuid": "533d5ea8-7c84-49e7-814a-dd2fdfe69e9c"
+                },
+                {
+                    "description": "Via [VCC] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 151.195,
+                        "y": 129.948
+                    },
+                    "uuid": "a318059a-86aa-4cf7-a29a-afacb5d0a0a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [VCC] sur F.Cu, long. 13,7600 mm",
+                    "pos": {
+                        "x": 151.217,
+                        "y": 113.364
+                    },
+                    "uuid": "913775cb-1e8b-419e-acc5-c42dc8e4a8d4"
+                },
+                {
+                    "description": "Piste [VCC] sur B.Cu, long. 0,6710 mm",
+                    "pos": {
+                        "x": 157.052,
+                        "y": 123.017
+                    },
+                    "uuid": "f759e9af-51d9-4645-b3c1-dfcb771b73eb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 2 [VCC] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 152.125,
+                        "y": 136.45
+                    },
+                    "uuid": "9ea76e62-5cd5-47fc-8bd9-84e64ce50ba2"
+                },
+                {
+                    "description": "Pad 3 [VCC] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 150.875,
+                        "y": 136.45
+                    },
+                    "uuid": "533d5ea8-7c84-49e7-814a-dd2fdfe69e9c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [VCC] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 153.375,
+                        "y": 136.45
+                    },
+                    "uuid": "f1c421a3-39a1-42bf-90e6-6e84372dc7ba"
+                },
+                {
+                    "description": "Piste [VCC] sur B.Cu, long. 1,2500 mm",
+                    "pos": {
+                        "x": 154.375,
+                        "y": 136.45
+                    },
+                    "uuid": "87d1c94b-197b-4671-95cf-b0846b75c180"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [VCC] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 153.375,
+                        "y": 136.45
+                    },
+                    "uuid": "f1c421a3-39a1-42bf-90e6-6e84372dc7ba"
+                },
+                {
+                    "description": "Pad 2 [VCC] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 152.125,
+                        "y": 136.45
+                    },
+                    "uuid": "9ea76e62-5cd5-47fc-8bd9-84e64ce50ba2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [VCC] sur B.Cu, long. 4,2320 mm",
+                    "pos": {
+                        "x": 167.199,
+                        "y": 107.394
+                    },
+                    "uuid": "c4e132a5-e32a-4f28-91f0-d62bc3561ce3"
+                },
+                {
+                    "description": "Pad 1 [VCC] de C101 sur B.Cu",
+                    "pos": {
+                        "x": 172.25,
+                        "y": 112.6
+                    },
+                    "uuid": "888ba215-2716-4824-b794-9140a69aef05"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [VCC] de C101 sur B.Cu",
+                    "pos": {
+                        "x": 172.25,
+                        "y": 112.6
+                    },
+                    "uuid": "888ba215-2716-4824-b794-9140a69aef05"
+                },
+                {
+                    "description": "Pad 1 [VCC] de C102 sur B.Cu",
+                    "pos": {
+                        "x": 177.0,
+                        "y": 113.55
+                    },
+                    "uuid": "a85a90bb-9a45-47d0-848f-872f270d5a3e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [VCC] de C130 sur B.Cu",
+                    "pos": {
+                        "x": 173.2,
+                        "y": 104.575
+                    },
+                    "uuid": "adc3bd5d-6aa9-4c2b-894c-ac8d25c4905b"
+                },
+                {
+                    "description": "Pad 1 [VCC] de C129 sur B.Cu",
+                    "pos": {
+                        "x": 175.725,
+                        "y": 103.8
+                    },
+                    "uuid": "2bc67f47-db3c-4eb6-ad00-637fc08517ea"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [VCC] de C130 sur B.Cu",
+                    "pos": {
+                        "x": 173.2,
+                        "y": 104.575
+                    },
+                    "uuid": "adc3bd5d-6aa9-4c2b-894c-ac8d25c4905b"
+                },
+                {
+                    "description": "Pad 18 [VCC] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 173.2,
+                        "y": 109.45
+                    },
+                    "uuid": "3d99ec0f-8b25-4692-9593-0e2f9c709b70"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 18 [VCC] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 173.2,
+                        "y": 109.45
+                    },
+                    "uuid": "3d99ec0f-8b25-4692-9593-0e2f9c709b70"
+                },
+                {
+                    "description": "Pad 1 [VCC] de C101 sur B.Cu",
+                    "pos": {
+                        "x": 172.25,
+                        "y": 112.6
+                    },
+                    "uuid": "888ba215-2716-4824-b794-9140a69aef05"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [VCC] de C102 sur B.Cu",
+                    "pos": {
+                        "x": 177.0,
+                        "y": 113.55
+                    },
+                    "uuid": "a85a90bb-9a45-47d0-848f-872f270d5a3e"
+                },
+                {
+                    "description": "Pad 1 [VCC] de C128 sur B.Cu",
+                    "pos": {
+                        "x": 178.2,
+                        "y": 108.95
+                    },
+                    "uuid": "93db26fb-2b4a-4369-bb5b-125106745cf7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Zone [GND] sur In1.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "e21dbe36-a60a-4954-8f8f-bf17ae42d798"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                },
+                {
+                    "description": "Pad 2 [GND] de C112 sur B.Cu",
+                    "pos": {
+                        "x": 152.9905,
+                        "y": 102.8937
+                    },
+                    "uuid": "d0a7c2b9-6b77-4535-8cce-d7c99094f220"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Pad 1 [GND] de J9 sur F.Cu",
+                    "pos": {
+                        "x": 168.55,
+                        "y": 96.74
+                    },
+                    "uuid": "40488804-5f25-409a-b8a3-2d27635f4482"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] de C208 sur B.Cu",
+                    "pos": {
+                        "x": 168.48,
+                        "y": 98.0
+                    },
+                    "uuid": "b15a7487-9ccf-4178-a722-711f1edcee43"
+                },
+                {
+                    "description": "Pad 2 [GND] de J9 sur F.Cu",
+                    "pos": {
+                        "x": 168.55,
+                        "y": 98.72
+                    },
+                    "uuid": "dbd977e5-0b8c-4b44-a3fb-cdfc73a849b1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [GND] sur B.Cu, long. 1,8500 mm",
+                    "pos": {
+                        "x": 173.125,
+                        "y": 97.73
+                    },
+                    "uuid": "eb362bc5-73aa-48ba-9c48-30d453c79d6f"
+                },
+                {
+                    "description": "Pad 17 [GND] de J9 sur F.Cu",
+                    "pos": {
+                        "x": 171.75,
+                        "y": 96.74
+                    },
+                    "uuid": "08487824-771e-4060-9478-a39462d1db5d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 5 [CTRL_TX1] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 148.375,
+                        "y": 136.45
+                    },
+                    "uuid": "f5021ea1-8dba-482b-9a80-6ad3ee6992f5"
+                },
+                {
+                    "description": "Piste [CTRL_TX1] sur F.Cu, long. 20,9500 mm",
+                    "pos": {
+                        "x": 150.06,
+                        "y": 134.084
+                    },
+                    "uuid": "2adea356-5150-46ca-9656-6dcc45a4f0ec"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 6 [CTRL_RX1] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 147.125,
+                        "y": 136.45
+                    },
+                    "uuid": "5df8a613-6236-4e0f-bada-52df37d6680e"
+                },
+                {
+                    "description": "Piste [CTRL_RX1] sur F.Cu, long. 1,0642 mm",
+                    "pos": {
+                        "x": 150.928,
+                        "y": 132.841
+                    },
+                    "uuid": "ebaaef28-bd85-463d-8913-561d22811238"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 7 [RXD] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 145.875,
+                        "y": 136.45
+                    },
+                    "uuid": "fae3d4b7-cde3-46a9-9a9b-c418522e1c59"
+                },
+                {
+                    "description": "Piste [RXD] sur B.Cu, long. 19,0370 mm",
+                    "pos": {
+                        "x": 169.406,
+                        "y": 137.551
+                    },
+                    "uuid": "d8d11e93-b204-4cca-9056-508c8b01a6cb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 8 [TXD] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 144.625,
+                        "y": 136.45
+                    },
+                    "uuid": "210f6154-ddfa-4fde-8b3d-331235c989ea"
+                },
+                {
+                    "description": "Piste [TXD] sur B.Cu, long. 22,7310 mm",
+                    "pos": {
+                        "x": 149.357,
+                        "y": 137.828
+                    },
+                    "uuid": "ada83591-ea6d-4066-b25c-9f54c51f5573"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [STM_NRST] sur B.Cu, long. 1,9205 mm",
+                    "pos": {
+                        "x": 127.999,
+                        "y": 135.398
+                    },
+                    "uuid": "2979da96-c175-44b0-a9bf-e9db9c24262c"
+                },
+                {
+                    "description": "Pad 9 [STM_NRST] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 143.375,
+                        "y": 136.45
+                    },
+                    "uuid": "e57f9bdf-662f-4d9b-9a51-2067899a3164"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [STM_NRST] sur F.Cu, long. 29,2380 mm",
+                    "pos": {
+                        "x": 152.897,
+                        "y": 131.939
+                    },
+                    "uuid": "17ca6b88-39be-4369-99d8-1d3af9337515"
+                },
+                {
+                    "description": "Pad 9 [STM_NRST] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 143.375,
+                        "y": 136.45
+                    },
+                    "uuid": "e57f9bdf-662f-4d9b-9a51-2067899a3164"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 10 [STM_BOOT0] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 142.125,
+                        "y": 136.45
+                    },
+                    "uuid": "c8cf821f-d9d6-4afd-9740-f9b6916ed1aa"
+                },
+                {
+                    "description": "Piste [STM_BOOT0] sur F.Cu, long. 2,0145 mm",
+                    "pos": {
+                        "x": 148.441,
+                        "y": 133.273
+                    },
+                    "uuid": "1864150c-9704-4c65-b990-ceaa4662c779"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 45 [S175_TX] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 149.75,
+                        "y": 99.4375
+                    },
+                    "uuid": "0f8abd74-0fff-4829-b8d5-b3a922efee32"
+                },
+                {
+                    "description": "Pad métallisé 5 [S175_TX] de J102",
+                    "pos": {
+                        "x": 154.0,
+                        "y": 66.5
+                    },
+                    "uuid": "4df77255-86c3-4fd4-8904-1cd7414a0020"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3] de J103 sur B.Cu",
+                    "pos": {
+                        "x": 124.08,
+                        "y": 128.265
+                    },
+                    "uuid": "cf7e1947-713f-4b6b-8b2a-3a6f8139728c"
+                },
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 119.019813,
+                        "y": 133.070831
+                    },
+                    "uuid": "333e8b3b-59ad-4af2-b8b6-d28fd009848a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 23 [3V3] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 153.25,
+                        "y": 92.5625
+                    },
+                    "uuid": "e251024b-c718-439f-892d-7c3ef8dc707f"
+                },
+                {
+                    "description": "Piste [3V3] sur B.Cu, long. 1,1000 mm",
+                    "pos": {
+                        "x": 149.643,
+                        "y": 89.0118
+                    },
+                    "uuid": "446b54d0-6fdb-4d22-bce4-d0555f9d4a11"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 35 [3V3] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 154.4375,
+                        "y": 98.25
+                    },
+                    "uuid": "697d4e11-1db9-4967-bb04-f5ccfdf7a51c"
+                },
+                {
+                    "description": "Piste [3V3] sur B.Cu, long. 0,8500 mm",
+                    "pos": {
+                        "x": 158.0,
+                        "y": 96.775
+                    },
+                    "uuid": "58bdb6a6-b3e7-4090-8cb6-3af5db66aaf1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 158.85,
+                        "y": 96.775
+                    },
+                    "uuid": "262dfab4-2bfd-4f7c-92f0-68ae33ffde3e"
+                },
+                {
+                    "description": "Pad 1 [3V3] de C206 sur F.Cu",
+                    "pos": {
+                        "x": 161.12,
+                        "y": 101.3
+                    },
+                    "uuid": "b8c6941e-c44f-4b84-8cb0-f25302bcf308"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 16 [3V3] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 161.555,
+                        "y": 103.65
+                    },
+                    "uuid": "5afe1e30-2ea7-4313-b1ff-f57c243a09b7"
+                },
+                {
+                    "description": "Pad 1 [3V3] de C206 sur F.Cu",
+                    "pos": {
+                        "x": 161.12,
+                        "y": 101.3
+                    },
+                    "uuid": "b8c6941e-c44f-4b84-8cb0-f25302bcf308"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3] de C209 sur B.Cu",
+                    "pos": {
+                        "x": 163.225,
+                        "y": 102.8
+                    },
+                    "uuid": "ec30a659-681c-45f8-9c70-4c907cac033d"
+                },
+                {
+                    "description": "Pad 14 [3V3] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 164.095,
+                        "y": 103.65
+                    },
+                    "uuid": "d126021b-6726-47f6-9486-656b38c53a87"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3] de C209 sur B.Cu",
+                    "pos": {
+                        "x": 163.225,
+                        "y": 102.8
+                    },
+                    "uuid": "ec30a659-681c-45f8-9c70-4c907cac033d"
+                },
+                {
+                    "description": "Pad 1 [3V3] de C205 sur F.Cu",
+                    "pos": {
+                        "x": 163.62,
+                        "y": 101.3
+                    },
+                    "uuid": "2c4ff0aa-8d95-4815-95d1-e7fc8b74cd1d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3] de C209 sur B.Cu",
+                    "pos": {
+                        "x": 163.225,
+                        "y": 102.8
+                    },
+                    "uuid": "ec30a659-681c-45f8-9c70-4c907cac033d"
+                },
+                {
+                    "description": "Pad 16 [3V3] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 161.555,
+                        "y": 103.65
+                    },
+                    "uuid": "5afe1e30-2ea7-4313-b1ff-f57c243a09b7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 14 [3V3] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 164.095,
+                        "y": 103.65
+                    },
+                    "uuid": "d126021b-6726-47f6-9486-656b38c53a87"
+                },
+                {
+                    "description": "Pad 13 [3V3] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 165.365,
+                        "y": 103.65
+                    },
+                    "uuid": "54f6eef2-9621-4db1-9c13-8f9a8800c9ee"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 13 [3V3] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 165.365,
+                        "y": 103.65
+                    },
+                    "uuid": "54f6eef2-9621-4db1-9c13-8f9a8800c9ee"
+                },
+                {
+                    "description": "Pad 12 [3V3] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 166.635,
+                        "y": 103.65
+                    },
+                    "uuid": "7d5a02a0-f12b-4879-9479-fd3224a0d2c3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3] de C3 sur B.Cu",
+                    "pos": {
+                        "x": 166.5,
+                        "y": 109.48
+                    },
+                    "uuid": "a0bab20a-c9f4-49f1-8ff2-28334b8ae55e"
+                },
+                {
+                    "description": "Piste [3V3] sur B.Cu, long. 0,6950 mm",
+                    "pos": {
+                        "x": 168.5,
+                        "y": 109.51
+                    },
+                    "uuid": "fb1872d1-fa7c-4ec1-b316-c8b58992e4ba"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 13 [3V3] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 168.6,
+                        "y": 94.9175
+                    },
+                    "uuid": "886d10d4-3620-4641-9165-4fbd01ca9367"
+                },
+                {
+                    "description": "Pad 12 [3V3] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 168.6,
+                        "y": 94.2825
+                    },
+                    "uuid": "1b9001ac-99de-4aa8-b04e-0a8575119e26"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 13 [3V3] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 168.6,
+                        "y": 94.9175
+                    },
+                    "uuid": "886d10d4-3620-4641-9165-4fbd01ca9367"
+                },
+                {
+                    "description": "Pad 1 [3V3] de C207 sur B.Cu",
+                    "pos": {
+                        "x": 169.92,
+                        "y": 95.1
+                    },
+                    "uuid": "9f565d95-d71e-4e7c-9891-ee590573216e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 169.195,
+                        "y": 109.51
+                    },
+                    "uuid": "c1740f5b-1222-4c09-b860-1c56ee2adce8"
+                },
+                {
+                    "description": "Pad 11 [3V3] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 174.65,
+                        "y": 107.2
+                    },
+                    "uuid": "cef8dc09-37db-455d-99b0-73dff8a7e641"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3] de C207 sur B.Cu",
+                    "pos": {
+                        "x": 169.92,
+                        "y": 95.1
+                    },
+                    "uuid": "9f565d95-d71e-4e7c-9891-ee590573216e"
+                },
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 170.55,
+                        "y": 95.905
+                    },
+                    "uuid": "653e5426-b072-45f5-a4c6-e1a76584bd2e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 170.741332,
+                        "y": 97.895826
+                    },
+                    "uuid": "55985c68-b8db-4c24-b4c8-0ee5f3f96736"
+                },
+                {
+                    "description": "Pad 1 [3V3] de C208 sur B.Cu",
+                    "pos": {
+                        "x": 167.52,
+                        "y": 98.0
+                    },
+                    "uuid": "e15862fc-7779-408d-a2ad-1904edc6e9a2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 11 [3V3] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 174.65,
+                        "y": 107.2
+                    },
+                    "uuid": "cef8dc09-37db-455d-99b0-73dff8a7e641"
+                },
+                {
+                    "description": "Pad 1 [3V3] de C132 sur B.Cu",
+                    "pos": {
+                        "x": 180.0,
+                        "y": 104.975
+                    },
+                    "uuid": "868e5c13-31fe-44b9-9897-df3f4802de52"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [SWCLK] sur B.Cu, long. 19,6482 mm",
+                    "pos": {
+                        "x": 127.2098,
+                        "y": 137.824
+                    },
+                    "uuid": "98df12a7-d44f-41af-b516-ad4eae3baf83"
+                },
+                {
+                    "description": "Piste [SWCLK] sur B.Cu, long. 1,8310 mm",
+                    "pos": {
+                        "x": 148.988,
+                        "y": 134.218
+                    },
+                    "uuid": "4e785ac1-cafe-4b99-a771-c49094f40047"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [STRAIN_SCK] sur B.Cu, long. 1,7570 mm",
+                    "pos": {
+                        "x": 146.814,
+                        "y": 103.68
+                    },
+                    "uuid": "6a819241-9396-4840-b3c0-51843bf4889d"
+                },
+                {
+                    "description": "Piste [STRAIN_SCK] sur B.Cu, long. 0,0324 mm",
+                    "pos": {
+                        "x": 150.25,
+                        "y": 92.5625
+                    },
+                    "uuid": "5085c682-2707-4a91-807f-4b08441d8300"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 6 [TMC_UL] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 172.4,
+                        "y": 106.55
+                    },
+                    "uuid": "7ae62ca3-5f04-4f29-bbe5-b7e74392a8da"
+                },
+                {
+                    "description": "Piste [TMC_UL] sur F.Cu, long. 22,6873 mm",
+                    "pos": {
+                        "x": 156.999,
+                        "y": 95.8717
+                    },
+                    "uuid": "0f55c549-854e-4609-b794-25bf0f257218"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [TMC_VL] sur F.Cu, long. 2,1681 mm",
+                    "pos": {
+                        "x": 157.467,
+                        "y": 94.914
+                    },
+                    "uuid": "5d73da75-2b96-4ec5-9c18-2427b1cb873f"
+                },
+                {
+                    "description": "Pad 10 [TMC_VL] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 174.0,
+                        "y": 106.55
+                    },
+                    "uuid": "669ba730-6646-4509-8eb4-4e00e2211852"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 28 [TMC_WL] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 154.4375,
+                        "y": 94.75
+                    },
+                    "uuid": "3200c881-4d8b-431c-819e-685785a516e0"
+                },
+                {
+                    "description": "Pad 7 [TMC_WL] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 172.8,
+                        "y": 106.55
+                    },
+                    "uuid": "f6e7f355-6e0a-4813-98df-3e1c428f0ac4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [TMC_UH] sur F.Cu, long. 0,1400 mm",
+                    "pos": {
+                        "x": 155.688,
+                        "y": 97.3591
+                    },
+                    "uuid": "b787af3e-329c-4fa1-8e13-d48365a49f63"
+                },
+                {
+                    "description": "Pad 3 [TMC_UH] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 171.75,
+                        "y": 108.0
+                    },
+                    "uuid": "6a604a30-a6a2-43cd-93a1-877c88cf5a93"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [TMC_VH] sur B.Cu, long. 0,5247 mm",
+                    "pos": {
+                        "x": 153.327,
+                        "y": 126.971
+                    },
+                    "uuid": "50b7cbbc-5f13-4bca-8136-e7605920c6c4"
+                },
+                {
+                    "description": "Piste [TMC_VH] sur F.Cu, long. 23,5870 mm",
+                    "pos": {
+                        "x": 153.327,
+                        "y": 126.971
+                    },
+                    "uuid": "e25ffb86-4d5e-44df-a687-0f335f052089"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [TMC_VH] sur B.Cu, long. 1,9580 mm",
+                    "pos": {
+                        "x": 154.017,
+                        "y": 102.694
+                    },
+                    "uuid": "331d97e9-dafe-4417-8d84-18333207d2a4"
+                },
+                {
+                    "description": "Pad 4 [TMC_VH] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 171.75,
+                        "y": 107.6
+                    },
+                    "uuid": "57f845a0-fad0-4c70-ace5-f0c6df2d6ab7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [TMC_WH] sur B.Cu, long. 1,2050 mm",
+                    "pos": {
+                        "x": 154.55,
+                        "y": 126.2
+                    },
+                    "uuid": "e127ec2d-728c-46a9-98bd-524c013e993f"
+                },
+                {
+                    "description": "Piste [TMC_WH] sur F.Cu, long. 22,8000 mm",
+                    "pos": {
+                        "x": 152.47,
+                        "y": 125.325
+                    },
+                    "uuid": "ee45996b-3d69-4678-9f0b-9d3ec713b138"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [TMC_WH] sur B.Cu, long. 2,5611 mm",
+                    "pos": {
+                        "x": 153.314,
+                        "y": 101.997
+                    },
+                    "uuid": "b5820a2e-71a4-4dd6-a0cd-cdf02c3a473c"
+                },
+                {
+                    "description": "Pad 5 [TMC_WH] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 171.75,
+                        "y": 107.2
+                    },
+                    "uuid": "0aace37e-bd9f-4354-be1e-e7fb3bbf396b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 12 [TMC_DIAG] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 174.65,
+                        "y": 107.6
+                    },
+                    "uuid": "29fe35e0-5118-4d76-959c-85dbde751f41"
+                },
+                {
+                    "description": "Via [TMC_DIAG] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 152.669,
+                        "y": 100.44
+                    },
+                    "uuid": "97e7d053-9a38-430c-b93c-e98154c82f35"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 2 [TMC_VCP] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 171.75,
+                        "y": 108.4
+                    },
+                    "uuid": "8a81de4c-3a75-43a3-b289-fe4cb2a02cb7"
+                },
+                {
+                    "description": "Pad 2 [TMC_VCP] de C130 sur B.Cu",
+                    "pos": {
+                        "x": 173.2,
+                        "y": 103.025
+                    },
+                    "uuid": "5b2fa832-f2a7-4984-a9c2-678831eff173"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [TMC_1V8] sur B.Cu, long. 0,4550 mm",
+                    "pos": {
+                        "x": 158.988,
+                        "y": 127.873
+                    },
+                    "uuid": "8602bda6-640c-4eed-ba65-ed64de7f6af4"
+                },
+                {
+                    "description": "Piste [TMC_1V8] sur F.Cu, long. 1,2700 mm",
+                    "pos": {
+                        "x": 162.603,
+                        "y": 132.303
+                    },
+                    "uuid": "3780bae2-0843-4bd7-a5d5-b0e5dc11a95b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 13 [TMC_1V8] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 174.65,
+                        "y": 108.0
+                    },
+                    "uuid": "ad983577-4c00-4e8c-9366-ec2785f591e0"
+                },
+                {
+                    "description": "Piste [TMC_1V8] sur B.Cu, long. 0,4550 mm",
+                    "pos": {
+                        "x": 158.988,
+                        "y": 127.873
+                    },
+                    "uuid": "8602bda6-640c-4eed-ba65-ed64de7f6af4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [TMC_1V8] de C131 sur B.Cu",
+                    "pos": {
+                        "x": 180.6,
+                        "y": 109.375
+                    },
+                    "uuid": "22592432-a101-4e62-b28d-6a9444c429e2"
+                },
+                {
+                    "description": "Pad 13 [TMC_1V8] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 174.65,
+                        "y": 108.0
+                    },
+                    "uuid": "ad983577-4c00-4e8c-9366-ec2785f591e0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [GNDA] sur B.Cu, long. 2,1880 mm",
+                    "pos": {
+                        "x": 130.472,
+                        "y": 79.4727
+                    },
+                    "uuid": "41af098a-2c27-4eab-8b50-8468b37ae1ee"
+                },
+                {
+                    "description": "Via [GNDA] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.472,
+                        "y": 112.252
+                    },
+                    "uuid": "9ca1f3f7-70e0-4875-80c8-ac5782a35fc7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [MOT_W] sur B.Cu, long. 1,7550 mm",
+                    "pos": {
+                        "x": 149.898,
+                        "y": 126.622
+                    },
+                    "uuid": "751cd383-f8d4-40c1-8808-6d2d8cd51121"
+                },
+                {
+                    "description": "Piste [MOT_W] sur B.Cu, long. 0,5247 mm",
+                    "pos": {
+                        "x": 150.269,
+                        "y": 119.359
+                    },
+                    "uuid": "8b13e8b3-230c-42f4-9496-0584469e099a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [MOT_W] sur B.Cu, long. 0,5247 mm",
+                    "pos": {
+                        "x": 150.269,
+                        "y": 119.359
+                    },
+                    "uuid": "8b13e8b3-230c-42f4-9496-0584469e099a"
+                },
+                {
+                    "description": "Pad 1 [MOT_W] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 171.75,
+                        "y": 108.8
+                    },
+                    "uuid": "9af79e01-fb88-4c73-bcda-dbfee3b02bff"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Via [MOT_V] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.929,
+                        "y": 121.164
+                    },
+                    "uuid": "77ee8275-12b9-4bdd-8678-3adb44d366ca"
+                },
+                {
+                    "description": "Pad 17 [MOT_V] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 173.6,
+                        "y": 109.45
+                    },
+                    "uuid": "a811cb9c-96e1-4466-98fd-3852e98c2452"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [MOT_U] sur F.Cu, long. 0,9334 mm",
+                    "pos": {
+                        "x": 160.036,
+                        "y": 118.819
+                    },
+                    "uuid": "8c6de2f7-d09f-4a8c-870e-6be278cf9ff7"
+                },
+                {
+                    "description": "Piste [MOT_U] sur B.Cu, long. 0,2121 mm",
+                    "pos": {
+                        "x": 157.6,
+                        "y": 127.95
+                    },
+                    "uuid": "ae338e0e-360a-4fd3-b59e-f421e7d29a7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 15 [MOT_U] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 174.65,
+                        "y": 108.8
+                    },
+                    "uuid": "17ca0819-2caa-424d-9fd4-709388fdba5c"
+                },
+                {
+                    "description": "Piste [MOT_U] sur F.Cu, long. 0,9334 mm",
+                    "pos": {
+                        "x": 160.036,
+                        "y": 118.819
+                    },
+                    "uuid": "8c6de2f7-d09f-4a8c-870e-6be278cf9ff7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [LCD_D0] sur B.Cu, long. 0,9450 mm",
+                    "pos": {
+                        "x": 164.35,
+                        "y": 71.0
+                    },
+                    "uuid": "c44ab7e1-f1de-40d0-a07c-78013c50cb59"
+                },
+                {
+                    "description": "Piste [LCD_D0] sur F.Cu, long. 6,8456 mm",
+                    "pos": {
+                        "x": 162.253,
+                        "y": 95.4099
+                    },
+                    "uuid": "cac0c206-b6b1-4f6b-a21d-5b1745c77ca1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [VBUS_USB] sur B.Cu, long. 0,8500 mm",
+                    "pos": {
+                        "x": 158.6017,
+                        "y": 122.3456
+                    },
+                    "uuid": "e8e03fd8-f902-4a6a-8a68-e18c65fdb4d2"
+                },
+                {
+                    "description": "Pad 1 [VBUS_USB] de D118 sur B.Cu",
+                    "pos": {
+                        "x": 140.1,
+                        "y": 128.0
+                    },
+                    "uuid": "38550d2e-48f5-4938-a7b9-413ae09bd7d8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Via [VBUS_USB] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 159.4517,
+                        "y": 122.3456
+                    },
+                    "uuid": "d8097291-97d3-411e-a65b-48ed936c4882"
+                },
+                {
+                    "description": "Piste [VBUS_USB] sur B.Cu, long. 0,8500 mm",
+                    "pos": {
+                        "x": 161.3623,
+                        "y": 121.7255
+                    },
+                    "uuid": "101c884a-d579-4a89-b8e3-132e130dca18"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Piste [VBUS_USB] sur B.Cu, long. 0,8500 mm",
+                    "pos": {
+                        "x": 161.3623,
+                        "y": 121.7255
+                    },
+                    "uuid": "101c884a-d579-4a89-b8e3-132e130dca18"
+                },
+                {
+                    "description": "Pad métallisé 1 [VBUS_USB] de J106",
+                    "pos": {
+                        "x": 169.0,
+                        "y": 118.8
+                    },
+                    "uuid": "4cbc42c0-a79e-4803-9ccf-66e471ddaf46"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 2 [GND_USB] de C202 sur F.Cu",
+                    "pos": {
+                        "x": 159.9,
+                        "y": 115.225
+                    },
+                    "uuid": "580c21ad-29e0-4b46-8964-793896da6b14"
+                },
+                {
+                    "description": "Zone 'ILOT_GND_USB' [GND_USB] sur F.Cu, priorité 1",
+                    "pos": {
+                        "x": 158.8,
+                        "y": 110.6
+                    },
+                    "uuid": "7ba53983-d1a2-473b-97de-8eb9d7b1a892"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 2 [GND_USB] de C202 sur F.Cu",
+                    "pos": {
+                        "x": 159.9,
+                        "y": 115.225
+                    },
+                    "uuid": "580c21ad-29e0-4b46-8964-793896da6b14"
+                },
+                {
+                    "description": "Pad 2 [GND_USB] de D118 sur B.Cu",
+                    "pos": {
+                        "x": 142.9,
+                        "y": 128.0
+                    },
+                    "uuid": "9f67bc4c-b589-4ffb-b326-6b65b81ca2cf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 4 [GND_USB] de U202 sur F.Cu",
+                    "pos": {
+                        "x": 161.425,
+                        "y": 116.25
+                    },
+                    "uuid": "4ef41af4-16a4-422d-be8c-cf528142914d"
+                },
+                {
+                    "description": "Pad 2 [GND_USB] de C204 sur F.Cu",
+                    "pos": {
+                        "x": 162.48,
+                        "y": 114.8
+                    },
+                    "uuid": "650bcccb-f319-4edc-9234-acd583d38c15"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 4 [USB_DP] de U204 sur F.Cu",
+                    "pos": {
+                        "x": 167.1375,
+                        "y": 117.75
+                    },
+                    "uuid": "b27c9668-ee3c-49de-8680-a13f5a96d4a3"
+                },
+                {
+                    "description": "Pad 3 [USB_DP] de U204 sur F.Cu",
+                    "pos": {
+                        "x": 167.1375,
+                        "y": 119.45
+                    },
+                    "uuid": "118aaada-b2d4-465f-8df3-7b98a1bd3a4c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [USB_DP] de R201 sur F.Cu",
+                    "pos": {
+                        "x": 169.175,
+                        "y": 115.91
+                    },
+                    "uuid": "808a8877-e012-43a3-af4e-db46d51d8cca"
+                },
+                {
+                    "description": "Pad 4 [USB_DP] de U204 sur F.Cu",
+                    "pos": {
+                        "x": 167.1375,
+                        "y": 117.75
+                    },
+                    "uuid": "b27c9668-ee3c-49de-8680-a13f5a96d4a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 6 [USB_DN] de U204 sur F.Cu",
+                    "pos": {
+                        "x": 166.0625,
+                        "y": 117.75
+                    },
+                    "uuid": "dc7b0bd9-25a6-4939-858c-cd7dd0ab79f0"
+                },
+                {
+                    "description": "Pad 1 [USB_DN] de U204 sur F.Cu",
+                    "pos": {
+                        "x": 166.0625,
+                        "y": 119.45
+                    },
+                    "uuid": "3e1b75ec-d1a3-46da-b134-014429c09658"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [USB_DN] de R202 sur F.Cu",
+                    "pos": {
+                        "x": 167.905,
+                        "y": 115.91
+                    },
+                    "uuid": "dbc66e76-2752-47c7-bc78-92d66d25e93f"
+                },
+                {
+                    "description": "Pad 6 [USB_DN] de U204 sur F.Cu",
+                    "pos": {
+                        "x": 166.0625,
+                        "y": 117.75
+                    },
+                    "uuid": "dc7b0bd9-25a6-4939-858c-cd7dd0ab79f0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [SW_COM] de J107 sur B.Cu",
+                    "pos": {
+                        "x": 146.875,
+                        "y": 124.55
+                    },
+                    "uuid": "1adf8ea1-4a58-4884-82b9-5015beac0012"
+                },
+                {
+                    "description": "Pad métallisé 2 [SW_COM] de SW101",
+                    "pos": {
+                        "x": 160.41,
+                        "y": 130.4
+                    },
+                    "uuid": "c8e45628-064e-4ae4-a51e-0892235f40a1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad métallisé 2 [SW_COM] de SW101",
+                    "pos": {
+                        "x": 160.41,
+                        "y": 130.4
+                    },
+                    "uuid": "c8e45628-064e-4ae4-a51e-0892235f40a1"
+                },
+                {
+                    "description": "Pad métallisé 5 [SW_COM] de SW101",
+                    "pos": {
+                        "x": 165.49,
+                        "y": 130.4
+                    },
+                    "uuid": "f09360bd-b7d3-46b6-854b-67c3d35811e1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad métallisé 2 [SW_COM] de SW103",
+                    "pos": {
+                        "x": 162.3,
+                        "y": 68.0
+                    },
+                    "uuid": "35cb833e-86ca-4291-bbcc-c8d89cc05750"
+                },
+                {
+                    "description": "Pad 1 [SW_COM] de J107 sur B.Cu",
+                    "pos": {
+                        "x": 146.875,
+                        "y": 124.55
+                    },
+                    "uuid": "1adf8ea1-4a58-4884-82b9-5015beac0012"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 2 [SW_MARCHE] de J107 sur B.Cu",
+                    "pos": {
+                        "x": 148.125,
+                        "y": 124.55
+                    },
+                    "uuid": "45ef69c6-ece4-4425-a05d-31a5ecae35ec"
+                },
+                {
+                    "description": "Pad métallisé 3 [SW_MARCHE] de SW101",
+                    "pos": {
+                        "x": 160.41,
+                        "y": 134.21
+                    },
+                    "uuid": "43dd2c28-126d-4b5d-a04c-ec5d7f3b81a4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 3 [SW_VOL] de J107 sur B.Cu",
+                    "pos": {
+                        "x": 149.375,
+                        "y": 124.55
+                    },
+                    "uuid": "ebfc2794-7cd7-4a45-bcf2-6ef78554c8ae"
+                },
+                {
+                    "description": "Pad métallisé 6 [SW_VOL] de SW101",
+                    "pos": {
+                        "x": 165.49,
+                        "y": 134.21
+                    },
+                    "uuid": "2c011afd-0497-4609-a5d3-852640234149"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 4 [SW_SOL] de J107 sur B.Cu",
+                    "pos": {
+                        "x": 150.625,
+                        "y": 124.55
+                    },
+                    "uuid": "be4f96b7-6166-4e9e-9306-379129b9cc4e"
+                },
+                {
+                    "description": "Pad métallisé 4 [SW_SOL] de SW101",
+                    "pos": {
+                        "x": 165.49,
+                        "y": 126.59
+                    },
+                    "uuid": "2a6245e3-c521-4ba2-9bad-136a9760d5fa"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 5 [SW_PROP_MARCHE] de J107 sur B.Cu",
+                    "pos": {
+                        "x": 151.875,
+                        "y": 124.55
+                    },
+                    "uuid": "039bb30d-f720-421c-bbce-196eb2cdfb2e"
+                },
+                {
+                    "description": "Pad métallisé 1 [SW_PROP_MARCHE] de SW103",
+                    "pos": {
+                        "x": 162.3,
+                        "y": 71.81
+                    },
+                    "uuid": "d26e9ff6-32bd-4c45-b476-e7798de00752"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 6 [SW_PROP_COUPE] de J107 sur B.Cu",
+                    "pos": {
+                        "x": 153.125,
+                        "y": 124.55
+                    },
+                    "uuid": "5b298abb-45c5-496b-84e2-73b02fbd87cf"
+                },
+                {
+                    "description": "Pad métallisé 3 [SW_PROP_COUPE] de SW103",
+                    "pos": {
+                        "x": 162.3,
+                        "y": 64.19
+                    },
+                    "uuid": "540597f8-08b9-4705-8698-42213156d65f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 13 [USB_CTRL_DN] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 138.375,
+                        "y": 136.45
+                    },
+                    "uuid": "1ada77dd-a889-4b7a-8cfc-c99fbdb69910"
+                },
+                {
+                    "description": "Pad 1 [USB_CTRL_DN] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 96.8225
+                    },
+                    "uuid": "1100641a-c498-408b-be81-288d6f08d54a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 14 [USB_CTRL_DP] de J101 sur B.Cu",
+                    "pos": {
+                        "x": 137.125,
+                        "y": 136.45
+                    },
+                    "uuid": "4b507526-6bd6-4db0-bc22-286dd6b9dc8c"
+                },
+                {
+                    "description": "Pad 2 [USB_CTRL_DP] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 96.1875
+                    },
+                    "uuid": "3f7f9e69-4018-4cfe-aa8b-de51f318577a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad métallisé 1 [S175_USB_DN] de J102",
+                    "pos": {
+                        "x": 146.0,
+                        "y": 66.5
+                    },
+                    "uuid": "afbf4c39-5a65-401a-80e6-ab60ecdbb16a"
+                },
+                {
+                    "description": "Pad 5 [S175_USB_DN] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 94.2825
+                    },
+                    "uuid": "ad807131-412a-426b-bff0-17903c291f77"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad métallisé 2 [S175_USB_DP] de J102",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 66.5
+                    },
+                    "uuid": "5fd10719-5d22-48a2-b71d-ef0c638816e1"
+                },
+                {
+                    "description": "Pad 6 [S175_USB_DP] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 93.6475
+                    },
+                    "uuid": "477d7122-bf9a-4029-a579-e41e4a764c9d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3_USB] de C204 sur F.Cu",
+                    "pos": {
+                        "x": 161.52,
+                        "y": 114.8
+                    },
+                    "uuid": "73231b93-6bf8-4244-bf91-c030672c8fe7"
+                },
+                {
+                    "description": "Pad 1 [3V3_USB] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 161.555,
+                        "y": 112.95
+                    },
+                    "uuid": "81789a72-0657-45e9-b249-37943a88541d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3_USB] de C204 sur F.Cu",
+                    "pos": {
+                        "x": 161.52,
+                        "y": 114.8
+                    },
+                    "uuid": "73231b93-6bf8-4244-bf91-c030672c8fe7"
+                },
+                {
+                    "description": "Pad 1 [3V3_USB] de U202 sur F.Cu",
+                    "pos": {
+                        "x": 163.375,
+                        "y": 116.25
+                    },
+                    "uuid": "f4bd926b-b65b-47ad-9f6f-c457a168815a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3_USB] de C204 sur F.Cu",
+                    "pos": {
+                        "x": 161.52,
+                        "y": 114.8
+                    },
+                    "uuid": "73231b93-6bf8-4244-bf91-c030672c8fe7"
+                },
+                {
+                    "description": "Pad 1 [3V3_USB] de C202 sur F.Cu",
+                    "pos": {
+                        "x": 159.9,
+                        "y": 116.775
+                    },
+                    "uuid": "f222594a-b5f8-44b7-8b90-a3869f9d72fe"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3_USB] de U202 sur F.Cu",
+                    "pos": {
+                        "x": 163.375,
+                        "y": 116.25
+                    },
+                    "uuid": "f4bd926b-b65b-47ad-9f6f-c457a168815a"
+                },
+                {
+                    "description": "Pad 1 [3V3_USB] de C203 sur F.Cu",
+                    "pos": {
+                        "x": 164.4,
+                        "y": 115.88
+                    },
+                    "uuid": "54160a9b-675b-4c80-83be-cdd3bd126ddd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 3 [3V3_USB] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 164.095,
+                        "y": 112.95
+                    },
+                    "uuid": "b5f3274e-dd36-4d88-9dde-45e55e3082e9"
+                },
+                {
+                    "description": "Pad 1 [3V3_USB] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 161.555,
+                        "y": 112.95
+                    },
+                    "uuid": "81789a72-0657-45e9-b249-37943a88541d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [3V3_USB] de C203 sur F.Cu",
+                    "pos": {
+                        "x": 164.4,
+                        "y": 115.88
+                    },
+                    "uuid": "54160a9b-675b-4c80-83be-cdd3bd126ddd"
+                },
+                {
+                    "description": "Pad 5 [3V3_USB] de U204 sur F.Cu",
+                    "pos": {
+                        "x": 166.6,
+                        "y": 117.675
+                    },
+                    "uuid": "bf356f8e-8038-4ced-8797-05bd2e7aa35e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 4 [3V3_USB] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 165.365,
+                        "y": 112.95
+                    },
+                    "uuid": "986dfdfe-8bec-4ff3-96ad-3476a2c21db9"
+                },
+                {
+                    "description": "Pad 3 [3V3_USB] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 164.095,
+                        "y": 112.95
+                    },
+                    "uuid": "b5f3274e-dd36-4d88-9dde-45e55e3082e9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 5 [3V3_USB] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 166.635,
+                        "y": 112.95
+                    },
+                    "uuid": "b31417dc-4798-4540-89c0-edf9af99d333"
+                },
+                {
+                    "description": "Pad 4 [3V3_USB] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 165.365,
+                        "y": 112.95
+                    },
+                    "uuid": "986dfdfe-8bec-4ff3-96ad-3476a2c21db9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 6 [USB_ISO_UDN] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 167.905,
+                        "y": 112.95
+                    },
+                    "uuid": "58489b90-76ed-4a91-bcb9-9bac5adb5554"
+                },
+                {
+                    "description": "Pad 2 [USB_ISO_UDN] de R202 sur F.Cu",
+                    "pos": {
+                        "x": 167.905,
+                        "y": 114.89
+                    },
+                    "uuid": "25df6648-b680-40d5-9f06-1e0ec996410e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 7 [USB_ISO_UDP] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 169.175,
+                        "y": 112.95
+                    },
+                    "uuid": "0ae908f3-34ad-4cc6-9339-583e4b1be332"
+                },
+                {
+                    "description": "Pad 2 [USB_ISO_UDP] de R201 sur F.Cu",
+                    "pos": {
+                        "x": 169.175,
+                        "y": 114.89
+                    },
+                    "uuid": "2bf669da-96b3-491f-a092-7957612a78c1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 10 [USB_ISO_DDP] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 169.175,
+                        "y": 103.65
+                    },
+                    "uuid": "730fc36f-118c-4c36-aad7-449af3a49750"
+                },
+                {
+                    "description": "Pad 1 [USB_ISO_DDP] de R203 sur B.Cu",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 99.71
+                    },
+                    "uuid": "a5c9bce1-c700-4ad2-91cb-d6ed1e33f6dc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 11 [USB_ISO_DDN] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 167.905,
+                        "y": 103.65
+                    },
+                    "uuid": "40ba8178-fb97-4aeb-8bdd-7fc01ff06567"
+                },
+                {
+                    "description": "Pad 1 [USB_ISO_DDN] de R204 sur B.Cu",
+                    "pos": {
+                        "x": 169.3,
+                        "y": 101.71
+                    },
+                    "uuid": "ecd36846-df66-440d-abbc-adbbf87176c9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 2 [USB_LDO_IN] de R207 sur F.Cu",
+                    "pos": {
+                        "x": 161.025,
+                        "y": 122.75
+                    },
+                    "uuid": "305b6dad-1cf1-47f5-8aad-971e503795ab"
+                },
+                {
+                    "description": "Pad 1 [USB_LDO_IN] de C201 sur F.Cu",
+                    "pos": {
+                        "x": 163.15,
+                        "y": 122.6
+                    },
+                    "uuid": "a4e26340-7c2e-4d7e-91d7-2b7b450ecc52"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [USB_LDO_IN] de C201 sur F.Cu",
+                    "pos": {
+                        "x": 163.15,
+                        "y": 122.6
+                    },
+                    "uuid": "a4e26340-7c2e-4d7e-91d7-2b7b450ecc52"
+                },
+                {
+                    "description": "Pad 8 [USB_LDO_IN] de U202 sur F.Cu",
+                    "pos": {
+                        "x": 163.375,
+                        "y": 120.55
+                    },
+                    "uuid": "70b873a1-be0f-4a14-b5c3-e19a1f2507b3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 8 [USB_LDO_IN] de U202 sur F.Cu",
+                    "pos": {
+                        "x": 163.375,
+                        "y": 120.55
+                    },
+                    "uuid": "70b873a1-be0f-4a14-b5c3-e19a1f2507b3"
+                },
+                {
+                    "description": "Pad 5 [USB_LDO_IN] de U202 sur F.Cu",
+                    "pos": {
+                        "x": 161.425,
+                        "y": 120.55
+                    },
+                    "uuid": "7cce4d0d-b8a7-4e3a-9bec-c1ebf3fcf8ec"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 33 [STM_USB_DM] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 154.4375,
+                        "y": 97.25
+                    },
+                    "uuid": "45ba7990-2620-422b-b7dd-d4bb573b1713"
+                },
+                {
+                    "description": "Pad 3 [STM_USB_DM] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 95.5525
+                    },
+                    "uuid": "a3bc5314-11a7-48a7-9527-00e7f1964e5d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 34 [STM_USB_DP] de U101 sur B.Cu",
+                    "pos": {
+                        "x": 154.4375,
+                        "y": 97.75
+                    },
+                    "uuid": "e2c00d21-f435-46e3-9933-73dce14e813b"
+                },
+                {
+                    "description": "Pad 4 [STM_USB_DP] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 94.9175
+                    },
+                    "uuid": "7ac0f5c4-9945-4cb5-80a1-451910f90195"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 7 [HUB_DM1] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 93.0125
+                    },
+                    "uuid": "bfd6695f-20cc-4b3b-977f-ff97114cd2fb"
+                },
+                {
+                    "description": "Pad 2 [HUB_DM1] de R206 sur B.Cu",
+                    "pos": {
+                        "x": 171.1,
+                        "y": 66.89
+                    },
+                    "uuid": "6d6390f0-791c-435d-b3b2-f63db4cabda3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 8 [HUB_DP1] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 92.3775
+                    },
+                    "uuid": "2836861a-bfe8-46b7-8dbe-3075f223c8b6"
+                },
+                {
+                    "description": "Pad 2 [HUB_DP1] de R205 sur B.Cu",
+                    "pos": {
+                        "x": 172.2,
+                        "y": 66.89
+                    },
+                    "uuid": "6628ca1c-f3a8-4ca6-832e-fa0518ce19a5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 10 [HUB_UDN] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 168.6,
+                        "y": 93.0125
+                    },
+                    "uuid": "1e06a214-ed51-4417-bf3a-ab87e4156c0b"
+                },
+                {
+                    "description": "Pad 2 [HUB_UDN] de R204 sur B.Cu",
+                    "pos": {
+                        "x": 169.3,
+                        "y": 100.69
+                    },
+                    "uuid": "e3c6fe29-5633-4a21-a6de-b91a046a48d9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 11 [HUB_UDP] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 168.6,
+                        "y": 93.6475
+                    },
+                    "uuid": "520dff24-4771-4cbf-b138-bbebfe437ba2"
+                },
+                {
+                    "description": "Pad 2 [HUB_UDP] de R203 sur B.Cu",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 98.69
+                    },
+                    "uuid": "0a4c8cc9-4bba-4938-8d86-48bb1f68548a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 3 [HUB_XO] de Y201 sur B.Cu",
+                    "pos": {
+                        "x": 166.1,
+                        "y": 101.15
+                    },
+                    "uuid": "032917b5-258e-41d6-a5e0-6cbe38275435"
+                },
+                {
+                    "description": "Pad 1 [HUB_XO] de C211 sur B.Cu",
+                    "pos": {
+                        "x": 167.6,
+                        "y": 102.08
+                    },
+                    "uuid": "aa6d67c2-fbe4-4cba-a2d5-fe7ac1a4ec29"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 15 [HUB_XO] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 168.6,
+                        "y": 96.1875
+                    },
+                    "uuid": "9b97d61e-2431-44ff-96eb-88c2719ef937"
+                },
+                {
+                    "description": "Pad 3 [HUB_XO] de Y201 sur B.Cu",
+                    "pos": {
+                        "x": 166.1,
+                        "y": 101.15
+                    },
+                    "uuid": "032917b5-258e-41d6-a5e0-6cbe38275435"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [HUB_XI] de Y201 sur B.Cu",
+                    "pos": {
+                        "x": 163.9,
+                        "y": 99.45
+                    },
+                    "uuid": "3d01959a-6dea-4f04-8b14-33664cd087e4"
+                },
+                {
+                    "description": "Pad 1 [HUB_XI] de C210 sur B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 100.78
+                    },
+                    "uuid": "43ef0be2-ee10-4ed0-b432-0b78ffa88956"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 16 [HUB_XI] de U203 sur B.Cu",
+                    "pos": {
+                        "x": 168.6,
+                        "y": 96.8225
+                    },
+                    "uuid": "6f176bef-ac66-463d-a806-a72bf1025266"
+                },
+                {
+                    "description": "Pad 1 [HUB_XI] de Y201 sur B.Cu",
+                    "pos": {
+                        "x": 163.9,
+                        "y": 99.45
+                    },
+                    "uuid": "3d01959a-6dea-4f04-8b14-33664cd087e4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [ESP_USB_DP] de R205 sur B.Cu",
+                    "pos": {
+                        "x": 172.2,
+                        "y": 67.91
+                    },
+                    "uuid": "a2233611-f401-46ed-8be1-58aec687318c"
+                },
+                {
+                    "description": "Pad 24 [ESP_USB_DP] de U4 sur B.Cu",
+                    "pos": {
+                        "x": 172.2,
+                        "y": 69.95
+                    },
+                    "uuid": "a6d01253-7d32-4a78-84e9-0070563044de"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad 1 [ESP_USB_DN] de R206 sur B.Cu",
+                    "pos": {
+                        "x": 171.1,
+                        "y": 67.91
+                    },
+                    "uuid": "c43d9c07-734a-44f2-b14a-36e6bfa77a54"
+                },
+                {
+                    "description": "Pad 23 [ESP_USB_DN] de U4 sur B.Cu",
+                    "pos": {
+                        "x": 171.35,
+                        "y": 69.95
+                    },
+                    "uuid": "47fa4276-b43b-4dd2-8374-6dee2a5be708"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Connexion manquante entre les éléments",
+            "items": [
+                {
+                    "description": "Pad MP [unconnected-(J107-MountPin-PadMP)] de J107 sur B.Cu",
+                    "pos": {
+                        "x": 145.025,
+                        "y": 127.9
+                    },
+                    "uuid": "5b1e559c-7a97-4dc8-9fab-b03f1be9f625"
+                },
+                {
+                    "description": "Pad MP [unconnected-(J107-MountPin-PadMP)] de J107 sur B.Cu",
+                    "pos": {
+                        "x": 154.975,
+                        "y": 127.9
+                    },
+                    "uuid": "38ffa65e-92cb-452b-9910-e3b4f504d114"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone 'ILOT_GND_USB' [GND_USB] sur F.Cu, priorité 1",
+                    "pos": {
+                        "x": 158.8,
+                        "y": 110.6
+                    },
+                    "uuid": "7ba53983-d1a2-473b-97de-8eb9d7b1a892"
+                },
+                {
+                    "description": "Pad 4 [GND_USB] de U202 sur F.Cu",
+                    "pos": {
+                        "x": 161.425,
+                        "y": 116.25
+                    },
+                    "uuid": "4ef41af4-16a4-422d-be8c-cf528142914d"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone 'ILOT_GND_USB' [GND_USB] sur F.Cu, priorité 1",
+                    "pos": {
+                        "x": 158.8,
+                        "y": 110.6
+                    },
+                    "uuid": "7ba53983-d1a2-473b-97de-8eb9d7b1a892"
+                },
+                {
+                    "description": "Pad 2 [GND_USB] de C203 sur F.Cu",
+                    "pos": {
+                        "x": 164.4,
+                        "y": 114.92
+                    },
+                    "uuid": "c152880f-616d-4070-911f-31a49b6d47d6"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone 'ILOT_GND_USB' [GND_USB] sur F.Cu, priorité 1",
+                    "pos": {
+                        "x": 158.8,
+                        "y": 110.6
+                    },
+                    "uuid": "7ba53983-d1a2-473b-97de-8eb9d7b1a892"
+                },
+                {
+                    "description": "Pad 2 [GND_USB] de U201 sur F.Cu",
+                    "pos": {
+                        "x": 162.825,
+                        "y": 112.95
+                    },
+                    "uuid": "40f2fd90-add0-41ae-b9cd-91ea7708b8a5"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Pad 4 [GND] de D114 sur F.Cu",
+                    "pos": {
+                        "x": 147.893368,
+                        "y": 91.746183
+                    },
+                    "uuid": "bfdc0ce8-289e-4541-914b-accdad940f17"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 173.7,
+                        "y": 107.5
+                    },
+                    "uuid": "d90b097e-a8ee-466b-be9b-da63afe207b5"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche F.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur F.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f39a1bee-c50a-44a3-8ca3-36072d32e1af"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 173.7,
+                        "y": 108.5
+                    },
+                    "uuid": "ae2bf2b8-4631-474f-88e5-89218510bd4a"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche B.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                },
+                {
+                    "description": "Pad 9 [GND] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 173.6,
+                        "y": 106.55
+                    },
+                    "uuid": "33dd9eb4-df87-4204-af6a-e73aced10b2f"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche B.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                },
+                {
+                    "description": "Pad 14 [GND] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 174.65,
+                        "y": 108.4
+                    },
+                    "uuid": "49e8859c-a86c-4ac1-afea-249bf1075340"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche B.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 172.7,
+                        "y": 107.5
+                    },
+                    "uuid": "a6171e2b-dfb4-4119-b9ed-857298705dd8"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche B.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                },
+                {
+                    "description": "Pad PAD [GND] de U102 sur B.Cu",
+                    "pos": {
+                        "x": 173.2,
+                        "y": 108.0
+                    },
+                    "uuid": "9976369d-0b11-495c-83fc-02dee8433887"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Connexion de frein thermique à la zone incomplète (couche B.Cu ; zone nbre min de rayons 2 ; réel 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] sur B.Cu, priorité 0",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 127.175144
+                    },
+                    "uuid": "f34ca4cb-f6de-4780-854b-97c544152013"
+                },
+                {
+                    "description": "Pad métallisé PAD [GND] de U102",
+                    "pos": {
+                        "x": 173.7,
+                        "y": 107.5
+                    },
+                    "uuid": "d90b097e-a8ee-466b-be9b-da63afe207b5"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [VCC] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 151.217,
+                        "y": 127.124
+                    },
+                    "uuid": "4d4c33c1-3b76-4191-a15d-b6578fa697d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [VCC] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 151.195,
+                        "y": 129.948
+                    },
+                    "uuid": "a318059a-86aa-4cf7-a29a-afacb5d0a0a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [VCC] sur B.Cu, long. 1,2500 mm",
+                    "pos": {
+                        "x": 154.375,
+                        "y": 136.45
+                    },
+                    "uuid": "87d1c94b-197b-4671-95cf-b0846b75c180"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [VCC] sur B.Cu, long. 0,6710 mm",
+                    "pos": {
+                        "x": 157.052,
+                        "y": 123.017
+                    },
+                    "uuid": "f759e9af-51d9-4645-b3c1-dfcb771b73eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [CTRL_TX1] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.37,
+                        "y": 106.265
+                    },
+                    "uuid": "c76ddb4f-5540-450d-95d0-fc4e55396f1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [CTRL_RX1] sur B.Cu, long. 0,5402 mm",
+                    "pos": {
+                        "x": 151.31,
+                        "y": 133.223
+                    },
+                    "uuid": "9afb4a21-76f2-4a56-abca-5ad0df0a40aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [RXD] sur B.Cu, long. 19,0370 mm",
+                    "pos": {
+                        "x": 169.406,
+                        "y": 137.551
+                    },
+                    "uuid": "d8d11e93-b204-4cca-9056-508c8b01a6cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [TXD] sur B.Cu, long. 22,7310 mm",
+                    "pos": {
+                        "x": 149.357,
+                        "y": 137.828
+                    },
+                    "uuid": "ada83591-ea6d-4066-b25c-9f54c51f5573"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [STM_NRST] sur F.Cu, long. 0,5155 mm",
+                    "pos": {
+                        "x": 153.261,
+                        "y": 132.304
+                    },
+                    "uuid": "5ce5889f-caa2-425a-b4cd-ec1916a993b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [STM_NRST] sur B.Cu, long. 1,9205 mm",
+                    "pos": {
+                        "x": 127.999,
+                        "y": 135.398
+                    },
+                    "uuid": "2979da96-c175-44b0-a9bf-e9db9c24262c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [STM_NRST] sur B.Cu, long. 0,1041 mm",
+                    "pos": {
+                        "x": 121.7791,
+                        "y": 134.04
+                    },
+                    "uuid": "c2a462cd-6cb9-4733-9544-6f43432325b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [STM_BOOT0] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 147.017,
+                        "y": 134.698
+                    },
+                    "uuid": "6e007acc-a5c5-4874-b019-5e115f4f221b"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 119.019813,
+                        "y": 133.070831
+                    },
+                    "uuid": "333e8b3b-59ad-4af2-b8b6-d28fd009848a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [3V3] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 117.814653,
+                        "y": 66.435558
+                    },
+                    "uuid": "7954b5b8-2c66-46f2-9a54-a1c37300ffc9"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [3V3] sur B.Cu, long. 0,8500 mm",
+                    "pos": {
+                        "x": 161.3623,
+                        "y": 123.2755
+                    },
+                    "uuid": "4cffda9b-8dd9-42ad-b510-44ef35e00bd8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [VDDA] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 145.967,
+                        "y": 102.806
+                    },
+                    "uuid": "23bea8b3-e29f-430c-b2cc-ebbc38956944"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [SWDIO] sur B.Cu, long. 0,9240 mm",
+                    "pos": {
+                        "x": 120.365,
+                        "y": 134.0
+                    },
+                    "uuid": "1661cab7-b62c-4bd9-8e28-04b493b06b14"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [SWCLK] sur B.Cu, long. 1,8310 mm",
+                    "pos": {
+                        "x": 148.988,
+                        "y": 134.218
+                    },
+                    "uuid": "4e785ac1-cafe-4b99-a771-c49094f40047"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [SWCLK] sur B.Cu, long. 19,6482 mm",
+                    "pos": {
+                        "x": 127.2098,
+                        "y": 137.824
+                    },
+                    "uuid": "98df12a7-d44f-41af-b516-ad4eae3baf83"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [SWCLK] sur B.Cu, long. 3,0208 mm",
+                    "pos": {
+                        "x": 124.189,
+                        "y": 137.824
+                    },
+                    "uuid": "b0661363-e038-47f4-ae58-ebe6c54e2adf"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [I2C1_SDA] sur F.Cu, long. 4,4720 mm",
+                    "pos": {
+                        "x": 123.067,
+                        "y": 69.514
+                    },
+                    "uuid": "b46f2afc-341c-4b24-b528-9e7fb294ac6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [STRAIN_SCK] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 141.946,
+                        "y": 104.227
+                    },
+                    "uuid": "1dd8ad48-e242-4b7a-9f3c-da25596c9a9a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [STRAIN_SCK] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 148.571,
+                        "y": 103.68
+                    },
+                    "uuid": "ac0c1085-7c2a-42c4-91be-03c44ec7cde5"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [STRAIN_SCK] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.227,
+                        "y": 91.4485
+                    },
+                    "uuid": "e77aa311-3f71-416b-a760-ae01a33073bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [TMC_UL] sur B.Cu, long. 5,1920 mm",
+                    "pos": {
+                        "x": 155.2,
+                        "y": 125.55
+                    },
+                    "uuid": "c26e8691-1d5e-422a-9ab5-b55c0bb53b0e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [TMC_VH] sur F.Cu, long. 23,5870 mm",
+                    "pos": {
+                        "x": 153.327,
+                        "y": 126.971
+                    },
+                    "uuid": "e25ffb86-4d5e-44df-a687-0f335f052089"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [TMC_VH] sur B.Cu, long. 0,5247 mm",
+                    "pos": {
+                        "x": 153.327,
+                        "y": 126.971
+                    },
+                    "uuid": "50b7cbbc-5f13-4bca-8136-e7605920c6c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [TMC_WH] sur F.Cu, long. 0,0830 mm",
+                    "pos": {
+                        "x": 152.387,
+                        "y": 125.325
+                    },
+                    "uuid": "d4f624fc-f06e-4926-b917-2c5879722a86"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [TMC_WH] sur B.Cu, long. 1,2050 mm",
+                    "pos": {
+                        "x": 154.55,
+                        "y": 126.2
+                    },
+                    "uuid": "e127ec2d-728c-46a9-98bd-524c013e993f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [TMC_1V8] sur F.Cu, long. 1,2700 mm",
+                    "pos": {
+                        "x": 162.603,
+                        "y": 132.303
+                    },
+                    "uuid": "3780bae2-0843-4bd7-a5d5-b0e5dc11a95b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [TMC_1V8] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 159.443,
+                        "y": 127.873
+                    },
+                    "uuid": "fa5dac72-2451-455d-b0cd-a9f504e7fd1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [TMC_1V8] sur B.Cu, long. 0,0003 mm",
+                    "pos": {
+                        "x": 161.3623,
+                        "y": 132.2742
+                    },
+                    "uuid": "3feac3bd-5dd1-430f-9f60-fa19eef72ebc"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [TMC_1V8] sur B.Cu, long. 0,4550 mm",
+                    "pos": {
+                        "x": 158.988,
+                        "y": 127.873
+                    },
+                    "uuid": "8602bda6-640c-4eed-ba65-ed64de7f6af4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [GNDA] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.472,
+                        "y": 112.252
+                    },
+                    "uuid": "9ca1f3f7-70e0-4875-80c8-ac5782a35fc7"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [GNDA] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.472,
+                        "y": 79.4727
+                    },
+                    "uuid": "c89fcf6f-ab12-4642-8ebc-3cfacf414224"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [MOT_W] sur B.Cu, long. 1,7550 mm",
+                    "pos": {
+                        "x": 149.898,
+                        "y": 126.622
+                    },
+                    "uuid": "751cd383-f8d4-40c1-8808-6d2d8cd51121"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [MOT_W] sur B.Cu, long. 0,5247 mm",
+                    "pos": {
+                        "x": 150.269,
+                        "y": 119.359
+                    },
+                    "uuid": "8b13e8b3-230c-42f4-9496-0584469e099a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [MOT_V] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.929,
+                        "y": 121.164
+                    },
+                    "uuid": "77ee8275-12b9-4bdd-8678-3adb44d366ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [MOT_U] sur F.Cu, long. 0,9334 mm",
+                    "pos": {
+                        "x": 160.036,
+                        "y": 118.819
+                    },
+                    "uuid": "8c6de2f7-d09f-4a8c-870e-6be278cf9ff7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [MOT_U] sur B.Cu, long. 0,3741 mm",
+                    "pos": {
+                        "x": 159.705,
+                        "y": 128.436
+                    },
+                    "uuid": "4e8d3b4b-fbc0-4eb0-b27e-174dcba138fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [MOT_U] sur B.Cu, long. 0,2121 mm",
+                    "pos": {
+                        "x": 157.6,
+                        "y": 127.95
+                    },
+                    "uuid": "ae338e0e-360a-4fd3-b59e-f421e7d29a7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [Net-(U1-EN)] sur B.Cu, long. 0,2320 mm",
+                    "pos": {
+                        "x": 166.551,
+                        "y": 110.79
+                    },
+                    "uuid": "fdf58ca9-09f6-467b-b986-c239c3295992"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [LCD_D0] sur F.Cu, long. 6,8456 mm",
+                    "pos": {
+                        "x": 162.253,
+                        "y": 95.4099
+                    },
+                    "uuid": "cac0c206-b6b1-4f6b-a21d-5b1745c77ca1"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [LCD_D0] sur B.Cu, long. 0,9450 mm",
+                    "pos": {
+                        "x": 164.35,
+                        "y": 71.0
+                    },
+                    "uuid": "c44ab7e1-f1de-40d0-a07c-78013c50cb59"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La via est non connectée ou seulement sur une couche",
+            "items": [
+                {
+                    "description": "Via [VBUS_USB] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.2123,
+                        "y": 121.7255
+                    },
+                    "uuid": "674e0075-1b29-46e5-8bd6-51dd7a4c2af1"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [VBUS_USB] sur B.Cu, long. 0,8500 mm",
+                    "pos": {
+                        "x": 161.3623,
+                        "y": 121.7255
+                    },
+                    "uuid": "101c884a-d579-4a89-b8e3-132e130dca18"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "La piste a une extrémité non connectée",
+            "items": [
+                {
+                    "description": "Piste [VBUS_USB] sur B.Cu, long. 0,8500 mm",
+                    "pos": {
+                        "x": 158.6017,
+                        "y": 122.3456
+                    },
+                    "uuid": "e8e03fd8-f902-4a6a-8a68-e18c65fdb4d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Hauteur de texte hors de plage (board setup constraints silk text height hauteur min 0,8000 mm; réel 0,6000 mm)",
+            "items": [
+                {
+                    "description": "Texte empreinte de U4 (ANT (W.FL / MHF III))",
+                    "pos": {
+                        "x": 171.45,
+                        "y": 83.05
+                    },
+                    "uuid": "a4aaed09-e072-4bec-a03e-dc5f5167ede3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Polygone de U202 sur F.Silkscreen",
+                    "pos": {
+                        "x": 163.89,
+                        "y": 116.24
+                    },
+                    "uuid": "f111b8b0-303e-4bae-8bc2-054e36f481eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de U103",
+                    "pos": {
+                        "x": 132.67,
+                        "y": 103.4
+                    },
+                    "uuid": "15e0f715-17a6-4f38-9309-5be1567bf96f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Segment de U201 sur F.Silkscreen",
+                    "pos": {
+                        "x": 171.26,
+                        "y": 104.44
+                    },
+                    "uuid": "9bd85fd0-ef94-4631-a951-f4289873fdd0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de U106",
+                    "pos": {
+                        "x": 120.385185,
+                        "y": 70.547047
+                    },
+                    "uuid": "1b0976c7-aafc-47a0-ae9f-caeee30c743f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de U4",
+                    "pos": {
+                        "x": 171.35,
+                        "y": 68.05
+                    },
+                    "uuid": "b00d8eb8-637c-489f-84a8-0e64ec66a834"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Cercle de U4 sur B.Silkscreen",
+                    "pos": {
+                        "x": 166.85,
+                        "y": 83.05
+                    },
+                    "uuid": "3d3ed003-cf13-4c0d-8b6d-54214cdbfc01"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Texte empreinte de U4 (ANT (W.FL / MHF III))",
+                    "pos": {
+                        "x": 171.45,
+                        "y": 83.05
+                    },
+                    "uuid": "a4aaed09-e072-4bec-a03e-dc5f5167ede3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R121",
+                    "pos": {
+                        "x": 143.4708,
+                        "y": 96.8555
+                    },
+                    "uuid": "82121e30-a4b5-4e93-acfe-02dcefb0e6fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C3",
+                    "pos": {
+                        "x": 167.66,
+                        "y": 109.0
+                    },
+                    "uuid": "897068af-b467-429c-8ffb-e960dce36860"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C30",
+                    "pos": {
+                        "x": 172.35,
+                        "y": 99.16
+                    },
+                    "uuid": "dea629f0-8e07-4ee1-8e60-0c303dfff03e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R145",
+                    "pos": {
+                        "x": 135.3,
+                        "y": 84.4
+                    },
+                    "uuid": "756ff54c-5544-47d1-be46-606c9d8b2ce5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R127",
+                    "pos": {
+                        "x": 143.5715,
+                        "y": 92.5682
+                    },
+                    "uuid": "7dcff2c1-573f-4fe9-ac84-ce202040839c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R7",
+                    "pos": {
+                        "x": 158.67,
+                        "y": 109.0
+                    },
+                    "uuid": "3d0970f6-898c-4319-b666-dac444eafbab"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de R41",
+                    "pos": {
+                        "x": 182.9539,
+                        "y": 82.9833
+                    },
+                    "uuid": "d07c6bcd-f60d-4e68-9d2e-d08ef3861453"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Champ référence de C11",
+                    "pos": {
+                        "x": 173.8221,
+                        "y": 88.2685
+                    },
+                    "uuid": "ead0bc85-bf6a-4393-ae2a-62d5adafaffa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Sérigraphie tronquée par masque de soudure",
+            "items": [
+                {
+                    "description": "Segment de D103 sur B.Silkscreen",
+                    "pos": {
+                        "x": 161.29,
+                        "y": 135.0
+                    },
+                    "uuid": "e3f416f5-3463-4ce1-af80-d49c5a24ceb1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D110 sur F.Silkscreen",
+                    "pos": {
+                        "x": 116.196998,
+                        "y": 108.892891
+                    },
+                    "uuid": "2244f538-33a7-4000-9ea6-aab9b5d8cf38"
+                },
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                },
+                {
+                    "description": "Segment de D110 sur F.Silkscreen",
+                    "pos": {
+                        "x": 116.318791,
+                        "y": 104.061208
+                    },
+                    "uuid": "db6e15ba-2824-41d2-8503-0db0a324f5a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                },
+                {
+                    "description": "Champ référence de D110",
+                    "pos": {
+                        "x": 118.11991,
+                        "y": 106.264614
+                    },
+                    "uuid": "d4f47a76-948e-4b61-a1f6-f4e8b0e4bd6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D110 sur F.Silkscreen",
+                    "pos": {
+                        "x": 118.272446,
+                        "y": 108.663733
+                    },
+                    "uuid": "30fd2824-4ef9-409a-a1ab-4b2a518fdb51"
+                },
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C150",
+                    "pos": {
+                        "x": 116.900354,
+                        "y": 108.814478
+                    },
+                    "uuid": "4082f76f-4020-4d51-a572-caa6a7e9f33d"
+                },
+                {
+                    "description": "Segment de D110 sur F.Silkscreen",
+                    "pos": {
+                        "x": 117.07579,
+                        "y": 109.171682
+                    },
+                    "uuid": "e9048149-708b-441d-90b8-11fcb5ab39a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D114 sur F.Silkscreen",
+                    "pos": {
+                        "x": 149.021209,
+                        "y": 95.938792
+                    },
+                    "uuid": "0aebde11-cada-458d-b771-21601e5353ac"
+                },
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                },
+                {
+                    "description": "Champ référence de D114",
+                    "pos": {
+                        "x": 147.22009,
+                        "y": 93.735386
+                    },
+                    "uuid": "4ad015c3-77df-4941-9fdf-3bd0c0f87556"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                },
+                {
+                    "description": "Segment de D114 sur F.Silkscreen",
+                    "pos": {
+                        "x": 147.067554,
+                        "y": 91.336267
+                    },
+                    "uuid": "442dd6a9-452e-4b4c-8a61-03fef8d0415f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                },
+                {
+                    "description": "Segment de D114 sur F.Silkscreen",
+                    "pos": {
+                        "x": 148.26421,
+                        "y": 90.828318
+                    },
+                    "uuid": "f910ef22-c79d-4e22-9804-731fa3348b24"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C154",
+                    "pos": {
+                        "x": 148.439646,
+                        "y": 91.185522
+                    },
+                    "uuid": "16fa2de3-bc1c-436e-b205-7184b4f2ee04"
+                },
+                {
+                    "description": "Segment de D114 sur F.Silkscreen",
+                    "pos": {
+                        "x": 149.143002,
+                        "y": 91.107109
+                    },
+                    "uuid": "d5421851-e094-432c-a9a4-5de6615b7203"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D112 sur F.Silkscreen",
+                    "pos": {
+                        "x": 141.333733,
+                        "y": 114.397554
+                    },
+                    "uuid": "55c60bf5-5b10-466f-802b-ea638e8eaf8d"
+                },
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                },
+                {
+                    "description": "Segment de D112 sur F.Silkscreen",
+                    "pos": {
+                        "x": 141.841682,
+                        "y": 115.59421
+                    },
+                    "uuid": "6969047e-2830-4ba7-8384-1401721b1cb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D112 sur F.Silkscreen",
+                    "pos": {
+                        "x": 141.562891,
+                        "y": 116.473002
+                    },
+                    "uuid": "3c1fe55f-cb1b-4154-b031-251af384d6c0"
+                },
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D112 sur F.Silkscreen",
+                    "pos": {
+                        "x": 136.731208,
+                        "y": 116.351209
+                    },
+                    "uuid": "49e11c38-b6b4-4304-b0bf-b759022dd369"
+                },
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C152",
+                    "pos": {
+                        "x": 141.484478,
+                        "y": 115.769646
+                    },
+                    "uuid": "62aef6e0-e71f-4329-8814-6a9bd7f9a8d5"
+                },
+                {
+                    "description": "Champ référence de D112",
+                    "pos": {
+                        "x": 138.934614,
+                        "y": 114.55009
+                    },
+                    "uuid": "9dfab715-e748-4311-ab98-2c21516722d7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D116 sur F.Silkscreen",
+                    "pos": {
+                        "x": 123.498318,
+                        "y": 84.40579
+                    },
+                    "uuid": "3b0caca8-0f39-4e18-bcc1-c6fc9283a2c3"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D116 sur F.Silkscreen",
+                    "pos": {
+                        "x": 123.777109,
+                        "y": 83.526998
+                    },
+                    "uuid": "604bdc23-d4ba-47d8-8ec1-a7e19a52b174"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D116 sur F.Silkscreen",
+                    "pos": {
+                        "x": 124.006267,
+                        "y": 85.602446
+                    },
+                    "uuid": "39207c8d-6b45-4710-a038-644a1668fb86"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de D116 sur F.Silkscreen",
+                    "pos": {
+                        "x": 128.608792,
+                        "y": 83.648791
+                    },
+                    "uuid": "7dee31d2-46ba-46ca-89b4-0f05874da03e"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de D116",
+                    "pos": {
+                        "x": 126.405386,
+                        "y": 85.44991
+                    },
+                    "uuid": "02c6ea18-b264-4ff6-8a2d-f3302f88fedd"
+                },
+                {
+                    "description": "Champ référence de C156",
+                    "pos": {
+                        "x": 123.855522,
+                        "y": 84.230354
+                    },
+                    "uuid": "c5748c3d-ffd5-4ce9-8fca-d8ba8c12d7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C3",
+                    "pos": {
+                        "x": 167.66,
+                        "y": 109.0
+                    },
+                    "uuid": "897068af-b467-429c-8ffb-e960dce36860"
+                },
+                {
+                    "description": "Segment de R5 sur B.Silkscreen",
+                    "pos": {
+                        "x": 168.12,
+                        "y": 109.153641
+                    },
+                    "uuid": "fc1bebe2-a5a5-4e8f-8eb3-38464a21ea88"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Polygone de U1 sur B.Silkscreen",
+                    "pos": {
+                        "x": 162.28,
+                        "y": 109.94
+                    },
+                    "uuid": "32d06545-adce-4f5c-bb1a-f3b61520e009"
+                },
+                {
+                    "description": "Champ référence de U1",
+                    "pos": {
+                        "x": 163.0,
+                        "y": 110.65
+                    },
+                    "uuid": "e038fe7f-401c-46b9-8df5-7708ae485af5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de L1 sur B.Silkscreen",
+                    "pos": {
+                        "x": 161.64,
+                        "y": 115.01
+                    },
+                    "uuid": "89333d00-e312-4140-928f-fad3069417f7"
+                },
+                {
+                    "description": "Champ référence de L1",
+                    "pos": {
+                        "x": 163.0,
+                        "y": 115.45
+                    },
+                    "uuid": "ec173d67-bb52-4fd8-90cb-b1a6cae7210e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R7",
+                    "pos": {
+                        "x": 158.67,
+                        "y": 109.0
+                    },
+                    "uuid": "3d0970f6-898c-4319-b666-dac444eafbab"
+                },
+                {
+                    "description": "Segment de C4 sur B.Silkscreen",
+                    "pos": {
+                        "x": 159.14,
+                        "y": 109.107836
+                    },
+                    "uuid": "4a0f460a-20b6-4afb-8b00-112c550ffd2c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C11",
+                    "pos": {
+                        "x": 173.8221,
+                        "y": 88.2685
+                    },
+                    "uuid": "ead0bc85-bf6a-4393-ae2a-62d5adafaffa"
+                },
+                {
+                    "description": "Segment de R10 sur B.Silkscreen",
+                    "pos": {
+                        "x": 174.616559,
+                        "y": 88.5169
+                    },
+                    "uuid": "f05dc3c4-0081-47da-9689-87ddf5bb49a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de R122 sur B.Silkscreen",
+                    "pos": {
+                        "x": 159.9775,
+                        "y": 96.237258
+                    },
+                    "uuid": "10936e21-5852-411b-a2cd-4a166fdd85b1"
+                },
+                {
+                    "description": "Champ référence de C111",
+                    "pos": {
+                        "x": 159.43,
+                        "y": 96.0
+                    },
+                    "uuid": "d2f6188a-ebd1-4d41-b7a5-5febf5f50f81"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de D125",
+                    "pos": {
+                        "x": 158.3084,
+                        "y": 94.1761
+                    },
+                    "uuid": "b81d1abd-cac7-48a7-8fc7-31be528acee6"
+                },
+                {
+                    "description": "Champ référence de C111",
+                    "pos": {
+                        "x": 159.43,
+                        "y": 96.0
+                    },
+                    "uuid": "d2f6188a-ebd1-4d41-b7a5-5febf5f50f81"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R126",
+                    "pos": {
+                        "x": 145.4094,
+                        "y": 102.4001
+                    },
+                    "uuid": "61e84ef1-dae9-4ca0-8f8f-675431aeddfe"
+                },
+                {
+                    "description": "Champ référence de C117",
+                    "pos": {
+                        "x": 147.7459,
+                        "y": 104.1873
+                    },
+                    "uuid": "9a15e431-76b8-40cd-8188-61d274d9396a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de C30",
+                    "pos": {
+                        "x": 172.35,
+                        "y": 99.16
+                    },
+                    "uuid": "dea629f0-8e07-4ee1-8e60-0c303dfff03e"
+                },
+                {
+                    "description": "Segment de C31 sur B.Silkscreen",
+                    "pos": {
+                        "x": 171.242164,
+                        "y": 99.37
+                    },
+                    "uuid": "f4ff19c0-d62e-4b95-aa31-e0a1718f7a2b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de U105",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 106.4
+                    },
+                    "uuid": "44e31edd-f4f5-430c-bb67-b332246866b4"
+                },
+                {
+                    "description": "Polygone de U105 sur B.Silkscreen",
+                    "pos": {
+                        "x": 112.05,
+                        "y": 105.51
+                    },
+                    "uuid": "5c8020be-6531-4137-921f-096178253e45"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de L136",
+                    "pos": {
+                        "x": 123.5,
+                        "y": 107.05
+                    },
+                    "uuid": "8baa4fec-bdf0-44e4-b475-408c5353b7f9"
+                },
+                {
+                    "description": "Segment de Q101 sur B.Silkscreen",
+                    "pos": {
+                        "x": 124.26,
+                        "y": 107.44
+                    },
+                    "uuid": "ce3dafc8-d53e-49f9-a737-154d9f9d5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de Q101 sur B.Silkscreen",
+                    "pos": {
+                        "x": 122.74,
+                        "y": 107.44
+                    },
+                    "uuid": "4de48710-6bcb-495f-897d-4c6597824fd6"
+                },
+                {
+                    "description": "Champ référence de L136",
+                    "pos": {
+                        "x": 123.5,
+                        "y": 107.05
+                    },
+                    "uuid": "8baa4fec-bdf0-44e4-b475-408c5353b7f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de L136",
+                    "pos": {
+                        "x": 123.5,
+                        "y": 107.05
+                    },
+                    "uuid": "8baa4fec-bdf0-44e4-b475-408c5353b7f9"
+                },
+                {
+                    "description": "Segment de Q101 sur B.Silkscreen",
+                    "pos": {
+                        "x": 124.26,
+                        "y": 108.44
+                    },
+                    "uuid": "d4cbcee4-c877-4a3a-96a1-c4097d42e134"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de R143 sur B.Silkscreen",
+                    "pos": {
+                        "x": 130.96,
+                        "y": 125.677064
+                    },
+                    "uuid": "83796847-e427-41ea-be37-ffc5630eaf51"
+                },
+                {
+                    "description": "Champ référence de C138",
+                    "pos": {
+                        "x": 130.6,
+                        "y": 123.5
+                    },
+                    "uuid": "d69ccb42-8d7d-42fe-bebd-d65568dc39b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R134",
+                    "pos": {
+                        "x": 124.3562,
+                        "y": 125.5907
+                    },
+                    "uuid": "b650d2bc-8d04-4167-a900-67c8d85fd0c5"
+                },
+                {
+                    "description": "Champ référence de J103",
+                    "pos": {
+                        "x": 125.35,
+                        "y": 126.2
+                    },
+                    "uuid": "e10ae516-124c-4bf9-9986-2cbbc170b257"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R121",
+                    "pos": {
+                        "x": 143.4708,
+                        "y": 96.8555
+                    },
+                    "uuid": "82121e30-a4b5-4e93-acfe-02dcefb0e6fd"
+                },
+                {
+                    "description": "Segment de C113 sur B.Silkscreen",
+                    "pos": {
+                        "x": 143.9122,
+                        "y": 98.53468
+                    },
+                    "uuid": "eafa0bf2-cfa7-4507-a249-969a6a482ebd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R127",
+                    "pos": {
+                        "x": 143.5715,
+                        "y": 92.5682
+                    },
+                    "uuid": "7dcff2c1-573f-4fe9-ac84-ce202040839c"
+                },
+                {
+                    "description": "Champ référence de FB115",
+                    "pos": {
+                        "x": 145.7971,
+                        "y": 90.7084
+                    },
+                    "uuid": "9e0dc3a6-3b7c-4f18-a8a8-0a152c0c44de"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de R141 sur B.Silkscreen",
+                    "pos": {
+                        "x": 135.6475,
+                        "y": 84.637258
+                    },
+                    "uuid": "01cf581f-c454-4180-91c2-56a40fd82602"
+                },
+                {
+                    "description": "Champ référence de R145",
+                    "pos": {
+                        "x": 135.3,
+                        "y": 84.4
+                    },
+                    "uuid": "756ff54c-5544-47d1-be46-606c9d8b2ce5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Segment de R206 sur B.Silkscreen",
+                    "pos": {
+                        "x": 171.48,
+                        "y": 67.553641
+                    },
+                    "uuid": "3a883138-e4c1-4e72-95a9-89eab9c1d487"
+                },
+                {
+                    "description": "Champ référence de U4",
+                    "pos": {
+                        "x": 171.35,
+                        "y": 68.05
+                    },
+                    "uuid": "b00d8eb8-637c-489f-84a8-0e64ec66a834"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Champ référence de R39",
+                    "pos": {
+                        "x": 162.3588,
+                        "y": 82.1458
+                    },
+                    "uuid": "303d52cb-41db-4dc1-a617-504de64fdc1c"
+                },
+                {
+                    "description": "Cercle de U4 sur B.Silkscreen",
+                    "pos": {
+                        "x": 163.05,
+                        "y": 82.9
+                    },
+                    "uuid": "5bea2a3c-8f39-485b-b578-fd270339d858"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Recouvrement de sérigraphie",
+            "items": [
+                {
+                    "description": "Cercle de U4 sur B.Silkscreen",
+                    "pos": {
+                        "x": 166.85,
+                        "y": 83.05
+                    },
+                    "uuid": "3d3ed003-cf13-4c0d-8b6d-54214cdbfc01"
+                },
+                {
+                    "description": "Texte empreinte de U4 (ANT (W.FL / MHF III))",
+                    "pos": {
+                        "x": 171.45,
+                        "y": 83.05
+                    },
+                    "uuid": "a4aaed09-e072-4bec-a03e-dc5f5167ede3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

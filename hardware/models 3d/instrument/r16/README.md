@@ -1,11 +1,13 @@
 # Instrument KHEPRI, pile r16 : export de présentation
 
-- **Date :** 7 décembre 2026
+- **Date :** 7 décembre 2026, réexporté le 8 décembre (façade r19 : inverseur à trois positions ARRÊT / SOL / VOL à la
+  place de MARCHE/ARRÊT et VOL/SOL, capot rouge de la coupure propulsion retourné, encoches de détrompage, anneau
+  lumineux en C de r18)
 - **Source :** `SmartKnob_KHEPRI_175_TDB.SLDASM`, configuration « Fiches coudées » (et « Fiches droites » pour les fichiers `_droites`), cartes façade, contrôle et BSR Drive r16
   (USB de façade, câble GH 4 J30 → J29).
 - **Apparences :** tableau de bord (`Tableau_de_bord_ep3`) en carbone (apparence SolidWorks « carbon fiber eproxy 2d ») ;
   façade en noir satiné : capot (`Capot_Facade_Octo`), bouton (`Bague_Rotative_175_TDB`, `RotorSpacer_TDB`, support et
-  entretoise de l'écran rond), les trois inverseurs CK 7101 et les 4 vis du tableau ; écrans (1,75" et 1,64") en verre noir.
+  entretoise de l'écran rond), les inverseurs (C&K 7211 à trois positions et 7101 sous le capot rouge) et les 4 vis du tableau ; écrans (1,75" et 1,64") en verre noir.
   Le capot rouge de l'inverseur protégé (`Capot_Rouge_SW103`) reste rouge.
 
 | Fichier | Contenu |

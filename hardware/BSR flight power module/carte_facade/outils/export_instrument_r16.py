@@ -118,14 +118,18 @@ if step == "r3":    # pièces du bouton vues par la tranche (entretoise et suppo
     t.GraphicsRedraw2(); e, w = ref(), ref(); P("save", t.Save3(1, e, w), e.value); P("RESULT OK")
 if step == "p":     # mêmes apparences posées dans les pièces (faces), pour que le STEP les emporte
     noires = ("Capot_Facade_Octo", "Bague_Rotative_175_TDB", "RotorSpacer_TDB", "Support_Ecran_175", "Entretoise_Ecran_175",
-              "Vis_M2_92095A451", "Vis_M4x6_ISO7380", "CK_7101_K12_encombrement_1.step")
+              "Vis_M2_92095A451", "Vis_M4x6_ISO7380", "CK_7101_K12_encombrement_1.step",
+              "CK_7211_K12_encombrement.step", "CK_7101_K12_encombrement.step",
+              "CK_7211_K12_encombrement_1.step")
     verres = ("Dalle_AMOLED_175", "MS-DO0164FMST02")
     VERRE = [0.02, 0.02, 0.025, 0.5, 0.8, 1.0, 0.9, 0.0, 0.0]
     chemins = {}
     for c in t.GetComponents(False):
         if c.IsSuppressed: continue
         p = c.GetPathName; b = os.path.basename(p).rsplit(".", 1)[0]
-        if p.lower().endswith(".sldprt") and (b in noires or b in verres or b == "Tableau_de_bord_ep3"): chemins[b] = p
+        if p.lower().endswith(".sldprt") and (b in noires or b in verres or b == "Tableau_de_bord_ep3" or b.startswith("CK_7")): chemins[b] = p
+    if len(sys.argv) > 2: chemins = {k: v for k, v in chemins.items() if any(k.startswith(a) for a in sys.argv[2:])}   # seulement les pièces nommées
+    P("pieces", list(chemins))
     bon = [q for q in carbones() if "eproxy" in q.lower() or "epoxy" in q.lower()][0]
     for b, p in chemins.items():
         e, w = ref(), ref(); d = sw.OpenDoc6(p, 1, 1, "", e, w)

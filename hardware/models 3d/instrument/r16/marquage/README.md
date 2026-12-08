@@ -1,19 +1,20 @@
-# Marquage des inverseurs (r17) : texture à poser sur le modèle 3D
+# Marquage des inverseurs (r19) : texture à poser sur le modèle 3D
 
 Le marquage des fonctions n'est pas encore dans la CAO (ni sérigraphie, ni gravure) : il est fourni ici comme texture,
 à poser par-dessus la face avant de l'instrument dans la maquette web.
 
-Contenu : `marquage_facade_r17.png` (3500 × 3500 px, fond transparent, texte blanc), `marquage_facade_r17.json`
-(placement et liste des libellés), `marquage_facade_r17_controle.png` (aperçu avec l'ouverture du tableau, les canons, le
+Contenu : `marquage_facade_r19.png` (3500 × 3500 px, fond transparent, texte blanc), `marquage_facade_r19.json`
+(placement et liste des libellés), `marquage_facade_r19_controle.png` (aperçu avec l'ouverture du tableau, les canons, le
 capot rouge et les vis, pour vérifier), `genere_marquage.py` (régénère les trois).
 
-| Inverseur | Fonction | ▲ position haute | ▼ position basse | Libellé placé |
-|---|---|---|---|---|
-| SW101 | ALIM | MARCHE | ARRÊT | sous l'inverseur, sur le carbone |
-| SW102 | MODE | VOL | SOL | sous l'inverseur, sur le carbone |
-| SW103 (capot rouge) | PROPULSION | MARCHE | COUPURE | au-dessus du capot rouge, sur le carbone |
+| Inverseur | Fonction | Positions (haut → bas) | Libellé placé |
+|---|---|---|---|
+| SW101, trois positions (r19) | INSTRUMENT | ▲ VOL, ● SOL, ▼ ARRÊT | sous l'inverseur, sur le carbone |
+| SW103 (capot rouge) | PROPULSION | ▲ MARCHE, ▼ COUPURE | au-dessus du capot rouge, sur le carbone |
 
-Règles suivies (D. Colin, 7 déc. 2026) : ON en haut, une seule logique pour les trois (fonction, puis ▲ haut, ▼ bas),
+Depuis r19, MARCHE/ARRÊT et VOL/SOL sont réunis dans un seul inverseur à trois positions, centré en (30,28 ; −30,4).
+
+Règles suivies (D. Colin, 7 déc. 2026) : ON en haut, une seule logique (fonction, puis les positions de haut en bas),
 lisible sans ambiguïté. Les libellés sont hors de l'ouverture du tableau : dedans, la place est prise par l'écran 1,64",
 les anneaux de verrouillage et le capot rouge.
 
@@ -29,7 +30,7 @@ modèle, y compris une rotation pour passer en Y en haut) :
 
 ```js
 import * as THREE from 'three';
-const tex = await new THREE.TextureLoader().loadAsync('marquage_facade_r17.png');
+const tex = await new THREE.TextureLoader().loadAsync('marquage_facade_r19.png');
 tex.colorSpace = THREE.SRGBColorSpace;
 tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const mat = new THREE.MeshBasicMaterial({
@@ -46,9 +47,9 @@ gltf.scene.getObjectByName('SmartKnob_KHEPRI_175_TDB').add(plan);
 - Le texte est en `MeshBasicMaterial` (non éclairé) pour rester lisible ; pour un rendu plus réaliste (texte imprimé sur le
   carbone), `MeshStandardMaterial` avec `roughness: 0.6`.
 - Valable pour les deux variantes (fiches coudées et droites) : la face avant est la même.
-- Contrôle : les libellés « ALIM » et « MODE » tombent juste sous les deux inverseurs du bas, « PROPULSION » juste
+- Contrôle : les libellés « INSTRUMENT » tombe juste sous l'inverseur du bas, « PROPULSION » juste
   au-dessus du capot rouge ; s'ils sont en miroir ou à l'opposé, le plan a été posé ailleurs que sous ce nœud.
 - Option du site « fiches coudées / droites » : poser le plan une fois par GLB chargé (ou le garder et le rattacher au
   nœud racine du modèle affiché).
 
-Les GLB datent d'avant r17 : capot rouge encore charnière en haut, ergots non visibles. Le marquage n'en dépend pas.
+Les GLB et STEP de ce dossier sont réexportés en r19 (inverseur à trois positions, capot rouge retourné, encoches).
