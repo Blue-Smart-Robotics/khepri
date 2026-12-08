@@ -7,7 +7,7 @@ NUL = VARIANT(pythoncom.VT_DISPATCH, None)
 def ref(): return VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
 def P(*a): print(*a, flush=True)
 B = os.path.expandvars(r"%USERPROFILE%\Desktop\Smart Knob Facade"); V4 = B + r"\V4_Carte_facade"
-NAT = V4 + r"\02_reconstruction"; AN = V4 + r"\14_anneau_led"; MAC = B + r"\Outils\macros_r18"
+NAT = V4 + r"\02_reconstruction"; AN = V4 + r"\14_anneau_led"; MAC = B + (r"\Outils\macros_r18b" if os.environ.get("R18B") else r"\Outils\macros_r18")
 TOP = NAT + r"\SmartKnob_KHEPRI_175_TDB.SLDASM"
 DOS = {"Anneau_LED_C": AN, "Capot_Facade_Octo": NAT}
 def topdoc():
@@ -16,6 +16,7 @@ def topdoc():
             e = ref(); sw.ActivateDoc3(d.GetTitle, False, 0, e); return sw.ActiveDoc
     e, w = ref(), ref(); sw.OpenDoc6(TOP, 2, 1, "", e, w); e = ref(); sw.ActivateDoc3("SmartKnob_KHEPRI_175_TDB.SLDASM", False, 0, e); return sw.ActiveDoc
 step = sys.argv[1]
+PFX = "V5s_guide_led_L" if os.environ.get("R18B") else "V5s_anneau_led_C"
 if step == "m":
     for n in json.load(open(MAC + r"\liste.json")):
         d = DOS[n]
@@ -76,9 +77,9 @@ if step == "v":
             t.ClearSelection2(True)
             for n in cach: cs[n].Select4(True, NUL, False)
             t.ShowComponent2(); t.ClearSelection2(True)
-    vue("V5s_anneau_led_C_face.png", 1, zoom=("Anneau_LED_C",), k=0.8)
-    vue("V5s_anneau_led_C_iso.png", 7, zoom=("Anneau_LED_C",), k=0.75)
-    vue("V5s_anneau_led_C_seul.png", 7, garde=("Anneau_LED_C", "Carte_facade", "MountBase"), zoom=("Anneau_LED_C",), k=0.8)
+    vue(PFX + "_face.png", 1, zoom=("Anneau_LED_C",), k=0.8)
+    vue(PFX + "_iso.png", 7, zoom=("Anneau_LED_C",), k=0.75)
+    vue(PFX + "_seul.png", 7, garde=("Anneau_LED_C", "Carte_facade", "MountBase"), zoom=("Anneau_LED_C",), k=0.8)
     sw.SetUserPreferenceIntegerValue(6, old[0]); sw.SetUserPreferenceIntegerValue(9, old[1]); sw.SetUserPreferenceToggle(28, old[2])
     t.ShowNamedView2("", 7); t.ViewZoomtofit2(); e, w = ref(), ref(); P("save", t.Save3(1, e, w)); P("RESULT OK")
 if step == "t":     # transformation identité pour l'anneau (pièce dessinée dans le repère de l'assemblage)

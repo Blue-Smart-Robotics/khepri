@@ -1,4 +1,4 @@
-# Anneau lumineux en C autour du bouton (r18)
+# Guide de lumière en L autour du bouton (r18, r18b)
 
 Les 8 LED SK6812 latérales de la carte façade (cercle de rayon 15 à 18 mm autour de l'axe du bouton, z 0 à 2, comme le
 SmartKnob View d'origine) éclairent une pièce translucide, `Anneau_LED_C`, qui affleure la façade autour de la bague.
@@ -18,9 +18,11 @@ du MountBase (rayons 15 à 21,5), la jupe du bouton descend jusqu'à z 1,8 et la
 
 | Pièce | Définition |
 |---|---|
-| `Anneau_LED_C` (neuve, `step/Anneau_LED_C.step`) | Rayons 27,3 à 28,8 (liseré de 1,5 mm, jeu de 0,3 avec la bague de rayon 27,0), z 0,3 à 12,0 (affleure la face) ; entailles sous z 4,7, de ±3,4 mm, au droit des bossages des vis H101 / H102 (0 ; ±29,8). Matière : PMMA opale ou PETG / résine translucide blanche. Repère de l'assemblage (axe du bouton à l'origine). |
+| `Anneau_LED_C` (neuve, `step/Anneau_LED_C.step`) | **r18b : profil en L de révolution** (sans aucun trou dans le carbone) : pied horizontal de r 21,7 à 27,4, z 0,3 à 2,5, en face des LED (0,2 mm du MountBase), qui remonte en branche verticale jusqu'à affleurer la face. Branche verticale : rayons 27,3 à 28,8 (liseré de 1,5 mm, jeu de 0,3 avec la bague de rayon 27,0), z 0,3 à 12,0 (affleure la face) ; entailles sous z 4,7, de ±3,4 mm, au droit des bossages des vis H101 / H102 (0 ; ±29,8). Matière : PMMA opale ou PETG / résine translucide blanche. Repère de l'assemblage (axe du bouton à l'origine). |
 | `Capot_Facade_Octo` (reprise) | Logement des deux arcs (rayons 27,2 à 28,9, 0,3° de plus de chaque côté), z 3,4 à 12,5 : fonction `Logement_anneau_LED_r18`. Paroi restante de l'alésage : 0,6 mm. |
 | `MountBase` | À imprimer en matière claire ou translucide : les LED sont dans sa paroi, la lumière doit la traverser. |
+
+Vues r18b (guide en L) : [`V5s_guide_led_L_seul.png`](../doc/mecanique_V5/V5s_guide_led_L_seul.png), [`V5s_guide_led_L_iso.png`](../doc/mecanique_V5/V5s_guide_led_L_iso.png), [`V5s_guide_led_L_face.png`](../doc/mecanique_V5/V5s_guide_led_L_face.png). Script r18b : `outils/anneau_led_r18b.py`.
 
 Interférences : aucune avec l'anneau (598 paires dans l'assemblage, les mêmes qu'avant). Vues :
 [`V5s_anneau_led_C_face.png`](../doc/mecanique_V5/V5s_anneau_led_C_face.png),
