@@ -5,9 +5,13 @@
  * noir pur (pixel AMOLED éteint), mise à jour périodique à partir d'une structure de données
  * partagée, et rappels vers la couche radio.
  *
- * Pages : PRINCIPALE · AUTONOMIE · VIBRATIONS · SYSTÈME, plus l'alerte vibratoire plein écran et la
- * progression d'une mise à jour reçue de l'écran énergie (seul connecté au Wi-Fi).
- * Navigation : glisser au doigt, ou molette (accéléromètre aujourd'hui, moteur BLDC demain).
+ * Pages : PRINCIPALE · AUTONOMIE · VIBRATIONS · SYSTÈME, plus l'alerte vibratoire plein écran, l'alarme
+ * incendie plein écran et la progression d'une mise à jour reçue de l'écran énergie (seul connecté au Wi-Fi).
+ *
+ * Deux modes, donnés par l'inverseur de la façade (kh_panel.h) :
+ *   VOL   : fond noir, aucun tactile, la page SYSTÈME n'existe pas, pas de mise à jour ;
+ *   MAINT : fond bleu et mot « MAINT », tactile et options (SYSTÈME, mises à jour, remise à zéro incendie).
+ * Navigation : glisser au doigt (MAINT seulement), ou bouton : appui = page suivante (hors SYSTÈME en vol).
  *
  * Ce module n'appelle aucune fonction ESP-IDF : il compile aussi sur PC pour les aperçus.
  */
@@ -48,6 +52,7 @@ typedef struct {
     float pv_peak_w;         /* puissance solaire crête installée */
     float level_w;           /* puissance électrique du vol en palier */
     kh_peer_status_t peer;   /* écran énergie voisin (liaison automatique) */
+    bool bench;              /* carte d'essai sans maître : MAINT tant que l'inverseur n'a jamais parlé */
     bool upd_rx;             /* mise à jour en cours de réception depuis l'écran énergie */
     int upd_rx_pct;
     char fw[32];             /* version de ce firmware */
@@ -59,6 +64,8 @@ typedef struct {
     void (*on_demo)(bool enable); /* SIMULATION locale */
     void (*on_ack)(void);         /* acquittement de l'alerte vibratoire */
     void (*on_brightness)(int pct);
+    void (*on_fire_ack)(void);    /* coupe le signal sonore d'incendie */
+    void (*on_fire_reset)(void);  /* remise à zéro après incendie (MAINT seulement) */
 } kh_screen_cb_t;
 
 void kh_screen_init(const kh_screen_cb_t *cb);
@@ -68,9 +75,11 @@ void kh_screen_update(const kh_model_t *m, const kh_local_t *loc, int64_t now_ms
  * à faire à chaque tour de la boucle d'affichage */
 void kh_screen_set_throttle(float pct, int64_t adjust_ms);
 /* Molette : un cran (+1 / −1) → page suivante / précédente ; sur l'alerte, un cran l'acquitte */
-/* Petit coup vers l'arrière : acquitte l'alerte affichée, sinon page suivante */
+/* Appui du bouton (ou petit coup vers l'arrière) : acquitte l'incendie, puis l'alerte affichée, sinon page suivante */
 void kh_screen_push(void);
 bool kh_screen_alarm_visible(void);
+/* Mode MAINT affiché (dernier kh_screen_update) */
+bool kh_screen_maint(void);
 /* Bouton PWR (appui court) : acquitte l'alerte, sinon revient à la page MOTEURS */
 void kh_screen_button(void);
 void kh_screen_show_page(kh_page_t p, bool anim);

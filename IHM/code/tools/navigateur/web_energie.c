@@ -183,6 +183,7 @@ WEB_EXPORT(events) int web_events(void)
 }
 
 WEB_EXPORT(page) int web_page(void) { return ke_screen_page(); }
+WEB_EXPORT(maint) int web_maint(void) { return ke_screen_maint(); } /* mode donné par la trame façade relayée par le rond */
 WEB_EXPORT(demo) int web_demo(void) { return s_local.demo; }
 WEB_EXPORT(brightness) int web_brightness(void) { return s_local.brightness_pct; }
 WEB_EXPORT(version) const char *web_version(void) { return s_local.ota.running; }

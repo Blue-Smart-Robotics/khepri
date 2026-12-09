@@ -5,7 +5,7 @@ ROOT := ../..
 LV := $(ROOT)/components/lvgl
 P := $(ROOT)/components/khepri_proto
 FONTS := $(wildcard $(ROOT)/components/kh_fonts/fonts/*.c)
-COMMON := $(FONTS) $(P)/src/kh_model.c $(P)/src/khepri_espnow.c
+COMMON := $(FONTS) $(wildcard $(P)/src/*.c)
 DEFS := -DLV_CONF_SKIP -DLV_LVGL_H_INCLUDE_SIMPLE -DLV_MEM_CUSTOM=1 -DLV_COLOR_16_SWAP=0 -DLV_USE_PERF_MONITOR=0 \
         -DLV_FONT_MONTSERRAT_14=1 -DLV_USE_KEYBOARD=1 -DLV_USE_TEXTAREA=1 -DLV_USE_LIST=1
 INC := -I. -I$(LV) -I$(LV)/src -I$(P)/include -I$(ROOT)/components/kh_common/include -I$(ROOT)/components/kh_fonts/include

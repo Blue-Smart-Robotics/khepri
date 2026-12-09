@@ -30,7 +30,9 @@
 #include "freertos/task.h"
 #include "i2c_bsp.h"
 #include "kh_model.h"
+#include "kh_facade.h"
 #include "kh_ota.h"
+#include "kh_panel.h"
 #include "kh_wifi.h"
 #include "kh_peer.h"
 #include "khepri_link.h"
@@ -83,6 +85,15 @@ static volatile bool s_snap_new;
 
 static int64_t now_ms(void) { return esp_timer_get_time() / 1000; }
 
+/* Carte d'essai sans maître : MAINT tant que l'inverseur n'a jamais parlé (kh_panel_view) */
+#ifdef CONFIG_KHEPRI_MODE_BENCH
+#define MODE_BENCH true
+#else
+#define MODE_BENCH false
+#endif
+/* Tactile autorisé : seulement en MAINT (mis à jour par la tâche LVGL à chaque tour) */
+static volatile bool s_touch_ok = MODE_BENCH;
+
 /* ══════════════════════════════════════════════
  *  LVGL
  * ══════════════════════════════════════════════ */
@@ -112,6 +123,7 @@ static void lvgl_touch_cb(lv_indev_drv_t *drv, lv_indev_data_t *data)
 {
     uint8_t n = 0, b[4];
     data->state = LV_INDEV_STATE_RELEASED;
+    if (!s_touch_ok) return; /* en vol : plus de tactile */
     if (I2C_read_buff(TOUCH_ADDR, 0x02, &n, 1) != 0 || !n) return;
     if (I2C_read_buff(TOUCH_ADDR, 0x03, b, 4) != 0) return;
     int x = ((b[0] & 0x0F) << 8) | b[1];
@@ -155,6 +167,11 @@ static void lvgl_task(void *arg)
         if (have && (fresh || t - last >= 250)) {
             last = t;
             ke_screen_update(&model, &local, t);
+        }
+        if (have) { /* le mode peut changer (ou la trame vieillir) entre deux instantanés */
+            kh_panel_view_t pv;
+            kh_panel_view(&model, t, MODE_BENCH, &pv);
+            s_touch_ok = kh_touch_allowed(&pv);
         }
         uint32_t delay = lv_timer_handler();
         if (delay > 10) delay = 10;
@@ -234,12 +251,16 @@ static void ui_on_wifi_connect(const char *ssid, const char *pass) { kh_wifi_con
 static void ui_on_wifi_forget(void) { kh_wifi_forget(); }
 static void ui_on_ota_check(void) { kh_ota_check_now(); }
 
-/* Mise à jour autorisée moteurs arrêtés (ou régime inconnu) : pas de redémarrage en vol motorisé */
+/* Mise à jour autorisée en MAINT (au sol), moteurs arrêtés (ou régime inconnu), sans incendie en cours :
+ * pas de redémarrage en vol */
 static bool ota_can_update(void)
 {
     bool ok = true;
     int64_t t = now_ms();
     xSemaphoreTake(s_model_mux, portMAX_DELAY);
+    kh_panel_view_t v;
+    kh_panel_view(&s_model, t, MODE_BENCH, &v);
+    if (!kh_update_allowed(&v) || v.fire == KP_FIRE_ALARM || v.fire == KP_FIRE_ACK) ok = false;
     float w;
     if (!s_local.demo && kh_power_total(&s_model, t, &w) && w > 100.0f) ok = false;
     for (int k = 0; k < 2; k++)
@@ -290,6 +311,11 @@ static void ui_task(void *arg)
         }
         kh_model_t snap = s_model;
         xSemaphoreGive(s_model_mux);
+
+        /* le Wi-Fi n'existe qu'en MAINT : en vol l'écran ne cherche aucun réseau et reste sur le canal ESP-NOW */
+        kh_panel_view_t pv;
+        kh_panel_view(&snap, t, MODE_BENCH, &pv);
+        kh_wifi_set_allowed(kh_wifi_allowed(&pv));
 
         kh_wifi_get_status(&s_local.wifi);
         kh_ota_get_status(&s_local.ota);
@@ -408,6 +434,7 @@ void app_main(void)
     s_model_mux = xSemaphoreCreateMutex();
     model_reset();
 
+    s_local.bench = MODE_BENCH;
     s_local.espnow_channel = CONFIG_KHEPRI_ESPNOW_CHANNEL;
     s_local.thrust_ref_w = CONFIG_KHEPRI_THRUST_REF_W;
     s_local.batt_wh = CONFIG_KHEPRI_BATT_WH;
@@ -431,6 +458,7 @@ void app_main(void)
     if (khepri_link_bound()) khepri_link_bind(false); /* oublie une liaison directe d'une version précédente */
     kh_peer_init(KHP_ROLE_ENERGIE, on_rx);
     /* ── PARTIE 4 : Wi-Fi et mises à jour ── */
+    kh_wifi_set_allowed(MODE_BENCH); /* en vol : pas de Wi-Fi tant que le maître n'a pas dit SOL */
     kh_wifi_init();
     kh_ota_init(ota_can_update);
     start_task(ui_task, "ui", 10 * 1024, 4, tskNO_AFFINITY, true);

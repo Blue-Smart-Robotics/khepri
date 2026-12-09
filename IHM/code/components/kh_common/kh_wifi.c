@@ -22,6 +22,7 @@ static SemaphoreHandle_t s_mux;
 static kh_wifi_status_t s_st;
 static char s_pass[65];
 static int s_retry;
+static volatile bool s_allowed = true; /* faux en vol : le Wi-Fi n'existe qu'en MAINT (kh_panel.h) */
 
 static TaskHandle_t s_scan_task;
 static void scan_task(void *arg);
@@ -115,7 +116,8 @@ void kh_wifi_init(void)
         s_st.saved = true;
         unlock();
         ESP_LOGI(TAG, "réseau mémorisé : %s", ssid);
-        do_connect();
+        if (s_allowed) do_connect();
+        else ESP_LOGW(TAG, "Wi-Fi interdit hors MAINT : pas de connexion");
     }
 }
 
@@ -184,8 +186,34 @@ static void scan_task(void *arg)
     }
 }
 
+void kh_wifi_set_allowed(bool allowed)
+{
+    if (allowed == s_allowed) return;
+    s_allowed = allowed;
+    if (allowed) {
+        lock();
+        const bool saved = s_st.saved;
+        unlock();
+        s_retry = 0;
+        ESP_LOGI(TAG, "Wi-Fi autorisé (MAINT)");
+        if (saved) do_connect();
+    } else {
+        lock();
+        s_st.state = KH_WIFI_IDLE; /* avant la déconnexion : l'événement ne relance pas la connexion */
+        s_st.ip[0] = 0;
+        unlock();
+        esp_wifi_disconnect();
+        /* on revient sur le canal des autres écrans (ESP-NOW suit le point d'accès quand on y est connecté) */
+        esp_wifi_set_channel(CONFIG_KHEPRI_ESPNOW_CHANNEL, WIFI_SECOND_CHAN_NONE);
+        ESP_LOGW(TAG, "Wi-Fi coupé : hors MAINT");
+    }
+}
+
+bool kh_wifi_is_allowed(void) { return s_allowed; }
+
 void kh_wifi_scan(void)
 {
+    if (!s_allowed) return;
     lock();
     bool busy = s_st.scanning;
     if (!busy) s_st.scanning = true;
@@ -203,6 +231,7 @@ bool kh_wifi_scanning(void)
 
 void kh_wifi_connect(const char *ssid, const char *password)
 {
+    if (!s_allowed) return;
     lock();
     strlcpy(s_st.ssid, ssid, sizeof s_st.ssid);
     strlcpy(s_pass, password ? password : "", sizeof s_pass);

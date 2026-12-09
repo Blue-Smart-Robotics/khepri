@@ -20,7 +20,28 @@ menu "KHEPRI - ecran rond 1.75 (regime moteur)"
         int "UART facade : vitesse (bauds)"
         depends on KHEPRI_BOARD_BSR
         range 9600 2000000
-        default 115200
+        default 921600
+        help
+            Vitesse de la liaison avec le STM32 de la facade (lots KH encadres, voir kh_wire.h).
+
+    config KHEPRI_MODE_BENCH
+        bool "Carte d'essai : MAINT (tactile, options) tant que l'inverseur n'a jamais parle"
+        default y
+        help
+            L'inverseur ARRET / SOL / VOL de la facade est lu par la carte de controle (maitre), qui
+            envoie le mode a l'ecran (trame 0x682). Sans maitre, l'ecran resterait en VOL : fond noir,
+            sans tactile ni page SYSTEME, donc impossible a regler sur table. Avec cette option, il
+            reste en MAINT tant qu'aucune trame de l'inverseur n'a jamais ete recue ; des qu'il en
+            recoit une, seul le maitre decide (et une trame perimee repasse en VOL).
+            A DESACTIVER dans l'instrument definitif.
+
+    config KHEPRI_KNOB_STRENGTH
+        int "Bouton moteur : force des crans (0 a 255)"
+        range 0 255
+        default 160
+        help
+            Envoye au STM32 de la facade dans le profil des crans (trame 0x691). Valeur de depart :
+            a regler sur le vrai bouton, avec les gens qui le tiendront, gants compris.
 
     config KHEPRI_DEMO_DEFAULT
         bool "Simulation locale active au premier demarrage"

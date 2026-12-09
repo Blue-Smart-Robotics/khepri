@@ -1,0 +1,675 @@
+/* Tests sur PC de la façade : inverseurs, mode MAINT/VOL, incendie, anneau de LED, crans, liaison filaire.
+ *   make -C tests && ./tests/test_panel */
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "kh_facade.h"
+#include "kh_fire.h"
+#include "kh_haptic.h"
+#include "kh_model.h"
+#include "kh_panel.h"
+#include "kh_ring.h"
+#include "kh_wire.h"
+#include "khepri_espnow.h"
+
+static int g_fail;
+#define CHECK(c)                                                   \
+    do {                                                           \
+        if (!(c)) {                                                \
+            printf("ÉCHEC %s:%d : %s\n", __FILE__, __LINE__, #c);  \
+            g_fail++;                                              \
+        }                                                          \
+    } while (0)
+
+static void send_panel(kh_model_t *m, uint8_t sw, uint8_t fire, int64_t now)
+{
+    kp_panel_t p = {.sw = sw, .fire = fire};
+    uint8_t d[8];
+    kp_panel_pack(d, &p);
+    kh_model_apply_frame(m, KP_ID_PANEL, d, 8, now);
+}
+
+/* ------------------------------------------------------------------ inverseurs */
+static void test_decode(void)
+{
+    /* table de vérité des contacts VOL / SOL : seul SOL franc donne MAINT */
+    CHECK(kh_sw_decode(KP_SW_VOL | KP_SW_PROP_ON).mode == KH_MODE_VOL);
+    CHECK(!kh_sw_decode(KP_SW_VOL | KP_SW_PROP_ON).mode_fault);
+    CHECK(kh_sw_decode(KP_SW_SOL | KP_SW_PROP_ON).mode == KH_MODE_MAINT);
+    CHECK(!kh_sw_decode(KP_SW_SOL | KP_SW_PROP_ON).mode_fault);
+    CHECK(kh_sw_decode(KP_SW_PROP_ON).mode == KH_MODE_VOL);                         /* aucun contact : VOL */
+    CHECK(kh_sw_decode(KP_SW_PROP_ON).mode_fault);
+    CHECK(kh_sw_decode(KP_SW_VOL | KP_SW_SOL | KP_SW_PROP_ON).mode == KH_MODE_VOL); /* les deux : VOL */
+    CHECK(kh_sw_decode(KP_SW_VOL | KP_SW_SOL | KP_SW_PROP_ON).mode_fault);
+    /* propulsion : MARCHE seul = en marche ; tout le reste = coupée */
+    CHECK(!kh_sw_decode(KP_SW_VOL | KP_SW_PROP_ON).prop_cut);
+    CHECK(kh_sw_decode(KP_SW_VOL | KP_SW_PROP_CUT).prop_cut);
+    CHECK(!kh_sw_decode(KP_SW_VOL | KP_SW_PROP_CUT).prop_fault);
+    CHECK(kh_sw_decode(KP_SW_VOL).prop_cut && kh_sw_decode(KP_SW_VOL).prop_fault);
+    CHECK(kh_sw_decode(KP_SW_VOL | KP_SW_PROP_ON | KP_SW_PROP_CUT).prop_cut);
+    CHECK(kh_sw_decode(KP_SW_VOL | KP_SW_PROP_ON | KP_SW_PROP_CUT).prop_fault);
+    /* tous les octets possibles : jamais MAINT sans SOL seul, jamais « en marche » sans MARCHE seul */
+    for (int sw = 0; sw < 256; sw++) {
+        const kh_sw_state_t s = kh_sw_decode((uint8_t)sw);
+        const int sol = !!(sw & KP_SW_SOL), vol = !!(sw & KP_SW_VOL);
+        CHECK((s.mode == KH_MODE_MAINT) == (sol && !vol));
+        CHECK(s.prop_cut == !((sw & KP_SW_PROP_ON) && !(sw & KP_SW_PROP_CUT)));
+    }
+}
+
+static void test_debounce(void)
+{
+    kh_sw_filter_t f = {0};
+    CHECK(kh_sw_filter(&f, KP_SW_VOL, 10) == KP_SW_VOL); /* premier échantillon pris tel quel */
+    CHECK(kh_sw_filter(&f, KP_SW_SOL, 10) == KP_SW_VOL); /* rebond */
+    CHECK(kh_sw_filter(&f, KP_SW_VOL, 10) == KP_SW_VOL);
+    CHECK(kh_sw_filter(&f, KP_SW_SOL, 10) == KP_SW_VOL);
+    uint8_t out = 0;
+    for (int i = 0; i < 6; i++) out = kh_sw_filter(&f, KP_SW_SOL, 10);
+    CHECK(out == KP_SW_SOL); /* stable depuis 50 ms */
+    /* le passage du levier par un cran sans contact (0) ne doit pas faire clignoter le mode */
+    out = kh_sw_filter(&f, 0, 10);
+    CHECK(out == KP_SW_SOL);
+    out = kh_sw_filter(&f, KP_SW_VOL, 10);
+    CHECK(out == KP_SW_SOL);
+    for (int i = 0; i < 6; i++) out = kh_sw_filter(&f, KP_SW_VOL, 10);
+    CHECK(out == KP_SW_VOL);
+}
+
+static void test_view(void)
+{
+    kh_model_t m;
+    kh_panel_view_t v;
+    kh_model_init(&m);
+
+    /* jamais de trame : banc = MAINT (cartes d'essai sans maître), vol = VOL */
+    kh_panel_view(&m, 1000, true, &v);
+    CHECK(v.mode == KH_MODE_MAINT && v.maint && !v.known && !v.fresh);
+    kh_panel_view(&m, 1000, false, &v);
+    CHECK(v.mode == KH_MODE_VOL && !v.maint && !kh_touch_allowed(&v) && !kh_wifi_allowed(&v) && !kh_update_allowed(&v) && !kh_settings_allowed(&v));
+
+    /* SOL franc → MAINT : toutes les options */
+    send_panel(&m, KP_SW_SOL | KP_SW_PROP_ON, KP_FIRE_CLEAR, 2000);
+    kh_panel_view(&m, 2100, false, &v);
+    CHECK(v.maint && v.known && v.fresh && v.prop_known && !v.prop_cut);
+    CHECK(kh_touch_allowed(&v) && kh_wifi_allowed(&v) && kh_update_allowed(&v) && kh_settings_allowed(&v));
+
+    /* trame périmée après en avoir reçu : VOL, même sur le banc (la maintenance n'est plus confirmée) */
+    kh_panel_view(&m, 2000 + KH_PANEL_STALE_MS + 1, true, &v);
+    CHECK(!v.maint && !v.fresh && v.known);
+
+    /* VOL */
+    send_panel(&m, KP_SW_VOL | KP_SW_PROP_ON, KP_FIRE_CLEAR, 10000);
+    kh_panel_view(&m, 10050, true, &v);
+    CHECK(!v.maint && !kh_touch_allowed(&v));
+
+    /* contacts incohérents : VOL, propulsion tenue pour coupée ; la mise en garde n'apparaît qu'après 1 s */
+    send_panel(&m, KP_SW_PROP_ON, KP_FIRE_CLEAR, 20000);
+    kh_panel_view(&m, 20100, false, &v);
+    CHECK(!v.maint && !v.sw_fault);
+    send_panel(&m, KP_SW_PROP_ON, KP_FIRE_CLEAR, 20900);
+    kh_panel_view(&m, 21100, false, &v);
+    CHECK(v.sw_fault && !v.maint);
+    send_panel(&m, KP_SW_VOL | KP_SW_PROP_ON, KP_FIRE_CLEAR, 22000);
+    kh_panel_view(&m, 22000, false, &v);
+    CHECK(!v.sw_fault);
+    send_panel(&m, KP_SW_VOL | KP_SW_PROP_CUT, KP_FIRE_CLEAR, 23000);
+    kh_panel_view(&m, 23000, false, &v);
+    CHECK(v.prop_cut && !v.sw_fault);
+
+    /* l'incendie en cours ne s'éteint pas parce que le maître se tait */
+    send_panel(&m, KP_SW_VOL | KP_SW_PROP_ON, KP_FIRE_ALARM, 30000);
+    kh_panel_view(&m, 30000 + 60000, false, &v);
+    CHECK(v.fire == KP_FIRE_ALARM && !v.fresh && !v.maint);
+}
+
+/* ------------------------------------------------------------------ incendie */
+static void run_fire(kh_fire_t *f, bool det, int64_t from, int64_t to)
+{
+    for (int64_t t = from; t < to; t += 100) kh_fire_step(f, det, false, false, t);
+}
+
+static void test_fire(void)
+{
+    kh_fire_t f;
+    kh_fire_out_t o;
+
+    /* profil LATCH : fixe + son ; appui = son coupé ; maîtrisé = rappel lent silencieux jusqu'à la remise à zéro */
+    kh_fire_init(&f, KH_FIRE_PROFILE_LATCH);
+    run_fire(&f, false, 100, 1000);
+    CHECK(f.state == KP_FIRE_CLEAR);
+    o = kh_fire_outputs(&f, 1000);
+    CHECK(!o.led && !o.buzzer && o.led_mode == KH_LED_OFF);
+    kh_fire_step(&f, true, false, false, 1000);
+    CHECK(f.state == KP_FIRE_ALARM);
+    o = kh_fire_outputs(&f, 1100);
+    CHECK(o.led && o.buzzer && o.led_mode == KH_LED_STEADY);
+    kh_fire_step(&f, true, true, false, 1200);
+    CHECK(f.state == KP_FIRE_ACK);
+    o = kh_fire_outputs(&f, 1300);
+    CHECK(o.led && !o.buzzer);
+    run_fire(&f, true, 1300, 30000); /* le feu dure : l'acquittement tient */
+    CHECK(f.state == KP_FIRE_ACK);
+    run_fire(&f, false, 30000, 30000 + KH_FIRE_CLEAR_MS - 200);
+    CHECK(f.state == KP_FIRE_ACK);
+    run_fire(&f, false, 30000 + KH_FIRE_CLEAR_MS - 200, 30000 + KH_FIRE_CLEAR_MS + 500);
+    CHECK(f.state == KP_FIRE_LATCHED);
+    o = kh_fire_outputs(&f, 60000); /* clignotement lent, sans son */
+    CHECK(o.led_mode == KH_LED_FLASH_SLOW && !o.buzzer);
+    CHECK(kh_fire_outputs(&f, 60000).led != kh_fire_outputs(&f, 60000 + KH_FIRE_SLOW_MS / 2).led);
+    kh_fire_step(&f, false, true, false, 70000); /* appuyer ne remet rien à zéro */
+    CHECK(f.state == KP_FIRE_LATCHED);
+    kh_fire_step(&f, true, false, false, 71000); /* nouveau départ de feu : alarme complète à nouveau */
+    CHECK(f.state == KP_FIRE_ALARM && kh_fire_outputs(&f, 71000).buzzer);
+    run_fire(&f, false, 71100, 71100 + KH_FIRE_CLEAR_MS + 200);
+    CHECK(f.state == KP_FIRE_LATCHED);
+    kh_fire_step(&f, false, false, true, 90000);
+    CHECK(f.state == KP_FIRE_CLEAR);
+
+    /* un détecteur qui saute (< 10 s de silence) ne fait pas croire à la fin de l'incendie */
+    kh_fire_init(&f, KH_FIRE_PROFILE_LATCH);
+    kh_fire_step(&f, true, false, false, 1000);
+    run_fire(&f, false, 1100, 1100 + KH_FIRE_CLEAR_MS - 1000);
+    kh_fire_step(&f, true, false, false, 20000);
+    run_fire(&f, false, 20100, 20100 + KH_FIRE_CLEAR_MS - 1000);
+    CHECK(f.state == KP_FIRE_ALARM);
+
+    /* profil PLAIN : clignote + son ; appui : son coupé ; maîtrisé : tout s'éteint */
+    kh_fire_init(&f, KH_FIRE_PROFILE_PLAIN);
+    kh_fire_step(&f, true, false, false, 1000);
+    o = kh_fire_outputs(&f, 1000);
+    CHECK(o.led_mode == KH_LED_FLASH_FAST && o.buzzer);
+    kh_fire_step(&f, true, true, false, 1100);
+    o = kh_fire_outputs(&f, 1100);
+    CHECK(o.led_mode == KH_LED_FLASH_FAST && !o.buzzer);
+    run_fire(&f, false, 1200, 1200 + KH_FIRE_CLEAR_MS + 200);
+    CHECK(f.state == KP_FIRE_CLEAR);
+    o = kh_fire_outputs(&f, 20000);
+    CHECK(o.led_mode == KH_LED_OFF && !o.led && !o.buzzer);
+    /* l'acquittement ne s'applique qu'à une alarme en cours, jamais par anticipation */
+    kh_fire_step(&f, false, true, false, 30000);
+    kh_fire_step(&f, true, false, false, 30100);
+    CHECK(f.state == KP_FIRE_ALARM);
+    /* la remise à zéro ne coupe pas une alarme en cours */
+    kh_fire_step(&f, true, false, true, 30200);
+    CHECK(f.state == KP_FIRE_ALARM);
+}
+
+/* démo : l'incendie simulé traverse bien le modèle jusqu'à la vue */
+static void test_demo_fire(void)
+{
+    kh_model_t m;
+    kh_panel_view_t v;
+    khn_frame_t f[KHN_MAX_FRAMES];
+    kh_model_init(&m);
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    int64_t t = 1000;
+    for (int i = 0; i < 5; i++, t += 100) {
+        const int n = kh_demo_frames(t, f, KHN_MAX_FRAMES);
+        for (int k = 0; k < n; k++) kh_model_apply_frame(&m, f[k].id, f[k].data, f[k].dlc, t);
+    }
+    kh_panel_view(&m, t, false, &v);
+    CHECK(v.fresh && !v.maint && v.fire == KP_FIRE_CLEAR);
+    kh_demo_fire_input(true);
+    for (int i = 0; i < 3; i++, t += 100) {
+        const int n = kh_demo_frames(t, f, KHN_MAX_FRAMES);
+        for (int k = 0; k < n; k++) kh_model_apply_frame(&m, f[k].id, f[k].data, f[k].dlc, t);
+    }
+    kh_panel_view(&m, t, false, &v);
+    CHECK(v.fire == KP_FIRE_ALARM);
+    {   /* sorties de la maquette : diode fixe et buzzer pendant l'alarme */
+        bool led = false, bz = false;
+        int mode = -1;
+        kh_demo_fire_outputs(t, &led, &bz, &mode);
+        CHECK(led && bz && mode == KH_LED_STEADY);
+    }
+    kh_demo_fire_ack();
+    for (int i = 0; i < 3; i++, t += 100) {
+        const int n = kh_demo_frames(t, f, KHN_MAX_FRAMES);
+        for (int k = 0; k < n; k++) kh_model_apply_frame(&m, f[k].id, f[k].data, f[k].dlc, t);
+    }
+    kh_panel_view(&m, t, false, &v);
+    CHECK(v.fire == KP_FIRE_ACK);
+    {   /* son coupé, diode toujours fixe */
+        bool led = false, bz = true;
+        int mode = -1;
+        kh_demo_fire_outputs(t, &led, &bz, &mode);
+        CHECK(!bz && mode == KH_LED_STEADY);
+    }
+    kh_demo_fire_input(false);
+    for (int i = 0; i < 130; i++, t += 100) {
+        const int n = kh_demo_frames(t, f, KHN_MAX_FRAMES);
+        for (int k = 0; k < n; k++) kh_model_apply_frame(&m, f[k].id, f[k].data, f[k].dlc, t);
+    }
+    kh_panel_view(&m, t, false, &v);
+    CHECK(v.fire == KP_FIRE_LATCHED); /* la démo utilise le profil LATCH */
+    /* remise à zéro refusée en VOL, acceptée en MAINT */
+    kh_demo_fire_reset();
+    for (int i = 0; i < 3; i++, t += 100) {
+        const int n = kh_demo_frames(t, f, KHN_MAX_FRAMES);
+        for (int k = 0; k < n; k++) kh_model_apply_frame(&m, f[k].id, f[k].data, f[k].dlc, t);
+    }
+    kh_panel_view(&m, t, false, &v);
+    CHECK(v.fire == KP_FIRE_LATCHED);
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    kh_demo_fire_reset();
+    for (int i = 0; i < 3; i++, t += 100) {
+        const int n = kh_demo_frames(t, f, KHN_MAX_FRAMES);
+        for (int k = 0; k < n; k++) kh_model_apply_frame(&m, f[k].id, f[k].data, f[k].dlc, t);
+    }
+    kh_panel_view(&m, t, false, &v);
+    CHECK(v.fire == KP_FIRE_CLEAR && v.maint);
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+}
+
+/* ------------------------------------------------------------------ trames */
+static void test_frames(void)
+{
+    uint8_t d[8];
+    kp_panel_t p = {.sw = 0x0A, .fire = 3, .usb = 5, .flags = 6, .usb_w = -150, .seq = 9, .rsv = 1}, q;
+    kp_panel_pack(d, &p);
+    kp_panel_unpack(d, &q);
+    CHECK(memcmp(&p, &q, sizeof p) == 0 || (p.sw == q.sw && p.fire == q.fire && p.usb == q.usb && p.flags == q.flags && p.usb_w == q.usb_w && p.seq == q.seq && p.rsv == q.rsv));
+    kp_knob_t k = {.value_pm = 1220, .force = 77, .flags = KP_KF_PRESSED | KP_KF_ENDSTOP, .vel_pm_s = -300, .seq = 4}, k2;
+    kp_knob_pack(d, &k);
+    kp_knob_unpack(d, &k2);
+    CHECK(k2.value_pm == 1220 && k2.force == 77 && k2.flags == k.flags && k2.vel_pm_s == -300 && k2.seq == 4);
+    kp_knob_cfg_t c = {.profile = KP_KNOB_THROTTLE, .fine_pm10 = 5, .solar_pm = 280, .level_pm = KP_PM_NONE, .strength = 160, .flags = 2}, c2;
+    kp_knob_cfg_pack(d, &c);
+    kp_knob_cfg_unpack(d, &c2);
+    CHECK(c2.profile == 1 && c2.fine_pm10 == 5 && c2.solar_pm == 280 && c2.level_pm == KP_PM_NONE && c2.strength == 160 && c2.flags == 2);
+    kp_ring_t r = {.base = KP_RING_THROTTLE, .alert = 1, .fire = 2, .bright = 200, .value_pm = 800, .power_pm = 1100}, r2;
+    kp_ring_pack(d, &r);
+    kp_ring_unpack(d, &r2);
+    CHECK(r2.base == 1 && r2.alert == 1 && r2.fire == 2 && r2.bright == 200 && r2.value_pm == 800 && r2.power_pm == 1100);
+    kp_cmd_pack(d, khn_cmd(KHN_CMD_ACK_FIRE, 0));
+    CHECK(khn_cmd_code(kp_cmd_unpack(d)) == KHN_CMD_ACK_FIRE);
+    kp_cmd_pack(d, khn_cmd(KHN_CMD_FIRE_RESET, 0));
+    CHECK(khn_cmd_code(kp_cmd_unpack(d)) == KHN_CMD_FIRE_RESET);
+}
+
+/* ------------------------------------------------------------------ anneau */
+static int lit(const kh_rgb_t *o)
+{
+    int n = 0;
+    for (int i = 0; i < KH_RING_N; i++) n += (o[i].r | o[i].g | o[i].b) != 0;
+    return n;
+}
+static int total(const kh_rgb_t *o)
+{
+    int s = 0;
+    for (int i = 0; i < KH_RING_N; i++) s += o[i].r + o[i].g + o[i].b;
+    return s;
+}
+
+static void test_ring(void)
+{
+    kh_rgb_t o[KH_RING_N];
+    kp_ring_t r = {.base = KP_RING_THROTTLE, .bright = 255};
+
+    /* silence : consigne et puissance nulles = anneau éteint */
+    kh_ring_render(&r, 0, o);
+    CHECK(lit(o) == 0);
+    kp_ring_t off = {.base = KP_RING_OFF, .bright = 255};
+    kh_ring_render(&off, 0, o);
+    CHECK(lit(o) == 0);
+
+    /* l'arc suit la puissance, du départ vers l'arrière */
+    int prev = 0;
+    for (int pm = 100; pm <= 1000; pm += 100) {
+        r.power_pm = (uint16_t)pm;
+        r.value_pm = 0;
+        kh_ring_render(&r, 0, o);
+        const int n = lit(o);
+        CHECK(n >= prev);
+        prev = n;
+    }
+    CHECK(prev >= 13 && prev <= 16);
+    /* à 100 % : vert ; au-delà : de l'ambre apparaît */
+    r.power_pm = 1000;
+    kh_ring_render(&r, 0, o);
+    int green = 0, amber = 0;
+    for (int i = 0; i < KH_RING_N; i++) {
+        green += o[i].g > o[i].r * 2 && o[i].g > 0;
+        amber += o[i].r > 0 && o[i].r >= o[i].g && o[i].g > o[i].b;
+    }
+    CHECK(green >= 10 && amber == 0);
+    r.power_pm = 1220;
+    kh_ring_render(&r, 0, o);
+    amber = 0;
+    for (int i = 0; i < KH_RING_N; i++) amber += o[i].r > 0 && o[i].r >= o[i].g && o[i].g > o[i].b;
+    CHECK(amber >= 1);
+
+    /* consigne : un point blanc, même sans puissance */
+    r.power_pm = 0;
+    r.value_pm = 500;
+    kh_ring_render(&r, 0, o);
+    int white = 0;
+    for (int i = 0; i < KH_RING_N; i++) white += o[i].r == o[i].g && o[i].g == o[i].b && o[i].r > 0;
+    CHECK(white == 1 && lit(o) == 1);
+
+    /* mise en garde : arc ambre qui respire, jamais de vert */
+    r.value_pm = 0;
+    r.power_pm = 600;
+    r.alert = 1;
+    kh_ring_render(&r, 0, o);
+    green = 0;
+    for (int i = 0; i < KH_RING_N; i++) green += o[i].g > o[i].r;
+    CHECK(green == 0 && lit(o) > 0);
+    const int a0 = total(o);
+    kh_ring_render(&r, 1000, o);
+    CHECK(total(o) != a0);
+
+    /* alarme : rouge qui clignote */
+    r.alert = 2;
+    kh_ring_render(&r, 10, o);
+    CHECK(lit(o) == KH_RING_N && o[0].r > o[0].g);
+    kh_ring_render(&r, 200, o);
+    CHECK(lit(o) == 0);
+
+    /* MAINT : bleu, qui respire ; une alerte reste prioritaire */
+    kp_ring_t m = {.base = KP_RING_MAINT, .bright = 255};
+    kh_ring_render(&m, 2000, o);
+    CHECK(lit(o) == KH_RING_N && o[0].b > o[0].r && o[0].b > o[0].g);
+    m.alert = 2;
+    kh_ring_render(&m, 10, o);
+    CHECK(o[0].r > o[0].b);
+
+    /* incendie : prioritaire, même éteint ou en MAINT ; LATCHED clignote lentement */
+    kp_ring_t fr = {.base = KP_RING_OFF, .fire = KP_FIRE_ALARM, .bright = 10};
+    kh_ring_render(&fr, 123, o);
+    CHECK(lit(o) == KH_RING_N && o[0].r > 100 && o[0].g < o[0].r); /* lisible même de nuit : plancher de luminosité */
+    fr.fire = KP_FIRE_ACK;
+    kh_ring_render(&fr, 123, o);
+    CHECK(lit(o) == KH_RING_N);
+    fr.fire = KP_FIRE_LATCHED;
+    kh_ring_render(&fr, 100, o);
+    CHECK(lit(o) == KH_RING_N);
+    kh_ring_render(&fr, 700, o);
+    CHECK(lit(o) == 0);
+
+    /* luminosité : jamais plus que demandé, jamais zéro en alarme */
+    kp_ring_t dim = {.base = KP_RING_THROTTLE, .bright = 0, .power_pm = 800};
+    kh_ring_render(&dim, 0, o);
+    const int t_dim = total(o);
+    dim.bright = 255;
+    kh_ring_render(&dim, 0, o);
+    CHECK(t_dim < total(o));
+}
+
+
+/* ------------------------------------------------------------------ alertes et demande d'anneau */
+static void test_alerts(void)
+{
+    kh_model_t m;
+    kh_panel_view_t v;
+    kh_energy_t e = {.batt_ok = true, .soc_pct = 80, .level_h = 3, .solar_ok = true};
+    kh_alerts_t a;
+    kh_model_init(&m);
+    memset(&v, 0, sizeof v);
+    kh_alerts(&m, &v, &e, 500, false, 1000, &a);
+    CHECK(a.level == 0);
+    /* le régime limite est une mise en garde, jamais une alarme rouge */
+    kh_alerts(&m, &v, &e, 1100, false, 1000, &a);
+    CHECK(a.level == 1 && a.regime_limit);
+    e.soc_pct = 14;
+    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    CHECK(a.level == 1 && a.soc_low);
+    e.soc_pct = 20;
+    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    CHECK(a.level == 0 && !a.soc_low);
+    e.level_h = 0.4f;
+    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    CHECK(a.level == 1 && a.endurance_low);
+    e.level_h = INFINITY;
+    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    CHECK(a.level == 0);
+    /* liaison perdue seulement si un maître est attendu */
+    kh_alerts(&m, &v, &e, 0, true, 1000, &a);
+    CHECK(a.level == 1 && a.link_lost);
+    v.sw_fault = true;
+    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    CHECK(a.level == 1 && a.sw_fault);
+    v.sw_fault = false;
+    /* alarme vibratoire en attente = rouge, au-dessus de tout */
+    m.alarm_pending = true;
+    kh_alerts(&m, &v, &e, 1100, true, 1000, &a);
+    CHECK(a.level == 2 && a.vib_alarm);
+
+    /* demande d'anneau */
+    kp_ring_t r;
+    kh_panel_view_t vf = {.maint = false, .fire = KP_FIRE_ACK};
+    kh_facade_ring(&a, &vf, 50.0f, 600, 200, &r);
+    CHECK(r.base == KP_RING_THROTTLE && r.alert == 2 && r.fire == KP_FIRE_ACK && r.bright == 200 && r.value_pm == 500 && r.power_pm == 600);
+    kh_panel_view_t vm = {.maint = true};
+    kh_alerts_t none = {0};
+    kh_facade_ring(&none, &vm, 150.0f, 9999, 255, &r);
+    CHECK(r.base == KP_RING_MAINT && r.alert == 0 && r.value_pm == 1220 && r.power_pm == 1220);
+    kh_facade_ring(&none, &vm, -5.0f, NAN, 255, &r);
+    CHECK(r.value_pm == 0 && r.power_pm == 0);
+}
+
+/* ------------------------------------------------------------------ crans */
+static void test_haptic(void)
+{
+    kh_energy_t e = {.solar_ok = true, .solar_w = 700};
+    kh_energy_cfg_t cfg = {.level_w = 2100};
+    kp_knob_cfg_t c;
+    kh_haptic_profile(&e, &cfg, 3500, 160, &c);
+    CHECK(c.profile == KP_KNOB_THROTTLE && c.solar_pm == 200 && c.level_pm == 600 && c.strength == 160 && c.fine_pm10 == KH_KNOB_FINE_PM10);
+
+    kh_detent_t d[40];
+    int n = kh_haptic_detents(&c, d, 40);
+    CHECK(n >= 10 && n <= 40);
+    CHECK(d[0].pm == 0 && d[0].kind == KH_DET_ZERO);
+    CHECK(d[n - 1].pm == KH_KNOB_LIMIT_PM && d[n - 1].kind == KH_DET_LIMIT);
+    int sol = 0, lev = 0;
+    for (int i = 0; i < n; i++) {
+        if (i) CHECK(d[i].pm > d[i - 1].pm); /* triés, sans doublon */
+        sol += d[i].kind == KH_DET_SOLAR && d[i].pm == 200;
+        lev += d[i].kind == KH_DET_LEVEL && d[i].pm == 600;
+    }
+    CHECK(sol == 1 && lev == 1);
+
+    /* soleil introuvable : pas de cran « soleil » */
+    e.solar_ok = false;
+    kh_haptic_profile(&e, &cfg, 3500, 160, &c);
+    CHECK(c.solar_pm == KP_PM_NONE);
+    n = kh_haptic_detents(&c, d, 40);
+    for (int i = 0; i < n; i++) CHECK(d[i].kind != KH_DET_SOLAR);
+    /* soleil au-delà de la course : pas de cran */
+    e.solar_ok = true;
+    e.solar_w = 9000;
+    kh_haptic_profile(&e, &cfg, 3500, 160, &c);
+    CHECK(c.solar_pm == KP_PM_NONE);
+    /* référence invalide */
+    kh_haptic_profile(&e, &cfg, 0, 160, &c);
+    CHECK(c.solar_pm == KP_PM_NONE && c.level_pm == KP_PM_NONE);
+
+    /* force : le rappel pointe toujours vers le cran le plus proche, et s'annule sur les crans */
+    e.solar_w = 700;
+    kh_haptic_profile(&e, &cfg, 3500, 255, &c);
+    n = kh_haptic_detents(&c, d, 40);
+    for (int i = 0; i < n; i++) CHECK(fabsf(kh_haptic_force(&c, (float)d[i].pm)) < 1e-3f);
+    for (int i = 0; i + 1 < n; i++) {
+        const float a = d[i].pm, b = d[i + 1].pm;
+        CHECK(kh_haptic_force(&c, a + (b - a) * 0.25f) < 0.0f); /* vers le cran bas */
+        CHECK(kh_haptic_force(&c, a + (b - a) * 0.75f) > 0.0f); /* vers le cran haut */
+    }
+    for (float pm = 0; pm <= 1220; pm += 1.0f) CHECK(fabsf(kh_haptic_force(&c, pm)) <= 1.0f);
+    CHECK(kh_haptic_force(&c, 1100) < 0.0f && kh_haptic_force(&c, 1220) <= -0.99f); /* au-delà de 100 % : on repousse */
+    /* le cran dur de 100 % est plus ferme qu'un cran fin */
+    float fine = 0, hard = 0;
+    for (float pm = 205; pm <= 245; pm += 0.5f) fine = fmaxf(fine, fabsf(kh_haptic_force(&c, pm)));
+    for (float pm = 950; pm <= 1000; pm += 0.5f) hard = fmaxf(hard, fabsf(kh_haptic_force(&c, pm)));
+    CHECK(hard > fine);
+    /* la force suit le réglage de puissance */
+    kp_knob_cfg_t weak = c;
+    weak.strength = 80;
+    CHECK(fabsf(kh_haptic_force(&weak, 970)) < fabsf(kh_haptic_force(&c, 970)));
+    /* profil libre ou verrouillé : le STM32 décide, aucun cran calculé */
+    kp_knob_cfg_t fr = c;
+    fr.profile = KP_KNOB_FREE;
+    CHECK(kh_haptic_force(&fr, 123) == 0.0f && kh_haptic_detents(&fr, d, 40) == 0);
+    fr.profile = KP_KNOB_LOCKED;
+    CHECK(kh_haptic_force(&fr, 123) == 0.0f);
+
+    /* étiquettes */
+    CHECK(strcmp(kh_haptic_label(&c, 0), "ARRET") == 0);
+    CHECK(strcmp(kh_haptic_label(&c, 205), "SOLEIL") == 0);
+    CHECK(strcmp(kh_haptic_label(&c, 597), "PALIER") == 0);
+    CHECK(strcmp(kh_haptic_label(&c, 1000), "100 %") == 0);
+    CHECK(kh_haptic_label(&c, 400) == NULL); /* cran fin : pas d'étiquette */
+    CHECK(kh_haptic_overflow(1001.0f) && !kh_haptic_overflow(1000.0f));
+    /* soleil et palier au même endroit : un seul cran marqué */
+    kp_knob_cfg_t same = c;
+    same.solar_pm = same.level_pm = 400;
+    n = kh_haptic_detents(&same, d, 40);
+    int marked = 0;
+    for (int i = 0; i < n; i++) marked += d[i].pm == 400 && d[i].kind != KH_DET_FINE;
+    CHECK(marked == 1);
+    /* tampon trop petit : pas de débordement */
+    CHECK(kh_haptic_detents(&c, d, 3) == 3);
+}
+
+/* ------------------------------------------------------------------ liaison filaire */
+typedef struct {
+    int n;
+    uint8_t last[KHN_PAYLOAD_MAX];
+    size_t len;
+    uint16_t seqs[200];
+} sink_t;
+static void on_pkt(const uint8_t *p, size_t len, void *ctx)
+{
+    sink_t *s = ctx;
+    khn_hdr_t h;
+    khn_frame_t f[KHN_MAX_FRAMES];
+    if (khn_unpack(p, len, &h, f, KHN_MAX_FRAMES) >= 0 && s->n < 200) s->seqs[s->n] = h.seq;
+    memcpy(s->last, p, len);
+    s->len = len;
+    s->n++;
+}
+
+static size_t make_pkt(uint8_t *out, uint16_t seq, int frames)
+{
+    khn_frame_t f[KHN_MAX_FRAMES];
+    memset(f, 0, sizeof f);
+    for (int i = 0; i < frames; i++) {
+        f[i].id = (uint16_t)(0x680 + i);
+        f[i].dlc = 8;
+        for (int k = 0; k < 8; k++) f[i].data[k] = (uint8_t)(seq + i * 3 + k);
+    }
+    return kh_wire_encode_frames(out, KH_WIRE_MAX, seq, 0, f, (size_t)frames);
+}
+
+static void test_wire(void)
+{
+    /* valeur de contrôle du CRC-16/CCITT-FALSE */
+    CHECK(kh_wire_crc16((const uint8_t *)"123456789", 9) == 0x29B1);
+
+    uint8_t w[KH_WIRE_MAX];
+    size_t n = make_pkt(w, 7, 20);
+    CHECK(n == KHN_HDR_LEN + 20 * KHN_FRAME_MAX_LEN + KH_WIRE_OVERHEAD || n > 0);
+    CHECK(n <= KH_WIRE_MAX);
+    sink_t s = {0};
+    kh_wire_dec_t d;
+    kh_wire_init(&d);
+    kh_wire_feed(&d, w, n, on_pkt, &s);
+    CHECK(s.n == 1 && s.seqs[0] == 7 && d.frames == 1 && d.crc_err == 0);
+    /* octet par octet */
+    kh_wire_init(&d);
+    s.n = 0;
+    for (size_t i = 0; i < n; i++) kh_wire_feed(&d, &w[i], 1, on_pkt, &s);
+    CHECK(s.n == 1);
+    /* encodage hors limites */
+    CHECK(kh_wire_encode(w, sizeof w, w, 0) == 0);
+    CHECK(kh_wire_encode(w, 4, (const uint8_t *)"abc", 3) == 0);
+    uint8_t big[KHN_PAYLOAD_MAX + 1] = {0};
+    CHECK(kh_wire_encode(w, sizeof w, big, sizeof big) == 0);
+
+    /* flux de 100 paquets, bruit entre eux, découpage aléatoire */
+    uint8_t stream[100 * 260 + 4000];
+    size_t sn = 0;
+    srand(12345);
+    for (int i = 0; i < 100; i++) {
+        const int noise = rand() % 5;
+        for (int k = 0; k < noise; k++) stream[sn++] = (uint8_t)rand();
+        const size_t pn = make_pkt(w, (uint16_t)(1000 + i), 1 + rand() % 20);
+        memcpy(stream + sn, w, pn);
+        sn += pn;
+    }
+    kh_wire_init(&d);
+    memset(&s, 0, sizeof s);
+    for (size_t i = 0; i < sn;) {
+        size_t chunk = 1 + (size_t)(rand() % 40);
+        if (i + chunk > sn) chunk = sn - i;
+        kh_wire_feed(&d, stream + i, chunk, on_pkt, &s);
+        i += chunk;
+    }
+    /* le bruit ne contient presque jamais un faux SOF : tous les paquets doivent ressortir dans l'ordre */
+    CHECK(s.n >= 98);
+    for (int i = 1; i < s.n && i < 200; i++) CHECK(s.seqs[i] > s.seqs[i - 1]);
+
+    /* un paquet abîmé ne bloque pas les suivants */
+    uint8_t a[KH_WIRE_MAX], b[KH_WIRE_MAX], c[KH_WIRE_MAX], two[3 * KH_WIRE_MAX];
+    const size_t na = make_pkt(a, 1, 5), nb = make_pkt(b, 2, 5), nc = make_pkt(c, 3, 5);
+    b[10] ^= 0x40;
+    memcpy(two, a, na);
+    memcpy(two + na, b, nb);
+    memcpy(two + na + nb, c, nc);
+    kh_wire_init(&d);
+    memset(&s, 0, sizeof s);
+    kh_wire_feed(&d, two, na + nb + nc, on_pkt, &s);
+    CHECK(s.n == 2 && s.seqs[0] == 1 && s.seqs[1] == 3 && d.crc_err >= 1);
+    /* paquet tronqué suivi d'un bon : on retrouve le bon */
+    kh_wire_init(&d);
+    memset(&s, 0, sizeof s);
+    kh_wire_feed(&d, a, na - 6, on_pkt, &s);
+    kh_wire_feed(&d, c, nc, on_pkt, &s);
+    CHECK(s.n >= 1 && s.seqs[s.n - 1] == 3);
+    /* un SOF dans les données d'un paquet ne fait pas perdre le paquet */
+    {
+        uint8_t pl[40];
+        memset(pl, 0, sizeof pl);
+        pl[0] = KH_WIRE_SOF0;
+        pl[1] = KH_WIRE_SOF1;
+        pl[2] = 3;
+        uint8_t fr[60];
+        const size_t fn = kh_wire_encode(fr, sizeof fr, pl, sizeof pl);
+        sink_t s2 = {0};
+        kh_wire_init(&d);
+        kh_wire_feed(&d, fr, fn, on_pkt, &s2);
+        CHECK(s2.n == 1 && s2.len == sizeof pl && memcmp(s2.last, pl, sizeof pl) == 0);
+    }
+    /* poubelle pure : aucun paquet, aucune faute mémoire */
+    kh_wire_init(&d);
+    memset(&s, 0, sizeof s);
+    for (int i = 0; i < 20000; i++) {
+        uint8_t g[7];
+        for (int k = 0; k < 7; k++) g[k] = (uint8_t)(rand() % 3 == 0 ? KH_WIRE_SOF0 : rand());
+        kh_wire_feed(&d, g, sizeof g, on_pkt, &s);
+    }
+    CHECK(d.n <= KH_WIRE_MAX);
+}
+
+int main(void)
+{
+    test_decode();
+    test_debounce();
+    test_view();
+    test_fire();
+    test_demo_fire();
+    test_frames();
+    test_ring();
+    test_alerts();
+    test_haptic();
+    test_wire();
+    if (g_fail) {
+        printf("%d échec(s)\n", g_fail);
+        return 1;
+    }
+    printf("test_panel : OK\n");
+    return 0;
+}

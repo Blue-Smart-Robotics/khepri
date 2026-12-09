@@ -1,5 +1,14 @@
 menu "KHEPRI - ecran energie 1.64"
 
+    config KHEPRI_MODE_BENCH
+        bool "Carte d'essai : MAINT (tactile, Wi-Fi) tant que l'inverseur n'a jamais parle"
+        default y
+        help
+            Le mode (VOL / MAINT) vient de l'inverseur de la facade, lu par la carte de controle et
+            relaye par l'ecran rond (trame 0x682). Sans lui, l'ecran resterait en VOL : fond noir, sans
+            tactile, sans Wi-Fi ni mise a jour. Avec cette option, il reste en MAINT tant qu'aucune
+            trame de l'inverseur n'a jamais ete recue. A DESACTIVER dans l'instrument definitif.
+
     config KHEPRI_DEMO_DEFAULT
         bool "Simulation locale active au premier demarrage"
         default n

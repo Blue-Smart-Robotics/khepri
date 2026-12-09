@@ -48,6 +48,12 @@ typedef struct {
     kp_batt_t batt;
     kp_solar_t solar;
 
+    /* Façade : inverseurs, incendie, USB-C (trame 0x682) et bouton (0x690) */
+    int64_t t_panel, t_knob, panel_fault_t; /* panel_fault_t : début du défaut d'inverseur en cours, 0 = aucun */
+    bool panel_seen;
+    kp_panel_t panel;
+    kp_knob_t knob;
+
     /* Heure commune du maître */
     int64_t t_sync;
     kp_sync_t sync;
@@ -114,6 +120,15 @@ float kh_loss_pct(const kh_model_t *m);
  * l'écran, par la passerelle de simulation et par les aperçus. Retourne le nombre de trames.
  */
 int kh_demo_frames(int64_t now_ms, khn_frame_t *out, int max);
+/* Façade simulée : contacts des inverseurs (KP_SW_*), détecteur d'incendie, appui sur la diode rouge,
+ * remise à zéro après incendie (mode SOL seulement). Par défaut : VOL (SOL sur une carte d'essai), propulsion en marche. */
+void kh_demo_set_switches(uint8_t sw);
+uint8_t kh_demo_switches(void);
+void kh_demo_fire_input(bool detected);
+void kh_demo_fire_ack(void);
+void kh_demo_fire_reset(void);
+/* Sorties de l'alarme incendie simulée (diode rouge et buzzer) à l'instant now_ms ; led_mode : kh_led_mode_t */
+void kh_demo_fire_outputs(int64_t now_ms, bool *led, bool *buzzer, int *led_mode);
 /* Consigne de régime simulée [% de 3,5 kW] : la puissance simulée la suit avec un retard */
 void kh_demo_set_throttle(float pct);
 

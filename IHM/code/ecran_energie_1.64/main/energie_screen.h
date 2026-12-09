@@ -13,6 +13,11 @@
  * Retour automatique à l'énergie après 10 s sans toucher l'écran.
  * La télémétrie arrive de l'écran rond (liaison automatique) ; cet écran est le seul sur le Wi-Fi.
  *
+ * Deux modes, donnés par l'inverseur de la façade (kh_panel.h), comme sur l'écran rond :
+ *   VOL   : fond noir, aucun tactile, rien que la page ÉNERGIE, pas de Wi-Fi ni de mise à jour ;
+ *   MAINT : fond bleu et mot « MAINT », tactile, DÉTAILS, RÉGLAGES, Wi-Fi et mises à jour.
+ * L'alarme incendie passe devant tout (plein écran) ; l'acquittement se fait sur l'écran rond ou la diode.
+ *
  * Ce module n'appelle aucune fonction ESP-IDF : il compile aussi sur PC pour les aperçus.
  */
 #pragma once
@@ -40,6 +45,7 @@ typedef enum { KE_PAGE_SETTINGS = 0, KE_PAGE_DETAILS, KE_PAGE_ENERGY, KE_PAGE_CO
 /* Informations locales à l'écran (pas transmises par la radio) */
 typedef struct {
     bool demo;
+    bool bench;     /* carte d'essai sans maître : MAINT tant que l'inverseur n'a jamais parlé */
     int brightness_pct;
     uint8_t espnow_channel;
     float thrust_ref_w, batt_wh, pv_peak_w, level_w;
@@ -65,6 +71,8 @@ void ke_screen_init(const ke_cb_t *cb);
 void ke_screen_update(const kh_model_t *m, const ke_local_t *loc, int64_t now_ms);
 void ke_screen_show_page(ke_page_t p, bool anim);
 ke_page_t ke_screen_page(void);
+/* Mode MAINT affiché (dernier ke_screen_update) */
+bool ke_screen_maint(void);
 
 /* Aperçus PC */
 void ke_screen_debug_wifi(bool open);

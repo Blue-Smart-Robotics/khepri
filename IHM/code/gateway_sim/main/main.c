@@ -6,6 +6,11 @@
  * passer par khepri_relay — le code destiné au vrai maître — et les envoie à l'écran appairé.
  *
  * Appairage : approcher l'écran à quelques centimètres, page SYSTÈME → LIER.
+ *
+ * Façade simulée : elle joue aussi l'inverseur ARRÊT/SOL/VOL et le détecteur d'incendie.
+ *   - bouton BOOT (GPIO0) : bascule SOL (maintenance, fond bleu, tactile) ⇄ VOL (fond noir, sans tactile) ;
+ *   - alarme incendie d'essai : Kconfig KHEPRI_GW_FIRE_TEST_PERIOD_S (0 = jamais), durée 8 s ;
+ *   - acquittement et remise à zéro : commandes de l'écran rond (ou de l'écran énergie en MAINT).
  */
 #include "esp_event.h"
 #include "esp_log.h"
@@ -15,6 +20,7 @@
 #include "espnow.h"
 #include "espnow_storage.h"
 #include "freertos/FreeRTOS.h"
+#include "driver/gpio.h"
 #include "freertos/task.h"
 #include "kh_model.h"
 #include "khepri_relay.h"
@@ -30,6 +36,8 @@ static void on_cmd(uint8_t code, uint32_t arg)
     case KHN_CMD_MARK: ESP_LOGI(TAG, "REPÈRE pilote n° %lu (sur le maître : « mark » vers les chaussettes)", (unsigned long)arg); break;
     case KHN_CMD_LOG: ESP_LOGI(TAG, "enregistrement %s demandé", arg ? "ON" : "OFF"); break;
     case KHN_CMD_THROTTLE: kh_demo_set_throttle(arg / 10.0f); break; /* consigne de régime en ‰ */
+    case KHN_CMD_ACK_FIRE: ESP_LOGW(TAG, "le pilote coupe le signal sonore d'incendie"); kh_demo_fire_ack(); break;
+    case KHN_CMD_FIRE_RESET: ESP_LOGW(TAG, "remise à zéro après incendie demandée (acceptée en mode SOL seulement)"); kh_demo_fire_reset(); break;
     default: break;
     }
 }
@@ -63,10 +71,30 @@ void app_main(void)
     khepri_relay_init(&cfg);
 
     ESP_LOGI(TAG, "passerelle de simulation prête, canal %d", CONFIG_KHEPRI_ESPNOW_CHANNEL);
+    gpio_config_t bc = {.pin_bit_mask = 1ULL << 0, .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE};
+    gpio_config(&bc);
+    bool sol = CONFIG_KHEPRI_GW_START_SOL;
+    kh_demo_set_switches((sol ? KP_SW_SOL : KP_SW_VOL) | KP_SW_PROP_ON);
+    ESP_LOGI(TAG, "inverseur simulé : %s (bouton BOOT pour changer)", sol ? "SOL (maintenance)" : "VOL");
+    bool btn_prev = true;
     TickType_t last = xTaskGetTickCount();
     uint32_t tick = 0;
     for (;;) {
         vTaskDelayUntil(&last, pdMS_TO_TICKS(100));
+        bool btn = gpio_get_level(GPIO_NUM_0);
+        if (!btn && btn_prev) {
+            sol = !sol;
+            kh_demo_set_switches((sol ? KP_SW_SOL : KP_SW_VOL) | KP_SW_PROP_ON);
+            ESP_LOGI(TAG, "inverseur simulé : %s", sol ? "SOL (maintenance)" : "VOL");
+        }
+        btn_prev = btn;
+#if CONFIG_KHEPRI_GW_FIRE_TEST_PERIOD_S > 0
+        {
+            uint32_t s = (uint32_t)(esp_timer_get_time() / 1000000);
+            bool det = (s % CONFIG_KHEPRI_GW_FIRE_TEST_PERIOD_S) >= CONFIG_KHEPRI_GW_FIRE_TEST_PERIOD_S - 8 && s > 20;
+            kh_demo_fire_input(det);
+        }
+#endif
         khn_frame_t f[KHN_MAX_FRAMES];
         int n = kh_demo_frames(esp_timer_get_time() / 1000, f, KHN_MAX_FRAMES);
         for (int i = 0; i < n; i++) khepri_relay_push(f[i].id, f[i].data, f[i].dlc);

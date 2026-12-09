@@ -29,7 +29,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REL = ROOT / "release"
-RAW = "https://raw.githubusercontent.com/bluesmart-robotics/khepri/main/IHM/code/release/"
+RAW = "https://raw.githubusercontent.com/Blue-Smart-Robotics/khepri/main/IHM/code/release/"
 ENERGIE_CARTES = ["V1", "V1.1"]
 
 

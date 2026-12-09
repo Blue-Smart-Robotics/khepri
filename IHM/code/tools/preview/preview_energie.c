@@ -91,6 +91,7 @@ int main(int argc, char **argv)
     strcpy(loc.ota.running, "1.1.0");
     loc.ota.state = KH_OTA_UP_TO_DATE;
     int64_t t = 0;
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON); /* les pages de vol : fond noir, pas de tactile */
 
     /* moteurs arrêtés au soleil : la batterie se charge */
     kh_demo_set_throttle(0);
@@ -109,7 +110,9 @@ int main(int argc, char **argv)
         step(&m, &t, 600, &loc);
     }
     dump(dir, "3_energie_equilibre");
-    /* détails */
+    /* détails : le tactile n'existe qu'en MAINT (inverseur sur SOL, fond bleu) */
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    step(&m, &t, 600, &loc);
     ke_screen_show_page(KE_PAGE_DETAILS, false);
     step(&m, &t, 500, &loc);
     dump(dir, "4_details");
@@ -143,6 +146,9 @@ int main(int argc, char **argv)
     ke_screen_show_page(KE_PAGE_DETAILS, false);
     step(&m, &t, 11000, &loc);
     printf("après 11 s sans toucher : page %d (énergie = %d)\n", ke_screen_page(), KE_PAGE_ENERGY);
+    /* retour en vol : fond noir, plus de tactile, la page ENERGIE seule */
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    step(&m, &t, 600, &loc);
     /* batterie faible, plein régime */
     kh_model_t low = m;
     low.batt.soc_pm = 120;
@@ -158,5 +164,31 @@ int main(int argc, char **argv)
     ke_screen_update(&m, &loc, t);
     lv_timer_handler();
     dump(dir, "9_ecran_rond_perdu");
+    loc.peer.alive = true;
+    for (int i = 0; i < 3; i++) step(&m, &t, 1000, &loc);
+
+    /* ---- façade : propulsion coupée, MAINT, incendie ---- */
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_CUT);
+    step(&m, &t, 600, &loc);
+    dump(dir, "10_propulsion_coupee");
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    step(&m, &t, 600, &loc);
+    ke_screen_show_page(KE_PAGE_ENERGY, false);
+    step(&m, &t, 300, &loc);
+    dump(dir, "11_maint_energie");
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    step(&m, &t, 600, &loc);
+    kh_demo_fire_input(true);
+    step(&m, &t, 600, &loc);
+    dump(dir, "12_incendie");
+    kh_demo_fire_ack();
+    step(&m, &t, 600, &loc);
+    dump(dir, "13_incendie_son_coupe");
+    kh_demo_fire_input(false);
+    step(&m, &t, 11000, &loc);
+    dump(dir, "14_incendie_memorise_vol");
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    step(&m, &t, 600, &loc);
+    dump(dir, "15_incendie_memorise_maint");
     return 0;
 }

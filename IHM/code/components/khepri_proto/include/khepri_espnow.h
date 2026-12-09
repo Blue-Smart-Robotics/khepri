@@ -80,6 +80,8 @@ enum {
     KHN_CMD_HEARTBEAT = 0x4, /* arg : compteur (16 bits), 1 Hz — l'écran est vivant         */
     KHN_CMD_THROTTLE = 0x5,  /* arg : consigne de régime en ‰ de la puissance de référence   */
                              /*       (0 à 1220) ; le maître décide s'il l'applique          */
+    KHN_CMD_ACK_FIRE = 0x6,  /* coupe le signal sonore d'incendie (comme un appui sur la diode rouge) */
+    KHN_CMD_FIRE_RESET = 0x7, /* remise à zéro après incendie ; le maître ne l'accepte qu'en mode SOL */
 };
 /* ------------------------------------------------------------------ liaison entre les deux écrans
  *
@@ -133,7 +135,7 @@ typedef struct {
     uint8_t accept;
     uint8_t reason; /* KHP_REFUSE_* si refus */
 } khp_answer_t;
-enum { KHP_REFUSE_NONE = 0, KHP_REFUSE_MOTORS, KHP_REFUSE_ALARM, KHP_REFUSE_SAME, KHP_REFUSE_BUSY };
+enum { KHP_REFUSE_NONE = 0, KHP_REFUSE_MOTORS, KHP_REFUSE_ALARM, KHP_REFUSE_SAME, KHP_REFUSE_BUSY, KHP_REFUSE_MODE /* pas en maintenance (SOL) */ };
 
 /* Type d'un paquet de la liaison entre écrans, 0 si ce n'en est pas un */
 int khp_type(const uint8_t *buf, size_t len);

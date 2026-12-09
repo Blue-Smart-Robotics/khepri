@@ -41,3 +41,20 @@ Les deux modules exportent `init(ms)`, `step(ms)` (horloge de la page, en millis
 `brightness()`, `demo()`, `page()`, `version()` et `set_peer(…)`.
 L'écran rond ajoute `knob(Δ%)`, `push()`, `button()`, `throttle()` et la file `relay_*` ;
 l'écran énergie ajoute `rx_buf()` / `rx(longueur)` et `events()` (RÉAPPAIRER).
+
+**Façade (inverseurs, incendie, anneau de LED, bouton moteur)** — écran rond, la page de la maquette les pilote
+et les lit (l'écran énergie suit par le relais, il n'ajoute que `maint()`) :
+
+| Export | Rôle |
+|---|---|
+| `sw(bits)`, `sw_get()` | contacts bruts : VOL 1, SOL 2, PROP_ON 4, PROP_CUT 8 (démarrage : VOL + PROP_ON) |
+| `maint()`, `prop_cut()`, `sw_fault()` | mode et états déduits par `kh_panel.c` |
+| `fire_input(0/1)`, `fire_ack()`, `fire_reset()` | détecteur d'incendie, appui sur la diode, remise à zéro (SOL seulement) |
+| `fire()`, `fire_led()`, `fire_led_mode()`, `fire_buzzer()` | état de l'incendie (0 à 3), diode rouge et buzzer à afficher |
+| `ring_n()`, `ring_ptr()` | anneau : 16 × RGB calculés par `kh_ring.c` (LED 0 à 11,25° du bas, sens horaire) |
+| `knob_force(pm)`, `knob_label(pm)`, `knob_locked()` | ressenti du bouton moteur à la position `pm` (‰) |
+| `knob_detent_count()`, `knob_detent_pm(i)`, `knob_detent_kind(i)` | crans du profil courant (0 fin, 1 zéro, 2 soleil, 3 palier, 4 limite) |
+
+En MAINT le bouton est verrouillé : `knob_active()` renvoie 0 et la consigne retombe à zéro, comme sur la carte.
+**Non compilé ici en WebAssembly** (pas de sysroot wasi sur la machine de développement) : syntaxe vérifiée avec
+clang natif seulement ; la page « L'instrument de vol » du site n'utilise pas encore ces exports.

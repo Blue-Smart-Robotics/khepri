@@ -61,6 +61,114 @@ static inline uint8_t kp_off_of(uint32_t id) { return (uint8_t)(id & 0x1Fu); }
 #define KP_ID_BATT  0x680u /* kp_batt_t, 1 Hz  */
 #define KP_ID_SOLAR 0x681u /* kp_solar_t, 1 Hz */
 
+/* ------------------------------------------------------------------ petit-boutiste */
+static inline void kp_put_u16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
+static inline void kp_put_u32(uint8_t *p, uint32_t v)
+{
+    p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24);
+}
+static inline void kp_put_u64(uint8_t *p, uint64_t v) { kp_put_u32(p, (uint32_t)v); kp_put_u32(p + 4, (uint32_t)(v >> 32)); }
+static inline uint16_t kp_get_u16(const uint8_t *p) { return (uint16_t)(p[0] | (p[1] << 8)); }
+static inline uint32_t kp_get_u32(const uint8_t *p)
+{
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+static inline uint64_t kp_get_u64(const uint8_t *p) { return (uint64_t)kp_get_u32(p) | ((uint64_t)kp_get_u32(p + 4) << 32); }
+static inline void kp_put_f32(uint8_t *p, float f) { uint32_t u; memcpy(&u, &f, 4); kp_put_u32(p, u); }
+static inline float kp_get_f32(const uint8_t *p) { uint32_t u = kp_get_u32(p); float f; memcpy(&f, &u, 4); return f; }
+
+/* ------------------------------------------------------------------ façade : commandes, incendie, bouton, anneau
+ *
+ * Trames propres à KHEPRI, au même format que les autres (id 11 bits, 8 octets) : elles passent donc
+ * telles quelles par ESP-NOW (essais) et par l'UART du STM32 du bouton (instrument définitif).
+ *
+ *   0x682  PANEL     maître → écrans : inverseurs, incendie, USB-C        1 Hz, 10 Hz si changement ou feu
+ *   0x690  KNOB      bouton (STM32) → écrans : position et appui          50 Hz
+ *   0x691  KNOB_CFG  écran rond → bouton : profil des crans               à chaque changement + 2 Hz
+ *   0x692  RING      écran rond → bouton : état de l'anneau de LED        10 Hz
+ *   0x6F0  CMD       écran → maître (par le STM32) : mot de commande KHN_CMD_*
+ */
+#define KP_ID_PANEL    0x682u
+#define KP_ID_KNOB     0x690u
+#define KP_ID_KNOB_CFG 0x691u
+#define KP_ID_RING     0x692u
+#define KP_ID_CMD      0x6F0u
+
+/* Contacts des inverseurs lus par le maître (PCA9555 U42), 1 = contact fermé. L'inverseur ARRÊT / SOL / VOL
+ * (C&K 7211) alimente l'instrument en SOL et en VOL ; il ne reste que le contact VOL et le contact SOL. */
+enum {
+    KP_SW_VOL = 1u << 0,      /* inverseur en haut : VOL */
+    KP_SW_SOL = 1u << 1,      /* inverseur au milieu : SOL (maintenance) */
+    KP_SW_PROP_ON = 1u << 2,  /* coupure propulsion : levier en haut = MARCHE */
+    KP_SW_PROP_CUT = 1u << 3, /* levier en bas = COUPURE */
+};
+/* Incendie : l'alarme est indépendante du BMS (détecteur propre) ; la machine à états est kh_fire */
+enum { KP_FIRE_CLEAR = 0, KP_FIRE_ALARM, KP_FIRE_ACK, KP_FIRE_LATCHED };
+enum { KP_USB_VBUS = 1u << 0, KP_USB_CHARGING = 1u << 1, KP_USB_DATA = 1u << 2, KP_USB_OUT = 1u << 3 };
+enum {
+    KP_PF_BACKUP = 1u << 0,         /* l'instrument vit sur sa batterie de secours */
+    KP_PF_PROP_CUT_SENT = 1u << 1,  /* la coupure propulsion a bien été transmise au BMS et aux MPPT */
+    KP_PF_FIRE_SENSOR_FAULT = 1u << 2, /* détecteur d'incendie en défaut */
+};
+typedef struct {
+    uint8_t sw;      /* KP_SW_* (contacts bruts : le décodage est kh_sw_decode, identique partout) */
+    uint8_t fire;    /* KP_FIRE_* */
+    uint8_t usb;     /* KP_USB_* */
+    uint8_t flags;   /* KP_PF_* */
+    int16_t usb_w;   /* puissance de la prise USB-C [W], + = vers le planeur, − = vers un téléphone */
+    uint8_t seq;
+    uint8_t rsv;
+} kp_panel_t;
+static inline void kp_panel_pack(uint8_t d[8], const kp_panel_t *p)
+{
+    d[0] = p->sw; d[1] = p->fire; d[2] = p->usb; d[3] = p->flags; kp_put_u16(d + 4, (uint16_t)p->usb_w); d[6] = p->seq; d[7] = p->rsv;
+}
+static inline void kp_panel_unpack(const uint8_t d[8], kp_panel_t *p)
+{
+    p->sw = d[0]; p->fire = d[1]; p->usb = d[2]; p->flags = d[3]; p->usb_w = (int16_t)kp_get_u16(d + 4); p->seq = d[6]; p->rsv = d[7];
+}
+
+/* Bouton : position dans le domaine de la consigne (‰ de la puissance de référence, 0 à 1220) et appui */
+enum { KP_KF_PRESSED = 1u << 0, KP_KF_FAULT = 1u << 1, KP_KF_ENDSTOP = 1u << 2 };
+typedef struct { uint16_t value_pm; uint8_t force; uint8_t flags; int16_t vel_pm_s; uint8_t seq; uint8_t rsv; } kp_knob_t;
+static inline void kp_knob_pack(uint8_t d[8], const kp_knob_t *k)
+{
+    kp_put_u16(d, k->value_pm); d[2] = k->force; d[3] = k->flags; kp_put_u16(d + 4, (uint16_t)k->vel_pm_s); d[6] = k->seq; d[7] = k->rsv;
+}
+static inline void kp_knob_unpack(const uint8_t d[8], kp_knob_t *k)
+{
+    k->value_pm = kp_get_u16(d); k->force = d[2]; k->flags = d[3]; k->vel_pm_s = (int16_t)kp_get_u16(d + 4); k->seq = d[6]; k->rsv = d[7];
+}
+
+/* Profil des crans du bouton (le STM32 l'applique ; le calcul de référence est kh_haptic) */
+enum { KP_KNOB_FREE = 0, KP_KNOB_THROTTLE = 1, KP_KNOB_LOCKED = 2 };
+#define KP_PM_NONE 0xFFFFu
+typedef struct { uint8_t profile; uint8_t fine_pm10; uint16_t solar_pm; uint16_t level_pm; uint8_t strength; uint8_t flags; } kp_knob_cfg_t;
+static inline void kp_knob_cfg_pack(uint8_t d[8], const kp_knob_cfg_t *c)
+{
+    d[0] = c->profile; d[1] = c->fine_pm10; kp_put_u16(d + 2, c->solar_pm); kp_put_u16(d + 4, c->level_pm); d[6] = c->strength; d[7] = c->flags;
+}
+static inline void kp_knob_cfg_unpack(const uint8_t d[8], kp_knob_cfg_t *c)
+{
+    c->profile = d[0]; c->fine_pm10 = d[1]; c->solar_pm = kp_get_u16(d + 2); c->level_pm = kp_get_u16(d + 4); c->strength = d[6]; c->flags = d[7];
+}
+
+/* Anneau de LED : ce que l'écran rond demande d'afficher (le STM32 dessine, kh_ring) */
+enum { KP_RING_OFF = 0, KP_RING_THROTTLE = 1, KP_RING_MAINT = 2 };
+typedef struct { uint8_t base; uint8_t alert; uint8_t fire; uint8_t bright; uint16_t value_pm; uint16_t power_pm; } kp_ring_t;
+static inline void kp_ring_pack(uint8_t d[8], const kp_ring_t *r)
+{
+    d[0] = r->base; d[1] = r->alert; d[2] = r->fire; d[3] = r->bright; kp_put_u16(d + 4, r->value_pm); kp_put_u16(d + 6, r->power_pm);
+}
+static inline void kp_ring_unpack(const uint8_t d[8], kp_ring_t *r)
+{
+    r->base = d[0]; r->alert = d[1]; r->fire = d[2]; r->bright = d[3]; r->value_pm = kp_get_u16(d + 4); r->power_pm = kp_get_u16(d + 6);
+}
+
+/* Commande écran → maître : le mot de 32 bits de khepri_espnow.h (khn_cmd) */
+static inline void kp_cmd_pack(uint8_t d[8], uint32_t word) { kp_put_u32(d, word); kp_put_u32(d + 4, 0); }
+static inline uint32_t kp_cmd_unpack(const uint8_t d[8]) { return kp_get_u32(d); }
+
 /* ------------------------------------------------------------------ bits d'état / défauts */
 enum {
     KP_ST_LOGGING = 1u << 0,
@@ -85,22 +193,6 @@ enum {
 enum { KP_SYNC_UTC = 1u << 0, KP_SYNC_PPS = 1u << 1 };
 #define KP_SYNC_US_MASK 0x00FFFFFFFFFFFFFFull
 #define KP_I16_INVALID  INT16_MAX
-
-/* ------------------------------------------------------------------ petit-boutiste */
-static inline void kp_put_u16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
-static inline void kp_put_u32(uint8_t *p, uint32_t v)
-{
-    p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24);
-}
-static inline void kp_put_u64(uint8_t *p, uint64_t v) { kp_put_u32(p, (uint32_t)v); kp_put_u32(p + 4, (uint32_t)(v >> 32)); }
-static inline uint16_t kp_get_u16(const uint8_t *p) { return (uint16_t)(p[0] | (p[1] << 8)); }
-static inline uint32_t kp_get_u32(const uint8_t *p)
-{
-    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
-}
-static inline uint64_t kp_get_u64(const uint8_t *p) { return (uint64_t)kp_get_u32(p) | ((uint64_t)kp_get_u32(p + 4) << 32); }
-static inline void kp_put_f32(uint8_t *p, float f) { uint32_t u; memcpy(&u, &f, 4); kp_put_u32(p, u); }
-static inline float kp_get_f32(const uint8_t *p) { uint32_t u = kp_get_u32(p); float f; memcpy(&f, &u, 4); return f; }
 
 /* ------------------------------------------------------------------ trames typées */
 typedef struct { uint64_t us; uint8_t flags; } kp_sync_t;

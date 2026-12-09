@@ -5,4 +5,18 @@ menu "KHEPRI - passerelle de simulation"
         default 1
         help
             Doit etre identique sur l'ecran pilote.
+
+    config KHEPRI_GW_START_SOL
+        bool "Demarrer avec l'inverseur sur SOL (maintenance)"
+        default y
+        help
+            SOL : les ecrans passent en MAINT (fond bleu, tactile, Wi-Fi, mises a jour).
+            VOL : fond noir, aucun tactile. Le bouton BOOT bascule a tout moment.
+
+    config KHEPRI_GW_FIRE_TEST_PERIOD_S
+        int "Alarme incendie d'essai toutes les N secondes (0 = jamais)"
+        range 0 3600
+        default 0
+        help
+            Simule le detecteur d'incendie pendant 8 s a la fin de chaque periode.
 endmenu

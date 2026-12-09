@@ -19,3 +19,6 @@
 #define KH_COL_BLUE lv_color_hex(0x60A5FA)
 #define KH_COL_ACCENT lv_color_hex(0x7DD3C8)
 #define KH_COL_SUN lv_color_hex(0xFCD34D)
+/* Mode SOL (maintenance, « MAINT ») : fond bleu, pour qu'on ne le confonde jamais avec le vol */
+#define KH_COL_MAINT_BG lv_color_hex(0x0A2A66)
+#define KH_COL_MAINT_CARD lv_color_hex(0x143E86)

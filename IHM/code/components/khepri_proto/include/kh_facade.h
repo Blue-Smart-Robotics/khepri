@@ -1,0 +1,46 @@
+/*
+ * kh_facade.h — KHÉPRI : ce que l'écran rond déduit du modèle pour la façade (anneau de LED, crans du
+ * bouton) et niveau d'alerte global. Fonctions pures : les écrans, la passerelle de simulation, les
+ * aperçus et la maquette du site s'appuient sur le même calcul.
+ *
+ * Niveaux d'alerte (vocabulaire aéronautique, D. Colin) :
+ *   0 rien : l'anneau et l'écran restent calmes ;
+ *   1 mise en garde (ambre, « Caution ») : à surveiller, aucune action immédiate (batterie basse,
+ *     autonomie courte, liaison perdue, régime au-delà de 100 %, inverseur douteux, vibration à surveiller) ;
+ *   2 alarme (rouge, « Warning ») : danger immédiat, une procédure du manuel de vol s'applique
+ *     (alarme vibratoire). L'incendie a sa propre chaîne (kh_fire) et prime sur tout.
+ * Le rouge ne sert qu'au niveau 2 : atteindre le régime limite reste une mise en garde.
+ */
+#pragma once
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#include "kh_model.h"
+#include "kh_panel.h"
+#include "kp_frames.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define KH_SOC_CAUTION_PCT 15.0f   /* sous ce seuil : mise en garde (le texte passe à l'ambre dès 30 %) */
+#define KH_SOC_DIM_PCT 30.0f
+#define KH_ENDURANCE_CAUTION_H 0.5f
+
+typedef struct {
+    int level; /* 0, 1 ou 2 */
+    bool soc_low, endurance_low, link_lost, regime_limit, sw_fault, vib_warn, vib_alarm;
+} kh_alerts_t;
+
+/* power_pm : puissance électrique des moteurs en ‰ de la référence (0 si inconnue) ;
+ * link_expected : un maître est attendu (appairé, hors simulation locale) */
+void kh_alerts(const kh_model_t *m, const kh_panel_view_t *v, const kh_energy_t *e, float power_pm, bool link_expected,
+               int64_t now_ms, kh_alerts_t *out);
+
+/* Demande d'anneau (trame KP_ID_RING) : bright 0..255, thr_pct consigne en % de la référence */
+void kh_facade_ring(const kh_alerts_t *a, const kh_panel_view_t *v, float thr_pct, float power_pm, uint8_t bright, kp_ring_t *out);
+
+#ifdef __cplusplus
+}
+#endif

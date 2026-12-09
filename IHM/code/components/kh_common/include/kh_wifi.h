@@ -48,6 +48,10 @@ void kh_wifi_connect(const char *ssid, const char *password);
 void kh_wifi_forget(void);
 void kh_wifi_get_status(kh_wifi_status_t *out);
 bool kh_wifi_connected(void);
+/* Le Wi-Fi n'est permis qu'en MAINT (au sol). Interdit : déconnexion, retour sur le canal ESP-NOW, plus de
+ * balayage ni de connexion ; autorisé de nouveau : reconnexion au réseau mémorisé. Autorisé par défaut. */
+void kh_wifi_set_allowed(bool allowed);
+bool kh_wifi_is_allowed(void);
 
 #ifdef __cplusplus
 }

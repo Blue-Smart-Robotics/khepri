@@ -4,6 +4,9 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "kh_facade.h"
+#include "kh_panel.h"
+
 /* textes bornés volontairement : une troncature éventuelle est acceptable à l'écran */
 #pragma GCC diagnostic ignored "-Wformat-truncation"
 
@@ -46,6 +49,13 @@ static struct {
         kh_wifi_ap_t ap[KH_WIFI_MAX_AP];
         char sel_ssid[33];
     } wf;
+    struct {
+        lv_obj_t *root, *frame, *title, *sub, *hint;
+    } fire;
+    lv_obj_t *mode; /* « MAINT » ou « INCENDIE », en bas à gauche */
+    bool maint, bg_init;
+    uint8_t fire_state;
+    kh_panel_view_t view;
     bool demo;
     int lum;
 } ui;
@@ -262,8 +272,8 @@ static void place_soc(bool low)
 static void update_energy(const kh_energy_t *e, const ke_local_t *loc)
 {
     char b[16];
-    /* état de charge : vert, ambre sous 30 %, rouge sous 15 % (mêmes seuils que l'écran rond) */
-    const lv_color_t sc = e->soc_pct < 15.0f ? KH_COL_RED : e->soc_pct < 30.0f ? KH_COL_AMBER : KH_COL_GREEN;
+    /* état de charge : vert, ambre sous 30 % ; jamais rouge, le rouge est réservé au danger immédiat */
+    const lv_color_t sc = e->soc_pct < KH_SOC_DIM_PCT ? KH_COL_AMBER : KH_COL_GREEN;
     set_bar(ui.en.bar, e->batt_ok ? (int)lroundf(e->soc_pct * 10.0f) : 0);
     set_bg_color(ui.en.bar, sc, LV_PART_INDICATOR);
 
@@ -379,7 +389,7 @@ static void update_details(const kh_model_t *m, const kh_energy_t *e, const ke_l
             snprintf(b, sizeof b, "%s de palier", x);
         }
         set_text(ui.det.v[D_AUT1], b);
-        set_text_color(ui.det.v[D_AUT1], e->level_h < 0.5f ? KH_COL_RED : KH_COL_TEXT);
+        set_text_color(ui.det.v[D_AUT1], e->level_h < 0.5f ? KH_COL_AMBER : KH_COL_TEXT);
         if (e->full_h == 0) snprintf(b, sizeof b, "batterie pleine");
         else if (isnan(e->full_h)) snprintf(b, sizeof b, "pas de recharge solaire");
         else {
@@ -652,7 +662,7 @@ static void update_settings(const kh_model_t *m, const ke_local_t *loc, int64_t 
         set_text_color(ui.set.link, KH_COL_TEXT);
     } else if (p->paired) {
         snprintf(b, sizeof b, LV_SYMBOL_WARNING " écran rond perdu");
-        set_text_color(ui.set.link, KH_COL_RED);
+        set_text_color(ui.set.link, KH_COL_AMBER);
     } else {
         snprintf(b, sizeof b, "Recherche de l'écran rond…");
         set_text_color(ui.set.link, KH_COL_AMBER);
@@ -679,7 +689,7 @@ static void update_settings(const kh_model_t *m, const ke_local_t *loc, int64_t 
     switch (o->state) {
     case KH_OTA_UP_TO_DATE: snprintf(st, sizeof st, "à jour"); break;
     case KH_OTA_DOWNLOADING: snprintf(st, sizeof st, "mise à jour v%s %d %%", o->remote, o->progress_pct); break;
-    case KH_OTA_DEFERRED: snprintf(st, sizeof st, "v%s après arrêt moteurs", o->remote); break;
+    case KH_OTA_DEFERRED: snprintf(st, sizeof st, "v%s : MAINT, moteurs arrêtés", o->remote); break;
     case KH_OTA_FAILED: snprintf(st, sizeof st, "échec mise à jour v%s", o->remote); break;
     case KH_OTA_CHECK_FAIL: snprintf(st, sizeof st, "GitHub injoignable"); break;
     default: snprintf(st, sizeof st, "MAJ auto avec le Wi-Fi"); break;
@@ -695,7 +705,7 @@ static void update_settings(const kh_model_t *m, const ke_local_t *loc, int64_t 
     switch (rd->state) {
     case KHP_UPD_UP_TO_DATE: snprintf(b, sizeof b, "écran rond v%s · à jour", rd->remote); break;
     case KHP_UPD_DOWNLOADING: snprintf(b, sizeof b, "écran rond : téléchargement v%s %u %%", rd->remote, rd->pct); break;
-    case KHP_UPD_WAITING: snprintf(b, sizeof b, "écran rond : v%s prête (moteurs à l'arrêt)", rd->remote); break;
+    case KHP_UPD_WAITING: snprintf(b, sizeof b, "écran rond : v%s prête (MAINT, moteurs arrêtés)", rd->remote); break;
     case KHP_UPD_SENDING: snprintf(b, sizeof b, "écran rond : envoi v%s %u %%", rd->remote, rd->pct); break;
     case KHP_UPD_FAILED: snprintf(b, sizeof b, "écran rond : échec mise à jour v%s", rd->remote); break;
     default: snprintf(b, sizeof b, p->alive ? "écran rond : MAJ via ce Wi-Fi" : ""); break;
@@ -725,19 +735,132 @@ static void btn_cb(lv_event_t *e)
 /* ------------------------------------------------------------------ bandeau et pastilles */
 static void update_status(const kh_model_t *m, const ke_local_t *loc, int64_t now)
 {
-    /* on ne dit rien quand tout va bien */
-    if (loc->demo || (m->simulated && kh_link_ok(m, now))) {
+    const kh_panel_view_t *v = &ui.view;
+    /* on ne dit rien quand tout va bien ; l'incendie mémorisé et l'inverseur d'abord */
+    if (v->fire == KP_FIRE_LATCHED) {
+        set_text(ui.status, LV_SYMBOL_WARNING " INCENDIE MÉMORISÉ");
+        set_text_color(ui.status, KH_COL_RED);
+    } else if (v->sw_fault) {
+        set_text(ui.status, LV_SYMBOL_WARNING " DÉFAUT INVERSEUR");
+        set_text_color(ui.status, KH_COL_AMBER);
+    } else if (v->prop_known && v->prop_cut) {
+        set_text(ui.status, "PROPULSION COUPÉE");
+        set_text_color(ui.status, KH_COL_AMBER);
+    } else if (loc->demo || (m->simulated && kh_link_ok(m, now))) {
         set_text(ui.status, "SIMULATION");
         set_text_color(ui.status, KH_COL_AMBER);
     } else if (kh_link_ok(m, now)) {
         set_text(ui.status, "");
     } else if (!loc->peer.alive) {
         set_text(ui.status, loc->peer.paired ? LV_SYMBOL_WARNING " ÉCRAN ROND PERDU" : "RECHERCHE ÉCRAN ROND");
-        set_text_color(ui.status, loc->peer.paired ? KH_COL_RED : KH_COL_AMBER);
+        set_text_color(ui.status, KH_COL_AMBER);
     } else {
         set_text(ui.status, LV_SYMBOL_WARNING " PAS DE DONNÉES");
-        set_text_color(ui.status, KH_COL_RED);
+        set_text_color(ui.status, KH_COL_AMBER);
     }
+}
+
+/* ------------------------------------------------------------------ mode et incendie */
+static void frame_anim(void *obj, int32_t v)
+{
+    if (lv_obj_get_style_border_opa(obj, 0) != (lv_opa_t)v) lv_obj_set_style_border_opa(obj, (lv_opa_t)v, 0);
+}
+
+static void frame_flash_start(uint32_t half_ms)
+{
+    lv_anim_t a;
+    lv_anim_init(&a);
+    lv_anim_set_var(&a, ui.fire.frame);
+    lv_anim_set_exec_cb(&a, frame_anim);
+    lv_anim_set_values(&a, LV_OPA_30, LV_OPA_COVER);
+    lv_anim_set_path_cb(&a, lv_anim_path_step);
+    lv_anim_set_time(&a, half_ms);
+    lv_anim_set_playback_time(&a, half_ms);
+    lv_anim_set_repeat_count(&a, LV_ANIM_REPEAT_INFINITE);
+    lv_anim_start(&a);
+}
+
+static void build_fire(void)
+{
+    lv_obj_t *r = lv_obj_create(lv_layer_top());
+    lv_obj_set_size(r, KE_SCR_W, KE_SCR_H);
+    lv_obj_center(r);
+    lv_obj_set_style_radius(r, 0, 0);
+    lv_obj_set_style_bg_color(r, lv_color_hex(0x2A0505), 0);
+    lv_obj_set_style_bg_opa(r, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(r, 0, 0);
+    lv_obj_clear_flag(r, LV_OBJ_FLAG_SCROLLABLE);
+    ui.fire.root = r;
+
+    lv_obj_t *f = lv_obj_create(r);
+    lv_obj_remove_style_all(f);
+    lv_obj_set_size(f, KE_SCR_W, KE_SCR_H);
+    lv_obj_center(f);
+    lv_obj_set_style_radius(f, 30, 0);
+    lv_obj_set_style_border_width(f, 16, 0);
+    lv_obj_set_style_border_color(f, KH_COL_RED, 0);
+    lv_obj_set_style_border_opa(f, LV_OPA_COVER, 0);
+    lv_obj_clear_flag(f, LV_OBJ_FLAG_CLICKABLE);
+    ui.fire.frame = f;
+
+    ui.fire.title = label(r, &kh_font_32, KH_COL_RED, LV_SYMBOL_WARNING " INCENDIE");
+    lv_obj_align(ui.fire.title, LV_ALIGN_CENTER, 0, -84);
+    ui.fire.sub = label(r, &kh_font_24, KH_COL_TEXT, "procédure du\nmanuel de vol");
+    lv_obj_set_style_text_align(ui.fire.sub, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(ui.fire.sub, LV_ALIGN_CENTER, 0, -8);
+    ui.fire.hint = label(r, &kh_font_18, KH_COL_TEXT_DIM, "");
+    lv_obj_set_style_text_align(ui.fire.hint, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(ui.fire.hint, LV_ALIGN_CENTER, 0, 96);
+    lv_obj_add_flag(r, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void update_mode(const kh_model_t *m, const ke_local_t *loc, int64_t now)
+{
+    kh_panel_view(m, now, loc->bench, &ui.view);
+    const kh_panel_view_t *v = &ui.view;
+
+    if (!ui.bg_init || ui.maint != v->maint) {
+        ui.bg_init = true;
+        ui.maint = v->maint;
+        const lv_color_t bg = v->maint ? KH_COL_MAINT_BG : KH_COL_BG;
+        set_bg_color(ui.scr, bg, 0);
+        set_bg_color(ui.tv, bg, 0);
+        for (int i = 0; i < KE_PAGE_COUNT; i++) set_bg_color(ui.tile[i], bg, 0);
+    }
+    /* en vol, rien d'autre que la page ÉNERGIE : ni réglages, ni Wi-Fi */
+    if (!v->maint) {
+        if (wifi_open()) wifi_close();
+        if (ke_screen_page() != KE_PAGE_ENERGY) ke_screen_show_page(KE_PAGE_ENERGY, false);
+    }
+
+    if (v->fire == KP_FIRE_LATCHED) {
+        set_text(ui.mode, "INCENDIE");
+        set_text_color(ui.mode, KH_COL_RED);
+    } else if (v->maint) {
+        set_text(ui.mode, KH_MODE_NAME);
+        set_text_color(ui.mode, KH_COL_TEXT);
+    } else {
+        set_text(ui.mode, "");
+    }
+
+    const bool want = v->fire == KP_FIRE_ALARM || v->fire == KP_FIRE_ACK;
+    const bool shown = !lv_obj_has_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
+    if (want) {
+        set_text(ui.fire.hint, v->fire == KP_FIRE_ALARM ? "couper le son :\nécran rond ou diode rouge" : "alarme sonore coupée");
+        if (!shown) {
+            lv_obj_clear_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_move_foreground(ui.fire.root);
+        }
+        if (!shown || ui.fire_state != v->fire) {
+            lv_anim_del(ui.fire.frame, frame_anim);
+            if (v->fire == KP_FIRE_ALARM) frame_flash_start(125);
+            else frame_anim(ui.fire.frame, LV_OPA_COVER);
+        }
+    } else if (shown) {
+        lv_anim_del(ui.fire.frame, frame_anim);
+        lv_obj_add_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
+    }
+    ui.fire_state = v->fire;
 }
 
 static void tv_cb(lv_event_t *e)
@@ -796,7 +919,12 @@ void ke_screen_init(const ke_cb_t *cb)
         lv_obj_set_style_bg_opa(ui.dots[i], LV_OPA_COVER, 0);
     }
 
+    ui.mode = label(ui.scr, &kh_font_14, KH_COL_TEXT, "");
+    lv_obj_set_style_text_letter_space(ui.mode, 3, 0);
+    lv_obj_align(ui.mode, LV_ALIGN_BOTTOM_LEFT, 10, -8);
+
     build_wifi();
+    build_fire(); /* en dernier : l'incendie passe devant tout, même la fenêtre Wi-Fi */
     lv_obj_add_event_cb(ui.tv, tv_cb, LV_EVENT_VALUE_CHANGED, NULL);
     lv_obj_set_tile_id(ui.tv, KE_PAGE_ENERGY, 0, LV_ANIM_OFF);
     tv_cb(NULL);
@@ -818,12 +946,15 @@ void ke_screen_show_page(ke_page_t p, bool anim)
     tv_cb(NULL);
 }
 
+bool ke_screen_maint(void) { return ui.maint; }
+
 void ke_screen_update(const kh_model_t *m, const ke_local_t *loc, int64_t now)
 {
     kh_energy_cfg_t cfg = {.batt_wh = loc->batt_wh, .pv_peak_w = loc->pv_peak_w, .level_w = loc->level_w};
     kh_energy_t e;
     kh_energy(m, now, &cfg, &e);
 
+    update_mode(m, loc, now);
     update_status(m, loc, now);
     switch (ke_screen_page()) {
     case KE_PAGE_ENERGY: update_energy(&e, loc); break;

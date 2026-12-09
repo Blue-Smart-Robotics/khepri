@@ -12,6 +12,12 @@
  * BSR Drive — à activer en émission cyclique sur le BSR Drive), conserve la
  * dernière valeur de chaque identifiant et les envoie à 10 Hz, en un seul paquet ESP-NOW, à
  * chaque écran appairé. Les alarmes vibratoires ne sont jamais fusionnées.
+ *
+ * Façade : le maître pousse aussi la trame KP_ID_PANEL (0x682, kp_panel_t : contacts de l'inverseur
+ * ARRÊT/SOL/VOL et de la coupure propulsion, état de l'alarme incendie) au moins une fois par seconde,
+ * à chaque changement. Les écrans en déduisent le mode (VOL ou MAINT) avec kh_panel.c ; sans trame
+ * fraîche (3,5 s) ils retombent en VOL. Les commandes KHN_CMD_ACK_FIRE et KHN_CMD_FIRE_RESET
+ * arrivent par on_cmd : le maître applique la remise à zéro seulement en mode SOL.
  */
 #pragma once
 

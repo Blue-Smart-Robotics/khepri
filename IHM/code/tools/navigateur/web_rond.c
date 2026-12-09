@@ -12,12 +12,23 @@
  *     est déposée dans une file que la page vide (relay_*), et la page indique quel écran énergie
  *     est « entendu » (set_peer).
  * Réglages : valeurs par défaut du Kconfig (simulation active au démarrage, comme sur la carte).
+ *
+ * Façade (révision r20 de l'instrument) : l'inverseur ARRÊT/SOL/VOL, la coupure propulsion et le détecteur
+ * d'incendie sont simulés par kh_model.c ; la page les pilote avec sw(), fire_input(), fire_ack() et
+ * fire_reset(). L'anneau de 16 LED (kh_ring) et les crans du bouton moteur (kh_haptic) sont calculés ici
+ * avec le code de la carte : ring_ptr() donne 16 × RGB, knob_force(pm) et knob_label(pm) le ressenti du
+ * bouton à la position pm (‰). En SOL (MAINT) le bouton est verrouillé, comme sur la carte.
+ * Au démarrage : VOL, propulsion en marche (fond noir, pas de tactile).
  */
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
 
+#include "kh_facade.h"
+#include "kh_haptic.h"
 #include "kh_model.h"
+#include "kh_panel.h"
+#include "kh_ring.h"
 #include "khepri_espnow.h"
 #include "khepri_screen.h"
 #include "web_lv.h"
@@ -40,6 +51,16 @@ static int s_in_pushes, s_in_clicks;
 static float s_throttle;
 static int64_t s_throttle_ms;
 static bool s_roll_enabled = true;
+
+/* façade : anneau de LED, profil du bouton, sorties de l'alarme incendie */
+static kp_ring_t s_ring;
+static kh_rgb_t s_rgb[KH_RING_N];
+static uint8_t s_rgb_bytes[KH_RING_N * 3];
+static kp_knob_cfg_t s_kcfg;
+static kh_panel_view_t s_view;
+static kh_energy_t s_energy;
+static bool s_led, s_buzzer;
+static int s_led_mode;
 
 /* instantané pour l'affichage */
 static kh_model_t s_snap_model;
@@ -78,6 +99,26 @@ static void ui_on_demo(bool en)
 }
 static void ui_on_ack(void) { kh_model_ack_alarm(&s_model, s_now); }
 static void ui_on_brightness(int pct) { s_local.brightness_pct = pct < 5 ? 5 : pct > 100 ? 100 : pct; }
+static void ui_on_fire_ack(void) { kh_demo_fire_ack(); }
+static void ui_on_fire_reset(void) { kh_demo_fire_reset(); } /* refusée par le simulateur hors SOL, comme le maître */
+
+/* facade_tx de main.c : l'écran décide de l'anneau et du profil des crans ; ici on les calcule aussi (kh_ring, kh_haptic) */
+static void facade_tick(int64_t t)
+{
+    const float ref = s_local.thrust_ref_w > 0 ? s_local.thrust_ref_w : 3500.0f;
+    kh_panel_view(&s_model, t, false, &s_view);
+    const kh_energy_cfg_t cfg = {.batt_wh = s_local.batt_wh, .pv_peak_w = s_local.pv_peak_w, .level_w = s_local.level_w};
+    kh_energy(&s_model, t, &cfg, &s_energy);
+    float w = 0;
+    const bool ok = kh_power_total(&s_model, t, &w);
+    const float power_pm = ok && w > 0 ? w / ref * 1000.0f : 0.0f;
+    kh_alerts_t a;
+    kh_alerts(&s_model, &s_view, &s_energy, power_pm, false, t, &a);
+    kh_facade_ring(&a, &s_view, s_throttle, power_pm, (uint8_t)(s_local.brightness_pct * 255 / 100), &s_ring);
+    kh_haptic_profile(&s_energy, &cfg, ref, KH_KNOB_DEFAULT_STRENGTH, &s_kcfg);
+    if (s_view.maint) s_kcfg.profile = KP_KNOB_LOCKED;
+    kh_demo_fire_outputs(t, &s_led, &s_buzzer, &s_led_mode);
+}
 
 /* ── ui_task de main.c (20 Hz) ── */
 static void ui_tick(int64_t t)
@@ -90,7 +131,9 @@ static void ui_tick(int64_t t)
         kh_model_apply_packet(&s_model, &h, fr, n, -40, t);
         if (s_seq & 1) relay(fr, n, KHN_HF_DEMO); /* l'écran énergie affiche la même simulation (10 Hz) */
     }
+    if (s_view.maint) s_throttle = 0; /* bouton verrouillé en MAINT : le STM32 tient la consigne à zéro */
     kh_demo_set_throttle(s_throttle);
+    facade_tick(t);
     if (s_local.binding && t >= s_bind_deadline) s_local.binding = false;
     s_local.peer = s_peer;
     s_local.upd_rx = false;
@@ -118,7 +161,10 @@ WEB_EXPORT(init) void web_init(double now_ms)
                                .on_mark = ui_on_mark,
                                .on_demo = ui_on_demo,
                                .on_ack = ui_on_ack,
-                               .on_brightness = ui_on_brightness};
+                               .on_brightness = ui_on_brightness,
+                               .on_fire_ack = ui_on_fire_ack,
+                               .on_fire_reset = ui_on_fire_reset};
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON); /* l'instrument démarre en VOL */
     kh_screen_init(&cb);
 }
 
@@ -134,7 +180,9 @@ WEB_EXPORT(step) void web_step(double now_ms)
     if (s_in_pushes) kh_screen_push();
     if (s_in_clicks) kh_screen_button();
     s_in_pushes = s_in_clicks = 0;
-    s_roll_enabled = kh_screen_page() == KH_PAGE_MOTORS && !kh_screen_alarm_visible();
+    s_roll_enabled = kh_screen_page() == KH_PAGE_MOTORS && !kh_screen_alarm_visible() && !s_view.maint;
+    kh_ring_render(&s_ring, (uint32_t)s_now, s_rgb);
+    for (int i = 0; i < KH_RING_N; i++) s_rgb_bytes[i * 3] = s_rgb[i].r, s_rgb_bytes[i * 3 + 1] = s_rgb[i].g, s_rgb_bytes[i * 3 + 2] = s_rgb[i].b;
     kh_screen_set_throttle(s_throttle, s_throttle_ms);
     bool fresh = s_snap_new;
     if (fresh) s_snap_new = false, s_have = true;
@@ -164,6 +212,48 @@ WEB_EXPORT(alarm) int web_alarm(void) { return kh_screen_alarm_visible(); }
 WEB_EXPORT(demo) int web_demo(void) { return s_local.demo; }
 WEB_EXPORT(brightness) int web_brightness(void) { return s_local.brightness_pct; }
 WEB_EXPORT(version) const char *web_version(void) { return s_local.fw; }
+
+/* ── façade : inverseur, détecteur d'incendie, anneau de LED, bouton moteur ── */
+/* Contacts bruts des inverseurs : KP_SW_VOL 1, KP_SW_SOL 2, KP_SW_PROP_ON 4, KP_SW_PROP_CUT 8
+ * (ARRÊT = aucun contact VOL ni SOL ; deux contacts fermés ensemble = défaut inverseur) */
+WEB_EXPORT(sw) void web_sw(int sw) { kh_demo_set_switches((uint8_t)sw); }
+WEB_EXPORT(sw_get) int web_sw_get(void) { return kh_demo_switches(); }
+WEB_EXPORT(maint) int web_maint(void) { return s_view.maint; }
+WEB_EXPORT(fire_input) void web_fire_input(int detected) { kh_demo_fire_input(detected != 0); }
+WEB_EXPORT(fire_ack) void web_fire_ack(void) { kh_demo_fire_ack(); }     /* appui sur la diode rouge */
+WEB_EXPORT(fire_reset) void web_fire_reset(void) { kh_demo_fire_reset(); }
+WEB_EXPORT(fire) int web_fire(void) { return s_view.fire; }               /* KP_FIRE_CLEAR 0, ALARM 1, ACK 2, LATCHED 3 */
+WEB_EXPORT(fire_led) int web_fire_led(void) { return s_led; }             /* niveau de la diode rouge à cet instant */
+WEB_EXPORT(fire_led_mode) int web_fire_led_mode(void) { return s_led_mode; } /* 0 éteinte, 1 fixe, 2 rapide, 3 lent */
+WEB_EXPORT(fire_buzzer) int web_fire_buzzer(void) { return s_buzzer; }
+WEB_EXPORT(prop_cut) int web_prop_cut(void) { return s_view.prop_known && s_view.prop_cut; }
+WEB_EXPORT(sw_fault) int web_sw_fault(void) { return s_view.sw_fault; }
+WEB_EXPORT(ring_n) int web_ring_n(void) { return KH_RING_N; }
+WEB_EXPORT(ring_ptr) const uint8_t *web_ring_ptr(void) { return s_rgb_bytes; } /* 16 × (R, G, B), LED 0 à 11,25° du bas, sens horaire */
+WEB_EXPORT(knob_locked) int web_knob_locked(void) { return s_kcfg.profile == KP_KNOB_LOCKED; }
+WEB_EXPORT(knob_force) float web_knob_force(float pm) { return s_kcfg.profile == KP_KNOB_LOCKED ? 0.0f : kh_haptic_force(&s_kcfg, pm); }
+WEB_EXPORT(knob_label) const char *web_knob_label(float pm)
+{
+    const char *l = s_kcfg.profile == KP_KNOB_LOCKED ? NULL : kh_haptic_label(&s_kcfg, pm);
+    return l ? l : "";
+}
+WEB_EXPORT(knob_detent_count) int web_knob_detent_count(void)
+{
+    kh_detent_t d[64];
+    return kh_haptic_detents(&s_kcfg, d, 64);
+}
+WEB_EXPORT(knob_detent_pm) int web_knob_detent_pm(int i)
+{
+    kh_detent_t d[64];
+    int n = kh_haptic_detents(&s_kcfg, d, 64);
+    return i >= 0 && i < n ? d[i].pm : -1;
+}
+WEB_EXPORT(knob_detent_kind) int web_knob_detent_kind(int i) /* kh_detent_kind_t : 0 fin, 1 zéro, 2 soleil, 3 palier, 4 limite */
+{
+    kh_detent_t d[64];
+    int n = kh_haptic_detents(&s_kcfg, d, 64);
+    return i >= 0 && i < n ? (int)d[i].kind : -1;
+}
 
 /* ── liaison avec l'écran énergie ── */
 WEB_EXPORT(relay_count) int web_relay_count(void) { return s_relay_n; }

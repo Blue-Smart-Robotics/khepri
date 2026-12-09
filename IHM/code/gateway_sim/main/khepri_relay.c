@@ -13,7 +13,7 @@
 static const char *TAG = "khepri_relay";
 
 #define MAX_DISPLAYS 4
-#define SLOT_COUNT (1 + KP_MAX_NODES * 5 + 4 + 2) /* SYNC, 5 trames par chaussette, 2 axes × (régime, puissance), batterie, solaire */
+#define SLOT_COUNT (1 + KP_MAX_NODES * 5 + 4 + 2 + 1) /* SYNC, 5 trames par chaussette, 2 axes × (régime, puissance), batterie, solaire, façade */
 #define ALARM_Q 4
 
 typedef struct {
@@ -41,6 +41,7 @@ static int slot_of(uint32_t id)
     }
     if (id == KP_ID_BATT) return 1 + KP_MAX_NODES * 5 + 4;
     if (id == KP_ID_SOLAR) return 1 + KP_MAX_NODES * 5 + 5;
+    if (id == KP_ID_PANEL) return 1 + KP_MAX_NODES * 5 + 6; /* inverseurs, incendie, vibrations : kp_panel_t, ≥ 1 Hz */
     if (id < 0x040 && (KP_ODRV_CMD(id) == KP_ODRV_CMD_ENCODER_EST || KP_ODRV_CMD(id) == KP_ODRV_CMD_BUS_VI)) {
         int base = 1 + KP_MAX_NODES * 5 + (KP_ODRV_CMD(id) == KP_ODRV_CMD_BUS_VI ? 2 : 0);
         if (KP_ODRV_NODE(id) == s_cfg.odrv_node_m0) return base;

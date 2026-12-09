@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "url": "https://raw.githubusercontent.com/bluesmart-robotics/khepri/main/IHM/code/release/ecran_rond/khepri_ecran_rond_app.bin",
-  "size": 1306576,
-  "sha256": "9ae85134db4e61f7f94277ac1f0e3e6d401014ff8888734f220950f660ee8386"
+  "version": "1.7.0",
+  "url": "https://raw.githubusercontent.com/Blue-Smart-Robotics/khepri/main/IHM/code/release/ecran_rond/khepri_ecran_rond_app.bin",
+  "size": 1311840,
+  "sha256": "fbcc74436f5a008be74a7133625304f26b23d0d4d6055dd6cac245d840f9e56c"
 }

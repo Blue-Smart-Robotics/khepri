@@ -6,15 +6,43 @@ rectangulaire voisin ([`../ecran_energie_1.64`](../ecran_energie_1.64)).
 
 ![Aperçus](../docs/apercus/rond/planche.png)
 
+## Deux modes : VOL et MAINT (inverseur ARRÊT / SOL / VOL de la façade)
+
+Le maître lit l'inverseur (PCA9555) et envoie les contacts dans la trame `0x682` ; l'écran en déduit le mode
+(`kh_panel.c`, même code que le maître et l'écran énergie).
+
+| | VOL (inverseur en haut) | MAINT (inverseur sur SOL, au sol) |
+|---|---|---|
+| Fond | noir | **bleu** et mot « MAINT » |
+| Tactile | **aucun** (le bouton ou un appui change de page) | oui |
+| Page SYSTÈME, réglages, Wi-Fi, mises à jour | **n'existent pas** | disponibles |
+| Bouton moteur | consigne de régime | **verrouillé** (consigne tenue à zéro) |
+| Anneau de LED | selon l'état | bleu respirant |
+
+Au repos : VOL. MAINT n'existe que sur une trame fraîche (< 3,5 s) aux contacts cohérents ; deux contacts
+ouverts ou fermés ensemble donnent VOL, propulsion tenue pour coupée et « DÉFAUT INVERSEUR » en ambre.
+« PROPULSION COUPÉE » (inverseur sous capot rouge) s'affiche en ambre.
+
+**Ambre = mise en garde** (*Caution* : batterie sous 15 %, autonomie sous 30 min, liaison perdue, régime au-delà de
+100 %, vibration à surveiller, inverseur douteux). **Rouge = danger immédiat** avec procédure du manuel de vol
+(*Warning* : alarme vibratoire, incendie). Atteindre le régime limite n'est donc qu'ambre.
+
+**Incendie** (chaîne indépendante du BMS, `kh_fire.c`) : plein écran rouge « INCENDIE — procédure du manuel de
+vol », diode rouge et buzzer de la façade. Couper le son : appui sur la diode, sur le bouton PWR / le bouton
+moteur, ou commande `6`. L'incendie maîtrisé, « INCENDIE MÉMORISÉ » reste affiché (profil LATCH) jusqu'à la
+remise à zéro, **en MAINT seulement** (bouton de la page SYSTÈME, commande `7`).
+Détail des échanges avec les cartes : [`../docs/INTERFACE_facade_materiel_logiciel.md`](../docs/INTERFACE_facade_materiel_logiciel.md).
+
 ## Pages
 
 | Page | Contenu |
 |---|---|
 | Principale | Une seule jauge verte sur le pourtour, sens horaire : 0 % à 20° après le bas, 100 % à 45° avant le bas (100 % = 3,5 kW électriques M0 + M1, réglable `KHEPRI_THRUST_REF_W`) ; au-delà, la jauge continue en ambre jusqu'à ≈ 122 %. Au centre, le pourcentage seul. Pastille blanche = consigne de régime ; « consigne NN % » s'affiche 2 s pendant le réglage. Les chaussettes n'apparaissent qu'en cas de vibration anormale |
-| Autonomie | Deux barres verticales (rien de circulaire, pour ne pas confondre avec le moteur) : à gauche l'état de charge de la batterie (vert, ambre < 30 %, rouge < 15 %), à droite la production solaire (vide = rien, pleine = puissance crête installée, 980 W par défaut). Dessous : « X h de palier » = énergie restante / (puissance de palier − production solaire), « palier illimité » si le soleil suffit ; « pleine dans X h » = énergie manquante / production. Données : trames 0x680 (batterie) et 0x681 (solaire) émises par le maître |
+| Autonomie | Deux barres verticales (rien de circulaire, pour ne pas confondre avec le moteur) : à gauche l'état de charge de la batterie (vert, ambre < 30 %), à droite la production solaire (vide = rien, pleine = puissance crête installée, 980 W par défaut). Dessous : « X h de palier » = énergie restante / (puissance de palier − production solaire), « palier illimité » si le soleil suffit ; « pleine dans X h » = énergie manquante / production. Données : trames 0x680 (batterie) et 0x681 (solaire) émises par le maître |
 | VIBRATIONS | RMS vectoriel par chaussette, repères 3 000 / 6 000 mg, amplitudes 1P M0 · M1 |
-| SYSTÈME | Liaison radio, heure GPS, état et défauts des chaussettes ; LIER/DÉLIER, REPÈRE, SIMU, luminosité ; en bas : écran énergie et mises à jour |
-| Alerte | Plein écran rouge sur trame ALARME niveau 2 ; acquittée au toucher, par une poussée ou au bouton PWR, puis 30 s de silence pour cette chaussette |
+| SYSTÈME (MAINT) | Liaison radio, heure GPS, état et défauts des chaussettes ; LIER/DÉLIER, REPÈRE, SIMU, luminosité ; en bas : écran énergie et mises à jour |
+| Alerte | Plein écran rouge sur trame ALARME niveau 2 ; acquittée au toucher (MAINT), par une poussée ou au bouton PWR, puis 30 s de silence pour cette chaussette |
+| Incendie | Plein écran rouge, prioritaire sur tout ; acquittement = son coupé (voir ci-dessus) |
 
 Une donnée plus vieille que 3 s s'affiche `---`. Principe : on ne dit rien quand tout va bien. Le bandeau du haut
 reste vide si la liaison est bonne et n'indique que LIAISON PERDUE, NON APPAIRÉ ou SIMULATION.
@@ -59,7 +87,9 @@ page SYSTÈME indique l'écran énergie (version, Wi-Fi) et l'état des mises à
 ## Réglages
 
 `idf.py menuconfig` → « KHEPRI - ecran rond 1.75 » : simulation au démarrage, seuil de poussée,
-zone morte / plage / vitesse et sens du roulis. Les réglages communs aux deux écrans (canal
+zone morte / plage / vitesse et sens du roulis, **carte d'essai** (`KHEPRI_MODE_BENCH`, par défaut oui : MAINT
+tant que l'inverseur n'a jamais parlé, pour régler sur table ; **à désactiver dans l'instrument**), force des
+crans du bouton (`KHEPRI_KNOB_STRENGTH`, 160/255 à régler sur le vrai bouton). Les réglages communs aux deux écrans (canal
 ESP-NOW, puissance de référence, batterie, solaire, palier, nœuds CANSimple, OTA) sont dans
 « KHEPRI - commun aux ecrans ».
 
@@ -70,10 +100,11 @@ pour la carte de [`hardware/BSR flight power module/ecran_rond_1.75`](../../../h
 Différences gérées par ce choix :
 
 - pas d'AXP2101 : le « bouton PWR » devient le bouton **BOOT** (GPIO0) ;
-- pas de QMI8658 : aucun geste, la consigne de régime viendra du bouton haptique par la façade ;
-- **UART1** vers la carte façade sur GPIO17 (TX) / GPIO18 (RX), 115200 bauds par défaut
-  (`kh_facade_uart_*` dans `kh_board.c`). Seul le transport est en place : la liaison avec le maître
-  reste en ESP-NOW tant que le protocole façade n'est pas porté dessus.
+- pas de QMI8658 : aucun geste, la consigne de régime vient du bouton moteur par la façade ;
+- **UART1** vers la carte façade (STM32) sur GPIO17 (TX) / GPIO18 (RX), 921 600 bauds par défaut
+  (`KHEPRI_FACADE_UART_BAUD`, cadrage `kh_wire.h`) : télémétrie du maître, trames `0x682` (inverseurs, incendie)
+  et `0x690` (bouton) en entrée ; trames `0x691` (profil des crans), `0x692` (anneau de LED) et `0x6F0`
+  (commandes) en sortie. Ce qu'il reçoit est relayé à l'écran énergie en ESP-NOW.
 
 ## Compiler
 

@@ -1,5 +1,8 @@
 #include "kh_model.h"
 
+#include "kh_fire.h"
+#include "kh_panel.h"
+
 #include <math.h>
 #include <string.h>
 
@@ -56,6 +59,23 @@ void kh_model_apply_frame(kh_model_t *m, uint16_t id, const uint8_t *d, uint8_t 
     if (id == KP_ID_SOLAR && dlc >= 8) {
         kp_solar_unpack(d, &m->solar);
         m->t_solar = now;
+        return;
+    }
+    if (id == KP_ID_PANEL && dlc >= 8) {
+        kp_panel_unpack(d, &m->panel);
+        m->t_panel = now;
+        m->panel_seen = true;
+        const kh_sw_state_t sw = kh_sw_decode(m->panel.sw);
+        if (sw.mode_fault || sw.prop_fault) {
+            if (!m->panel_fault_t) m->panel_fault_t = now ? now : 1;
+        } else {
+            m->panel_fault_t = 0;
+        }
+        return;
+    }
+    if (id == KP_ID_KNOB && dlc >= 8) {
+        kp_knob_unpack(d, &m->knob);
+        m->t_knob = now;
         return;
     }
     if (id < 0x040 && KP_ODRV_CMD(id) == KP_ODRV_CMD_BUS_VI && dlc >= 8) {
@@ -197,6 +217,26 @@ static void put(khn_frame_t *f, uint16_t id, const uint8_t d[8])
 }
 
 #define DEMO_REF_W 3500.0f
+#ifndef KH_DEMO_DEFAULT_SW
+#define KH_DEMO_DEFAULT_SW (KP_SW_SOL | KP_SW_PROP_ON) /* carte d'essai : maintenance */
+#endif
+static uint8_t s_demo_sw = KH_DEMO_DEFAULT_SW;
+static kh_fire_t s_demo_fire;
+static bool s_demo_fire_init, s_demo_det, s_demo_ack, s_demo_reset;
+
+void kh_demo_set_switches(uint8_t sw) { s_demo_sw = sw & 0x0Fu; }
+uint8_t kh_demo_switches(void) { return s_demo_sw; }
+void kh_demo_fire_input(bool detected) { s_demo_det = detected; }
+void kh_demo_fire_ack(void) { s_demo_ack = true; }
+void kh_demo_fire_reset(void) { s_demo_reset = true; }
+void kh_demo_fire_outputs(int64_t now_ms, bool *led, bool *buzzer, int *led_mode)
+{
+    kh_fire_out_t o = s_demo_fire_init ? kh_fire_outputs(&s_demo_fire, now_ms) : (kh_fire_out_t){0};
+    if (led) *led = o.led;
+    if (buzzer) *buzzer = o.buzzer;
+    if (led_mode) *led_mode = (int)o.led_mode;
+}
+
 static float s_demo_cmd = 0.0f;  /* consigne [%] */
 static float s_demo_p = 0.0f;    /* puissance simulée totale [W] */
 static int64_t s_demo_t = 0;
@@ -208,7 +248,7 @@ void kh_demo_set_throttle(float pct) { s_demo_cmd = pct < 0 ? 0 : pct; }
 
 int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
 {
-    if (max < 17) return 0;
+    if (max < 18) return 0;
     const float t = (float)now / 1000.0f;
     int n = 0;
     uint8_t d[8];
@@ -260,6 +300,18 @@ int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
                      .flags = KP_SOL_MPPT0 | KP_SOL_MPPT1};
     kp_solar_pack(d, &so);
     put(&out[n++], KP_ID_SOLAR, d);
+
+    /* Façade : inverseurs et incendie simulés (l'incendie est déclenché à la demande, jamais tout seul) */
+    if (!s_demo_fire_init) {
+        kh_fire_init(&s_demo_fire, KH_FIRE_PROFILE_LATCH);
+        s_demo_fire_init = true;
+    }
+    kh_fire_step(&s_demo_fire, s_demo_det, s_demo_ack, s_demo_reset && kh_sw_decode(s_demo_sw).mode == KH_MODE_MAINT, now);
+    s_demo_ack = s_demo_reset = false;
+    static uint8_t panel_seq;
+    kp_panel_t pn = {.sw = s_demo_sw, .fire = s_demo_fire.state, .seq = panel_seq++};
+    kp_panel_pack(d, &pn);
+    put(&out[n++], KP_ID_PANEL, d);
 
     /* Alarme de démonstration : chaussette 1, 4 s toutes les 90 s */
     const float cyc = fmodf(t, 90.0f);

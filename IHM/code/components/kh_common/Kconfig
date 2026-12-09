@@ -49,7 +49,7 @@ menu "KHEPRI - commun aux ecrans (liaison, avion, mises a jour)"
 
     config KHEPRI_OTA_MANIFEST_URL
         string "OTA : adresse du manifeste version.json de cet ecran"
-        default "https://raw.githubusercontent.com/bluesmart-robotics/khepri/main/IHM/code/release/ecran_rond/version.json"
+        default "https://raw.githubusercontent.com/Blue-Smart-Robotics/khepri/main/IHM/code/release/ecran_rond/version.json"
 
     config KHEPRI_OTA_URL_FIELD
         string "OTA : champ du manifeste qui donne l'image de cette carte"

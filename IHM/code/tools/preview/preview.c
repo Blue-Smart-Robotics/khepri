@@ -85,9 +85,10 @@ int main(int argc, char **argv)
     int64_t t = 0;
     kh_screen_set_throttle(80, 0);
     kh_demo_set_throttle(80);
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON); /* les pages de vol : fond noir, pas de tactile */
 
     step(&m, &t, 20000, &loc, &knob);
-    const char *names[KH_PAGE_COUNT] = {"1_moteurs", "2_autonomie", "3_vibrations", "4_systeme"};
+    const char *names[KH_PAGE_COUNT] = {"1_moteurs", "2_autonomie", "3_vibrations", "4_systeme"}; /* 4_systeme : voir 11_maint_systeme */
     /* écran énergie voisin, connecté au Wi-Fi, rond à jour */
     loc.espnow_channel = 1;
     strcpy(loc.fw, "1.6.0");
@@ -98,7 +99,7 @@ int main(int argc, char **argv)
     strcpy(loc.peer.hello.ssid, "Atelier-KHEPRI");
     loc.peer.hello.upd_state = KHP_UPD_UP_TO_DATE;
     strcpy(loc.peer.hello.upd_ver, "1.6.0");
-    for (int p = 0; p < KH_PAGE_COUNT; p++) {
+    for (int p = 0; p < KH_PAGE_SYSTEM; p++) { /* en vol, pas de page SYSTÈME (voir 11_maint_systeme) */
         kh_screen_show_page((kh_page_t)p, false);
         step(&m, &t, 500, &loc, &knob);
         dump(dir, names[p]);
@@ -143,5 +144,36 @@ int main(int argc, char **argv)
     kh_screen_update(&m, &loc, t);
     lv_timer_handler();
     dump(dir, "7_liaison_perdue");
+
+    /* ---- façade : mode SOL (MAINT), propulsion coupée, incendie ---- */
+    loc.bound = true;
+    for (int i = 0; i < 3; i++) step(&m, &t, 1000, &loc, &knob); /* la liaison revient */
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_CUT);
+    kh_screen_show_page(KH_PAGE_MOTORS, false);
+    step(&m, &t, 600, &loc, &knob);
+    dump(dir, "9_propulsion_coupee");
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    step(&m, &t, 600, &loc, &knob);
+    dump(dir, "10_maint_moteurs");
+    kh_screen_show_page(KH_PAGE_SYSTEM, false);
+    step(&m, &t, 600, &loc, &knob);
+    dump(dir, "11_maint_systeme");
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    step(&m, &t, 600, &loc, &knob); /* retour en VOL : la page SYSTÈME disparaît */
+    dump(dir, "12_retour_vol");
+    kh_demo_fire_input(true);
+    step(&m, &t, 600, &loc, &knob);
+    dump(dir, "13_incendie");
+    kh_demo_fire_ack();
+    step(&m, &t, 600, &loc, &knob);
+    dump(dir, "14_incendie_son_coupe");
+    kh_demo_fire_input(false);
+    step(&m, &t, 11000, &loc, &knob);
+    dump(dir, "15_incendie_memorise_vol");
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    step(&m, &t, 600, &loc, &knob); /* le mode MAINT arrive avant que la page SYSTÈME existe */
+    kh_screen_show_page(KH_PAGE_SYSTEM, false);
+    step(&m, &t, 600, &loc, &knob);
+    dump(dir, "16_incendie_memorise_maint");
     return 0;
 }

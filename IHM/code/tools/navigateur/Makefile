@@ -13,7 +13,7 @@ CC := clang
 endif
 VER = $(shell sed -n 's/^set(PROJECT_VER "\(.*\)")/\1/p' $(ROOT)/$(1)/CMakeLists.txt)
 FONTS := $(wildcard $(ROOT)/components/kh_fonts/fonts/*.c)
-COMMON := $(FONTS) $(P)/src/kh_model.c $(P)/src/khepri_espnow.c web_lv.c
+COMMON := $(FONTS) $(wildcard $(P)/src/*.c) web_lv.c
 # LVGL comme dans sdkconfig.defaults des deux écrans
 DEFS := -DLV_CONF_SKIP -DLV_LVGL_H_INCLUDE_SIMPLE -DLV_MEM_CUSTOM=1 -DLV_COLOR_DEPTH=16 -DLV_COLOR_16_SWAP=0 \
         -DLV_DISP_DEF_REFR_PERIOD=16 -DLV_INDEV_DEF_READ_PERIOD=20 -DLV_CIRCLE_CACHE_SIZE=16 \

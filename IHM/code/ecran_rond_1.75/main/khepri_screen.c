@@ -11,7 +11,9 @@
 /* Textes d'affichage : une troncature éventuelle est acceptable */
 #pragma GCC diagnostic ignored "-Wformat-truncation"
 
+#include "kh_facade.h"
 #include "kh_fonts.h"
+#include "kh_panel.h"
 
 #define VIB_MAX 8000
 
@@ -35,7 +37,7 @@ static struct {
     } vib;
     struct {
         lv_obj_t *link, *link2, *gps, *node[2], *btn_bind, *lbl_bind, *btn_mark, *btn_demo, *lbl_demo, *btn_lum,
-            *lbl_lum, *mac;
+            *lbl_lum, *mac, *btn_fire;
     } sys;
     struct {
         lv_obj_t *root, *ring, *title, *node, *val, *hint;
@@ -43,8 +45,16 @@ static struct {
     struct {
         lv_obj_t *root, *ver, *pct, *hint;
     } upd;
+    struct {
+        lv_obj_t *root, *ring, *title, *sub, *hint;
+    } fire;
+    lv_obj_t *mode;       /* « MAINT » ou « INCENDIE » en haut */
+    lv_obj_t *prop;       /* « PROPULSION COUPÉE » sur la page principale */
 
     bool demo, bound;
+    bool maint;           /* mode affiché */
+    bool bg_init;
+    uint8_t fire_state;   /* KP_FIRE_* affiché */
     int lum;
 } ui;
 
@@ -138,7 +148,7 @@ static void tile_base(lv_obj_t *t, kh_page_t p)
     if (p == KH_PAGE_MOTORS || p == KH_PAGE_ENERGY) return; /* pages de vol : pas de titre, le dessin se suffit */
     lv_obj_t *title = label(t, &kh_font_18, KH_COL_TEXT_DIM, PAGE_TITLE[p]);
     lv_obj_set_style_text_letter_space(title, 3, 0);
-    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 58);
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 72);
 }
 
 static void btn_cb(lv_event_t *e);
@@ -210,6 +220,8 @@ static void build_motors(lv_obj_t *t)
     lv_obj_align(ui.mot.pct, LV_ALIGN_CENTER, 0, -6);
     ui.mot.cmd_txt = label(t, &kh_font_18, KH_COL_TEXT_MID, "");
     lv_obj_align(ui.mot.cmd_txt, LV_ALIGN_CENTER, 0, 52);
+    ui.prop = label(t, &kh_font_18, KH_COL_AMBER, "");
+    lv_obj_align(ui.prop, LV_ALIGN_CENTER, 0, 84);
     for (int k = 0; k < 2; k++) {
         ui.mot.vib[k] = label(t, &kh_font_18, KH_COL_TEXT_DIM, "");
         lv_obj_align(ui.mot.vib[k], LV_ALIGN_CENTER, k == 0 ? -66 : 66, 112);
@@ -323,6 +335,12 @@ static void build_system(lv_obj_t *t)
     ui.sys.mac = label(t, &kh_font_14, KH_COL_TEXT_DIM, "");
     lv_obj_set_style_text_align(ui.sys.mac, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_align(ui.sys.mac, LV_ALIGN_CENTER, 0, 174);
+    /* remise à zéro après incendie : n'existe que si un incendie est mémorisé, en MAINT */
+    ui.sys.btn_fire = button(t, LV_SYMBOL_WARNING " REMISE À ZÉRO INCENDIE", 290, NULL);
+    lv_obj_set_style_bg_color(ui.sys.btn_fire, lv_color_hex(0x7A1E14), 0);
+    lv_obj_set_height(ui.sys.btn_fire, 40);
+    lv_obj_align(ui.sys.btn_fire, LV_ALIGN_CENTER, 0, -62);
+    lv_obj_add_flag(ui.sys.btn_fire, LV_OBJ_FLAG_HIDDEN);
 }
 
 
@@ -333,20 +351,21 @@ static void alarm_ring_anim(void *obj, int32_t v)
     if (lv_obj_get_style_arc_opa(obj, LV_PART_MAIN) != (lv_opa_t)v) lv_obj_set_style_arc_opa(obj, (lv_opa_t)v, LV_PART_MAIN);
 }
 
-/* pulsation de l'anneau, seulement pendant que l'alerte est affichée */
-static void alarm_ring_start(void)
+/* pulsation d'un anneau, seulement pendant que l'alerte est affichée */
+static void ring_flash_start(lv_obj_t *ring, uint32_t half_ms, lv_opa_t low)
 {
     lv_anim_t a;
     lv_anim_init(&a);
-    lv_anim_set_var(&a, ui.al.ring);
+    lv_anim_set_var(&a, ring);
     lv_anim_set_exec_cb(&a, alarm_ring_anim);
-    lv_anim_set_values(&a, LV_OPA_40, LV_OPA_COVER);
+    lv_anim_set_values(&a, low, LV_OPA_COVER);
     lv_anim_set_path_cb(&a, lv_anim_path_step);
-    lv_anim_set_time(&a, 450);
-    lv_anim_set_playback_time(&a, 450);
+    lv_anim_set_time(&a, half_ms);
+    lv_anim_set_playback_time(&a, half_ms);
     lv_anim_set_repeat_count(&a, LV_ANIM_REPEAT_INFINITE);
     lv_anim_start(&a);
 }
+static void alarm_ring_start(void) { ring_flash_start(ui.al.ring, 450, LV_OPA_40); }
 
 static void alarm_cb(lv_event_t *e)
 {
@@ -388,6 +407,51 @@ static void build_alarm(void)
     ui.al.hint = label(r, &kh_font_18, KH_COL_TEXT_DIM, "Toucher, pousser ou PWR\npour acquitter");
     lv_obj_set_style_text_align(ui.al.hint, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_align(ui.al.hint, LV_ALIGN_CENTER, 0, 96);
+    lv_obj_add_flag(r, LV_OBJ_FLAG_HIDDEN);
+}
+
+/* ------------------------------------------------------------------ incendie
+ * Plein écran rouge tant que l'alarme est active (ALARM, puis ACK une fois le son coupé). L'incendie
+ * mémorisé (LATCHED) n'occupe pas l'écran : mot « INCENDIE » rouge en haut, le reste reste lisible
+ * (l'export des données après un incendie est une opération de maintenance). */
+static void fire_cb(lv_event_t *e)
+{
+    (void)e;
+    if (s_cb.on_fire_ack) s_cb.on_fire_ack();
+}
+
+static void build_fire(void)
+{
+    lv_obj_t *r = lv_obj_create(lv_layer_top());
+    lv_obj_set_size(r, KH_SCR_W, KH_SCR_H);
+    lv_obj_center(r);
+    lv_obj_set_style_radius(r, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_bg_color(r, lv_color_hex(0x2A0505), 0);
+    lv_obj_set_style_bg_opa(r, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(r, 0, 0);
+    lv_obj_clear_flag(r, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(r, fire_cb, LV_EVENT_CLICKED, NULL);
+    ui.fire.root = r;
+
+    lv_obj_t *ring = lv_arc_create(r);
+    lv_obj_set_size(ring, 452, 452);
+    lv_obj_center(ring);
+    lv_arc_set_bg_angles(ring, 0, 360);
+    lv_obj_remove_style(ring, NULL, LV_PART_KNOB);
+    lv_obj_remove_style(ring, NULL, LV_PART_INDICATOR);
+    lv_obj_clear_flag(ring, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_style_arc_width(ring, 30, LV_PART_MAIN);
+    lv_obj_set_style_arc_color(ring, KH_COL_RED, LV_PART_MAIN);
+    ui.fire.ring = ring;
+
+    ui.fire.title = label(r, &kh_font_64, KH_COL_RED, "INCENDIE");
+    lv_obj_align(ui.fire.title, LV_ALIGN_CENTER, 0, -76);
+    ui.fire.sub = label(r, &kh_font_24, KH_COL_TEXT, "procédure du\nmanuel de vol");
+    lv_obj_set_style_text_align(ui.fire.sub, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(ui.fire.sub, LV_ALIGN_CENTER, 0, 14);
+    ui.fire.hint = label(r, &kh_font_18, KH_COL_TEXT_DIM, "");
+    lv_obj_set_style_text_align(ui.fire.hint, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(ui.fire.hint, LV_ALIGN_CENTER, 0, 96);
     lv_obj_add_flag(r, LV_OBJ_FLAG_HIDDEN);
 }
 
@@ -468,7 +532,12 @@ static void build_overlay(void)
     }
 
     ui.status = label(ui.scr, &kh_font_14, KH_COL_TEXT_DIM, "");
-    lv_obj_align(ui.status, LV_ALIGN_TOP_MID, 0, 36);
+    lv_obj_align(ui.status, LV_ALIGN_TOP_MID, 0, 56);
+
+    /* mode : « MAINT » en blanc sur le fond bleu (sol), « INCENDIE » en rouge si un incendie est mémorisé */
+    ui.mode = label(ui.scr, &kh_font_18, KH_COL_TEXT, "");
+    lv_obj_set_style_text_letter_space(ui.mode, 4, 0);
+    lv_obj_align(ui.mode, LV_ALIGN_TOP_MID, 0, 34); /* à l'intérieur de la jauge, qui occupe les 33 premiers pixels */
 
 }
 
@@ -499,6 +568,7 @@ void kh_screen_init(const kh_screen_cb_t *cb)
     build_overlay();
     build_alarm();
     build_update();
+    build_fire(); /* en dernier : l'incendie passe devant tout */
     lv_obj_add_event_cb(ui.tv, tv_cb, LV_EVENT_VALUE_CHANGED, NULL);
     tv_cb(NULL);
     lv_scr_load(ui.scr);
@@ -515,6 +585,7 @@ kh_page_t kh_screen_page(void)
 void kh_screen_show_page(kh_page_t p, bool anim)
 {
     if (p >= KH_PAGE_COUNT) return;
+    if (p == KH_PAGE_SYSTEM && !ui.maint) p = KH_PAGE_MOTORS; /* la page SYSTÈME n'existe qu'en MAINT, d'où qu'on l'appelle */
     lv_obj_set_tile_id(ui.tv, (uint32_t)p, 0, anim ? LV_ANIM_ON : LV_ANIM_OFF);
     tv_cb(NULL);
 }
@@ -522,19 +593,33 @@ void kh_screen_show_page(kh_page_t p, bool anim)
 /* Poussée de l'écran vers l'arrière (futur appui du bouton) : acquitte l'alerte, sinon page suivante */
 void kh_screen_push(void)
 {
+    if (!lv_obj_has_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN)) {
+        if (s_cb.on_fire_ack) s_cb.on_fire_ack();
+        return;
+    }
     if (!lv_obj_has_flag(ui.al.root, LV_OBJ_FLAG_HIDDEN)) {
         if (s_cb.on_ack) s_cb.on_ack();
         return;
     }
-    /* changement de page instantané : une seule image à dessiner au lieu d'un glissement */
-    kh_screen_show_page((kh_page_t)(((int)kh_screen_page() + 1) % KH_PAGE_COUNT), false);
+    /* changement de page instantané : une seule image à dessiner au lieu d'un glissement ;
+     * en vol la page SYSTÈME n'existe pas */
+    int next = ((int)kh_screen_page() + 1) % KH_PAGE_COUNT;
+    if (next == KH_PAGE_SYSTEM && !ui.maint) next = KH_PAGE_MOTORS;
+    kh_screen_show_page((kh_page_t)next, false);
 }
 
-bool kh_screen_alarm_visible(void) { return !lv_obj_has_flag(ui.al.root, LV_OBJ_FLAG_HIDDEN); }
+bool kh_screen_alarm_visible(void)
+{
+    return !lv_obj_has_flag(ui.al.root, LV_OBJ_FLAG_HIDDEN) || !lv_obj_has_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
+}
+
+bool kh_screen_maint(void) { return ui.maint; }
 
 void kh_screen_button(void)
 {
-    if (!lv_obj_has_flag(ui.al.root, LV_OBJ_FLAG_HIDDEN)) {
+    if (!lv_obj_has_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN)) {
+        if (s_cb.on_fire_ack) s_cb.on_fire_ack();
+    } else if (!lv_obj_has_flag(ui.al.root, LV_OBJ_FLAG_HIDDEN)) {
         if (s_cb.on_ack) s_cb.on_ack();
     } else {
         kh_screen_show_page(KH_PAGE_MOTORS, true);
@@ -547,6 +632,7 @@ static void btn_cb(lv_event_t *e)
     if (b == ui.sys.btn_bind && s_cb.on_bind) s_cb.on_bind(!ui.bound);
     else if (b == ui.sys.btn_mark && s_cb.on_mark) s_cb.on_mark();
     else if (b == ui.sys.btn_demo && s_cb.on_demo) s_cb.on_demo(!ui.demo);
+    else if (b == ui.sys.btn_fire && s_cb.on_fire_reset && ui.maint) s_cb.on_fire_reset();
     else if (b == ui.sys.btn_lum) {
         ui.lum = ui.lum >= 100 ? 60 : ui.lum >= 60 ? 30 : 100;
         if (s_cb.on_brightness) s_cb.on_brightness(ui.lum);
@@ -644,8 +730,9 @@ static void update_energy(const kh_model_t *m, const kh_local_t *loc, int64_t no
     kh_energy_t e;
     kh_energy(m, now, &cfg, &e);
 
-    /* état de charge : vert, ambre sous 30 %, rouge sous 15 % */
-    lv_color_t sc = e.soc_pct < 15.0f ? KH_COL_RED : e.soc_pct < 30.0f ? KH_COL_AMBER : KH_COL_GREEN;
+    /* état de charge : vert, ambre sous 30 % ; jamais rouge, le rouge est réservé au danger immédiat
+     * (la mise en garde sous 15 % est donnée par l'anneau de LED et reste ambre) */
+    lv_color_t sc = e.soc_pct < KH_SOC_DIM_PCT ? KH_COL_AMBER : KH_COL_GREEN;
     set_bar(ui.en.bar[0], e.batt_ok ? (int)lroundf(e.soc_pct * 10.0f) : 0);
     set_bg_color(ui.en.bar[0], sc, LV_PART_INDICATOR);
     if (e.batt_ok) snprintf(b, sizeof b, "%d %%", (int)lroundf(e.soc_pct));
@@ -667,7 +754,7 @@ static void update_energy(const kh_model_t *m, const kh_local_t *loc, int64_t no
         snprintf(b, sizeof b, "%s de palier", h);
     }
     set_text(ui.en.level, b);
-    set_text_color(ui.en.level, e.batt_ok && e.level_h < 0.5f ? KH_COL_RED : KH_COL_TEXT, 0);
+    set_text_color(ui.en.level, e.batt_ok && e.level_h < KH_ENDURANCE_CAUTION_H ? KH_COL_AMBER : KH_COL_TEXT, 0);
 
     if (!e.batt_ok) {
         b[0] = 0;
@@ -746,14 +833,15 @@ static void update_system(const kh_model_t *m, const kh_local_t *loc, int64_t no
         snprintf(b, sizeof b, "Liaison : simulation locale");
         set_text_color(ui.sys.link, KH_COL_AMBER, 0);
     } else if (link) {
-        snprintf(b, sizeof b, LV_SYMBOL_WIFI " Liaison OK  %d dBm", m->rssi);
+        if (m->rssi == 0) snprintf(b, sizeof b, "Liaison OK · filaire"); /* par le STM32 de la façade */
+        else snprintf(b, sizeof b, LV_SYMBOL_WIFI " Liaison OK  %d dBm", m->rssi);
         set_text_color(ui.sys.link, KH_COL_GREEN, 0);
     } else if (loc->binding) {
         snprintf(b, sizeof b, "Recherche du maître…");
         set_text_color(ui.sys.link, KH_COL_AMBER, 0);
     } else {
         snprintf(b, sizeof b, loc->bound ? "Liaison PERDUE" : "Non appairé");
-        set_text_color(ui.sys.link, loc->bound ? KH_COL_RED : KH_COL_TEXT_MID, 0);
+        set_text_color(ui.sys.link, loc->bound ? KH_COL_AMBER : KH_COL_TEXT_MID, 0);
     }
     set_text(ui.sys.link, b);
     fmt_dec(v, sizeof v, kh_loss_pct(m), 1);
@@ -824,7 +912,7 @@ static void update_status(const kh_model_t *m, const kh_local_t *loc, int64_t no
         set_text(ui.status, ""); /* tout va bien : rien à dire */
     } else {
         set_text(ui.status, loc->bound ? LV_SYMBOL_WARNING " LIAISON PERDUE" : "NON APPAIRÉ");
-        set_text_color(ui.status, loc->bound ? KH_COL_RED : KH_COL_TEXT_DIM, 0);
+        set_text_color(ui.status, loc->bound ? KH_COL_AMBER : KH_COL_TEXT_DIM, 0);
     }
 }
 
@@ -839,6 +927,8 @@ static void update_alarm(const kh_model_t *m)
         return;
     }
     char b[64], v1[16];
+    /* en vol l'écran n'est pas tactile : on ne propose que le bouton */
+    set_text(ui.al.hint, ui.maint ? "Toucher, pousser ou PWR\npour acquitter" : "Pousser ou PWR\npour acquitter");
     snprintf(b, sizeof b, "Chaussette %u", m->alarm_node);
     set_text(ui.al.node, b);
     fmt_int(v1, sizeof v1, m->alarm_last.rms_mg);
@@ -852,8 +942,73 @@ static void update_alarm(const kh_model_t *m)
 }
 
 
+/* Mode (VOL / MAINT), propulsion, incendie : tout vient de l'inverseur et du détecteur de la façade */
+static void update_mode(const kh_model_t *m, const kh_local_t *loc, int64_t now)
+{
+    kh_panel_view_t v;
+    kh_panel_view(m, now, loc->bench, &v);
+
+    if (!ui.bg_init || ui.maint != v.maint) {
+        ui.bg_init = true;
+        ui.maint = v.maint;
+        const lv_color_t bg = v.maint ? KH_COL_MAINT_BG : KH_COL_BG;
+        set_bg_color(ui.scr, bg, 0);
+        set_bg_color(ui.tv, bg, 0);
+        for (int i = 0; i < KH_PAGE_COUNT; i++) set_bg_color(ui.tile[i], bg, 0);
+        /* la page SYSTÈME n'existe pas en vol */
+        if (!v.maint && kh_screen_page() == KH_PAGE_SYSTEM) kh_screen_show_page(KH_PAGE_MOTORS, false);
+    }
+
+    if (v.fire == KP_FIRE_LATCHED) {
+        set_text(ui.mode, "INCENDIE");
+        set_text_color(ui.mode, KH_COL_RED, 0);
+        lv_obj_set_style_text_letter_space(ui.mode, 1, 0); /* serré : tient sous la jauge, qui se courbe vers le bas */
+    } else if (v.maint) {
+        set_text(ui.mode, KH_MODE_NAME);
+        set_text_color(ui.mode, KH_COL_TEXT, 0);
+        lv_obj_set_style_text_letter_space(ui.mode, 4, 0);
+    } else {
+        set_text(ui.mode, "");
+    }
+
+    if (v.sw_fault) set_text(ui.prop, "DÉFAUT INVERSEUR");
+    else if (v.prop_known && v.prop_cut) set_text(ui.prop, "PROPULSION COUPÉE");
+    else set_text(ui.prop, "");
+
+    /* remise à zéro de l'incendie : seulement en MAINT, et à la place de l'heure GPS (secondaire) */
+    const bool can_reset = v.maint && v.fire == KP_FIRE_LATCHED;
+    if (can_reset == lv_obj_has_flag(ui.sys.btn_fire, LV_OBJ_FLAG_HIDDEN)) {
+        if (can_reset) lv_obj_clear_flag(ui.sys.btn_fire, LV_OBJ_FLAG_HIDDEN);
+        else lv_obj_add_flag(ui.sys.btn_fire, LV_OBJ_FLAG_HIDDEN);
+        if (can_reset) lv_obj_add_flag(ui.sys.gps, LV_OBJ_FLAG_HIDDEN);
+        else lv_obj_clear_flag(ui.sys.gps, LV_OBJ_FLAG_HIDDEN);
+    }
+
+    /* alarme incendie plein écran */
+    const bool want = v.fire == KP_FIRE_ALARM || v.fire == KP_FIRE_ACK;
+    const bool shown = !lv_obj_has_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
+    if (want) {
+        set_text(ui.fire.hint, v.fire == KP_FIRE_ALARM ? (v.maint ? "Toucher, pousser ou PWR\npour couper le son" : "Pousser ou PWR\npour couper le son")
+                                                       : "alarme sonore coupée");
+        if (!shown) {
+            lv_obj_clear_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_move_foreground(ui.fire.root);
+        }
+        if (!shown || ui.fire_state != v.fire) {
+            lv_anim_del(ui.fire.ring, alarm_ring_anim);
+            if (v.fire == KP_FIRE_ALARM) ring_flash_start(ui.fire.ring, 125, LV_OPA_30);
+            else alarm_ring_anim(ui.fire.ring, LV_OPA_COVER); /* son coupé : le cadre reste, fixe */
+        }
+    } else if (shown) {
+        lv_anim_del(ui.fire.ring, alarm_ring_anim);
+        lv_obj_add_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
+    }
+    ui.fire_state = v.fire;
+}
+
 void kh_screen_update(const kh_model_t *m, const kh_local_t *loc, int64_t now)
 {
+    update_mode(m, loc, now);
     update_status(m, loc, now);
     /* seule la page visible est mise à jour ; les autres le seront quand on y arrivera */
     switch (kh_screen_page()) {

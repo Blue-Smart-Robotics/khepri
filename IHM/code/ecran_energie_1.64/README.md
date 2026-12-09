@@ -2,7 +2,8 @@
 
 Écran rectangulaire 280×456 en portrait (CO5300 piloté comme un SH8601, tactile FT3168), posé à
 côté de l'écran rond. Il montre l'énergie **en permanence, sans changer de page en vol** ; le rond
-garde le régime moteur. Il est passif : aucune commande moteur ne part d'ici.
+garde le régime moteur. Il est passif : aucune commande moteur ne part d'ici, et il ne peut ni couper
+le son de l'alarme incendie ni la remettre à zéro (écran rond ou diode rouge).
 
 Il se lie tout seul au rond au démarrage et affiche la télémétrie que celui-ci lui relaie. C'est
 **le seul écran connecté au Wi-Fi** : il se met à jour, et met à jour le rond par ESP-NOW (voir le
@@ -10,9 +11,28 @@ README du dossier parent).
 
 ![Aperçus](../docs/apercus/energie/planche.png)
 
+## Deux modes : VOL et MAINT
+
+Le mode vient de l'inverseur ARRÊT / SOL / VOL de la façade, lu par le maître et reçu dans la trame
+`0x682` (relayée par l'écran rond), exactement comme sur l'écran rond :
+
+| | VOL (inverseur en haut) | MAINT (inverseur sur SOL) |
+|---|---|---|
+| Fond | noir | **bleu** et mot « MAINT » en bas à gauche |
+| Tactile | **aucun** | oui |
+| Pages | ÉNERGIE seule | ÉNERGIE, DÉTAILS, RÉGLAGES |
+| Wi-Fi, mises à jour | **coupés** (la liaison avec le rond reste) | disponibles |
+
+Au repos, sans trame fraîche ou avec des contacts incohérents : VOL. Propulsion coupée : « PROPULSION
+COUPÉE » en ambre ; inverseur douteux : « DÉFAUT INVERSEUR » en ambre.
+**Incendie** : plein écran rouge « INCENDIE — procédure du manuel de vol », prioritaire sur tout ; une fois
+l'incendie maîtrisé (profil LATCH), « INCENDIE MÉMORISÉ » reste affiché jusqu'à la remise à zéro en
+maintenance. Carte d'essai sans maître : `KHEPRI_MODE_BENCH` (par défaut oui) garde MAINT tant que
+l'inverseur n'a jamais parlé ; à désactiver dans l'instrument.
+
 ## Page ÉNERGIE (toujours affichée en vol)
 
-- **Au centre, la jauge de batterie** (état de charge) : verte, ambre sous 30 %, rouge sous 15 %.
+- **Au centre, la jauge de batterie** (état de charge) : verte, ambre sous 30 % (jamais rouge : le rouge est réservé au danger immédiat).
   Le pourcentage est dans la jauge, toujours loin du bord de remplissage : **en bas au-dessus de
   50 %** (en noir sur la couleur), **en haut en dessous** (en blanc, ou dans la couleur d'alerte).
 - **À gauche, un fin trait jaune : la production solaire.** Vide : rien ; plein : puissance crête
@@ -23,12 +43,14 @@ README du dossier parent).
   longueur à 3,5 kW : les petits flux restent visibles. Sous 25 W, pas de flèche : le trait du
   zéro s'épaissit (bilan nul, la motorisation suit le soleil).
 - En haut, rien quand tout va bien ; sinon SIMULATION, ÉCRAN ROND PERDU, RECHERCHE ÉCRAN ROND,
-  PAS DE DONNÉES (le rond répond mais n'a rien à relayer).
+  PAS DE DONNÉES (le rond répond mais n'a rien à relayer), PROPULSION COUPÉE, DÉFAUT INVERSEUR.
+- Couleurs : **ambre = mise en garde** (batterie basse, liaison perdue, propulsion coupée…), **rouge = danger
+  immédiat** avec procédure du manuel de vol (incendie). Une batterie basse n'est donc qu'ambre.
 
 Le bilan est mesuré à la batterie (U × I du BMS, trame 0x680) ; sans BMS, il est déduit du
 solaire moins les moteurs.
 
-## Glisser le doigt vers la droite
+## Glisser le doigt vers la droite (MAINT seulement)
 
 1. **DÉTAILS** : SOC, tension, courant (+ en charge), Wh et Ah restants ; solaire total, % de la
    crête, par aile ; bilan en W ; puissance des moteurs ; heures de palier, temps de recharge.
