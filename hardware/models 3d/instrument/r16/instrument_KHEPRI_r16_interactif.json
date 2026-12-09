@@ -1,0 +1,313 @@
+{
+ "version": "r20, 9 décembre 2026",
+ "repere": "assemblage SolidWorks, mètres, Z vers le pilote ; x à droite et y en haut vus de face ; l'axe du bouton est à l'origine",
+ "noeud_racine": "SmartKnob_KHEPRI_175_TDB",
+ "anneau": {
+  "nombre": 16,
+  "leds": [
+   {
+    "index": 0,
+    "noeud": "LED_00",
+    "bande": "BANDE_00",
+    "angle_deg": 258.75,
+    "centre_m": [
+     -0.00398,
+     -0.02001,
+     0.013
+    ]
+   },
+   {
+    "index": 1,
+    "noeud": "LED_01",
+    "bande": "BANDE_01",
+    "angle_deg": 236.25,
+    "centre_m": [
+     -0.01133,
+     -0.01696,
+     0.013
+    ]
+   },
+   {
+    "index": 2,
+    "noeud": "LED_02",
+    "bande": "BANDE_02",
+    "angle_deg": 213.75,
+    "centre_m": [
+     -0.01696,
+     -0.01133,
+     0.013
+    ]
+   },
+   {
+    "index": 3,
+    "noeud": "LED_03",
+    "bande": "BANDE_03",
+    "angle_deg": 191.25,
+    "centre_m": [
+     -0.02001,
+     -0.00398,
+     0.013
+    ]
+   },
+   {
+    "index": 4,
+    "noeud": "LED_04",
+    "bande": "BANDE_04",
+    "angle_deg": 168.75,
+    "centre_m": [
+     -0.02001,
+     0.00398,
+     0.013
+    ]
+   },
+   {
+    "index": 5,
+    "noeud": "LED_05",
+    "bande": "BANDE_05",
+    "angle_deg": 146.25,
+    "centre_m": [
+     -0.01696,
+     0.01133,
+     0.013
+    ]
+   },
+   {
+    "index": 6,
+    "noeud": "LED_06",
+    "bande": "BANDE_06",
+    "angle_deg": 123.75,
+    "centre_m": [
+     -0.01133,
+     0.01696,
+     0.013
+    ]
+   },
+   {
+    "index": 7,
+    "noeud": "LED_07",
+    "bande": "BANDE_07",
+    "angle_deg": 101.25,
+    "centre_m": [
+     -0.00398,
+     0.02001,
+     0.013
+    ]
+   },
+   {
+    "index": 8,
+    "noeud": "LED_08",
+    "bande": "BANDE_08",
+    "angle_deg": 78.75,
+    "centre_m": [
+     0.00398,
+     0.02001,
+     0.013
+    ]
+   },
+   {
+    "index": 9,
+    "noeud": "LED_09",
+    "bande": "BANDE_09",
+    "angle_deg": 56.25,
+    "centre_m": [
+     0.01133,
+     0.01696,
+     0.013
+    ]
+   },
+   {
+    "index": 10,
+    "noeud": "LED_10",
+    "bande": "BANDE_10",
+    "angle_deg": 33.75,
+    "centre_m": [
+     0.01696,
+     0.01133,
+     0.013
+    ]
+   },
+   {
+    "index": 11,
+    "noeud": "LED_11",
+    "bande": "BANDE_11",
+    "angle_deg": 11.25,
+    "centre_m": [
+     0.02001,
+     0.00398,
+     0.013
+    ]
+   },
+   {
+    "index": 12,
+    "noeud": "LED_12",
+    "bande": "BANDE_12",
+    "angle_deg": 348.75,
+    "centre_m": [
+     0.02001,
+     -0.00398,
+     0.013
+    ]
+   },
+   {
+    "index": 13,
+    "noeud": "LED_13",
+    "bande": "BANDE_13",
+    "angle_deg": 326.25,
+    "centre_m": [
+     0.01696,
+     -0.01133,
+     0.013
+    ]
+   },
+   {
+    "index": 14,
+    "noeud": "LED_14",
+    "bande": "BANDE_14",
+    "angle_deg": 303.75,
+    "centre_m": [
+     0.01133,
+     -0.01696,
+     0.013
+    ]
+   },
+   {
+    "index": 15,
+    "noeud": "LED_15",
+    "bande": "BANDE_15",
+    "angle_deg": 281.25,
+    "centre_m": [
+     0.00398,
+     -0.02001,
+     0.013
+    ]
+   }
+  ],
+  "numerotation": "celle du logiciel (KH_RING_LED0_DEG = 11,25) : LED 0 à 11,25° du bas de l'écran, sens horaire vu de face, pas de 22,5° ; à vérifier sur la carte",
+  "angle_deg": "angle trigonométrique vu de face, depuis +x, centré sur l'axe du bouton",
+  "materiaux": "un matériau par LED (LED_xx : emissiveFactor) et par secteur de bande (BANDE_xx : baseColorFactor, emissiveFactor ; alphaMode BLEND, alpha de départ 0,27)",
+  "bande": {
+   "rayon_interieur_m": 0.0216,
+   "rayon_exterieur_m": 0.0275,
+   "z_m": [
+    0.0122,
+    0.0142
+   ]
+  }
+ },
+ "interrupteurs": {
+  "SW101": {
+   "fonction": "INSTRUMENT",
+   "noeud": "SW101_levier",
+   "axe_de_rotation": [
+    1,
+    0,
+    0
+   ],
+   "pivot_m": [
+    0.03028,
+    -0.0304,
+    0.016
+   ],
+   "etat_initial": "ARRET",
+   "positions": {
+    "VOL": {
+     "inclinaison_deg": 18.0,
+     "rotation_x_deg": -18.0,
+     "quaternion": [
+      -0.15643446504023087,
+      0.0,
+      0.0,
+      0.9876883405951378
+     ]
+    },
+    "MAINT": {
+     "inclinaison_deg": 0.0,
+     "rotation_x_deg": -0.0,
+     "quaternion": [
+      -0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ARRET": {
+     "inclinaison_deg": -18.0,
+     "rotation_x_deg": 18.0,
+     "quaternion": [
+      0.15643446504023087,
+      0.0,
+      0.0,
+      0.9876883405951378
+     ]
+    }
+   },
+   "convention": "inclinaison > 0 : le bout du levier va vers +y (en haut vu de face) ; rotation_x_deg est l'angle à donner au nœud (rotation autour de X)",
+   "contacts": {
+    "VOL": "KP_SW_VOL",
+    "MAINT": "KP_SW_SOL",
+    "ARRET": "aucun (instrument coupé)"
+   }
+  },
+  "SW103": {
+   "fonction": "COUPURE (capot rouge)",
+   "noeud": "SW103_levier",
+   "axe_de_rotation": [
+    1,
+    0,
+    0
+   ],
+   "pivot_m": [
+    0.02963,
+    0.032,
+    0.016
+   ],
+   "etat_initial": "MARCHE",
+   "positions": {
+    "MARCHE": {
+     "inclinaison_deg": 18.0,
+     "rotation_x_deg": -18.0,
+     "quaternion": [
+      -0.15643446504023087,
+      0.0,
+      0.0,
+      0.9876883405951378
+     ]
+    },
+    "COUPURE": {
+     "inclinaison_deg": -18.0,
+     "rotation_x_deg": 18.0,
+     "quaternion": [
+      0.15643446504023087,
+      0.0,
+      0.0,
+      0.9876883405951378
+     ]
+    }
+   },
+   "convention": "inclinaison > 0 : le bout du levier va vers +y (en haut vu de face) ; rotation_x_deg est l'angle à donner au nœud (rotation autour de X)",
+   "contacts": {
+    "MARCHE": "KP_SW_PROP_ON",
+    "COUPURE": "KP_SW_PROP_CUT"
+   },
+   "capot": {
+    "noeud": "SW103_capot",
+    "axe_de_rotation": [
+     1,
+     0,
+     0
+    ],
+    "pivot_m": [
+     0.0,
+     0.025750001426786184,
+     0.015500000212341547
+    ],
+    "rotation_x_deg": {
+     "ferme": 0.0,
+     "ouvert": 38.0
+    },
+    "ouvert_max_sans_collision_deg": 40.0,
+    "convention": "rotation positive autour de X : le haut du capot bascule vers -y, vers la bague du bouton (la charnière est du côté du bouton) ; la bague limite l'ouverture à 40° environ. Angle indicatif, la fonction du capot est de tenir le levier en MARCHE (haut)."
+   }
+  }
+ }
+}

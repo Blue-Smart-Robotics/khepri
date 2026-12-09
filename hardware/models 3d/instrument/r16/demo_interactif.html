@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHEPRI r20, anneau de LED et interrupteurs</title>
+<style>
+  :root{--bg:#1b1d21;--pn:#24272c;--tx:#e8e8e8;--mu:#9aa0a8;--ac:#4cc3ff;--bd:#383c43}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,sans-serif;display:flex;height:100vh}
+  #vue{flex:1;position:relative;min-width:0}
+  #vue canvas{display:block;width:100%;height:100%}
+  #msg{position:absolute;left:16px;top:12px;color:var(--mu);font-size:13px}
+  aside{width:300px;background:var(--pn);border-left:1px solid var(--bd);padding:14px 16px;overflow:auto}
+  h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:18px 0 8px}
+  h2:first-child{margin-top:0}
+  label{display:block;margin:6px 0 2px;color:var(--mu);font-size:12px}
+  select,input[type=range],input[type=color]{width:100%}
+  select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:6px}
+  input[type=color]{height:34px;padding:0;border:1px solid var(--bd);border-radius:6px;background:var(--bg)}
+  .seg{display:flex;border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+  .seg button{flex:1;background:var(--bg);color:var(--tx);border:0;border-right:1px solid var(--bd);padding:8px 4px;cursor:pointer;font:inherit}
+  .seg button:last-child{border-right:0}
+  .seg button.on{background:var(--ac);color:#06202e;font-weight:600}
+  .ck{display:flex;align-items:center;gap:8px;margin:8px 0;color:var(--tx);font-size:14px}
+  small{color:var(--mu)}
+  @media (max-width:760px){body{flex-direction:column}aside{width:100%;height:46vh;border-left:0;border-top:1px solid var(--bd)}}
+</style>
+</head>
+<body>
+<div id="vue"><div id="msg">Chargement du modèle…</div></div>
+<aside>
+  <h2>Anneau de 16 LED</h2>
+  <label for="mode">Animation</label>
+  <select id="mode">
+    <option value="fixe">Toutes allumées</option>
+    <option value="une">Une LED</option>
+    <option value="jauge">Jauge (arc de LED)</option>
+    <option value="tour">Chenillard</option>
+    <option value="arc">Arc-en-ciel</option>
+    <option value="eteint">Éteint</option>
+  </select>
+  <label for="col">Couleur</label><input type="color" id="col" value="#35d07f">
+  <label for="niv">Niveau : <span id="nivv">100</span> %</label><input type="range" id="niv" min="0" max="100" value="100">
+  <label for="idx">LED ou nombre de LED : <span id="idxv">8</span></label><input type="range" id="idx" min="0" max="16" value="8">
+  <small>LED 0 en bas, à 11,25° de l'axe vertical, puis dans le sens horaire vu de face (numérotation du logiciel).</small>
+
+  <h2>Interrupteur de l'instrument (SW101)</h2>
+  <div class="seg" id="sw1"><button data-s="ARRET" class="on">ARRÊT</button><button data-s="MAINT">MAINT</button><button data-s="VOL">VOL</button></div>
+
+  <h2>Coupure générale (SW103)</h2>
+  <div class="seg" id="sw3"><button data-s="MARCHE" class="on">MARCHE</button><button data-s="COUPURE">COUPURE</button></div>
+  <div class="ck"><input type="checkbox" id="cap"><label for="cap" style="margin:0;color:inherit;font-size:14px">Capot rouge ouvert</label></div>
+  <div class="ck"><input type="checkbox" id="hcap"><label for="hcap" style="margin:0;color:inherit;font-size:14px">Masquer le capot</label></div>
+  <div class="ck"><input type="checkbox" id="rot" checked><label for="rot" style="margin:0;color:inherit;font-size:14px">Caméra qui tourne</label></div>
+</aside>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+// ?f=instrument_KHEPRI_r16_droites_interactif.glb pour la version à fiches droites
+const FICHIER = new URLSearchParams(location.search).get('f') || 'instrument_KHEPRI_r16_interactif.glb';
+const N = 16;
+const $ = id => document.getElementById(id);
+
+const vue = $('vue');
+const rd = new THREE.WebGLRenderer({antialias:true});
+rd.setPixelRatio(Math.min(devicePixelRatio, 2));
+vue.appendChild(rd.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x1b1d21);
+const cam = new THREE.PerspectiveCamera(32, 1, 0.005, 3);
+cam.up.set(0, 0, 1);
+cam.position.set(0.0, -0.13, 0.09);
+const ctl = new OrbitControls(cam, rd.domElement);
+ctl.target.set(0.012, 0.0, 0.02); ctl.enableDamping = true;
+sc.add(new THREE.HemisphereLight(0xffffff, 0x666a70, 1.5));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(0.1, -0.2, 0.3); sc.add(sun);
+
+function taille(){ const w = vue.clientWidth, h = vue.clientHeight; rd.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); }
+addEventListener('resize', taille); taille();
+
+let leds = [], bandes = [], sw1, sw3, cap, meta;
+const etat = {sw1:'ARRET', sw3:'MARCHE', cap:false};
+let angles = {sw1:0, sw3:0, cap:0};          // angles courants, en degrés (rotation autour de X)
+const cible = () => ({
+  sw1: meta.interrupteurs.SW101.positions[etat.sw1].rotation_x_deg,
+  sw3: meta.interrupteurs.SW103.positions[etat.sw3].rotation_x_deg,
+  cap: etat.cap ? meta.interrupteurs.SW103.capot.rotation_x_deg.ouvert : 0 });
+
+new GLTFLoader().load(FICHIER, g => {
+  sc.add(g.scene);
+  const nom = n => g.scene.getObjectByName(n);
+  leds    = [...Array(N)].map((_, k) => nom('LED_'   + String(k).padStart(2, '0')));
+  bandes  = [...Array(N)].map((_, k) => nom('BANDE_' + String(k).padStart(2, '0')));
+  sw1 = nom('SW101_levier'); sw3 = nom('SW103_levier'); cap = nom('SW103_capot');
+  meta = nom('SmartKnob_KHEPRI_175_TDB').userData.khepri_interactif;     // table des LED, pivots, positions des leviers
+  angles = cible();
+  $('msg').remove(); boucle();
+}, undefined, e => { $('msg').textContent = 'Modèle introuvable : ' + FICHIER + ' (ouvrir la page par un serveur HTTP)'; console.error(e); });
+
+// ---- LED : une couleur et un niveau (0 à 1) par LED ---------------------------------------------------------------
+const blanc = new THREE.Color(0.932, 0.932, 0.891);
+const tmp = new THREE.Color();
+function regleLed(k, couleur, niveau){
+  const l = leds[k].material, b = bandes[k].material;
+  l.emissive.copy(couleur).multiplyScalar(niveau);                 // la LED elle-même
+  b.color.copy(blanc).lerp(couleur, niveau);                        // le secteur de bande au-dessus
+  b.emissive.copy(couleur).multiplyScalar(niveau * 0.9);
+  b.opacity = 0.265 + 0.5 * niveau; b.transparent = true; b.needsUpdate = true;
+}
+
+function ledsAffichees(t){
+  const c = new THREE.Color($('col').value), n = $('niv').value / 100, i = +$('idx').value, m = $('mode').value;
+  const out = [];
+  for (let k = 0; k < N; k++) {
+    let col = c, niv = 0;
+    if (m === 'fixe') niv = n;
+    else if (m === 'une') niv = (k === i % N) ? n : 0;
+    else if (m === 'jauge') niv = (k < i) ? n : 0;
+    else if (m === 'tour') { const d = ((k - Math.floor(t * 8)) % N + N) % N; niv = n * Math.max(0, 1 - d / 5); }
+    else if (m === 'arc') { col = tmp.clone().setHSL(((k / N) + t * 0.1) % 1, 1, 0.5); niv = n; }
+    out.push([col, niv]);
+  }
+  return out;
+}
+
+// ---- boucle --------------------------------------------------------------------------------------------------------
+const horloge = new THREE.Clock();
+function boucle(){
+  requestAnimationFrame(boucle);
+  const dt = Math.min(horloge.getDelta(), 0.05), t = horloge.elapsedTime, c = cible();
+  for (const k of ['sw1', 'sw3', 'cap']) angles[k] += (c[k] - angles[k]) * Math.min(1, dt * 14);   // mouvement amorti
+  sw1.rotation.x = THREE.MathUtils.degToRad(angles.sw1);
+  sw3.rotation.x = THREE.MathUtils.degToRad(angles.sw3);
+  cap.rotation.x = THREE.MathUtils.degToRad(angles.cap);
+  ledsAffichees(t).forEach(([col, niv], k) => regleLed(k, col, niv));
+  if ($('rot').checked) { const a = dt * 0.15, x = cam.position.x - ctl.target.x, y = cam.position.y - ctl.target.y;
+    cam.position.x = ctl.target.x + x * Math.cos(a) - y * Math.sin(a); cam.position.y = ctl.target.y + x * Math.sin(a) + y * Math.cos(a); }
+  ctl.update(); rd.render(sc, cam);
+}
+
+// ---- commandes ------------------------------------------------------------------------------------------------------
+for (const [id, cle] of [['sw1', 'sw1'], ['sw3', 'sw3']])
+  $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    etat[cle] = b.dataset.s; [...$(id).children].forEach(x => x.classList.toggle('on', x === b)); });
+$('cap').addEventListener('change', e => etat.cap = e.target.checked);
+$('hcap').addEventListener('change', e => { if (cap) cap.visible = !e.target.checked; });
+$('niv').addEventListener('input', e => $('nivv').textContent = e.target.value);
+$('idx').addEventListener('input', e => $('idxv').textContent = e.target.value);
+</script>
+</body>
+</html>
