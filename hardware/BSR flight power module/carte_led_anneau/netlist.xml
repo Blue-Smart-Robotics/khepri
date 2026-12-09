@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\Users\amass\Desktop\Smart Knob Facade\_tmp\ring\out\carte_led_anneau.kicad_sch</source>
+    <date>2026-12-09T23:33:33+0100</date>
+    <tool>Eeschema 9.0.6</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Anneau de 16 LED SK6812 autour du rotor (r20)</title>
+        <company>Blue Smart Robotics</company>
+        <rev/>
+        <date/>
+        <source>carte_led_anneau.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>79b53856-7048-5330-92fe-0c75236f9b4f</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>06b438d8-5b14-59e8-b4b4-2eeb725de5d2</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b2669ed1-01c0-526b-8e8e-33376f927f81</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eba44946-e530-5b4e-b523-7e4458de6a36</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bf557f51-8328-5618-b676-ebba085a0124</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5e3c30c-85f1-5e1f-b82f-0e28c9150d6e</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a455876a-bf9c-5104-8edf-fd443fd378ae</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d8429cfb-b5ae-569b-98f6-a099f1dd3e43</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>11ba62f9-b6f9-5671-ba71-9fe243bfe275</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a4e22786-3c6e-56c7-a3ff-cd925f131c57</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>964b77a2-a571-5e83-b197-918fed609496</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1a75f0f6-c6e1-5424-84a3-1607dbb39137</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b40d1d08-58d2-5541-b643-bec5073f4b19</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b22c1402-b20e-57e4-902b-45f12b739fd9</tstamps>
+    </comp>
+    <comp ref="C15">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>972851d9-d0ad-5fca-ae78-b5837a811df8</tstamps>
+    </comp>
+    <comp ref="C16">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>73fa4ac2-0851-564f-b602-e3d1566e0fbf</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 0 de la chaine, a 281.25 deg (sens trigo vu du pilote) ; LED 15 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 0 de la chaine, a 281.25 deg (sens trigo vu du pilote) ; LED 15 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a651f0dd-0f7d-596a-bb75-54eb8e9a2b8e</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 1 de la chaine, a 303.75 deg (sens trigo vu du pilote) ; LED 14 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 1 de la chaine, a 303.75 deg (sens trigo vu du pilote) ; LED 14 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7dc8ef95-e596-5fbe-bfdf-a42ab8027172</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 2 de la chaine, a 326.25 deg (sens trigo vu du pilote) ; LED 13 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 2 de la chaine, a 326.25 deg (sens trigo vu du pilote) ; LED 13 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1844f3f7-97c4-5228-ba1f-55054d627629</tstamps>
+    </comp>
+    <comp ref="D4">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 3 de la chaine, a 348.75 deg (sens trigo vu du pilote) ; LED 12 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 3 de la chaine, a 348.75 deg (sens trigo vu du pilote) ; LED 12 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>510d18fc-ab77-5241-863e-1d5819557c59</tstamps>
+    </comp>
+    <comp ref="D5">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 4 de la chaine, a 11.25 deg (sens trigo vu du pilote) ; LED 11 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 4 de la chaine, a 11.25 deg (sens trigo vu du pilote) ; LED 11 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef642a4f-8bb2-5c68-ae42-63ae62098c1a</tstamps>
+    </comp>
+    <comp ref="D6">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 5 de la chaine, a 33.75 deg (sens trigo vu du pilote) ; LED 10 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 5 de la chaine, a 33.75 deg (sens trigo vu du pilote) ; LED 10 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e6ef2b9-7a21-50ac-8092-6a6911f504b0</tstamps>
+    </comp>
+    <comp ref="D7">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 6 de la chaine, a 56.25 deg (sens trigo vu du pilote) ; LED 9 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 6 de la chaine, a 56.25 deg (sens trigo vu du pilote) ; LED 9 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>718e6d4a-9ddc-552f-9ac1-7512c470787f</tstamps>
+    </comp>
+    <comp ref="D8">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 7 de la chaine, a 78.75 deg (sens trigo vu du pilote) ; LED 8 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 7 de la chaine, a 78.75 deg (sens trigo vu du pilote) ; LED 8 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef47a4a6-5717-53d0-a5cb-e41142099107</tstamps>
+    </comp>
+    <comp ref="D9">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 8 de la chaine, a 101.25 deg (sens trigo vu du pilote) ; LED 7 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 8 de la chaine, a 101.25 deg (sens trigo vu du pilote) ; LED 7 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f765f45-4a79-5453-93a1-34f796d1eb4a</tstamps>
+    </comp>
+    <comp ref="D10">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 9 de la chaine, a 123.75 deg (sens trigo vu du pilote) ; LED 6 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 9 de la chaine, a 123.75 deg (sens trigo vu du pilote) ; LED 6 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5546328-d8dc-5582-8908-67cd435b3e6e</tstamps>
+    </comp>
+    <comp ref="D11">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 10 de la chaine, a 146.25 deg (sens trigo vu du pilote) ; LED 5 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 10 de la chaine, a 146.25 deg (sens trigo vu du pilote) ; LED 5 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>166008c8-de3a-5b31-8179-677d211383b1</tstamps>
+    </comp>
+    <comp ref="D12">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 11 de la chaine, a 168.75 deg (sens trigo vu du pilote) ; LED 4 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 11 de la chaine, a 168.75 deg (sens trigo vu du pilote) ; LED 4 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d7397a1-7b8b-5873-9095-b1eb8c6c43f7</tstamps>
+    </comp>
+    <comp ref="D13">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 12 de la chaine, a 191.25 deg (sens trigo vu du pilote) ; LED 3 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 12 de la chaine, a 191.25 deg (sens trigo vu du pilote) ; LED 3 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4404aa21-55f8-59da-9d49-2e3ecc73672f</tstamps>
+    </comp>
+    <comp ref="D14">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 13 de la chaine, a 213.75 deg (sens trigo vu du pilote) ; LED 2 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 13 de la chaine, a 213.75 deg (sens trigo vu du pilote) ; LED 2 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2d8833bf-f26b-5998-b375-9a6169578b12</tstamps>
+    </comp>
+    <comp ref="D15">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 14 de la chaine, a 236.25 deg (sens trigo vu du pilote) ; LED 1 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 14 de la chaine, a 236.25 deg (sens trigo vu du pilote) ; LED 1 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12c59ee1-139b-5bb4-9c92-3733d798ef13</tstamps>
+    </comp>
+    <comp ref="D16">
+      <value>SK6812SIDE-A</value>
+      <footprint>facade:SK6812-SIDE-A</footprint>
+      <description>LED 15 de la chaine, a 258.75 deg (sens trigo vu du pilote) ; LED 0 du firmware (sens horaire, i = 15 - k)</description>
+      <fields>
+        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">LED 15 de la chaine, a 258.75 deg (sens trigo vu du pilote) ; LED 0 du firmware (sens horaire, i = 15 - k)</field>
+      </fields>
+      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8af8114c-dc72-57c0-9490-a0e1f389c75a</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>Fils vers carte façade (5 V, LED_D0, GND)</value>
+      <footprint>anneau:Fils_Anneau_LED</footprint>
+      <description>Pastilles des 3 fils AWG30 vers la carte façade, et trou de passage Ø1,6</description>
+      <fields>
+        <field name="Footprint">anneau:Fils_Anneau_LED</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pastilles des 3 fils AWG30 vers la carte façade, et trou de passage Ø1,6</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carte_led_anneau.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f90ce2aa-16fd-5413-9783-2de5c2811f80</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector_Generic" part="Conn_01x03">
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="facade" part="SK6812SIDE-A">
+      <description>RGB LED with integrated controller</description>
+      <footprints>
+        <fp>LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">SK6812SIDE-A</field>
+        <field name="Footprint">sk6812:SK6812-SIDE-A</field>
+        <field name="Datasheet"/>
+        <field name="Description">RGB LED with integrated controller</field>
+      </fields>
+      <pins>
+        <pin num="1" name="DIN" type="input"/>
+        <pin num="2" name="VDD" type="power_in"/>
+        <pin num="3" name="DOUT" type="output"/>
+        <pin num="4" name="VSS" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector_Generic">
+      <uri>C:\Users\amass\AppData\Local\Programs\KiCad\9.0\share\kicad\symbols\/Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>C:\Users\amass\AppData\Local\Programs\KiCad\9.0\share\kicad\symbols\/Device.kicad_sym</uri>
+    </library>
+    <library logical="facade">
+      <uri>C:/Users/amass/Desktop/Smart Knob Facade/KiCad_carte_facade/lib/facade.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="D1" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D10" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D11" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D12" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D13" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D14" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D15" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D16" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D2" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D3" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D4" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D5" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D6" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D7" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D8" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="D9" pin="4" pinfunction="VSS" pintype="power_in"/>
+      <node ref="J1" pin="3" pinfunction="Pin_3" pintype="passive"/>
+    </net>
+    <net code="2" name="LED_D0" class="Default">
+      <node ref="D1" pin="1" pinfunction="DIN" pintype="input"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+    </net>
+    <net code="3" name="LED_D1" class="Default">
+      <node ref="D1" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D2" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="4" name="LED_D2" class="Default">
+      <node ref="D2" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D3" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="5" name="LED_D3" class="Default">
+      <node ref="D3" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D4" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="6" name="LED_D4" class="Default">
+      <node ref="D4" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D5" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="7" name="LED_D5" class="Default">
+      <node ref="D5" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D6" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="8" name="LED_D6" class="Default">
+      <node ref="D6" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D7" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="9" name="LED_D7" class="Default">
+      <node ref="D7" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D8" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="10" name="LED_D8" class="Default">
+      <node ref="D8" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D9" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="11" name="LED_D9" class="Default">
+      <node ref="D10" pin="1" pinfunction="DIN" pintype="input"/>
+      <node ref="D9" pin="3" pinfunction="DOUT" pintype="output"/>
+    </net>
+    <net code="12" name="LED_D10" class="Default">
+      <node ref="D10" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D11" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="13" name="LED_D11" class="Default">
+      <node ref="D11" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D12" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="14" name="LED_D12" class="Default">
+      <node ref="D12" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D13" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="15" name="LED_D13" class="Default">
+      <node ref="D13" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D14" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="16" name="LED_D14" class="Default">
+      <node ref="D14" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D15" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="17" name="LED_D15" class="Default">
+      <node ref="D15" pin="3" pinfunction="DOUT" pintype="output"/>
+      <node ref="D16" pin="1" pinfunction="DIN" pintype="input"/>
+    </net>
+    <net code="18" name="VCC" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D10" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D11" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D12" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D13" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D14" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D15" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D16" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D2" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D3" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D4" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D5" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D6" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D7" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D8" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="D9" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="19" name="unconnected-(D16-DOUT-Pad3)" class="Default">
+      <node ref="D16" pin="3" pinfunction="DOUT" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

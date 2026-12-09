@@ -1,0 +1,11 @@
+Rapport ERC (2026-12-09T23:33:26+0100, Encodage UTF8)
+
+***** Feuille /
+[lib_symbol_mismatch]: Le symbole 'PWR_FLAG' ne correspond pas à la copie en librairie 'power'
+    ; warning
+    @(350,52 mm, 48,26 mm): Symbole #FLG01 [PWR_FLAG]
+[lib_symbol_mismatch]: Le symbole 'PWR_FLAG' ne correspond pas à la copie en librairie 'power'
+    ; warning
+    @(350,52 mm, 53,34 mm): Symbole #FLG02 [PWR_FLAG]
+
+** messages ERC: 2  Erreurs 0  Avertissements 2

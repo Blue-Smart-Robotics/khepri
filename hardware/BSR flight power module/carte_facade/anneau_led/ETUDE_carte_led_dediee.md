@@ -49,7 +49,7 @@ Vues : [`plan de dessus`](../doc/etude_led_r20/etude_led_b_plan.png) et
 | Bande transparente fixe | PMMA (clair givré ou opale peu dense), **r 21,6 à 27,5, z 12,2 à 14,2**, 0,4 mm devant la face des LED, pied de 0,6 mm (r 21,6 à 22,2) collé sur la plaque ; pied à 0,4 mm du bord du carbone à 180° |
 | Bague et spacer | bas remonté de **z 12,4 à 14,5** : bague raccourcie, manchon et bras raccourcis (bras de 7,85 à 5,75 mm de haut) ; le disque du haut du spacer ne change pas |
 | Capot | gorge, trou de passage Ø 2 à **67,5°, r 18,6** (entre deux LED) ; l'ancienne fente de la r18 (r 27,2 à 28,9, z 3,4 à 12,5) est rebouchée. Aucun trou dans le carbone |
-| Carte façade | retirer D110 à D117 et C150 à C157, ajouter **3 points (5 V, GND, `LED_D0`)** à l'emplacement de D111/C151 (67,6°, r 17,5), juste sous le trou : les fils descendent droit ; U105 et C149 restent |
+| Carte façade | retirer D110 à D117 et C150 à C157, ajouter **3 points (5 V, GND, `LED_D0`)** à 67,5°, r 18,6, juste sous le trou (à côté de l'ancien D115 / C155, à 61,6° et 56,3° : la référence D111 / C151 de la première version de cette étude était fausse, ces deux-là sont à l'opposé) : les fils descendent droit ; U105 et C149 restent |
 | MountBase | peut être opaque ; `Anneau_LED_C` supprimé |
 
 Jeux relevés ([`resultats_b.json`](../doc/etude_led_r20/resultats_b.json)) :
@@ -168,10 +168,21 @@ Scripts : `outils/sw_r20.py` (b : sauvegardes et pièces vides ; m : macros ; c,
 `outils/gen_macros_r20.py` (écrit les macros VBA dans `outils/macros_r20/`). Piège rencontré : la coupe d'extrusion de SolidWorks part **vers −Z**
 depuis le plan de face (le décalage de départ est le **haut** de la coupe), contrairement à l'extrusion, qui part vers +Z.
 
-## Travail de la r20 : ce qui reste
+## Travail de la r20 : KiCad fait le 9 décembre 2026
 
-- **KiCad** : nouveau projet `carte_led_anneau` (1 anneau, 16 LED, trou de fils) ; carte façade : retirer D110 à D117 et C150 à C157, ajouter les 3 points de liaison ; DRC et vues. Pas fait (SolidWorks demandé d'abord).
-- **Liste de Halil** : D110 à D117 et C150 à C157 retirés de la carte façade, 3 points ajoutés, U105 et C149 conservés.
+- **Carte anneau** : nouveau projet [`carte_led_anneau`](../../carte_led_anneau/README.md) (16 LED, 16 condensateurs, trou et 3 pastilles de fils à 67,5°, r 18,6, FR4 de 1,0 mm) ;
+  DRC 0 violation, 0 non connecté, 0 écart schéma/PCB ; ERC 0 erreur (2 avertissements `PWR_FLAG` sans effet).
+- **Carte façade** : D110 à D117 et C150 à C157 retirés, pastilles de fils **J108** ajoutées (VCC, `LED_D0`, GND, en (139,788 ; 82,816)), U105 et C149 conservés ;
+  ERC 0 erreur, 0 avertissement ; DRC sans violation nouvelle (95 violations contre 120 avant, toutes préexistantes ; détail dans le README de la carte façade, § J108).
+- **Sens de la chaîne** : conséquence non prévue par l'étude. Le SK6812-SIDE-A, tourné vers l'extérieur, a sa sortie du côté trigonométrique : la chaîne tourne
+  dans le sens trigonométrique vu du pilote, sans croisement ni via. La numérotation du firmware et de la maquette 3D est horaire : **LED `i` = pixel `15 − i`** de la chaîne
+  (à faire dans `kh_ring.c`, dans l'autre conversation ; la maquette 3D ne change pas).
+- **Liste de Halil** : D110 à D117 et C150 à C157 retirés, J108 (3 pastilles) ajouté, U105 et C149 conservés, nouvelle carte anneau à fabriquer (16 LED, 16 condensateurs).
+
+## Ce qui reste
+
+- **SolidWorks** : le sous-ensemble `Carte_facade_octo_r19b` et `doc/carte_facade.step` portent encore les 8 LED ; à réexporter depuis la carte de la r20. Trajet des 3 fils (anneau → trou du capot → J108) non contrôlé en 3D.
+- **Non fait** : revue à la main dans KiCad, fichiers de fabrication (Gerber) des deux cartes.
 - **À vérifier** : les 9 points de la section « À vérifier avant de décider » ci-dessus restent ouverts (tenue du spacer, dimension de la LED, VEML7700, essai de la bande).
 
 ## Reproduire

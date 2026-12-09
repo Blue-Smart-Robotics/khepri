@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>C:\Users\amass\Desktop\Smart Knob Facade\KiCad_carte_facade\carte_facade.kicad_sch</source>
-    <date>2026-12-01T01:57:12+0100</date>
+    <source>C:\Users\amass\Desktop\Smart Knob Facade\_tmp\fac\work\carte_facade.kicad_sch</source>
+    <date>2026-12-09T23:47:20+0100</date>
     <tool>Eeschema 9.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -24,7 +24,7 @@
     </sheet>
     <sheet number="2" name="/1. Connecteurs façade : J20 vers carte de contrôle, J102 vers écran 1,75 po/" tstamps="/64692ffe-df76-4d26-a21a-6652f8aae31d/">
       <title_block>
-        <title>Connecteurs façade : J20 vers carte de contrôle, J102 vers écran 1,75 po</title>
+        <title>Connecteurs façade : J101 (GH 14) vers J20 de la carte de contrôle, J102 (PH 6) vers l'écran 1,75 po</title>
         <company>Blue Smart Robotics</company>
         <rev/>
         <date/>
@@ -76,9 +76,9 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="5" name="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/">
+    <sheet number="5" name="/4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/">
       <title_block>
-        <title>Anneau de 8 LED SK6812 et capteur de lumière VEML7700</title>
+        <title>Liaison vers la carte anneau LED (16 LED, r20) et capteur de lumière VEML7700</title>
         <company>Blue Smart Robotics</company>
         <rev/>
         <date/>
@@ -156,6 +156,42 @@
         <date/>
         <source>programmation.kicad_sch</source>
         <comment number="1" value="D'après Waveshare ESP32-S3-Touch-AMOLED-1.64 V1.1"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="10" name="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/">
+      <title_block>
+        <title>USB façade : isolateur et hub 4 ports (r16)</title>
+        <company>Blue Smart Robotics</company>
+        <rev/>
+        <date/>
+        <source>usb.kicad_sch</source>
+        <comment number="1" value="Données USB de la prise de façade vers les 3 ESP32 et les 2 STM32 de l'instrument"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="11" name="/10. Commandes physiques : inverseurs C&amp;K 7101 K12 et J107 (r14)/" tstamps="/09c94c1c-5ef5-43fc-90ea-b5928bcce635/">
+      <title_block>
+        <title>Commandes physiques (r14)</title>
+        <company>Blue Smart Robotics</company>
+        <rev/>
+        <date/>
+        <source>commandes.kicad_sch</source>
+        <comment number="1" value="Inverseurs SW101 à SW103 et J107, ajoutés au PCB en r14"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
         <comment number="4" value=""/>
@@ -329,14 +365,14 @@
       <tstamps>fbd04d77-7efe-48ec-8c27-b9bf8a8f05d7</tstamps>
     </comp>
     <comp ref="J101">
-      <value>Vers carte de contrôle (J20)</value>
-      <footprint>Connector_JST:JST_GH_BM12B-GHS-TBT_1x12-1MP_P1.25mm_Vertical</footprint>
+      <value>Vers carte de contrôle (J20), GH 14</value>
+      <footprint>Connector_JST:JST_GH_BM14B-GHS-TBT_1x14-1MP_P1.25mm_Vertical</footprint>
       <fields>
-        <field name="Footprint">Connector_JST:JST_GH_BM12B-GHS-TBT_1x12-1MP_P1.25mm_Vertical</field>
+        <field name="Footprint">Connector_JST:JST_GH_BM14B-GHS-TBT_1x14-1MP_P1.25mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Connector_Generic_MountingPin" part="Conn_01x12_MountingPin" description="Generic connectable mounting pin connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <libsource lib="Connector_Generic_MountingPin" part="Conn_01x14_MountingPin" description="Generic connectable mounting pin connector, single row, 01x14, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="Sheetname" value="1. Connecteurs façade : J20 vers carte de contrôle, J102 vers écran 1,75 po"/>
       <property name="Sheetfile" value="connecteurs_facade.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -345,14 +381,14 @@
       <tstamps>b3118dd9-ed4a-4c63-8320-9e228a3f1157</tstamps>
     </comp>
     <comp ref="J102">
-      <value>Vers écran 1,75 po (J2)</value>
-      <footprint>Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical</footprint>
+      <value>Vers écran 1,75 po (J2), PH 6</value>
+      <footprint>Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical</footprint>
       <fields>
-        <field name="Footprint">Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical</field>
+        <field name="Footprint">Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <libsource lib="Connector_Generic" part="Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="Sheetname" value="1. Connecteurs façade : J20 vers carte de contrôle, J102 vers écran 1,75 po"/>
       <property name="Sheetfile" value="connecteurs_facade.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -1082,140 +1118,12 @@
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
+      <property name="Sheetname" value="4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700"/>
       <property name="Sheetfile" value="leds.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
+      <sheetpath names="/4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
       <tstamps>ba920b34-5a7e-45bc-8a32-2d0ebb1d2cd7</tstamps>
-    </comp>
-    <comp ref="C150">
-      <value>100nF</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>241d70e0-7c63-4b01-a62e-68fbad734217</tstamps>
-    </comp>
-    <comp ref="C151">
-      <value>100nF</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>4452ab7d-7f15-46d2-a169-40d1fe628441</tstamps>
-    </comp>
-    <comp ref="C152">
-      <value>100nF</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>e80dc591-3f16-4f7f-a8af-79d29f2d6ee7</tstamps>
-    </comp>
-    <comp ref="C153">
-      <value>100nF</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>f70238a0-ff1b-41d4-b423-9f02c46e8650</tstamps>
-    </comp>
-    <comp ref="C154">
-      <value>100nF</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>7219ec4a-b27a-4b5c-a279-c9424df8944f</tstamps>
-    </comp>
-    <comp ref="C155">
-      <value>100nF</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>aaaa098f-3ece-47da-b920-0fc7ac2f45e8</tstamps>
-    </comp>
-    <comp ref="C156">
-      <value>100nF</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>4a232857-e0ba-4bad-8ffe-409b3ca696b1</tstamps>
-    </comp>
-    <comp ref="C157">
-      <value>100nF</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>e9ea019f-5392-44a4-882a-9dd363639016</tstamps>
     </comp>
     <comp ref="C158">
       <value>100nF</value>
@@ -1226,132 +1134,29 @@
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
+      <property name="Sheetname" value="4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700"/>
       <property name="Sheetfile" value="leds.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
+      <sheetpath names="/4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
       <tstamps>85de0b1b-e002-40c0-99e1-aae67d8f5b1f</tstamps>
     </comp>
-    <comp ref="D110">
-      <value>SK6812SIDE-A</value>
-      <footprint>facade:SK6812-SIDE-A</footprint>
+    <comp ref="J108">
+      <value>Fils anneau LED</value>
+      <footprint>facade:Pastilles_Fils_Anneau_3</footprint>
+      <description>3 pastilles de fils AWG30 vers la carte carte_led_anneau (5 V IHM, LED_D0, masse), sous le trou du capot a 67,5 deg</description>
       <fields>
-        <field name="Footprint">facade:SK6812-SIDE-A</field>
+        <field name="Footprint">facade:Pastilles_Fils_Anneau_3</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">3 pastilles de fils AWG30 vers la carte carte_led_anneau (5 V IHM, LED_D0, masse), sous le trou du capot a 67,5 deg</field>
       </fields>
-      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
+      <libsource lib="Connector_Generic" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700"/>
       <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>536c2454-d963-4dff-a8a1-5a81f5d1c062</tstamps>
-    </comp>
-    <comp ref="D111">
-      <value>SK6812SIDE-A</value>
-      <footprint>facade:SK6812-SIDE-A</footprint>
-      <fields>
-        <field name="Footprint">facade:SK6812-SIDE-A</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>e5a3f08d-25e2-41d7-b343-92bd54c0ef3e</tstamps>
-    </comp>
-    <comp ref="D112">
-      <value>SK6812SIDE-A</value>
-      <footprint>facade:SK6812-SIDE-A</footprint>
-      <fields>
-        <field name="Footprint">facade:SK6812-SIDE-A</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>cbc4dcd7-9158-4c39-8b3c-678d80d65ae8</tstamps>
-    </comp>
-    <comp ref="D113">
-      <value>SK6812SIDE-A</value>
-      <footprint>facade:SK6812-SIDE-A</footprint>
-      <fields>
-        <field name="Footprint">facade:SK6812-SIDE-A</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>268f1c99-1383-4313-be97-651086a60ef3</tstamps>
-    </comp>
-    <comp ref="D114">
-      <value>SK6812SIDE-A</value>
-      <footprint>facade:SK6812-SIDE-A</footprint>
-      <fields>
-        <field name="Footprint">facade:SK6812-SIDE-A</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>2533a4fd-247f-400f-a9d9-68645760de87</tstamps>
-    </comp>
-    <comp ref="D115">
-      <value>SK6812SIDE-A</value>
-      <footprint>facade:SK6812-SIDE-A</footprint>
-      <fields>
-        <field name="Footprint">facade:SK6812-SIDE-A</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>53f30f07-d9b5-42ac-a2c7-2861712e06f5</tstamps>
-    </comp>
-    <comp ref="D116">
-      <value>SK6812SIDE-A</value>
-      <footprint>facade:SK6812-SIDE-A</footprint>
-      <fields>
-        <field name="Footprint">facade:SK6812-SIDE-A</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>932ab994-819c-4579-8b4a-2f3070bc80d6</tstamps>
-    </comp>
-    <comp ref="D117">
-      <value>SK6812SIDE-A</value>
-      <footprint>facade:SK6812-SIDE-A</footprint>
-      <fields>
-        <field name="Footprint">facade:SK6812-SIDE-A</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="facade" part="SK6812SIDE-A" description="RGB LED with integrated controller"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
-      <property name="Sheetfile" value="leds.kicad_sch"/>
-      <property name="ki_fp_filters" value="LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
-      <tstamps>2ae2fdf3-1b41-42f3-825d-9b52b04b42db</tstamps>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
+      <tstamps>86907776-cefb-5e3c-8aae-ff59276740e3</tstamps>
     </comp>
     <comp ref="U105">
       <value>SN74LV1T34DBV</value>
@@ -1362,11 +1167,11 @@
         <field name="Description"/>
       </fields>
       <libsource lib="facade" part="SN74LV1T34DBV" description="Single Power Supply, Single Buffer GATE, CMOS Logic, Level Shifter, SOT-23-5"/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
+      <property name="Sheetname" value="4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700"/>
       <property name="Sheetfile" value="leds.kicad_sch"/>
       <property name="ki_keywords" value="single buffer level shift"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
+      <sheetpath names="/4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
       <tstamps>b77f0c74-eddf-4e21-8e40-7457ac48f107</tstamps>
     </comp>
     <comp ref="U106">
@@ -1378,9 +1183,9 @@
         <field name="Description"/>
       </fields>
       <libsource lib="facade" part="VEML7700" description=""/>
-      <property name="Sheetname" value="4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700"/>
+      <property name="Sheetname" value="4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700"/>
       <property name="Sheetfile" value="leds.kicad_sch"/>
-      <sheetpath names="/4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
+      <sheetpath names="/4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700/" tstamps="/46c245bf-99d9-4993-822e-8e54feab4d85/"/>
       <tstamps>e473bf5c-20a8-4472-bd2e-b78a1f0fff04</tstamps>
     </comp>
     <comp ref="C2">
@@ -1812,8 +1617,515 @@
       <sheetpath names="/8. Programmation ESP32-S3 (TC2030)/" tstamps="/93a6bf81-9b14-534c-bbe5-05465232184d/"/>
       <tstamps>7cdf0074-559a-5621-ae95-0184f040c58d</tstamps>
     </comp>
+    <comp ref="C201">
+      <value>1uF 100V X7S</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>1b4d20b1-c5d9-4ff7-8544-fcf6be8561d3</tstamps>
+    </comp>
+    <comp ref="C202">
+      <value>4.7uF 10V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>474fd0de-085e-4f96-a1a3-c1333965d6dc</tstamps>
+    </comp>
+    <comp ref="C203">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>398a9d9b-2c7d-4b7a-8c6d-bddab09c8025</tstamps>
+    </comp>
+    <comp ref="C204">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>168b492a-e247-4ae4-8b8a-595ccaed8bc5</tstamps>
+    </comp>
+    <comp ref="C205">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>a65321af-0e92-4acf-891c-8a1eb41cac22</tstamps>
+    </comp>
+    <comp ref="C206">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>5884d328-b3aa-408b-93e0-a762cfc8edd5</tstamps>
+    </comp>
+    <comp ref="C207">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>eb146019-1cfb-4a81-bbee-8a749f20926d</tstamps>
+    </comp>
+    <comp ref="C208">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>0b676e70-652b-4a55-be7d-a524ffb10de9</tstamps>
+    </comp>
+    <comp ref="C209">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>319b4dda-3be0-448b-98f1-89ad6c7387d0</tstamps>
+    </comp>
+    <comp ref="C210">
+      <value>18pF C0G</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>8fb861f7-b61b-492c-9569-6994455b4536</tstamps>
+    </comp>
+    <comp ref="C211">
+      <value>18pF C0G</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>d09f4dd1-aa36-44ac-9ee4-717fe4c22a06</tstamps>
+    </comp>
+    <comp ref="D118">
+      <value>SMF54A (à confirmer)</value>
+      <footprint>Diode_SMD:D_SOD-123F</footprint>
+      <description>TVS VBUS</description>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SOD-123F</field>
+        <field name="Datasheet"/>
+        <field name="Description">TVS VBUS</field>
+      </fields>
+      <libsource lib="Device" part="D_TVS" description="Bidirectional transient-voltage-suppression diode"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>98f98716-194d-432c-a75e-c7e602b11d55</tstamps>
+    </comp>
+    <comp ref="J105">
+      <value>GCT USB4725 (provisoire)</value>
+      <footprint>facade:GCT_USB4725_Verticale_PROVISOIRE</footprint>
+      <description>Prise USB-C verticale IP67 PD EPR 240 W ; D+/D- des deux faces reliées sur la prise</description>
+      <fields>
+        <field name="Footprint">facade:GCT_USB4725_Verticale_PROVISOIRE</field>
+        <field name="Datasheet"/>
+        <field name="Description">Prise USB-C verticale IP67 PD EPR 240 W ; D+/D- des deux faces reliées sur la prise</field>
+      </fields>
+      <libsource lib="Connector" part="USB_C_Receptacle_USB2.0_16P" description="USB 2.0-only 16P Type-C Receptacle connector"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="usb universal serial bus type-C USB2.0"/>
+      <property name="ki_fp_filters" value="USB*C*Receptacle*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>c506b24a-9187-4db8-8d11-f78b4db5bd70</tstamps>
+    </comp>
+    <comp ref="J106">
+      <value>Faisceau USB-C vers PMP (4 fils)</value>
+      <footprint>facade:Pastilles_Faisceau_USB_C_2x2</footprint>
+      <description>Pastilles du faisceau vers J10 de la PMP : VBUS, GND, CC1, CC2</description>
+      <fields>
+        <field name="Footprint">facade:Pastilles_Faisceau_USB_C_2x2</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pastilles du faisceau vers J10 de la PMP : VBUS, GND, CC1, CC2</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_02x02_Odd_Even" description="Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>06ef0a38-7a22-42be-b659-233cfe14529d</tstamps>
+    </comp>
+    <comp ref="R201">
+      <value>0R (ISOUSB111) / 24R 1% (ADuM3160)</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>Série D+ côté prise</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Série D+ côté prise</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>9ce5b09a-adf1-48e0-96f3-1f42d2ebb2d6</tstamps>
+    </comp>
+    <comp ref="R202">
+      <value>0R (ISOUSB111) / 24R 1% (ADuM3160)</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>Série D- côté prise</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Série D- côté prise</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>7f6b2bc0-66b9-49b9-8886-91d8892be669</tstamps>
+    </comp>
+    <comp ref="R203">
+      <value>0R (ISOUSB111) / 24R 1% (ADuM3160)</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>Série D+ côté instrument</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Série D+ côté instrument</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>b230e14d-7a92-4795-8e33-2f30d263d2d9</tstamps>
+    </comp>
+    <comp ref="R204">
+      <value>0R (ISOUSB111) / 24R 1% (ADuM3160)</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>Série D- côté instrument</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Série D- côté instrument</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>d2c7eba5-ff0e-476e-857c-a7c6e213d43a</tstamps>
+    </comp>
+    <comp ref="R205">
+      <value>22R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>Série D+ ESP32-S3 (IO20)</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Série D+ ESP32-S3 (IO20)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>ebcd7084-e168-4ec6-9351-54268901f4df</tstamps>
+    </comp>
+    <comp ref="R206">
+      <value>22R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>Série D- ESP32-S3 (IO19)</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Série D- ESP32-S3 (IO19)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>a55ebddd-4250-4344-a23d-abbb4ec1ebd8</tstamps>
+    </comp>
+    <comp ref="R207">
+      <value>47R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <description>Filtre d'entrée du régulateur (VBUS jusqu'à 48 V)</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Filtre d'entrée du régulateur (VBUS jusqu'à 48 V)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>f6d3e2fa-712b-48a0-b9c9-e07ac6e8e38d</tstamps>
+    </comp>
+    <comp ref="U201">
+      <value>ISOUSB111DWR (ou ADuM3160BRWZ)</value>
+      <footprint>Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm</footprint>
+      <description>Barrière : côté 1 = prise (GND_USB), côté 2 = instrument (GND). Broches 4/5/13 : PDEN/SPU/SPD de l'ADuM3160, NC sur l'ISOUSB111</description>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Barrière : côté 1 = prise (GND_USB), côté 2 = instrument (GND). Broches 4/5/13 : PDEN/SPU/SPD de l'ADuM3160, NC sur l'ISOUSB111</field>
+      </fields>
+      <libsource lib="facade" part="ISOUSB111DW" description="Isolateur USB 2.0 basse / pleine vitesse, 5 kV (TI ISOUSB111DW) ; ADuM3160BRWZ / ADuM4160BRWZ compatibles broche à broche"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>f62fb75a-43a1-4ce7-a0f5-efb322447903</tstamps>
+    </comp>
+    <comp ref="U202">
+      <value>TPS7A1633DGNR</value>
+      <footprint>Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm</footprint>
+      <description>3,3 V du côté USB de l'isolateur, pris sur VBUS (5 à 48 V)</description>
+      <fields>
+        <field name="Footprint">Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">3,3 V du côté USB de l'isolateur, pris sur VBUS (5 à 48 V)</field>
+      </fields>
+      <libsource lib="facade" part="TPS7A16xxDGN" description="Régulateur linéaire 60 V, 100 mA, 5 uA de repos (TI TPS7A16, version fixe), HVSSOP-8 à pad thermique"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>ba3c341f-5e80-4cc0-b496-dde1eba10955</tstamps>
+    </comp>
+    <comp ref="U203">
+      <value>CH334R</value>
+      <footprint>Package_SO:SSOP-16_3.9x4.9mm_P0.635mm</footprint>
+      <description>V5 et VDD33 sur le 3,3 V (pas de LDO interne) ; RESET# interne tiré à 3,3 V</description>
+      <fields>
+        <field name="Footprint">Package_SO:SSOP-16_3.9x4.9mm_P0.635mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">V5 et VDD33 sur le 3,3 V (pas de LDO interne) ; RESET# interne tiré à 3,3 V</field>
+      </fields>
+      <libsource lib="facade" part="CH334R" description="Hub USB 2.0 4 ports, MTT, quartz 12 MHz, QSOP-16 (WCH CH334R)"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>d6e3a925-397e-4c04-885b-4cb31c0b115a</tstamps>
+    </comp>
+    <comp ref="U204">
+      <value>USBLC6-2P6</value>
+      <footprint>Package_TO_SOT_SMD:SOT-666</footprint>
+      <description>ESD des D+/D- de la prise</description>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-666</field>
+        <field name="Datasheet"/>
+        <field name="Description">ESD des D+/D- de la prise</field>
+      </fields>
+      <libsource lib="Power_Protection" part="USBLC6-2P6" description="Very low capacitance ESD protection diode, 2 data-line, SOT-666"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="usb ethernet video"/>
+      <property name="ki_fp_filters" value="SOT?666*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>02aeeba1-7b4d-4b9d-b3b8-254a8a023fb8</tstamps>
+    </comp>
+    <comp ref="Y201">
+      <value>12MHz 3225</value>
+      <footprint>Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
+      <description>Quartz 12 MHz +/-20 ppm, CL 12 pF</description>
+      <fields>
+        <field name="Footprint">Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Quartz 12 MHz +/-20 ppm, CL 12 pF</field>
+      </fields>
+      <libsource lib="Device" part="Crystal_GND24" description="Four pin crystal, GND on pins 2 and 4"/>
+      <property name="Sheetname" value="9. USB façade : isolateur et hub 4 ports (r16)"/>
+      <property name="Sheetfile" value="usb.kicad_sch"/>
+      <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
+      <property name="ki_fp_filters" value="Crystal*"/>
+      <sheetpath names="/9. USB façade : isolateur et hub 4 ports (r16)/" tstamps="/aa28cc0f-dc4d-4944-8ff9-735481c3e690/"/>
+      <tstamps>86eac30a-9b21-4cf9-b7b2-b3214fc39b14</tstamps>
+    </comp>
+    <comp ref="J107">
+      <value>INVERSEURS vers J29 controle (GH 6)</value>
+      <footprint>Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical</footprint>
+      <description>Câble GH 1:1 vers J29 de la carte de contrôle</description>
+      <fields>
+        <field name="Footprint">Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Câble GH 1:1 vers J29 de la carte de contrôle</field>
+      </fields>
+      <libsource lib="Connector_Generic_MountingPin" part="Conn_01x06_MountingPin" description="Generic connectable mounting pin connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="10. Commandes physiques : inverseurs C&amp;K 7101 K12 et J107 (r14)"/>
+      <property name="Sheetfile" value="commandes.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??-1MP*"/>
+      <sheetpath names="/10. Commandes physiques : inverseurs C&amp;K 7101 K12 et J107 (r14)/" tstamps="/09c94c1c-5ef5-43fc-90ea-b5928bcce635/"/>
+      <tstamps>4564c2d3-ccde-4ac9-9087-953ce1e624ee</tstamps>
+    </comp>
+    <comp ref="SW101">
+      <value>ARRET / SOL / VOL  C&amp;K 7211 K12 AV2</value>
+      <footprint>facade:CK_7211_K12_AV2_Vertical</footprint>
+      <description>Inverseur à trois positions verrouillées : ARRÊT en bas, SOL au milieu, VOL en haut. Pôle 1 : MARCHE au milieu et en haut</description>
+      <fields>
+        <field name="Footprint">facade:CK_7211_K12_AV2_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Inverseur à trois positions verrouillées : ARRÊT en bas, SOL au milieu, VOL en haut. Pôle 1 : MARCHE au milieu et en haut</field>
+      </fields>
+      <libsource lib="facade" part="SW_DPDT_ON-ON-ON" description="Inverseur bipolaire a trois positions ON-ON-ON (C&amp;K 7211) : haut 2-3 / 5-6, milieu 2-3 / 5-4, bas 2-1 / 5-4"/>
+      <property name="Sheetname" value="10. Commandes physiques : inverseurs C&amp;K 7101 K12 et J107 (r14)"/>
+      <property name="Sheetfile" value="commandes.kicad_sch"/>
+      <property name="ki_keywords" value="switch dpdt on-on-on 3 positions"/>
+      <sheetpath names="/10. Commandes physiques : inverseurs C&amp;K 7101 K12 et J107 (r14)/" tstamps="/09c94c1c-5ef5-43fc-90ea-b5928bcce635/"/>
+      <tstamps>ff2ce588-9471-4748-a79c-4a1f2a04dbef cd85af45-32b6-4bd0-b1f6-bc85ffd5a1c0</tstamps>
+    </comp>
+    <comp ref="SW103">
+      <value>COUPURE PROPULSION  C&amp;K 7101 K12 AV2 (capot rouge)</value>
+      <footprint>facade:CK_7101_K12_AV2_Vertical</footprint>
+      <description>Coupure propulsion sous capot rouge, lue sur les deux contacts</description>
+      <fields>
+        <field name="Footprint">facade:CK_7101_K12_AV2_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Coupure propulsion sous capot rouge, lue sur les deux contacts</field>
+      </fields>
+      <libsource lib="Switch" part="SW_SPDT" description="Switch, single pole double throw"/>
+      <property name="Sheetname" value="10. Commandes physiques : inverseurs C&amp;K 7101 K12 et J107 (r14)"/>
+      <property name="Sheetfile" value="commandes.kicad_sch"/>
+      <property name="ki_keywords" value="switch single-pole double-throw spdt ON-ON"/>
+      <sheetpath names="/10. Commandes physiques : inverseurs C&amp;K 7101 K12 et J107 (r14)/" tstamps="/09c94c1c-5ef5-43fc-90ea-b5928bcce635/"/>
+      <tstamps>df304246-5f67-4bd2-87b3-b0181e8c320d</tstamps>
+    </comp>
   </components>
   <libparts>
+    <libpart lib="Connector" part="USB_C_Receptacle_USB2.0_16P">
+      <description>USB 2.0-only 16P Type-C Receptacle connector</description>
+      <docs>https://www.usb.org/sites/default/files/documents/usb_type-c.zip</docs>
+      <footprints>
+        <fp>USB*C*Receptacle*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USB_C_Receptacle_USB2.0_16P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.usb.org/sites/default/files/documents/usb_type-c.zip</field>
+        <field name="Description">USB 2.0-only 16P Type-C Receptacle connector</field>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="bidirectional"/>
+        <pin num="A6" name="D+" type="bidirectional"/>
+        <pin num="A7" name="D-" type="bidirectional"/>
+        <pin num="A8" name="SBU1" type="bidirectional"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="bidirectional"/>
+        <pin num="B6" name="D+" type="bidirectional"/>
+        <pin num="B7" name="D-" type="bidirectional"/>
+        <pin num="B8" name="SBU2" type="bidirectional"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="S1" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Connector_Generic" part="Conn_01x03">
       <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <docs>~</docs>
@@ -1833,18 +2145,40 @@
         <pin num="3" name="Pin_3" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Connector_Generic" part="Conn_01x04">
-      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+    <libpart lib="Connector_Generic" part="Conn_01x06">
+      <description>Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <docs>~</docs>
       <footprints>
         <fp>Connector*:*_1x??_*</fp>
       </footprints>
       <fields>
         <field name="Reference">J</field>
-        <field name="Value">Conn_01x04</field>
+        <field name="Value">Conn_01x06</field>
         <field name="Footprint"/>
         <field name="Datasheet">~</field>
-        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+        <field name="Description">Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_02x02_Odd_Even">
+      <description>Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_2x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_02x02_Odd_Even</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
       </fields>
       <pins>
         <pin num="1" name="Pin_1" type="passive"/>
@@ -1875,18 +2209,41 @@
         <pin num="6" name="Pin_6" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Connector_Generic_MountingPin" part="Conn_01x12_MountingPin">
-      <description>Generic connectable mounting pin connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+    <libpart lib="Connector_Generic_MountingPin" part="Conn_01x06_MountingPin">
+      <description>Generic connectable mounting pin connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <docs>~</docs>
       <footprints>
         <fp>Connector*:*_1x??-1MP*</fp>
       </footprints>
       <fields>
         <field name="Reference">J</field>
-        <field name="Value">Conn_01x12_MountingPin</field>
+        <field name="Value">Conn_01x06_MountingPin</field>
         <field name="Footprint"/>
         <field name="Datasheet">~</field>
-        <field name="Description">Generic connectable mounting pin connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+        <field name="Description">Generic connectable mounting pin connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="MP" name="MountPin" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic_MountingPin" part="Conn_01x14_MountingPin">
+      <description>Generic connectable mounting pin connector, single row, 01x14, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??-1MP*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x14_MountingPin</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connectable mounting pin connector, single row, 01x14, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
       </fields>
       <pins>
         <pin num="1" name="Pin_1" type="passive"/>
@@ -1901,6 +2258,8 @@
         <pin num="10" name="Pin_10" type="passive"/>
         <pin num="11" name="Pin_11" type="passive"/>
         <pin num="12" name="Pin_12" type="passive"/>
+        <pin num="13" name="Pin_13" type="passive"/>
+        <pin num="14" name="Pin_14" type="passive"/>
         <pin num="MP" name="MountPin" type="passive"/>
       </pins>
     </libpart>
@@ -1920,6 +2279,26 @@
       <pins>
         <pin num="1" name="" type="passive"/>
         <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Crystal_GND24">
+      <description>Four pin crystal, GND on pins 2 and 4</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Crystal*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">Crystal_GND24</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Four pin crystal, GND on pins 2 and 4</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Device" part="D_TVS">
@@ -2137,6 +2516,44 @@
         <pin num="1" name="1" type="input"/>
       </pins>
     </libpart>
+    <libpart lib="Power_Protection" part="USBLC6-2P6">
+      <description>Very low capacitance ESD protection diode, 2 data-line, SOT-666</description>
+      <docs>https://www.st.com/resource/en/datasheet/usblc6-2.pdf</docs>
+      <footprints>
+        <fp>SOT?666*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">USBLC6-2P6</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-666</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/usblc6-2.pdf</field>
+        <field name="Description">Very low capacitance ESD protection diode, 2 data-line, SOT-666</field>
+      </fields>
+      <pins>
+        <pin num="1" name="I/O1" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="I/O2" type="passive"/>
+        <pin num="4" name="I/O2" type="passive"/>
+        <pin num="5" name="VBUS" type="passive"/>
+        <pin num="6" name="I/O1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_SPDT">
+      <description>Switch, single pole double throw</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_SPDT</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Switch, single pole double throw</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="edolly" part="AMOLED_1.64_30P">
       <description>Connecteur de la dalle AMOLED 1,64 pouce MLD0164FMST02 (CO5300 + FT3168), brochage du plan fournisseur (= Waveshare V1.1, J9). Embase Panasonic AXE530127 (A4S), nappe AXE630124.</description>
       <fields>
@@ -2277,6 +2694,35 @@
         <pin num="6" name="NC" type="no_connect"/>
       </pins>
     </libpart>
+    <libpart lib="facade" part="CH334R">
+      <description>Hub USB 2.0 4 ports, MTT, quartz 12 MHz, QSOP-16 (WCH CH334R)</description>
+      <docs>https://www.wch-ic.com/products/CH334.html</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CH334R</field>
+        <field name="Footprint">Package_SO:SSOP-16_3.9x4.9mm_P0.635mm</field>
+        <field name="Datasheet">https://www.wch-ic.com/products/CH334.html</field>
+        <field name="Description">Hub USB 2.0 4 ports, MTT, quartz 12 MHz, QSOP-16 (WCH CH334R)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="DM4" type="bidirectional"/>
+        <pin num="2" name="DP4" type="bidirectional"/>
+        <pin num="3" name="DM3" type="bidirectional"/>
+        <pin num="4" name="DP3" type="bidirectional"/>
+        <pin num="5" name="DM2" type="bidirectional"/>
+        <pin num="6" name="DP2" type="bidirectional"/>
+        <pin num="7" name="DM1" type="bidirectional"/>
+        <pin num="8" name="DP1" type="bidirectional"/>
+        <pin num="9" name="~{RESET}/CDP" type="input"/>
+        <pin num="10" name="DMU" type="bidirectional"/>
+        <pin num="11" name="DPU" type="bidirectional"/>
+        <pin num="12" name="V5" type="power_in"/>
+        <pin num="13" name="VDD33" type="power_in"/>
+        <pin num="14" name="GND" type="power_in"/>
+        <pin num="15" name="XO" type="output"/>
+        <pin num="16" name="XI" type="input"/>
+      </pins>
+    </libpart>
     <libpart lib="facade" part="HX711">
       <fields>
         <field name="Reference">U</field>
@@ -2302,6 +2748,35 @@
         <pin num="14" name="XI" type="input"/>
         <pin num="15" name="RATE" type="input"/>
         <pin num="16" name="DVDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="facade" part="ISOUSB111DW">
+      <description>Isolateur USB 2.0 basse / pleine vitesse, 5 kV (TI ISOUSB111DW) ; ADuM3160BRWZ / ADuM4160BRWZ compatibles broche à broche</description>
+      <docs>https://www.ti.com/product/ISOUSB111</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ISOUSB111DW</field>
+        <field name="Footprint">Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet">https://www.ti.com/product/ISOUSB111</field>
+        <field name="Description">Isolateur USB 2.0 basse / pleine vitesse, 5 kV (TI ISOUSB111DW) ; ADuM3160BRWZ / ADuM4160BRWZ compatibles broche à broche</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VBUS1" type="power_in"/>
+        <pin num="2" name="GND1" type="power_in"/>
+        <pin num="3" name="V3P3V1/VDD1" type="power_in"/>
+        <pin num="4" name="NC/PDEN" type="passive"/>
+        <pin num="5" name="NC/SPU" type="passive"/>
+        <pin num="6" name="UD-" type="bidirectional"/>
+        <pin num="7" name="UD+" type="bidirectional"/>
+        <pin num="8" name="GND1" type="power_in"/>
+        <pin num="9" name="GND2" type="power_in"/>
+        <pin num="10" name="DD+" type="bidirectional"/>
+        <pin num="11" name="DD-" type="bidirectional"/>
+        <pin num="12" name="PIN" type="input"/>
+        <pin num="13" name="NC/SPD" type="passive"/>
+        <pin num="14" name="V3P3V2/VDD2" type="power_in"/>
+        <pin num="15" name="GND2" type="power_in"/>
+        <pin num="16" name="VBUS2" type="power_in"/>
       </pins>
     </libpart>
     <libpart lib="facade" part="MT6701-CT">
@@ -2339,25 +2814,6 @@
         <pin num="3" name="C" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="facade" part="SK6812SIDE-A">
-      <description>RGB LED with integrated controller</description>
-      <footprints>
-        <fp>LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">D</field>
-        <field name="Value">SK6812SIDE-A</field>
-        <field name="Footprint">sk6812:SK6812-SIDE-A</field>
-        <field name="Datasheet"/>
-        <field name="Description">RGB LED with integrated controller</field>
-      </fields>
-      <pins>
-        <pin num="1" name="DIN" type="input"/>
-        <pin num="2" name="VDD" type="power_in"/>
-        <pin num="3" name="DOUT" type="output"/>
-        <pin num="4" name="VSS" type="power_in"/>
-      </pins>
-    </libpart>
     <libpart lib="facade" part="SN74LV1T34DBV">
       <description>Single Power Supply, Single Buffer GATE, CMOS Logic, Level Shifter, SOT-23-5</description>
       <docs>https://www.ti.com/lit/ds/symlink/sn74lv1t34.pdf</docs>
@@ -2377,6 +2833,25 @@
         <pin num="3" name="GND" type="power_in"/>
         <pin num="4" name="Y" type="output"/>
         <pin num="5" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="facade" part="SW_DPDT_ON-ON-ON">
+      <description>Inverseur bipolaire a trois positions ON-ON-ON (C&amp;K 7211) : haut 2-3 / 5-6, milieu 2-3 / 5-4, bas 2-1 / 5-4</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_DPDT_ON-ON-ON</field>
+        <field name="Footprint">facade:CK_7211_K12_AV2_Vertical</field>
+        <field name="Datasheet">~</field>
+        <field name="Description">Inverseur bipolaire a trois positions ON-ON-ON (C&amp;K 7211) : haut 2-3 / 5-6, milieu 2-3 / 5-4, bas 2-1 / 5-4</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A1" type="passive"/>
+        <pin num="2" name="C1" type="passive"/>
+        <pin num="3" name="B1" type="passive"/>
+        <pin num="4" name="A2" type="passive"/>
+        <pin num="5" name="C2" type="passive"/>
+        <pin num="6" name="B2" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="facade" part="TMC6300">
@@ -2411,6 +2886,28 @@
         <pin num="PAD" name="PAD" type="power_in"/>
       </pins>
     </libpart>
+    <libpart lib="facade" part="TPS7A16xxDGN">
+      <description>Régulateur linéaire 60 V, 100 mA, 5 uA de repos (TI TPS7A16, version fixe), HVSSOP-8 à pad thermique</description>
+      <docs>https://www.ti.com/product/TPS7A16</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS7A16xxDGN</field>
+        <field name="Footprint">Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm</field>
+        <field name="Datasheet">https://www.ti.com/product/TPS7A16</field>
+        <field name="Description">Régulateur linéaire 60 V, 100 mA, 5 uA de repos (TI TPS7A16, version fixe), HVSSOP-8 à pad thermique</field>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT" type="power_out"/>
+        <pin num="2" name="FB/DNC" type="no_connect"/>
+        <pin num="3" name="PG" type="open_collector"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="EN" type="input"/>
+        <pin num="6" name="NC" type="no_connect"/>
+        <pin num="7" name="DELAY" type="passive"/>
+        <pin num="8" name="IN" type="power_in"/>
+        <pin num="9" name="EP" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="facade" part="VEML7700">
       <fields>
         <field name="Reference">U</field>
@@ -2428,6 +2925,9 @@
     </libpart>
   </libparts>
   <libraries>
+    <library logical="Connector">
+      <uri>C:\Users\amass\AppData\Local\Programs\KiCad\9.0\share\kicad\symbols\/Connector.kicad_sym</uri>
+    </library>
     <library logical="Connector_Generic">
       <uri>C:\Users\amass\AppData\Local\Programs\KiCad\9.0\share\kicad\symbols\/Connector_Generic.kicad_sym</uri>
     </library>
@@ -2443,11 +2943,17 @@
     <library logical="Mechanical">
       <uri>C:\Users\amass\AppData\Local\Programs\KiCad\9.0\share\kicad\symbols\/Mechanical.kicad_sym</uri>
     </library>
+    <library logical="Power_Protection">
+      <uri>C:\Users\amass\AppData\Local\Programs\KiCad\9.0\share\kicad\symbols\/Power_Protection.kicad_sym</uri>
+    </library>
+    <library logical="Switch">
+      <uri>C:\Users\amass\AppData\Local\Programs\KiCad\9.0\share\kicad\symbols\/Switch.kicad_sym</uri>
+    </library>
     <library logical="edolly">
-      <uri>C:\Users\amass\Desktop\Smart Knob Facade\KiCad_carte_facade/lib/edolly.kicad_sym</uri>
+      <uri>C:\Users\amass\Desktop\Smart Knob Facade\_tmp\fac\work/lib/edolly.kicad_sym</uri>
     </library>
     <library logical="facade">
-      <uri>C:\Users\amass\Desktop\Smart Knob Facade\KiCad_carte_facade/lib/facade.kicad_sym</uri>
+      <uri>C:\Users\amass\Desktop\Smart Knob Facade\_tmp\fac\work/lib/facade.kicad_sym</uri>
     </library>
   </libraries>
   <nets>
@@ -2467,6 +2973,11 @@
       <node ref="C158" pin="1" pintype="passive"/>
       <node ref="C17" pin="1" pintype="passive"/>
       <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C205" pin="1" pintype="passive"/>
+      <node ref="C206" pin="1" pintype="passive"/>
+      <node ref="C207" pin="1" pintype="passive"/>
+      <node ref="C208" pin="1" pintype="passive"/>
+      <node ref="C209" pin="1" pintype="passive"/>
       <node ref="C3" pin="1" pintype="passive"/>
       <node ref="C30" pin="1" pintype="passive"/>
       <node ref="C31" pin="1" pintype="passive"/>
@@ -2503,31 +3014,56 @@
       <node ref="U104" pin="15" pinfunction="RATE" pintype="input"/>
       <node ref="U104" pin="16" pinfunction="DVDD" pintype="power_in"/>
       <node ref="U106" pin="2" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U201" pin="12" pinfunction="PIN" pintype="input"/>
+      <node ref="U201" pin="13" pinfunction="NC/SPD" pintype="passive"/>
+      <node ref="U201" pin="14" pinfunction="V3P3V2/VDD2" pintype="power_in"/>
+      <node ref="U201" pin="16" pinfunction="VBUS2" pintype="power_in"/>
+      <node ref="U203" pin="12" pinfunction="V5" pintype="power_in"/>
+      <node ref="U203" pin="13" pinfunction="VDD33" pintype="power_in"/>
       <node ref="U4" pin="3" pinfunction="3V3" pintype="power_in"/>
     </net>
-    <net code="3" name="BOOT" class="Default">
+    <net code="3" name="3V3_USB" class="Default">
+      <node ref="C202" pin="1" pintype="passive"/>
+      <node ref="C203" pin="1" pintype="passive"/>
+      <node ref="C204" pin="1" pintype="passive"/>
+      <node ref="U201" pin="1" pinfunction="VBUS1" pintype="power_in"/>
+      <node ref="U201" pin="3" pinfunction="V3P3V1/VDD1" pintype="power_in"/>
+      <node ref="U201" pin="4" pinfunction="NC/PDEN" pintype="passive"/>
+      <node ref="U201" pin="5" pinfunction="NC/SPU" pintype="passive"/>
+      <node ref="U202" pin="1" pinfunction="OUT" pintype="power_out"/>
+      <node ref="U204" pin="5" pinfunction="VBUS" pintype="passive"/>
+    </net>
+    <net code="4" name="BOOT" class="Default">
       <node ref="C26" pin="1" pintype="passive"/>
       <node ref="J3" pin="4" pinfunction="Pin_4" pintype="passive"/>
       <node ref="R12" pin="2" pintype="passive"/>
       <node ref="U101" pin="15" pinfunction="PA7" pintype="bidirectional"/>
       <node ref="U4" pin="4" pinfunction="IO0/BOOT" pintype="bidirectional"/>
     </net>
-    <net code="4" name="CHIP_EN" class="Default">
+    <net code="5" name="CHIP_EN" class="Default">
       <node ref="C11" pin="1" pintype="passive"/>
       <node ref="J3" pin="3" pinfunction="Pin_3" pintype="passive"/>
       <node ref="R10" pin="2" pintype="passive"/>
       <node ref="U101" pin="43" pinfunction="PB5" pintype="bidirectional"/>
       <node ref="U4" pin="45" pinfunction="EN" pintype="input"/>
     </net>
-    <net code="5" name="CTRL_RX1" class="Default">
+    <net code="6" name="CTRL_RX1" class="Default">
       <node ref="J101" pin="6" pinfunction="Pin_6" pintype="passive"/>
       <node ref="U101" pin="10" pinfunction="PA2" pintype="bidirectional"/>
     </net>
-    <net code="6" name="CTRL_TX1" class="Default">
+    <net code="7" name="CTRL_TX1" class="Default">
       <node ref="J101" pin="5" pinfunction="Pin_5" pintype="passive"/>
       <node ref="U101" pin="11" pinfunction="PA3" pintype="bidirectional"/>
     </net>
-    <net code="7" name="GND" class="Default">
+    <net code="8" name="ESP_USB_DN" class="Default">
+      <node ref="R206" pin="1" pintype="passive"/>
+      <node ref="U4" pin="23" pinfunction="IO19/USB_D-" pintype="bidirectional"/>
+    </net>
+    <net code="9" name="ESP_USB_DP" class="Default">
+      <node ref="R205" pin="1" pintype="passive"/>
+      <node ref="U4" pin="24" pinfunction="IO20/USB_D+" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="GND" class="Default">
       <node ref="C101" pin="2" pintype="passive"/>
       <node ref="C102" pin="2" pintype="passive"/>
       <node ref="C11" pin="2" pintype="passive"/>
@@ -2545,18 +3081,17 @@
       <node ref="C132" pin="2" pintype="passive"/>
       <node ref="C133" pin="2" pintype="passive"/>
       <node ref="C149" pin="2" pintype="passive"/>
-      <node ref="C150" pin="2" pintype="passive"/>
-      <node ref="C151" pin="2" pintype="passive"/>
-      <node ref="C152" pin="2" pintype="passive"/>
-      <node ref="C153" pin="2" pintype="passive"/>
-      <node ref="C154" pin="2" pintype="passive"/>
-      <node ref="C155" pin="2" pintype="passive"/>
-      <node ref="C156" pin="2" pintype="passive"/>
-      <node ref="C157" pin="2" pintype="passive"/>
       <node ref="C158" pin="2" pintype="passive"/>
       <node ref="C17" pin="2" pintype="passive"/>
       <node ref="C18" pin="2" pintype="passive"/>
       <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C205" pin="2" pintype="passive"/>
+      <node ref="C206" pin="2" pintype="passive"/>
+      <node ref="C207" pin="2" pintype="passive"/>
+      <node ref="C208" pin="2" pintype="passive"/>
+      <node ref="C209" pin="2" pintype="passive"/>
+      <node ref="C210" pin="2" pintype="passive"/>
+      <node ref="C211" pin="2" pintype="passive"/>
       <node ref="C26" pin="2" pintype="passive"/>
       <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C30" pin="2" pintype="passive"/>
@@ -2564,14 +3099,6 @@
       <node ref="C4" pin="2" pintype="passive"/>
       <node ref="C5" pin="2" pintype="passive"/>
       <node ref="D103" pin="1" pinfunction="A1" pintype="passive"/>
-      <node ref="D110" pin="4" pinfunction="VSS" pintype="power_in"/>
-      <node ref="D111" pin="4" pinfunction="VSS" pintype="power_in"/>
-      <node ref="D112" pin="4" pinfunction="VSS" pintype="power_in"/>
-      <node ref="D113" pin="4" pinfunction="VSS" pintype="power_in"/>
-      <node ref="D114" pin="4" pinfunction="VSS" pintype="power_in"/>
-      <node ref="D115" pin="4" pinfunction="VSS" pintype="power_in"/>
-      <node ref="D116" pin="4" pinfunction="VSS" pintype="power_in"/>
-      <node ref="D117" pin="4" pinfunction="VSS" pintype="power_in"/>
       <node ref="H101" pin="1" pinfunction="1" pintype="input"/>
       <node ref="H102" pin="1" pinfunction="1" pintype="input"/>
       <node ref="H103" pin="1" pinfunction="1" pintype="input"/>
@@ -2580,8 +3107,9 @@
       <node ref="J101" pin="12" pinfunction="Pin_12" pintype="passive"/>
       <node ref="J101" pin="4" pinfunction="Pin_4" pintype="passive"/>
       <node ref="J101" pin="MP" pinfunction="MountPin" pintype="passive"/>
-      <node ref="J102" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J102" pin="4" pinfunction="Pin_4" pintype="passive"/>
       <node ref="J103" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="J108" pin="3" pinfunction="Pin_3" pintype="passive"/>
       <node ref="J3" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="J9" pin="1" pinfunction="GND/DCX/DSI" pintype="passive"/>
       <node ref="J9" pin="16" pinfunction="GND/DCX/DSI" pintype="passive"/>
@@ -2610,6 +3138,9 @@
       <node ref="U103" pin="4" pinfunction="GND" pintype="power_in"/>
       <node ref="U105" pin="3" pinfunction="GND" pintype="power_in"/>
       <node ref="U106" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U201" pin="15" pinfunction="GND2" pintype="power_in"/>
+      <node ref="U201" pin="9" pinfunction="GND2" pintype="power_in"/>
+      <node ref="U203" pin="14" pinfunction="GND" pintype="power_in"/>
       <node ref="U4" pin="1" pinfunction="GND" pintype="power_in"/>
       <node ref="U4" pin="2" pinfunction="GND" pintype="passive"/>
       <node ref="U4" pin="42" pinfunction="GND" pintype="passive"/>
@@ -2634,8 +3165,10 @@
       <node ref="U4" pin="63" pinfunction="GND" pintype="passive"/>
       <node ref="U4" pin="64" pinfunction="GND" pintype="passive"/>
       <node ref="U4" pin="65" pinfunction="GND" pintype="passive"/>
+      <node ref="Y201" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="Y201" pin="4" pinfunction="4" pintype="passive"/>
     </net>
-    <net code="8" name="GNDA" class="Default">
+    <net code="11" name="GNDA" class="Default">
       <node ref="C137" pin="2" pintype="passive"/>
       <node ref="C138" pin="2" pintype="passive"/>
       <node ref="C139" pin="2" pintype="passive"/>
@@ -2650,314 +3183,418 @@
       <node ref="U104" pin="5" pinfunction="AGND" pintype="power_in"/>
       <node ref="U104" pin="9" pinfunction="INB-" pintype="input"/>
     </net>
-    <net code="9" name="HX_AVDD" class="Default">
+    <net code="12" name="GND_USB" class="Default">
+      <node ref="C201" pin="2" pintype="passive"/>
+      <node ref="C202" pin="2" pintype="passive"/>
+      <node ref="C203" pin="2" pintype="passive"/>
+      <node ref="C204" pin="2" pintype="passive"/>
+      <node ref="D118" pin="2" pinfunction="A2" pintype="passive"/>
+      <node ref="J105" pin="A1" pinfunction="GND" pintype="passive"/>
+      <node ref="J105" pin="A12" pinfunction="GND" pintype="passive"/>
+      <node ref="J105" pin="B1" pinfunction="GND" pintype="passive"/>
+      <node ref="J105" pin="B12" pinfunction="GND" pintype="passive"/>
+      <node ref="J105" pin="S1" pinfunction="SHIELD" pintype="passive"/>
+      <node ref="J106" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U201" pin="2" pinfunction="GND1" pintype="power_in"/>
+      <node ref="U201" pin="8" pinfunction="GND1" pintype="power_in"/>
+      <node ref="U202" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U202" pin="9" pinfunction="EP" pintype="passive"/>
+      <node ref="U204" pin="2" pinfunction="GND" pintype="passive"/>
+    </net>
+    <net code="13" name="HUB_DM1" class="Default">
+      <node ref="R206" pin="2" pintype="passive"/>
+      <node ref="U203" pin="7" pinfunction="DM1" pintype="bidirectional"/>
+    </net>
+    <net code="14" name="HUB_DP1" class="Default">
+      <node ref="R205" pin="2" pintype="passive"/>
+      <node ref="U203" pin="8" pinfunction="DP1" pintype="bidirectional"/>
+    </net>
+    <net code="15" name="HUB_UDN" class="Default">
+      <node ref="R204" pin="2" pintype="passive"/>
+      <node ref="U203" pin="10" pinfunction="DMU" pintype="bidirectional"/>
+    </net>
+    <net code="16" name="HUB_UDP" class="Default">
+      <node ref="R203" pin="2" pintype="passive"/>
+      <node ref="U203" pin="11" pinfunction="DPU" pintype="bidirectional"/>
+    </net>
+    <net code="17" name="HUB_XI" class="Default">
+      <node ref="C210" pin="1" pintype="passive"/>
+      <node ref="U203" pin="16" pinfunction="XI" pintype="input"/>
+      <node ref="Y201" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="18" name="HUB_XO" class="Default">
+      <node ref="C211" pin="1" pintype="passive"/>
+      <node ref="U203" pin="15" pinfunction="XO" pintype="output"/>
+      <node ref="Y201" pin="3" pinfunction="3" pintype="passive"/>
+    </net>
+    <net code="19" name="HX_AVDD" class="Default">
       <node ref="L136" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="Q101" pin="3" pinfunction="C" pintype="passive"/>
       <node ref="R134" pin="1" pintype="passive"/>
       <node ref="U104" pin="3" pinfunction="AVDD" pintype="bidirectional"/>
     </net>
-    <net code="10" name="HX_BASE" class="Default">
+    <net code="20" name="HX_BASE" class="Default">
       <node ref="Q101" pin="1" pinfunction="B" pintype="input"/>
       <node ref="U104" pin="2" pinfunction="BASE" pintype="output"/>
     </net>
-    <net code="11" name="HX_INA+" class="Default">
+    <net code="21" name="HX_INA+" class="Default">
       <node ref="C140" pin="1" pintype="passive"/>
       <node ref="R142" pin="2" pintype="passive"/>
       <node ref="U104" pin="8" pinfunction="INA+" pintype="input"/>
     </net>
-    <net code="12" name="HX_INA-" class="Default">
+    <net code="22" name="HX_INA-" class="Default">
       <node ref="C140" pin="2" pintype="passive"/>
       <node ref="R141" pin="1" pintype="passive"/>
       <node ref="U104" pin="7" pinfunction="INA-" pintype="input"/>
     </net>
-    <net code="13" name="HX_VBG" class="Default">
+    <net code="23" name="HX_VBG" class="Default">
       <node ref="C139" pin="1" pintype="passive"/>
       <node ref="U104" pin="6" pinfunction="VBG" pintype="output"/>
     </net>
-    <net code="14" name="HX_VFB" class="Default">
+    <net code="24" name="HX_VFB" class="Default">
       <node ref="R134" pin="2" pintype="passive"/>
       <node ref="R135" pin="1" pintype="passive"/>
       <node ref="U104" pin="4" pinfunction="VFB" pintype="input"/>
     </net>
-    <net code="15" name="I2C1_SCL" class="Default">
+    <net code="25" name="I2C1_SCL" class="Default">
       <node ref="R126" pin="2" pintype="passive"/>
       <node ref="U101" pin="38" pinfunction="PA15" pintype="bidirectional"/>
       <node ref="U106" pin="1" pinfunction="SCL" pintype="open_collector"/>
     </net>
-    <net code="16" name="I2C1_SDA" class="Default">
+    <net code="26" name="I2C1_SDA" class="Default">
       <node ref="R127" pin="2" pintype="passive"/>
       <node ref="U101" pin="47" pinfunction="PB9" pintype="bidirectional"/>
       <node ref="U106" pin="4" pinfunction="SDA" pintype="open_collector"/>
     </net>
-    <net code="17" name="I2C_SCL" class="Default">
+    <net code="27" name="I2C_SCL" class="Default">
       <node ref="J9" pin="3" pinfunction="TP_SCL" pintype="passive"/>
       <node ref="R40" pin="1" pintype="passive"/>
       <node ref="U4" pin="30" pinfunction="IO48" pintype="bidirectional"/>
     </net>
-    <net code="18" name="I2C_SDA" class="Default">
+    <net code="28" name="I2C_SDA" class="Default">
       <node ref="J9" pin="5" pinfunction="TP_SDA" pintype="passive"/>
       <node ref="R41" pin="1" pintype="passive"/>
       <node ref="U4" pin="27" pinfunction="IO47" pintype="bidirectional"/>
     </net>
-    <net code="19" name="IO1" class="Default">
+    <net code="29" name="IO1" class="Default">
       <node ref="U101" pin="24" pinfunction="PB11" pintype="bidirectional"/>
       <node ref="U4" pin="5" pinfunction="IO1" pintype="bidirectional"/>
     </net>
-    <net code="20" name="IO2" class="Default">
+    <net code="30" name="IO2" class="Default">
       <node ref="U101" pin="22" pinfunction="PB10" pintype="bidirectional"/>
       <node ref="U4" pin="6" pinfunction="IO2" pintype="bidirectional"/>
     </net>
-    <net code="21" name="IO18" class="Default">
+    <net code="31" name="IO18" class="Default">
       <node ref="J9" pin="7" pinfunction="TP_INT" pintype="passive"/>
       <node ref="R39" pin="1" pintype="passive"/>
       <node ref="U4" pin="22" pinfunction="IO18" pintype="bidirectional"/>
     </net>
-    <net code="22" name="IO45" class="Default">
+    <net code="32" name="IO45" class="Default">
       <node ref="J9" pin="27" pinfunction="TE" pintype="passive"/>
       <node ref="U4" pin="41" pinfunction="IO45/STRAP" pintype="bidirectional"/>
     </net>
-    <net code="23" name="LCD_CLK" class="Default">
+    <net code="33" name="LCD_CLK" class="Default">
       <node ref="J9" pin="4" pinfunction="WRX_SCL/CLK" pintype="passive"/>
       <node ref="U4" pin="14" pinfunction="IO10" pintype="bidirectional"/>
     </net>
-    <net code="24" name="LCD_CS" class="Default">
+    <net code="34" name="LCD_CS" class="Default">
       <node ref="J9" pin="6" pinfunction="CSX" pintype="passive"/>
       <node ref="U4" pin="44" pinfunction="IO46/STRAP" pintype="bidirectional"/>
     </net>
-    <net code="25" name="LCD_D0" class="Default">
+    <net code="35" name="LCD_D0" class="Default">
       <node ref="J9" pin="14" pinfunction="SDA_SDIO0/D0" pintype="passive"/>
       <node ref="U4" pin="15" pinfunction="IO11" pintype="bidirectional"/>
     </net>
-    <net code="26" name="LCD_D1" class="Default">
+    <net code="36" name="LCD_D1" class="Default">
       <node ref="J9" pin="12" pinfunction="SDO_SDI1/D1" pintype="passive"/>
       <node ref="U4" pin="16" pinfunction="IO12" pintype="bidirectional"/>
     </net>
-    <net code="27" name="LCD_D2" class="Default">
+    <net code="37" name="LCD_D2" class="Default">
       <node ref="J9" pin="10" pinfunction="SDI2/D2" pintype="passive"/>
       <node ref="U4" pin="17" pinfunction="IO13" pintype="bidirectional"/>
     </net>
-    <net code="28" name="LCD_D3" class="Default">
+    <net code="38" name="LCD_D3" class="Default">
       <node ref="J9" pin="8" pinfunction="SDI3/D3" pintype="passive"/>
       <node ref="U4" pin="18" pinfunction="IO14" pintype="bidirectional"/>
     </net>
-    <net code="29" name="LCD_RESET" class="Default">
+    <net code="39" name="LCD_RESET" class="Default">
       <node ref="J9" pin="19" pinfunction="RESET" pintype="passive"/>
       <node ref="J9" pin="9" pinfunction="TP_RESET" pintype="passive"/>
       <node ref="U4" pin="25" pinfunction="IO21" pintype="bidirectional"/>
     </net>
-    <net code="30" name="LED_D0" class="Default">
-      <node ref="D110" pin="1" pinfunction="DIN" pintype="input"/>
+    <net code="40" name="LED_D0" class="Default">
+      <node ref="J108" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="U105" pin="4" pinfunction="Y" pintype="output"/>
     </net>
-    <net code="31" name="LED_D1" class="Default">
-      <node ref="D110" pin="3" pinfunction="DOUT" pintype="output"/>
-      <node ref="D111" pin="1" pinfunction="DIN" pintype="input"/>
-    </net>
-    <net code="32" name="LED_D2" class="Default">
-      <node ref="D111" pin="3" pinfunction="DOUT" pintype="output"/>
-      <node ref="D112" pin="1" pinfunction="DIN" pintype="input"/>
-    </net>
-    <net code="33" name="LED_D3" class="Default">
-      <node ref="D112" pin="3" pinfunction="DOUT" pintype="output"/>
-      <node ref="D113" pin="1" pinfunction="DIN" pintype="input"/>
-    </net>
-    <net code="34" name="LED_D4" class="Default">
-      <node ref="D113" pin="3" pinfunction="DOUT" pintype="output"/>
-      <node ref="D114" pin="1" pinfunction="DIN" pintype="input"/>
-    </net>
-    <net code="35" name="LED_D5" class="Default">
-      <node ref="D114" pin="3" pinfunction="DOUT" pintype="output"/>
-      <node ref="D115" pin="1" pinfunction="DIN" pintype="input"/>
-    </net>
-    <net code="36" name="LED_D6" class="Default">
-      <node ref="D115" pin="3" pinfunction="DOUT" pintype="output"/>
-      <node ref="D116" pin="1" pinfunction="DIN" pintype="input"/>
-    </net>
-    <net code="37" name="LED_D7" class="Default">
-      <node ref="D116" pin="3" pinfunction="DOUT" pintype="output"/>
-      <node ref="D117" pin="1" pinfunction="DIN" pintype="input"/>
-    </net>
-    <net code="38" name="LED_DATA_3V3" class="Default">
+    <net code="41" name="LED_DATA_3V3" class="Default">
       <node ref="U101" pin="42" pinfunction="PB4" pintype="bidirectional"/>
       <node ref="U105" pin="2" pinfunction="A" pintype="input"/>
     </net>
-    <net code="39" name="LED_STAT" class="Default">
+    <net code="42" name="LED_STAT" class="Default">
       <node ref="R124" pin="1" pintype="passive"/>
       <node ref="U101" pin="2" pinfunction="PC13" pintype="bidirectional"/>
     </net>
-    <net code="40" name="LED_STAT_K" class="Default">
+    <net code="43" name="LED_STAT_K" class="Default">
       <node ref="D125" pin="1" pinfunction="K" pintype="passive"/>
       <node ref="R124" pin="2" pintype="passive"/>
     </net>
-    <net code="41" name="MAG_CLK" class="Default">
+    <net code="44" name="MAG_CLK" class="Default">
       <node ref="U101" pin="13" pinfunction="PA5" pintype="bidirectional"/>
       <node ref="U103" pin="7" pinfunction="B/V/SCL/CLK" pintype="bidirectional"/>
     </net>
-    <net code="42" name="MAG_CSN" class="Default">
+    <net code="45" name="MAG_CSN" class="Default">
       <node ref="U101" pin="12" pinfunction="PA4" pintype="bidirectional"/>
       <node ref="U103" pin="8" pinfunction="Z/W/CSN" pintype="bidirectional"/>
     </net>
-    <net code="43" name="MAG_DO" class="Default">
+    <net code="46" name="MAG_DO" class="Default">
       <node ref="U101" pin="14" pinfunction="PA6" pintype="bidirectional"/>
       <node ref="U103" pin="6" pinfunction="A/U/SDA/DO" pintype="bidirectional"/>
     </net>
-    <net code="44" name="MOT_U" class="Default">
+    <net code="47" name="MOT_U" class="Default">
       <node ref="J104" pin="3" pinfunction="Pin_3" pintype="passive"/>
       <node ref="U102" pin="15" pinfunction="U" pintype="output"/>
     </net>
-    <net code="45" name="MOT_V" class="Default">
+    <net code="48" name="MOT_V" class="Default">
       <node ref="J104" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="U102" pin="17" pinfunction="V" pintype="output"/>
     </net>
-    <net code="46" name="MOT_W" class="Default">
+    <net code="49" name="MOT_W" class="Default">
       <node ref="J104" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="U102" pin="1" pinfunction="W" pintype="output"/>
     </net>
-    <net code="47" name="Net-(LED1-A)" class="Default">
+    <net code="50" name="Net-(LED1-A)" class="Default">
       <node ref="LED1" pin="2" pinfunction="A" pintype="passive"/>
       <node ref="R3" pin="2" pintype="passive"/>
     </net>
-    <net code="48" name="Net-(U1-EN)" class="Default">
+    <net code="51" name="Net-(U1-EN)" class="Default">
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="U1" pin="5" pinfunction="EN" pintype="input"/>
     </net>
-    <net code="49" name="Net-(U1-FB)" class="Default">
+    <net code="52" name="Net-(U1-FB)" class="Default">
       <node ref="R5" pin="2" pintype="passive"/>
       <node ref="R7" pin="1" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="FB" pintype="input"/>
     </net>
-    <net code="50" name="Net-(U4-TXD0)" class="Default">
+    <net code="53" name="Net-(U4-TXD0)" class="Default">
       <node ref="R16" pin="1" pintype="passive"/>
       <node ref="U4" pin="39" pinfunction="TXD0" pintype="bidirectional"/>
     </net>
-    <net code="51" name="RXD" class="Default">
+    <net code="54" name="RXD" class="Default">
       <node ref="J101" pin="7" pinfunction="Pin_7" pintype="passive"/>
       <node ref="J3" pin="6" pinfunction="Pin_6" pintype="passive"/>
       <node ref="U4" pin="40" pinfunction="RXD0" pintype="bidirectional"/>
     </net>
-    <net code="52" name="S175_RX" class="Default">
-      <node ref="J102" pin="4" pinfunction="Pin_4" pintype="passive"/>
+    <net code="55" name="S175_RX" class="Default">
+      <node ref="J102" pin="6" pinfunction="Pin_6" pintype="passive"/>
       <node ref="U101" pin="44" pinfunction="PB6" pintype="bidirectional"/>
     </net>
-    <net code="53" name="S175_TX" class="Default">
-      <node ref="J102" pin="3" pinfunction="Pin_3" pintype="passive"/>
+    <net code="56" name="S175_TX" class="Default">
+      <node ref="J102" pin="5" pinfunction="Pin_5" pintype="passive"/>
       <node ref="U101" pin="45" pinfunction="PB7" pintype="bidirectional"/>
     </net>
-    <net code="54" name="STM_BOOT0" class="Default">
+    <net code="57" name="S175_USB_DN" class="Default">
+      <node ref="J102" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U203" pin="5" pinfunction="DM2" pintype="bidirectional"/>
+    </net>
+    <net code="58" name="S175_USB_DP" class="Default">
+      <node ref="J102" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U203" pin="6" pinfunction="DP2" pintype="bidirectional"/>
+    </net>
+    <net code="59" name="STM_BOOT0" class="Default">
       <node ref="J101" pin="10" pinfunction="Pin_10" pintype="passive"/>
       <node ref="R120" pin="1" pintype="passive"/>
       <node ref="U101" pin="46" pinfunction="PB8" pintype="bidirectional"/>
     </net>
-    <net code="55" name="STM_NRST" class="Default">
+    <net code="60" name="STM_NRST" class="Default">
       <node ref="C119" pin="1" pintype="passive"/>
       <node ref="J101" pin="9" pinfunction="Pin_9" pintype="passive"/>
       <node ref="J103" pin="3" pinfunction="Pin_3" pintype="passive"/>
       <node ref="U101" pin="7" pinfunction="PG10" pintype="bidirectional"/>
     </net>
-    <net code="56" name="STRAIN_DO" class="Default">
+    <net code="61" name="STM_USB_DM" class="Default">
+      <node ref="U101" pin="33" pinfunction="PA11" pintype="bidirectional"/>
+      <node ref="U203" pin="3" pinfunction="DM3" pintype="bidirectional"/>
+    </net>
+    <net code="62" name="STM_USB_DP" class="Default">
+      <node ref="U101" pin="34" pinfunction="PA12" pintype="bidirectional"/>
+      <node ref="U203" pin="4" pinfunction="DP3" pintype="bidirectional"/>
+    </net>
+    <net code="63" name="STRAIN_DO" class="Default">
       <node ref="U101" pin="18" pinfunction="PB1" pintype="bidirectional"/>
       <node ref="U104" pin="12" pinfunction="DOUT" pintype="output"/>
     </net>
-    <net code="57" name="STRAIN_E+" class="Default">
+    <net code="64" name="STRAIN_E+" class="Default">
       <node ref="C137" pin="1" pintype="passive"/>
       <node ref="C138" pin="1" pintype="passive"/>
       <node ref="L136" pin="2" pinfunction="2" pintype="passive"/>
       <node ref="R143" pin="1" pintype="passive"/>
       <node ref="R145" pin="2" pintype="passive"/>
     </net>
-    <net code="58" name="STRAIN_S+" class="Default">
+    <net code="65" name="STRAIN_S+" class="Default">
       <node ref="R142" pin="1" pintype="passive"/>
       <node ref="R143" pin="2" pintype="passive"/>
       <node ref="R144" pin="1" pintype="passive"/>
     </net>
-    <net code="59" name="STRAIN_S-" class="Default">
+    <net code="66" name="STRAIN_S-" class="Default">
       <node ref="R141" pin="2" pintype="passive"/>
       <node ref="R145" pin="1" pintype="passive"/>
       <node ref="R146" pin="2" pintype="passive"/>
     </net>
-    <net code="60" name="STRAIN_SCK" class="Default">
+    <net code="67" name="STRAIN_SCK" class="Default">
       <node ref="U101" pin="17" pinfunction="PB0" pintype="bidirectional"/>
       <node ref="U104" pin="11" pinfunction="PD_SCK" pintype="input"/>
     </net>
-    <net code="61" name="SWCLK" class="Default">
+    <net code="68" name="SWCLK" class="Default">
       <node ref="J103" pin="4" pinfunction="Pin_4" pintype="passive"/>
       <node ref="U101" pin="37" pinfunction="PA14" pintype="bidirectional"/>
     </net>
-    <net code="62" name="SWDIO" class="Default">
+    <net code="69" name="SWDIO" class="Default">
       <node ref="J103" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="U101" pin="36" pinfunction="PA13" pintype="bidirectional"/>
     </net>
-    <net code="63" name="TMC_1V8" class="Default">
+    <net code="70" name="SW_COM" class="Default">
+      <node ref="J107" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="SW101" pin="2" pinfunction="C1" pintype="passive"/>
+      <node ref="SW101" pin="5" pinfunction="C2" pintype="passive"/>
+      <node ref="SW103" pin="2" pinfunction="B" pintype="passive"/>
+    </net>
+    <net code="71" name="SW_MARCHE" class="Default">
+      <node ref="J107" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="SW101" pin="3" pinfunction="B1" pintype="passive"/>
+    </net>
+    <net code="72" name="SW_PROP_COUPE" class="Default">
+      <node ref="J107" pin="6" pinfunction="Pin_6" pintype="passive"/>
+      <node ref="SW103" pin="3" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="73" name="SW_PROP_MARCHE" class="Default">
+      <node ref="J107" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="SW103" pin="1" pinfunction="A" pintype="passive"/>
+    </net>
+    <net code="74" name="SW_SOL" class="Default">
+      <node ref="J107" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="SW101" pin="4" pinfunction="A2" pintype="passive"/>
+    </net>
+    <net code="75" name="SW_VOL" class="Default">
+      <node ref="J107" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="SW101" pin="6" pinfunction="B2" pintype="passive"/>
+    </net>
+    <net code="76" name="TMC_1V8" class="Default">
       <node ref="C131" pin="1" pintype="passive"/>
       <node ref="U102" pin="13" pinfunction="1V8OUT" pintype="power_out"/>
     </net>
-    <net code="64" name="TMC_DIAG" class="Default">
+    <net code="77" name="TMC_DIAG" class="Default">
       <node ref="U101" pin="41" pinfunction="PB3" pintype="bidirectional"/>
       <node ref="U102" pin="12" pinfunction="DIAG" pintype="output"/>
     </net>
-    <net code="65" name="TMC_UH" class="Default">
+    <net code="78" name="TMC_UH" class="Default">
       <node ref="U101" pin="30" pinfunction="PA8" pintype="bidirectional"/>
       <node ref="U102" pin="3" pinfunction="UH" pintype="input"/>
     </net>
-    <net code="66" name="TMC_UL" class="Default">
+    <net code="79" name="TMC_UL" class="Default">
       <node ref="U101" pin="26" pinfunction="PB13" pintype="bidirectional"/>
       <node ref="U102" pin="6" pinfunction="UL" pintype="input"/>
     </net>
-    <net code="67" name="TMC_VCP" class="Default">
+    <net code="80" name="TMC_VCP" class="Default">
       <node ref="C130" pin="2" pintype="passive"/>
       <node ref="U102" pin="2" pinfunction="VCP" pintype="bidirectional"/>
     </net>
-    <net code="68" name="TMC_VH" class="Default">
+    <net code="81" name="TMC_VH" class="Default">
       <node ref="U101" pin="31" pinfunction="PA9" pintype="bidirectional"/>
       <node ref="U102" pin="4" pinfunction="VH" pintype="input"/>
     </net>
-    <net code="69" name="TMC_VL" class="Default">
+    <net code="82" name="TMC_VL" class="Default">
       <node ref="U101" pin="27" pinfunction="PB14" pintype="bidirectional"/>
       <node ref="U102" pin="10" pinfunction="VL" pintype="input"/>
     </net>
-    <net code="70" name="TMC_WH" class="Default">
+    <net code="83" name="TMC_WH" class="Default">
       <node ref="U101" pin="32" pinfunction="PA10" pintype="bidirectional"/>
       <node ref="U102" pin="5" pinfunction="WH" pintype="input"/>
     </net>
-    <net code="71" name="TMC_WL" class="Default">
+    <net code="84" name="TMC_WL" class="Default">
       <node ref="U101" pin="28" pinfunction="PB15" pintype="bidirectional"/>
       <node ref="U102" pin="7" pinfunction="WL" pintype="input"/>
     </net>
-    <net code="72" name="TXD" class="Default">
+    <net code="85" name="TXD" class="Default">
       <node ref="J101" pin="8" pinfunction="Pin_8" pintype="passive"/>
       <node ref="J3" pin="5" pinfunction="Pin_5" pintype="passive"/>
       <node ref="R16" pin="2" pintype="passive"/>
     </net>
-    <net code="73" name="VCC" class="Default">
+    <net code="86" name="USB_CC1" class="Default">
+      <node ref="J105" pin="A5" pinfunction="CC1" pintype="bidirectional"/>
+      <node ref="J106" pin="3" pinfunction="Pin_3" pintype="passive"/>
+    </net>
+    <net code="87" name="USB_CC2" class="Default">
+      <node ref="J105" pin="B5" pinfunction="CC2" pintype="bidirectional"/>
+      <node ref="J106" pin="4" pinfunction="Pin_4" pintype="passive"/>
+    </net>
+    <net code="88" name="USB_CTRL_DN" class="Default">
+      <node ref="J101" pin="13" pinfunction="Pin_13" pintype="passive"/>
+      <node ref="U203" pin="1" pinfunction="DM4" pintype="bidirectional"/>
+    </net>
+    <net code="89" name="USB_CTRL_DP" class="Default">
+      <node ref="J101" pin="14" pinfunction="Pin_14" pintype="passive"/>
+      <node ref="U203" pin="2" pinfunction="DP4" pintype="bidirectional"/>
+    </net>
+    <net code="90" name="USB_DN" class="Default">
+      <node ref="J105" pin="A7" pinfunction="D-" pintype="bidirectional"/>
+      <node ref="J105" pin="B7" pinfunction="D-" pintype="bidirectional"/>
+      <node ref="R202" pin="1" pintype="passive"/>
+      <node ref="U204" pin="1" pinfunction="I/O1" pintype="passive"/>
+      <node ref="U204" pin="6" pinfunction="I/O1" pintype="passive"/>
+    </net>
+    <net code="91" name="USB_DP" class="Default">
+      <node ref="J105" pin="A6" pinfunction="D+" pintype="bidirectional"/>
+      <node ref="J105" pin="B6" pinfunction="D+" pintype="bidirectional"/>
+      <node ref="R201" pin="1" pintype="passive"/>
+      <node ref="U204" pin="3" pinfunction="I/O2" pintype="passive"/>
+      <node ref="U204" pin="4" pinfunction="I/O2" pintype="passive"/>
+    </net>
+    <net code="92" name="USB_ISO_DDN" class="Default">
+      <node ref="R204" pin="1" pintype="passive"/>
+      <node ref="U201" pin="11" pinfunction="DD-" pintype="bidirectional"/>
+    </net>
+    <net code="93" name="USB_ISO_DDP" class="Default">
+      <node ref="R203" pin="1" pintype="passive"/>
+      <node ref="U201" pin="10" pinfunction="DD+" pintype="bidirectional"/>
+    </net>
+    <net code="94" name="USB_ISO_UDN" class="Default">
+      <node ref="R202" pin="2" pintype="passive"/>
+      <node ref="U201" pin="6" pinfunction="UD-" pintype="bidirectional"/>
+    </net>
+    <net code="95" name="USB_ISO_UDP" class="Default">
+      <node ref="R201" pin="2" pintype="passive"/>
+      <node ref="U201" pin="7" pinfunction="UD+" pintype="bidirectional"/>
+    </net>
+    <net code="96" name="USB_LDO_IN" class="Default">
+      <node ref="C201" pin="1" pintype="passive"/>
+      <node ref="R207" pin="2" pintype="passive"/>
+      <node ref="U202" pin="5" pinfunction="EN" pintype="input"/>
+      <node ref="U202" pin="8" pinfunction="IN" pintype="power_in"/>
+    </net>
+    <net code="97" name="VBUS_USB" class="Default">
+      <node ref="D118" pin="1" pinfunction="A1" pintype="passive"/>
+      <node ref="J105" pin="A4" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J105" pin="A9" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J105" pin="B4" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J105" pin="B9" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J106" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R207" pin="1" pintype="passive"/>
+    </net>
+    <net code="98" name="VCC" class="Default">
       <node ref="C101" pin="1" pintype="passive"/>
       <node ref="C102" pin="1" pintype="passive"/>
       <node ref="C128" pin="1" pintype="passive"/>
       <node ref="C129" pin="1" pintype="passive"/>
       <node ref="C130" pin="1" pintype="passive"/>
       <node ref="C149" pin="1" pintype="passive"/>
-      <node ref="C150" pin="1" pintype="passive"/>
-      <node ref="C151" pin="1" pintype="passive"/>
-      <node ref="C152" pin="1" pintype="passive"/>
-      <node ref="C153" pin="1" pintype="passive"/>
-      <node ref="C154" pin="1" pintype="passive"/>
-      <node ref="C155" pin="1" pintype="passive"/>
-      <node ref="C156" pin="1" pintype="passive"/>
-      <node ref="C157" pin="1" pintype="passive"/>
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="C4" pin="1" pintype="passive"/>
       <node ref="D103" pin="2" pinfunction="A2" pintype="passive"/>
-      <node ref="D110" pin="2" pinfunction="VDD" pintype="power_in"/>
-      <node ref="D111" pin="2" pinfunction="VDD" pintype="power_in"/>
-      <node ref="D112" pin="2" pinfunction="VDD" pintype="power_in"/>
-      <node ref="D113" pin="2" pinfunction="VDD" pintype="power_in"/>
-      <node ref="D114" pin="2" pinfunction="VDD" pintype="power_in"/>
-      <node ref="D115" pin="2" pinfunction="VDD" pintype="power_in"/>
-      <node ref="D116" pin="2" pinfunction="VDD" pintype="power_in"/>
-      <node ref="D117" pin="2" pinfunction="VDD" pintype="power_in"/>
       <node ref="J101" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="J101" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="J101" pin="3" pinfunction="Pin_3" pintype="passive"/>
-      <node ref="J102" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J102" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="J108" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="R121" pin="1" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
       <node ref="R3" pin="1" pintype="passive"/>
@@ -2965,153 +3602,165 @@
       <node ref="U102" pin="18" pinfunction="VS" pintype="power_in"/>
       <node ref="U105" pin="5" pinfunction="VCC" pintype="power_in"/>
     </net>
-    <net code="74" name="VCC_SENSE" class="Default">
+    <net code="99" name="VCC_SENSE" class="Default">
       <node ref="C123" pin="1" pintype="passive"/>
       <node ref="R121" pin="2" pintype="passive"/>
       <node ref="R122" pin="1" pintype="passive"/>
       <node ref="U101" pin="8" pinfunction="PA0" pintype="bidirectional"/>
     </net>
-    <net code="75" name="VDDA" class="Default">
+    <net code="100" name="VDDA" class="Default">
       <node ref="C116" pin="1" pintype="passive"/>
       <node ref="C117" pin="1" pintype="passive"/>
       <node ref="FB115" pin="2" pintype="passive"/>
       <node ref="U101" pin="20" pinfunction="VREF+" pintype="input"/>
       <node ref="U101" pin="21" pinfunction="VDDA" pintype="power_in"/>
     </net>
-    <net code="76" name="unconnected-(D117-DOUT-Pad3)" class="Default">
-      <node ref="D117" pin="3" pinfunction="DOUT" pintype="output+no_connect"/>
-    </net>
-    <net code="77" name="unconnected-(J9-VPP_NC-Pad13)" class="Default">
+    <net code="101" name="unconnected-(J9-VPP_NC-Pad13)" class="Default">
       <node ref="J9" pin="13" pinfunction="VPP_NC" pintype="passive+no_connect"/>
     </net>
-    <net code="78" name="unconnected-(J103-Pin_6-Pad6)" class="Default">
+    <net code="102" name="unconnected-(J103-Pin_6-Pad6)" class="Default">
       <node ref="J103" pin="6" pinfunction="Pin_6" pintype="passive+no_connect"/>
     </net>
-    <net code="79" name="unconnected-(U1-NC-Pad6)" class="Default">
+    <net code="103" name="unconnected-(J105-SBU1-PadA8)" class="Default">
+      <node ref="J105" pin="A8" pinfunction="SBU1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(J105-SBU2-PadB8)" class="Default">
+      <node ref="J105" pin="B8" pinfunction="SBU2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(J107-MountPin-PadMP)" class="Default">
+      <node ref="J107" pin="MP" pinfunction="MountPin" pintype="passive+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(SW101A-A1-Pad1)" class="Default">
+      <node ref="SW101" pin="1" pinfunction="A1" pintype="passive+no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(U1-NC-Pad6)" class="Default">
       <node ref="U1" pin="6" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="80" name="unconnected-(U4-IO3-Pad7)" class="Default">
+    <net code="108" name="unconnected-(U4-IO3-Pad7)" class="Default">
       <node ref="U4" pin="7" pinfunction="IO3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="81" name="unconnected-(U4-IO4/ADC1_CH3-Pad8)" class="Default">
+    <net code="109" name="unconnected-(U4-IO4/ADC1_CH3-Pad8)" class="Default">
       <node ref="U4" pin="8" pinfunction="IO4/ADC1_CH3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="82" name="unconnected-(U4-IO5-Pad9)" class="Default">
+    <net code="110" name="unconnected-(U4-IO5-Pad9)" class="Default">
       <node ref="U4" pin="9" pinfunction="IO5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="83" name="unconnected-(U4-IO6-Pad10)" class="Default">
+    <net code="111" name="unconnected-(U4-IO6-Pad10)" class="Default">
       <node ref="U4" pin="10" pinfunction="IO6" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="84" name="unconnected-(U4-IO7-Pad11)" class="Default">
+    <net code="112" name="unconnected-(U4-IO7-Pad11)" class="Default">
       <node ref="U4" pin="11" pinfunction="IO7" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="85" name="unconnected-(U4-IO8-Pad12)" class="Default">
+    <net code="113" name="unconnected-(U4-IO8-Pad12)" class="Default">
       <node ref="U4" pin="12" pinfunction="IO8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="86" name="unconnected-(U4-IO9-Pad13)" class="Default">
+    <net code="114" name="unconnected-(U4-IO9-Pad13)" class="Default">
       <node ref="U4" pin="13" pinfunction="IO9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="87" name="unconnected-(U4-IO15-Pad19)" class="Default">
+    <net code="115" name="unconnected-(U4-IO15-Pad19)" class="Default">
       <node ref="U4" pin="19" pinfunction="IO15" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="88" name="unconnected-(U4-IO16-Pad20)" class="Default">
+    <net code="116" name="unconnected-(U4-IO16-Pad20)" class="Default">
       <node ref="U4" pin="20" pinfunction="IO16" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="89" name="unconnected-(U4-IO17-Pad21)" class="Default">
+    <net code="117" name="unconnected-(U4-IO17-Pad21)" class="Default">
       <node ref="U4" pin="21" pinfunction="IO17" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="90" name="unconnected-(U4-IO19/USB_D--Pad23)" class="Default">
-      <node ref="U4" pin="23" pinfunction="IO19/USB_D-" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="91" name="unconnected-(U4-IO20/USB_D+-Pad24)" class="Default">
-      <node ref="U4" pin="24" pinfunction="IO20/USB_D+" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="92" name="unconnected-(U4-IO26_PSRAM-Pad26)" class="Default">
+    <net code="118" name="unconnected-(U4-IO26_PSRAM-Pad26)" class="Default">
       <node ref="U4" pin="26" pinfunction="IO26_PSRAM" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="93" name="unconnected-(U4-IO33-Pad28)" class="Default">
+    <net code="119" name="unconnected-(U4-IO33-Pad28)" class="Default">
       <node ref="U4" pin="28" pinfunction="IO33" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="94" name="unconnected-(U4-IO34-Pad29)" class="Default">
+    <net code="120" name="unconnected-(U4-IO34-Pad29)" class="Default">
       <node ref="U4" pin="29" pinfunction="IO34" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="95" name="unconnected-(U4-IO35-Pad31)" class="Default">
+    <net code="121" name="unconnected-(U4-IO35-Pad31)" class="Default">
       <node ref="U4" pin="31" pinfunction="IO35" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="96" name="unconnected-(U4-IO36-Pad32)" class="Default">
+    <net code="122" name="unconnected-(U4-IO36-Pad32)" class="Default">
       <node ref="U4" pin="32" pinfunction="IO36" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="97" name="unconnected-(U4-IO37-Pad33)" class="Default">
+    <net code="123" name="unconnected-(U4-IO37-Pad33)" class="Default">
       <node ref="U4" pin="33" pinfunction="IO37" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="98" name="unconnected-(U4-IO38-Pad34)" class="Default">
+    <net code="124" name="unconnected-(U4-IO38-Pad34)" class="Default">
       <node ref="U4" pin="34" pinfunction="IO38" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="99" name="unconnected-(U4-IO39-Pad35)" class="Default">
+    <net code="125" name="unconnected-(U4-IO39-Pad35)" class="Default">
       <node ref="U4" pin="35" pinfunction="IO39" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="100" name="unconnected-(U4-IO40-Pad36)" class="Default">
+    <net code="126" name="unconnected-(U4-IO40-Pad36)" class="Default">
       <node ref="U4" pin="36" pinfunction="IO40" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="101" name="unconnected-(U4-IO41-Pad37)" class="Default">
+    <net code="127" name="unconnected-(U4-IO41-Pad37)" class="Default">
       <node ref="U4" pin="37" pinfunction="IO41" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="102" name="unconnected-(U4-IO42-Pad38)" class="Default">
+    <net code="128" name="unconnected-(U4-IO42-Pad38)" class="Default">
       <node ref="U4" pin="38" pinfunction="IO42" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="103" name="unconnected-(U101-PA1-Pad9)" class="Default">
+    <net code="129" name="unconnected-(U101-PA1-Pad9)" class="Default">
       <node ref="U101" pin="9" pinfunction="PA1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(U101-PA11-Pad33)" class="Default">
-      <node ref="U101" pin="33" pinfunction="PA11" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="105" name="unconnected-(U101-PA12-Pad34)" class="Default">
-      <node ref="U101" pin="34" pinfunction="PA12" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="106" name="unconnected-(U101-PB2-Pad19)" class="Default">
+    <net code="130" name="unconnected-(U101-PB2-Pad19)" class="Default">
       <node ref="U101" pin="19" pinfunction="PB2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(U101-PB12-Pad25)" class="Default">
+    <net code="131" name="unconnected-(U101-PB12-Pad25)" class="Default">
       <node ref="U101" pin="25" pinfunction="PB12" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(U101-PC4-Pad16)" class="Default">
+    <net code="132" name="unconnected-(U101-PC4-Pad16)" class="Default">
       <node ref="U101" pin="16" pinfunction="PC4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(U101-PC6-Pad29)" class="Default">
+    <net code="133" name="unconnected-(U101-PC6-Pad29)" class="Default">
       <node ref="U101" pin="29" pinfunction="PC6" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="110" name="unconnected-(U101-PC10-Pad39)" class="Default">
+    <net code="134" name="unconnected-(U101-PC10-Pad39)" class="Default">
       <node ref="U101" pin="39" pinfunction="PC10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="111" name="unconnected-(U101-PC11-Pad40)" class="Default">
+    <net code="135" name="unconnected-(U101-PC11-Pad40)" class="Default">
       <node ref="U101" pin="40" pinfunction="PC11" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="112" name="unconnected-(U101-PC14-Pad3)" class="Default">
+    <net code="136" name="unconnected-(U101-PC14-Pad3)" class="Default">
       <node ref="U101" pin="3" pinfunction="PC14" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="113" name="unconnected-(U101-PC15-Pad4)" class="Default">
+    <net code="137" name="unconnected-(U101-PC15-Pad4)" class="Default">
       <node ref="U101" pin="4" pinfunction="PC15" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="114" name="unconnected-(U101-PF0-Pad5)" class="Default">
+    <net code="138" name="unconnected-(U101-PF0-Pad5)" class="Default">
       <node ref="U101" pin="5" pinfunction="PF0" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="115" name="unconnected-(U101-PF1-Pad6)" class="Default">
+    <net code="139" name="unconnected-(U101-PF1-Pad6)" class="Default">
       <node ref="U101" pin="6" pinfunction="PF1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="116" name="unconnected-(U102-NC-Pad19)" class="Default">
+    <net code="140" name="unconnected-(U102-NC-Pad19)" class="Default">
       <node ref="U102" pin="19" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="117" name="unconnected-(U103-ANALOG/PWM-Pad3)" class="Default">
+    <net code="141" name="unconnected-(U103-ANALOG/PWM-Pad3)" class="Default">
       <node ref="U103" pin="3" pinfunction="ANALOG/PWM" pintype="output+no_connect"/>
     </net>
-    <net code="118" name="unconnected-(U103-PUSH-Pad5)" class="Default">
+    <net code="142" name="unconnected-(U103-PUSH-Pad5)" class="Default">
       <node ref="U103" pin="5" pinfunction="PUSH" pintype="output+no_connect"/>
     </net>
-    <net code="119" name="unconnected-(U104-XO-Pad13)" class="Default">
+    <net code="143" name="unconnected-(U104-XO-Pad13)" class="Default">
       <node ref="U104" pin="13" pinfunction="XO" pintype="output+no_connect"/>
     </net>
-    <net code="120" name="unconnected-(U105-NC-Pad1)" class="Default">
+    <net code="144" name="unconnected-(U105-NC-Pad1)" class="Default">
       <node ref="U105" pin="1" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="145" name="unconnected-(U202-DELAY-Pad7)" class="Default">
+      <node ref="U202" pin="7" pinfunction="DELAY" pintype="passive+no_connect"/>
+    </net>
+    <net code="146" name="unconnected-(U202-FB/DNC-Pad2)" class="Default">
+      <node ref="U202" pin="2" pinfunction="FB/DNC" pintype="no_connect"/>
+    </net>
+    <net code="147" name="unconnected-(U202-NC-Pad6)" class="Default">
+      <node ref="U202" pin="6" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="148" name="unconnected-(U202-PG-Pad3)" class="Default">
+      <node ref="U202" pin="3" pinfunction="PG" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="149" name="unconnected-(U203-~{RESET}/CDP-Pad9)" class="Default">
+      <node ref="U203" pin="9" pinfunction="~{RESET}/CDP" pintype="input+no_connect"/>
     </net>
   </nets>
 </export>

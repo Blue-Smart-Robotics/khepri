@@ -1,0 +1,129 @@
+(footprint "Pastilles_Fils_Anneau_3"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "3 pastilles pour les fils AWG30 de la carte anneau LED (r20) : VCC, LED_D0, GND, pas 1 mm. Origine = axe du trou de 1,6 mm de la carte anneau et du capot ; x local = sens trigonometrique (vu du pilote), y local = vers l'exterieur.")
+	(property "Reference" "J108"
+		(at 0 -1.9 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "2f62761e-92b0-579f-a660-83f7de461d23")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fils anneau LED"
+		(at 0 1.9 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0cee0096-87ed-5476-8864-0f8ba8658775")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eb035fb7-14cd-5a0d-97bd-47c7568233e5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bfe8d898-356f-59d4-9470-c55d638e8e0f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.75 -1.1)
+		(end 1.75 -1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "70ad5039-fe6c-58cb-b36f-df6d11169c5f")
+	)
+	(fp_line
+		(start 1.75 -1.1)
+		(end 1.75 1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "cd009c76-fc1d-5427-97c0-2fb2eaae2b21")
+	)
+	(fp_line
+		(start 1.75 1.1)
+		(end -1.75 1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "1c263b7d-fe71-56b4-8f92-ca41a324eb3a")
+	)
+	(fp_line
+		(start -1.75 1.1)
+		(end -1.75 -1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "07fdc1b8-5a47-5810-9629-c8813372b22c")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.8 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "bd81cafc-1dd0-57bf-ad76-e7f25673cbc9")
+	)
+	(pad "1" smd rect
+		(at -1.0 0)
+		(size 0.7 1.4)
+		(layers "F.Cu" "F.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "8d7c80a1-0cb3-5d3d-a9d6-a051983ec94e")
+	)
+	(pad "2" smd rect
+		(at 0.0 0)
+		(size 0.7 1.4)
+		(layers "F.Cu" "F.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "8a66d70e-34e1-584a-b34c-fba3017745a0")
+	)
+	(pad "3" smd rect
+		(at 1.0 0)
+		(size 0.7 1.4)
+		(layers "F.Cu" "F.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "6ea340cf-1734-5182-b38a-bdf365130e67")
+	)
+	(embedded_fonts no)
+)

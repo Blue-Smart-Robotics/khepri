@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "facade")(type "KiCad")(uri "${KIPRJMOD}/../carte_facade/lib/facade.pretty")(options "")(descr "empreintes de la carte façade (SK6812-SIDE-A)"))
+  (lib (name "anneau")(type "KiCad")(uri "${KIPRJMOD}/lib/anneau.pretty")(options "")(descr "empreinte des pastilles de fils de l'anneau"))
+)

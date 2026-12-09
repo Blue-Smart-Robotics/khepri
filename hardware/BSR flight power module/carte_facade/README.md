@@ -5,7 +5,8 @@ seul circuit :
 
 - le **smart knob** (dérivé du SmartKnob de scottbez1) : moteur BLDC piloté en FOC par un
   **STM32G431**, étage de puissance **TMC6300**, capteur d'angle magnétique **MT6701**, jauges de
-  contrainte lues par un **HX711** (appui sur le bouton), anneau de **8 LED SK6812** latérales et
+  contrainte lues par un **HX711** (appui sur le bouton), liaison vers l'anneau de **16 LED SK6812**
+  latérales (carte dédiée depuis la r20, [`../carte_led_anneau`](../carte_led_anneau/README.md)) et
   capteur de lumière **VEML7700** ;
 - l'**écran AMOLED 1,64"** (repris du dépôt `bluesmart-robotics/ecran-1-64-inch`) : ESP32-S3-MINI-1U,
   nappe de la dalle et du tactile, abaisseur 3,3 V, programmation par Tag-Connect.
@@ -29,13 +30,13 @@ composants placés, **à router**.
 | `commandes.kicad_sch` | (r16, report au schéma des pièces posées en r14 ; r19 : SW101 + SW102 → un 7211 à trois positions) inverseurs SW101, SW103, J107 |
 | `stm32.kicad_sch` | STM32G431CBU6, découplage, VDDA filtré, LED d'état, SWD (J103) |
 | `haptique.kicad_sch` | TMC6300 + connecteur moteur, MT6701, HX711 + 4 jauges en pont, alimentation analogique |
-| `leds.kicad_sch` | 8 × SK6812-SIDE-A, adaptateur de niveau SN74LV1T34, VEML7700 |
+| `leds.kicad_sch` | (r20) pastilles J108 vers la carte anneau LED, adaptateur de niveau SN74LV1T34 (U105, C149), VEML7700 ; les 8 LED D110 à D117 et leurs condensateurs C150 à C157 ont été retirés |
 | `abaisseur.kicad_sch`, `module.kicad_sch`, `ecran.kicad_sch`, `programmation.kicad_sch` | Feuilles reprises telles quelles de la carte 1,64" (TLV62569, ESP32-S3-MINI-1U, nappe dalle/tactile, TC2030) |
-| `carte_facade.kicad_pcb` | PCB octogonal 80 mm / 95 mm, 4 couches, 133 empreintes (r16) |
+| `carte_facade.kicad_pcb` | PCB octogonal 80 mm / 95 mm, 4 couches, 117 empreintes (r20) |
 | `lib/` | Symboles, empreintes et modèles 3D propres (`facade` : SmartKnob ; `edolly` : carte 1,64") |
 | `netlist.xml`, `erc.rpt` | Netlist exportée par KiCad et rapport ERC |
 | `doc/` | Rendus 3D des deux faces, cuivre routé, plan de placement, STEP de la carte, vues de la maquette V4 |
-| `outils/` | Scripts Python (pcbnew) qui ont placé et routé la carte, rapport DRC (`drc.json`) |
+| `outils/` | Scripts Python (pcbnew) qui ont placé et routé la carte, rapport DRC (`drc.json`) ; r20 : `anneau_r20_sch.py`, `anneau_r20_pcb.py`, `anneau_r20_plan.json`, rapport `drc_facade_r20.json` |
 
 ## Géométrie et mécanique
 
@@ -45,7 +46,8 @@ composants placés, **à router**.
   du rond de 80 mm de l'instrument : dans KiCad, la carte va de 110 à 190 en x et de 60 à 140 en y,
   centre (150 ; 100).
 - **Axe du bouton** : décalé vers la gauche, en **(132,67 ; 100)**. Le MT6701 est dans l'axe, face
-  avant ; les 8 LED et leurs condensateurs reprennent exactement le cercle du SmartKnob d'origine.
+  avant. Jusqu'en r19, les 8 LED et leurs condensateurs reprenaient le cercle du SmartKnob d'origine ; depuis la r20,
+  l'anneau (16 LED) est une carte dédiée dans la gorge du capot, de même centre (r 17,4 à 21,4 mm).
 - **Écran 1,64"** : décalé vers la droite. Son connecteur de nappe **J9** (Panasonic AXE530127,
   30 points au pas de 0,4 mm) est en **(171,35 ; 97,73)**, face avant, sous la dalle.
   La queue de la nappe de la dalle s'y branche directement, en Z (§ « Nappe de la dalle 1,64" ») : **position
@@ -54,8 +56,9 @@ composants placés, **à router**.
   serrent plaque de fond, PCB et capot. Trois trous M1,6 pour le moteur autour de l'axe, comme sur le
   SmartKnob. Avec le passage à l'octogone, H103 et H104 ont quitté les coins, et le VEML7700 (U106,
   avec C158) et le Tag-Connect J103 ont été rentrés dans le contour.
-- **Face avant (F)** : seulement ce qui doit voir la façade ou le bouton : MT6701, LED, VEML7700, J9,
-  J102. Aucun composant face avant dans un rayon de 24 mm autour de l'axe, hors capteur et LED.
+- **Face avant (F)** : seulement ce qui doit voir la façade ou le bouton : MT6701, pastilles J108 (fils de
+  l'anneau), VEML7700, J9, J102. Aucun composant face avant dans un rayon de 24 mm autour de l'axe, hors capteur et
+  pastilles J108.
 - **Face arrière (B)** : tout le reste (STM32, TMC6300, HX711, ESP32, alimentation, connecteurs).
 
 ### Intégration mécanique (SolidWorks, version V4)
@@ -422,6 +425,41 @@ carte de contrôle :
   la gauche** (145 ; 134,5), **U102 (TMC6300) et ses 7 condensateurs** (C101, C102, C128 à C132) déplacés sous l'écran
   1,64" autour de (173,2 ; 108) : placement grossier, à reprendre au routage.
 
+### J108 — vers la carte anneau LED (r20, 9 déc. 2026)
+
+Trois pastilles CMS de 0,7 × 1,4 mm au pas de 1,0 mm (empreinte `facade:Pastilles_Fils_Anneau_3`), face avant, en **(139,788 ; 82,816)**
+(à 67,5° de l'axe du bouton, r 18,6 mm, tournées de 157,5°) : elles sont sous le trou de Ø 2 mm du capot et en face du trou de la carte
+anneau ; trois fils AWG30 d'environ 2 cm vont de J108 aux pastilles de [`carte_led_anneau`](../carte_led_anneau/README.md) (J1).
+
+| Broche | Net | Rôle |
+|---|---|---|
+| 1 | VCC | 5 V IHM, tronc de 0,3 mm conservé depuis J102.3 |
+| 2 | LED_D0 | sortie de l'adaptateur de niveau U105 (SN74LV1T34, 5 V) ; 0,2 mm, deux vias (face F → B → F) |
+| 3 | GND | via 0,45 / 0,2 et courte piste vers le plan de masse |
+
+**Ce qui a changé par rapport à la r19 :**
+
+- retirés : les 8 LED D110 à D117 et les 8 condensateurs C150 à C157 (face F, r 17,35 et 18 mm) ainsi que 217 segments de piste et un via de
+  masse ; conservés : U105 et C149 (adaptateur de niveau, face B), U106 et C158 (VEML7700) ;
+- le tronc 5 V de 0,3 mm qui faisait le tour des LED est réduit à l'arbre le plus court qui dessert J102.3, U105.5 et C149 (via 1 en
+  (117,12 ; 105,059)), R121 (via 2 en (146,335 ; 96,824)), la sortie vers le bas (via 3 / 4 en (151,217 ; 127,124)) et J108.1 ;
+- `LED_D0` rejoint J108.2 depuis le via de U105 (115,942 ; 103,3) par le haut de la carte ;
+- schéma : la feuille 4 s'appelle « Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700 » ;
+  J108 y est un connecteur 1×3 (VCC, LED_D0, GND) ; ERC 0 erreur, 0 avertissement.
+
+**Vérifications (KiCad 9.0.6, `kicad-cli pcb drc --schematic-parity --all-track-errors --severity-all`, règles de la carte)** : la carte
+avait déjà des violations avant la r20 (120 violations, 114 non connectés, 38 écarts de parité, voir « Ce qui reste à faire ») ;
+après : **95 violations, 112 non connectés, 21 écarts de parité**, et **aucune violation nouvelle** (comparaison une à une avec l'état
+précédent ; non connectés identiques par net sauf GND, 6 → 4). Les écarts de parité restants (2 `footprint_symbol_mismatch`, 19 `net_conflict`)
+existaient avant. Isolement mesuré du nouveau cuivre : au moins 0,17 mm (règle 0,125). Rapport : `outils/drc_facade_r20.json`.
+
+**Scripts (ne pas relancer sur la carte une fois des retouches faites à la main)** : `outils/anneau_r20_sch.py` (schéma : retire les LED et
+leurs condensateurs, ajoute J108), `outils/anneau_r20_pcb.py` avec `outils/anneau_r20_plan.json` (carte : retire les pistes et le via, ajoute J108, les pistes et
+les vias ; le plan liste chaque élément avec ses coordonnées). Avant la r20 : `carte_facade_avant_r20.kicad_pcb` sur le PC d'Antoine (copie de sauvegarde).
+
+**Pour le firmware** : l'anneau est chaîné dans le sens trigonométrique vu du pilote, alors que la numérotation du firmware et de la maquette 3D est
+horaire : la LED `i` du firmware est le pixel `j = 15 − i` de la chaîne (voir le README de l'anneau).
+
 ### J102 — vers l'écran rond 1,75" (JST PH 6 points depuis r16)
 
 Face avant en (146 ; 66,5) : les broches 3 à 6 tombent exactement sur les anciennes broches 1 à 4 du PH 4 (routage
@@ -587,7 +625,7 @@ contrôle et Drive, [`../bsr_drive_instrument/outils/sw_usb_r16.py`](../bsr_driv
 ## Alimentation
 
 - **VCC** = 5 V IHM arrivant par J101, protégé par une TVS SMF5.0A ; il alimente le TMC6300, les LED
-  et part vers l'écran 1,75" par J102.
+  de l'anneau (fil de J108) et part vers l'écran 1,75" par J102.
 - **3V3** : abaisseur TLV62569 repris de la carte 1,64" ; il alimente STM32, ESP32, dalle, MT6701,
   VEML7700, HX711 (numérique).
 - **VDDA** du STM32 : 3V3 filtré par une perle de ferrite.
@@ -688,6 +726,8 @@ liaisons inachevées ; ils disparaissent quand les liaisons sont finies.
 ### 3. Mécanique
 
 - Points ouverts de la V4 SolidWorks (voir § Intégration mécanique).
+- r20 : le STEP `doc/carte_facade.step` et le sous-ensemble SolidWorks `Carte_facade_octo_r19b` sont ceux d'avant la r20 (ils portent encore
+  les 8 LED D110 à D117) : à réexporter et réimporter. Le trajet des 3 fils (anneau → trou du capot → J108) n'est pas contrôlé en 3D.
 - r16 : plaque de fond reprise pour J101 GH 14, faisceau à 4 fils, capot inchangé (contrôlé dans SolidWorks, § « USB de
   données par la prise de façade »).
 

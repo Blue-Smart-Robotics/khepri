@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "0460bd75-7d39-456d-8cae-eedefe375283") (paper "A3")
-(title_block (title "Anneau de 8 LED SK6812 et capteur de lumière VEML7700") (company "Blue Smart Robotics"))
+(title_block (title "Liaison vers la carte anneau LED (16 LED, r20) et capteur de lumière VEML7700") (company "Blue Smart Robotics"))
 (lib_symbols (symbol "facade:SN74LV1T34DBV" (in_bom yes) (on_board yes)
       (property "Reference" "U" (id 0) (at 5.08 6.35 0)
         (effects (font (size 1.27 1.27)) (justify left))
@@ -214,116 +214,177 @@
 			)
 		)
 		(embedded_fonts no)
-	) (symbol "facade:SK6812SIDE-A" (pin_names (offset 0.254)) (in_bom yes) (on_board yes)
-      (property "Reference" "D" (id 0) (at 5.08 5.715 0)
-        (effects (font (size 1.27 1.27)) (justify right bottom))
-      )
-      (property "Value" "SK6812SIDE-A" (id 1) (at 1.27 -5.715 0)
-        (effects (font (size 1.27 1.27)) (justify left top))
-      )
-      (property "Footprint" "sk6812:SK6812-SIDE-A" (id 2) (at 1.27 -7.62 0)
-        (effects (font (size 1.27 1.27)) (justify left top) hide)
-      )
-      (property "Datasheet" "" (id 3) (at 2.54 -9.525 0)
-        (effects (font (size 1.27 1.27)) (justify left top) hide)
-      )
-      (property "ki_description" "RGB LED with integrated controller" (id 4) (at 0 0 0)
-        (effects (font (size 1.27 1.27)) hide)
-      )
-      (property "ki_fp_filters" "LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*" (id 5) (at 0 0 0)
-        (effects (font (size 1.27 1.27)) hide)
-      )
-      (symbol "SK6812SIDE-A_0_0"
-        (text "RGB" (at 2.286 -4.191 0)
-          (effects (font (size 0.762 0.762)))
-        )
-      )
-      (symbol "SK6812SIDE-A_0_1"
-        (polyline
-          (pts
-            (xy 1.27 -3.556)
-            (xy 1.778 -3.556)
-          )
-          (stroke (width 0) (type default) (color 0 0 0 0))
-          (fill (type none))
-        )
-        (polyline
-          (pts
-            (xy 1.27 -2.54)
-            (xy 1.778 -2.54)
-          )
-          (stroke (width 0) (type default) (color 0 0 0 0))
-          (fill (type none))
-        )
-        (polyline
-          (pts
-            (xy 4.699 -3.556)
-            (xy 2.667 -3.556)
-          )
-          (stroke (width 0) (type default) (color 0 0 0 0))
-          (fill (type none))
-        )
-        (polyline
-          (pts
-            (xy 2.286 -2.54)
-            (xy 1.27 -3.556)
-            (xy 1.27 -3.048)
-          )
-          (stroke (width 0) (type default) (color 0 0 0 0))
-          (fill (type none))
-        )
-        (polyline
-          (pts
-            (xy 2.286 -1.524)
-            (xy 1.27 -2.54)
-            (xy 1.27 -2.032)
-          )
-          (stroke (width 0) (type default) (color 0 0 0 0))
-          (fill (type none))
-        )
-        (polyline
-          (pts
-            (xy 3.683 -1.016)
-            (xy 3.683 -3.556)
-            (xy 3.683 -4.064)
-          )
-          (stroke (width 0) (type default) (color 0 0 0 0))
-          (fill (type none))
-        )
-        (polyline
-          (pts
-            (xy 4.699 -1.524)
-            (xy 2.667 -1.524)
-            (xy 3.683 -3.556)
-            (xy 4.699 -1.524)
-          )
-          (stroke (width 0) (type default) (color 0 0 0 0))
-          (fill (type none))
-        )
-        (rectangle (start 5.08 5.08) (end -5.08 -5.08)
-          (stroke (width 0.254) (type default) (color 0 0 0 0))
-          (fill (type background))
-        )
-      )
-      (symbol "SK6812SIDE-A_1_1"
-        (pin input line (at -7.62 0 0) (length 2.54)
-          (name "DIN" (effects (font (size 1.27 1.27))))
-          (number "1" (effects (font (size 1.27 1.27))))
-        )
-        (pin power_in line (at 0 7.62 270) (length 2.54)
-          (name "VDD" (effects (font (size 1.27 1.27))))
-          (number "2" (effects (font (size 1.27 1.27))))
-        )
-        (pin output line (at 7.62 0 180) (length 2.54)
-          (name "DOUT" (effects (font (size 1.27 1.27))))
-          (number "3" (effects (font (size 1.27 1.27))))
-        )
-        (pin power_in line (at 0 -7.62 90) (length 2.54)
-          (name "VSS" (effects (font (size 1.27 1.27))))
-          (number "4" (effects (font (size 1.27 1.27))))
-        )
-      )
-    ) (symbol "facade:VEML7700" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+	) (symbol "Connector_Generic:Conn_01x03"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x03"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x03_1_1"
+			(rectangle
+				(start -1.27 3.81)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "facade:VEML7700" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
       (property "Reference" "U" (id 0) (at -6.35 11.43 0)
         (effects (font (size 1.27 1.27)))
       )
@@ -369,70 +430,6 @@
 (symbol (lib_id "Device:C") (at 95.25 41.910000000000004 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ba920b34-5a7e-45bc-8a32-2d0ebb1d2cd7") (property "Reference" "C149" (at 95.25 41.910000000000004 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 95.25 41.910000000000004 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 95.25 41.910000000000004 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 95.25 41.910000000000004 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e0a598cd-fb4f-440a-90ba-53e044f377e3"))(pin "2" (uuid "2f16d545-a2a6-42ff-9e99-db7a6b2d0e0c")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C149") (unit 1)))))
 (global_label "VCC" (shape passive) (at 95.25 38.1 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "70a12186-f69b-47a4-a88a-0eebc5c2de95") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 95.25 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))))
 (global_label "GND" (shape passive) (at 95.25 45.72 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "8cb4a5d1-62ef-4152-9a8c-17a4032572fd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 95.25 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "facade:SK6812SIDE-A") (at 138.43 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "536c2454-d963-4dff-a8a1-5a81f5d1c062") (property "Reference" "D110" (at 138.43 44.45 0) (effects (font (size 1.27 1.27))))(property "Value" "SK6812SIDE-A" (at 138.43 44.45 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:SK6812-SIDE-A" (at 138.43 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 138.43 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "586a4c24-aa82-434a-92da-33bd53963340"))(pin "2" (uuid "699201c5-75bd-4ab1-baac-0e7887d295b2"))(pin "3" (uuid "25ca1f2b-fa03-48b1-bc94-3e1f888f14f6"))(pin "4" (uuid "5c165b04-d015-4833-bf31-9e21fe63109c")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "D110") (unit 1)))))
-(global_label "LED_D0" (shape passive) (at 130.81 44.45 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "34bbf9ce-7dde-4175-9b31-efe436b0483c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 130.81 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "VCC" (shape passive) (at 138.43 36.83 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "04a23ae4-a535-425a-9acf-64fe3c89c14e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 138.43 36.83 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "LED_D1" (shape passive) (at 146.05 44.45 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "77ebb930-1fc1-459f-9533-fa4cfd98e2d4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 146.05 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 138.43 52.07 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "f8cdec0f-5327-49d5-bdeb-af609f6bb06b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 138.43 52.07 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:C") (at 180.34 41.910000000000004 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "241d70e0-7c63-4b01-a62e-68fbad734217") (property "Reference" "C150" (at 180.34 41.910000000000004 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 180.34 41.910000000000004 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 180.34 41.910000000000004 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 180.34 41.910000000000004 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "882801ef-9be7-4838-a785-618e77063310"))(pin "2" (uuid "c34f09ac-2d6a-484d-b0ea-41cfae560cbb")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C150") (unit 1)))))
-(global_label "VCC" (shape passive) (at 180.34 38.1 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "bbb5b1e0-d72d-4c80-8abd-8d99a538a296") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 180.34 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 180.34 45.72 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "55e63907-aff6-4a53-8941-72e7fa4fb221") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 180.34 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "facade:SK6812SIDE-A") (at 223.52 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e5a3f08d-25e2-41d7-b343-92bd54c0ef3e") (property "Reference" "D111" (at 223.52 44.45 0) (effects (font (size 1.27 1.27))))(property "Value" "SK6812SIDE-A" (at 223.52 44.45 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:SK6812-SIDE-A" (at 223.52 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 223.52 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2b1b90b4-bb35-43a1-b238-8ebda2c3fb77"))(pin "2" (uuid "3ddadaed-5238-4865-82dc-117c9c06a671"))(pin "3" (uuid "0d0a6b67-ae75-4cae-a76a-76463715053d"))(pin "4" (uuid "9b82a288-74d5-4bdd-9187-5c312bf88cdd")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "D111") (unit 1)))))
-(global_label "LED_D1" (shape passive) (at 215.9 44.45 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "a3322c12-3600-44ce-ba2a-e7c6e2067753") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 215.9 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "VCC" (shape passive) (at 223.52 36.83 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "ad456967-1eb2-4b2c-b96d-4c0f49fe04f0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 223.52 36.83 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "LED_D2" (shape passive) (at 231.14 44.45 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "3e0abb4e-7636-4fa2-bfe2-84217d015dc2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 231.14 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 223.52 52.07 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "3721d4e6-f9bc-4e08-9994-e6b2b5a30e31") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 223.52 52.07 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:C") (at 266.7 41.910000000000004 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4452ab7d-7f15-46d2-a169-40d1fe628441") (property "Reference" "C151" (at 266.7 41.910000000000004 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 266.7 41.910000000000004 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 266.7 41.910000000000004 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 266.7 41.910000000000004 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6a84383b-2e4d-4288-a97c-427e8af57003"))(pin "2" (uuid "437d1d31-4d40-441f-8390-2bdc9dd167fe")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C151") (unit 1)))))
-(global_label "VCC" (shape passive) (at 266.7 38.1 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "fdd1032f-51f0-4f8c-ab86-f3e4730d3c9f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 266.7 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 266.7 45.72 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "869e5d82-c9ae-4a83-8e3b-f09eec70d2f2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 266.7 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "facade:SK6812SIDE-A") (at 308.61 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cbc4dcd7-9158-4c39-8b3c-678d80d65ae8") (property "Reference" "D112" (at 308.61 44.45 0) (effects (font (size 1.27 1.27))))(property "Value" "SK6812SIDE-A" (at 308.61 44.45 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:SK6812-SIDE-A" (at 308.61 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 308.61 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "692fb3fb-c47b-4334-90d9-bf616f74b87c"))(pin "2" (uuid "5f775fba-2ead-4ff6-b7c0-652bb0094ca0"))(pin "3" (uuid "6b9a6afa-1773-475e-8bb9-8f8d940aefa0"))(pin "4" (uuid "75e426fd-47b1-4b39-9204-03c79a09393f")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "D112") (unit 1)))))
-(global_label "LED_D2" (shape passive) (at 300.99 44.45 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "f90f0935-7ce9-4d4a-961b-cff86abaf140") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "VCC" (shape passive) (at 308.61 36.83 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "69482710-5ce9-4ead-b034-bf2daa19797d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 308.61 36.83 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "LED_D3" (shape passive) (at 316.23 44.45 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "3fcefba7-86c4-4308-9d9b-883a93c06a47") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 316.23 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 308.61 52.07 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "eef62319-db7c-4ada-977e-38828c99b294") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 308.61 52.07 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:C") (at 351.79 41.910000000000004 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e80dc591-3f16-4f7f-a8af-79d29f2d6ee7") (property "Reference" "C152" (at 351.79 41.910000000000004 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 351.79 41.910000000000004 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 351.79 41.910000000000004 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 351.79 41.910000000000004 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6799cf17-4b81-4bed-ba80-16d486e7f90d"))(pin "2" (uuid "4642fc68-6561-4c85-bdf3-663b96bebd11")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C152") (unit 1)))))
-(global_label "VCC" (shape passive) (at 351.79 38.1 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "7b4099bc-f0e4-4d1a-9f39-1fa1f9883adf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 351.79 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 351.79 45.72 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "2f00cee6-a7e4-4402-b2a1-f59aa6317de6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 351.79 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "facade:SK6812SIDE-A") (at 53.34 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "268f1c99-1383-4313-be97-651086a60ef3") (property "Reference" "D113" (at 53.34 71.12 0) (effects (font (size 1.27 1.27))))(property "Value" "SK6812SIDE-A" (at 53.34 71.12 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:SK6812-SIDE-A" (at 53.34 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 53.34 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "d88a794d-4311-4411-af35-f71bb43a419b"))(pin "2" (uuid "b8d735f6-0ce1-46e6-a8e9-bd281658a895"))(pin "3" (uuid "e1e80fc9-5c76-4ed8-bfa6-5428ecc93c5b"))(pin "4" (uuid "d66734bd-26d7-42a7-babd-39dfb158faca")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "D113") (unit 1)))))
-(global_label "LED_D3" (shape passive) (at 45.72 71.12 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "590671fe-007f-4a91-a2da-e2f184f87a17") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 45.72 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "VCC" (shape passive) (at 53.34 63.5 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "feda3125-dec2-4b52-99c5-77fc8358cc8b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 63.5 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "LED_D4" (shape passive) (at 60.96 71.12 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "08eb2d6a-3b72-49c4-bbe6-0e1df46703b6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 60.96 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 53.34 78.74 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "aebc2566-5612-4507-b895-15967f568bf4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:C") (at 95.25 68.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f70238a0-ff1b-41d4-b423-9f02c46e8650") (property "Reference" "C153" (at 95.25 68.58 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 95.25 68.58 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 95.25 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 95.25 68.58 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "540d8a41-62fb-4d80-baf4-0e421093e67e"))(pin "2" (uuid "25c99f38-c22a-4409-af64-c113739b93e7")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C153") (unit 1)))))
-(global_label "VCC" (shape passive) (at 95.25 64.77 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "6cf8812a-bdf1-4d4c-a957-b41b3a88f1dd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 95.25 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 95.25 72.39 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "2f2a0e76-c6df-4b32-81f0-c1197386566a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 95.25 72.39 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "facade:SK6812SIDE-A") (at 138.43 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2533a4fd-247f-400f-a9d9-68645760de87") (property "Reference" "D114" (at 138.43 71.12 0) (effects (font (size 1.27 1.27))))(property "Value" "SK6812SIDE-A" (at 138.43 71.12 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:SK6812-SIDE-A" (at 138.43 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 138.43 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "d154baf8-6757-4ae4-8eb0-e06e2fadc4ed"))(pin "2" (uuid "280ae51a-d3a3-4a37-ae94-1176722c59b6"))(pin "3" (uuid "9e5f889a-ac49-47a5-871c-086840df6a8c"))(pin "4" (uuid "062c4f66-3aff-47e7-b9a1-4783e4b6d029")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "D114") (unit 1)))))
-(global_label "LED_D4" (shape passive) (at 130.81 71.12 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "108ed470-b759-4c60-95b6-8f9c4cb42ed8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 130.81 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "VCC" (shape passive) (at 138.43 63.5 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "47f626ef-8880-4b63-b574-7d29f2e97316") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 138.43 63.5 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "LED_D5" (shape passive) (at 146.05 71.12 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "f2cbf50e-8c9f-42da-96eb-9f49bf4f4c11") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 146.05 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 138.43 78.74 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "2b84a045-e2eb-40a9-ab78-ef23bfb68e88") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 138.43 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:C") (at 180.34 68.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7219ec4a-b27a-4b5c-a279-c9424df8944f") (property "Reference" "C154" (at 180.34 68.58 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 180.34 68.58 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 180.34 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 180.34 68.58 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ae72a7da-17e9-4fdb-a916-9c8ec632c168"))(pin "2" (uuid "0e46d157-c28d-46c7-b9c1-6106b8a95c64")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C154") (unit 1)))))
-(global_label "VCC" (shape passive) (at 180.34 64.77 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "d12a6553-2a78-420b-a886-49df21d7f196") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 180.34 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 180.34 72.39 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "a970d58a-635f-4768-82c0-06bb929932bb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 180.34 72.39 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "facade:SK6812SIDE-A") (at 223.52 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "53f30f07-d9b5-42ac-a2c7-2861712e06f5") (property "Reference" "D115" (at 223.52 71.12 0) (effects (font (size 1.27 1.27))))(property "Value" "SK6812SIDE-A" (at 223.52 71.12 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:SK6812-SIDE-A" (at 223.52 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 223.52 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "12c551e3-8bc9-43f1-b437-9158718473bd"))(pin "2" (uuid "d0c4b8cf-7552-4a40-9f37-94ad63609689"))(pin "3" (uuid "eb835169-6222-41b3-8b6e-f1e52039945d"))(pin "4" (uuid "329e7bcf-aae1-4948-9c9f-7ec155320822")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "D115") (unit 1)))))
-(global_label "LED_D5" (shape passive) (at 215.9 71.12 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "0d448a44-7f81-4524-bc2d-d7b2d87b87c3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 215.9 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "VCC" (shape passive) (at 223.52 63.5 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "48adf0d0-b066-4d81-a86c-1c38bd22fa2b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 223.52 63.5 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "LED_D6" (shape passive) (at 231.14 71.12 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "94cff830-ed54-4bb2-a837-b190e23d896c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 231.14 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 223.52 78.74 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "18395509-e536-444c-ac7a-28ec3a40534f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 223.52 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:C") (at 266.7 68.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aaaa098f-3ece-47da-b920-0fc7ac2f45e8") (property "Reference" "C155" (at 266.7 68.58 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 266.7 68.58 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 266.7 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 266.7 68.58 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "54c7efed-f2dc-41c0-b048-b712fb18e039"))(pin "2" (uuid "d6af65a8-ac1a-499c-84f8-d91dff962e09")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C155") (unit 1)))))
-(global_label "VCC" (shape passive) (at 266.7 64.77 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "24619063-c62b-4af6-bb1f-c6c195cea176") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 266.7 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 266.7 72.39 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "6d3a5cc3-8ff4-4229-be55-5f0cfb4e3498") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 266.7 72.39 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "facade:SK6812SIDE-A") (at 308.61 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "932ab994-819c-4579-8b4a-2f3070bc80d6") (property "Reference" "D116" (at 308.61 71.12 0) (effects (font (size 1.27 1.27))))(property "Value" "SK6812SIDE-A" (at 308.61 71.12 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:SK6812-SIDE-A" (at 308.61 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 308.61 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fd45e794-89c7-4146-8439-c95cafd81230"))(pin "2" (uuid "a2688152-c7b4-48d2-b48f-2fc64859584c"))(pin "3" (uuid "3a944c54-5e23-4218-97b0-d6f361c6dc1b"))(pin "4" (uuid "ff383091-624c-488a-9336-05980434f86a")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "D116") (unit 1)))))
-(global_label "LED_D6" (shape passive) (at 300.99 71.12 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "6f331178-cafe-4d98-82eb-74dbc25e024e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 300.99 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "VCC" (shape passive) (at 308.61 63.5 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "44951900-12dd-438f-b011-97bcc57263f1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 308.61 63.5 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "LED_D7" (shape passive) (at 316.23 71.12 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "9c8a09d2-011c-4ce1-b4a0-cf7e444b151e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 316.23 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 308.61 78.74 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "5d6ff42f-268c-45db-b2da-41eb4bfa3df7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 308.61 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:C") (at 351.79 68.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4a232857-e0ba-4bad-8ffe-409b3ca696b1") (property "Reference" "C156" (at 351.79 68.58 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 351.79 68.58 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 351.79 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 351.79 68.58 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "de508186-7a6e-4cca-9c79-19d254e79993"))(pin "2" (uuid "6ef6e10c-5717-4e48-b224-c2fad3ae8d9d")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C156") (unit 1)))))
-(global_label "VCC" (shape passive) (at 351.79 64.77 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "7fff15d0-471c-4c13-8a89-64488417e060") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 351.79 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 351.79 72.39 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "36c33697-20bf-48f0-a375-575d08bf8cc4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 351.79 72.39 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "facade:SK6812SIDE-A") (at 53.34 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2ae2fdf3-1b41-42f3-825d-9b52b04b42db") (property "Reference" "D117" (at 53.34 99.06 0) (effects (font (size 1.27 1.27))))(property "Value" "SK6812SIDE-A" (at 53.34 99.06 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:SK6812-SIDE-A" (at 53.34 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 53.34 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7415e09a-a6b4-4dbb-ae41-61b9a77ce015"))(pin "2" (uuid "a3665348-25b9-48f5-9c58-dc0453c6cedc"))(pin "3" (uuid "30992207-2997-4d0f-9ce0-fa8a8c51c52c"))(pin "4" (uuid "c0d8f78b-c39d-4628-bd96-139a251c8fd7")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "D117") (unit 1)))))
-(global_label "LED_D7" (shape passive) (at 45.72 99.06 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "faa149b5-4266-4018-9fe3-8c29f6252ab8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 45.72 99.06 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "VCC" (shape passive) (at 53.34 91.44 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "39ca09a7-73c0-4bc4-85b5-ed6e81af0c1c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(no_connect (at 60.96 99.06) (uuid "91b9349b-4677-4efd-ad9e-cf7f6efa80cd"))
-(global_label "GND" (shape passive) (at 53.34 106.68 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "2339a682-a4f1-41b2-b3bd-1c7522bb4757") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 106.68 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:C") (at 95.25 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e9ea019f-5392-44a4-882a-9dd363639016") (property "Reference" "C157" (at 95.25 96.52 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 95.25 96.52 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 95.25 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 95.25 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0280e005-8ee0-4a76-8338-fd22b61306e8"))(pin "2" (uuid "07ab9482-3601-4008-be85-747cddb67470")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C157") (unit 1)))))
-(global_label "VCC" (shape passive) (at 95.25 92.71 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "5524812f-763f-4f46-ab0c-11646803ba58") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 95.25 92.71 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(global_label "GND" (shape passive) (at 95.25 100.33 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "49f2e43b-8629-4d4b-b103-56848beed36e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 95.25 100.33 0) (effects (font (size 1.27 1.27)) (hide yes))))
 (symbol (lib_id "facade:VEML7700") (at 139.7 105.41 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e473bf5c-20a8-4472-bd2e-b78a1f0fff04") (property "Reference" "U106" (at 139.7 105.41 0) (effects (font (size 1.27 1.27))))(property "Value" "VEML7700" (at 139.7 105.41 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:VEML7700-TOP" (at 139.7 105.41 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 139.7 105.41 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2dbaf8c8-d367-499c-a777-95fdfebd1f2a"))(pin "2" (uuid "1a1f704d-205f-4d8d-9fe5-f0efd6ec0fae"))(pin "3" (uuid "a0e1f01d-2b75-4292-9c78-7e386bcc97b4"))(pin "4" (uuid "35ba5c42-2999-4bfb-afc3-e69c8a6ff546")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "U106") (unit 1)))))
 (global_label "I2C1_SCL" (shape passive) (at 148.59 109.22 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "6111ce2c-c66a-4c27-9311-629aecf630ae") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 148.59 109.22 0) (effects (font (size 1.27 1.27)) (hide yes))))
 (global_label "3V3" (shape passive) (at 139.7 92.71 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "5c60ebc5-3c86-458d-a3de-d60dbea1f2d1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 139.7 92.71 0) (effects (font (size 1.27 1.27)) (hide yes))))
@@ -441,4 +438,8 @@
 (symbol (lib_id "Device:C") (at 182.88 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "85de0b1b-e002-40c0-99e1-aae67d8f5b1f") (property "Reference" "C158" (at 182.88 96.52 0) (effects (font (size 1.27 1.27))))(property "Value" "100nF" (at 182.88 96.52 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 182.88 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 182.88 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "47be95e7-2257-45a4-9bb3-0485bf3543bf"))(pin "2" (uuid "be9792f4-09df-42c5-8aa2-c312c1df65aa")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "C158") (unit 1)))))
 (global_label "3V3" (shape passive) (at 182.88 92.71 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "c6486a77-e624-4b22-a6e6-0b1e0298a605") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 182.88 92.71 0) (effects (font (size 1.27 1.27)) (hide yes))))
 (global_label "GND" (shape passive) (at 182.88 100.33 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "23aae241-27ed-43d2-bcbd-7846d26fc354") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 182.88 100.33 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Connector_Generic:Conn_01x03") (at 138.43 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "86907776-cefb-5e3c-8aae-ff59276740e3") (property "Reference" "J108" (at 138.43 44.45 0) (effects (font (size 1.27 1.27))))(property "Value" "Fils anneau LED" (at 138.43 44.45 0) (effects (font (size 1.27 1.27))))(property "Footprint" "facade:Pastilles_Fils_Anneau_3" (at 138.43 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 138.43 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Description" "3 pastilles de fils AWG30 vers la carte carte_led_anneau (5 V IHM, LED_D0, masse), sous le trou du capot a 67,5 deg" (at 138.43 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f04f39a8-77f5-5adc-9975-eb78195e87f8"))(pin "2" (uuid "375ad4c6-15a0-540b-a1ad-fae2b323ebc4"))(pin "3" (uuid "2494e075-4b56-5413-8492-3b48693d3f51")) (instances (project "carte_facade" (path "/3a27e73b-7ace-592d-8427-89440e23fdb1/46c245bf-99d9-4993-822e-8e54feab4d85" (reference "J108") (unit 1)))))
+(global_label "VCC" (shape passive) (at 133.35 41.91 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "146ce0a9-23d8-5efc-864e-bc6c498c8d1d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 133.35 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(global_label "LED_D0" (shape passive) (at 133.35 44.45 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "956bb8e4-95d6-53a3-9af3-6a7299e31f1a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 133.35 44.45 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(global_label "GND" (shape passive) (at 133.35 46.99 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "a03013ae-b990-5b2f-b90d-52eb9db04b25") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 133.35 46.99 0) (effects (font (size 1.27 1.27)) (hide yes))))
 )

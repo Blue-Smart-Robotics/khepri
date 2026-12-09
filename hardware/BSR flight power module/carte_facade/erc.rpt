@@ -1,4 +1,4 @@
-Rapport ERC (2026-12-06T22:49:15+0100, Encodage UTF8)
+Rapport ERC (2026-12-09T23:47:18+0100, Encodage UTF8)
 
 ***** Feuille /
 
@@ -8,7 +8,7 @@ Rapport ERC (2026-12-06T22:49:15+0100, Encodage UTF8)
 
 ***** Feuille /3. Bouton haptique : TMC6300, MT6701, jauges HX711/
 
-***** Feuille /4. Anneau de 8 LED SK6812 et capteur de lumière VEML7700/
+***** Feuille /4. Liaison anneau LED (carte dédiée, 16 LED) et capteur de lumière VEML7700/
 
 ***** Feuille /5. Abaisseur 3,3 V (repris du 1,64 po)/
 
