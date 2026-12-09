@@ -9,10 +9,13 @@ capot rouge et les vis, pour vérifier), `genere_marquage.py` (régénère les t
 
 | Inverseur | Fonction | Positions (haut → bas) | Libellé placé |
 |---|---|---|---|
-| SW101, trois positions (r19) | INSTRUMENT | ▲ VOL, ● SOL, ▼ ARRÊT | sous l'inverseur, sur le carbone |
+| SW101, trois positions (r19) | INSTRUMENT | ▲ VOL, ● MAINT, ▼ ARRÊT | sous l'inverseur, sur le carbone |
 | SW103 (capot rouge) | PROPULSION | ▲ MARCHE, ▼ COUPURE | au-dessus du capot rouge, sur le carbone |
 
 Depuis r19, MARCHE/ARRÊT et VOL/SOL sont réunis dans un seul inverseur à trois positions, centré en (30,28 ; −30,4).
+
+Le mode SOL s'appelle **MAINT** (maintenance) depuis le 9 déc. 2026, à la demande de D. Colin (même mot que l'écran, en bleu).
+Le contact du bas s'appelle toujours `SW_SOL` au schéma et au PCB : seul le libellé change.
 
 Règles suivies (D. Colin, 7 déc. 2026) : ON en haut, une seule logique (fonction, puis les positions de haut en bas),
 lisible sans ambiguïté. Les libellés sont hors de l'ouverture du tableau : dedans, la place est prise par l'écran 1,64",

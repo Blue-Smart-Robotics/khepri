@@ -6,7 +6,7 @@ de bord : x de -52,7 à 87,3, y de -70 à 70 (140 x 140 mm), 25 px/mm.
 Les libellés sont sur le carbone, juste hors de l'ouverture du tableau (disque O79,6 centré en (17,33 ; 0)) : dans
 l'ouverture, la place autour des canons est prise par l'écran 1,64", les anneaux de verrouillage et le capot rouge.
 Règles de D. Colin : ON en haut, fonction lisible sans ambiguïté, une seule logique (nom de la fonction, puis ▲ position
-haute, ▼ position basse, pour les trois)."""
+haute, ▼ position basse, pour les trois). Le mode SOL s'appelle MAINT (maintenance), à la demande de D. Colin (9 déc. 2026)."""
 import json
 from PIL import Image, ImageDraw, ImageFont
 X0, Y0, L, PX = -52.7, -70.0, 140.0, 25
@@ -17,7 +17,7 @@ def police(h): return ImageFont.truetype(F, round(h / 0.73 * PX))
 H, H_FN, PAS = 1.6, 1.8, 2.5                 # hauteur des majuscules (positions, fonction), interligne, mm
 SW = {"SW101": (30.28, -30.4), "SW103": (29.63, 32.0)}
 BLOCS = [  # inverseur, fonction, positions de haut en bas, y de la 1re ligne
-    ("SW101", "INSTRUMENT", [("▲", "VOL"), ("●", "SOL"), ("▼", "ARRÊT")], -42.0),
+    ("SW101", "INSTRUMENT", [("▲", "VOL"), ("●", "MAINT"), ("▼", "ARRÊT")], -42.0),
     ("SW103", "PROPULSION", [("▲", "MARCHE"), ("▼", "COUPURE")], 48.5),
 ]
 LIB = []

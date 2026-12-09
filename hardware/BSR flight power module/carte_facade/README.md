@@ -391,6 +391,25 @@ carte de contrôle :
   - Scripts `outils/inverseur_3pos_r19.py` (empreinte, symbole, schéma), `outils/inverseur_3pos_r19_pcb.py`,
     `outils/inverseur_3pos_r19b_pcb.py`, `outils/inverseur_3pos_r19_meca.py` (SolidWorks) ; vues
     `doc/mecanique_V5/V5t_inverseur_3_positions_*.png`.
+- **Réponse de D. Colin du 9 déc. 2026** (aux questions d'Antoine sur le 3 positions, les voyants et la recharge) :
+  - **Un seul interrupteur par fonction** : deux interrupteurs pour une même fonction compliquent l'explication de la logique et
+    l'accès (agir sur l'un sans toucher l'autre) : va dans le sens du 7211 à trois positions de la r19 (conservé).
+  - **Pas de vol de nuit** : à écrire dans le manuel de vol (ou le manuel du kit) ; pas de rétroéclairage du marquage (déjà admis
+    ci-dessus). Écrit nulle part pour l'instant : à ajouter au manuel.
+  - **Mode SOL = MAINT (maintenance), en bleu** (ambre possible, mais alors avec le libellé « MAINT ») : libellé du marquage changé
+    en « MAINT » (`hardware/models 3d/instrument/r16/marquage/`) ; le logiciel de l'écran dit déjà MAINT, fond et anneau bleus.
+  - **Couleurs** : ambre = mise en garde (anomalie, vigilance, action à court terme) ; rouge = danger immédiat avec action
+    immédiate et procédure du manuel de vol. Il refuse le rouge pour « régime limite atteint » (le rouge serait un dépassement de
+    la limite, avec procédure). Concerne la LED moteur (rouge à la puissance maximale, `KP_MOT_MAX`) : **à décider**.
+  - **Incendie** : diode rouge séparée en partie haute de l'instrument, alarme sonore si les conséquences sont très graves,
+    coupée par un appui sur la diode (qui continue) ; soit tout s'éteint à l'incendie maîtrisé, soit (panachage) son plus diode
+    fixe, puis diode qui clignote sans son pour rappeler que le système a brûlé. **Aucun de ces organes n'existe sur les cartes ni
+    dans le capot** (détecteur, diode poussoir, buzzer) : à ajouter ; l'état de la machine est codé côté logiciel (`kh_fire`, profils
+    PLAIN et LATCH, le panachage est LATCH).
+  - **Recharge** : en vol, pas de problème ; **charge au sol** à prévoir comme un véhicule électrique (batterie pleine au départ) ;
+    la charge ne doit interférer avec la décharge ni physiquement ni logiquement ; câblage à protéger des vibrations ;
+    **coupure physique de l'alimentation, hors logiciel** (c'est le point de la coupure propulsion ci-dessus : aujourd'hui par
+    trame CAN) ; en parler à l'EASA pour compléter la CS. Aucune modification de carte faite pour l'instant.
 - **Capot rouge** de SW103 (encombrement `Capot_Rouge_SW103`, SolidWorks) : embase serrée sur le canon par l'écrou avant,
   charnière en haut ; il ne se ferme que levier en bas (MARCHE) et y ramène le levier en se fermant. Son coin haut droit
   dépasse le disque de 79,6 d'environ 3 mm : il se monte (écrou avant) une fois l'instrument dans le tableau.
