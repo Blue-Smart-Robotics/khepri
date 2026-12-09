@@ -69,7 +69,7 @@ int main(void)
     CHECK(alarms == 1); /* acquittée puis muette 30 s : une seule alerte pour la rafale */
     CHECK(m.lost_pkts > 0 && kh_loss_pct(&m) < 5.0f);
     float w = 0;
-    CHECK(kh_power_total(&m, 99900, &w) && fabsf(w - 2800.0f) < 150.0f); /* 80 % de 3,5 kW */
+    CHECK(kh_power_total(&m, 99900, &w) && fabsf(w - 4800.0f) < 200.0f); /* 80 % de la pleine puissance (6 kW) : zone OVERRIDE */
     CHECK(m.rpm[0] > 1500.0f && m.rpm[1] > 1500.0f);
     CHECK(m.node[0].pv.g_wm2 > 300 && m.node[0].pv.g_wm2 < 1100);
     CHECK(kh_vib_level(&m.node[0], 99900) == 0);

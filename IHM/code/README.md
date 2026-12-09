@@ -123,10 +123,10 @@ l'écran énergie affiche SIMULATION et sa flèche de bilan bouge quand on roule
    0x681 (solaire : W par aile, crête installée)** calculées par le maître à partir de l'EMUS G1 et
    des MPPT Victron.
 3. **Commandes écran → maître** (mot de 32 bits) : `1` acquittement d'alarme, `2` REPÈRE,
-   `3` enregistrement, `4` battement de cœur 1 Hz, `5` consigne de régime en ‰ (rond seulement, essais),
+   `3` enregistrement, `4` battement de cœur 1 Hz, `5` consigne de régime en ‰ de la pleine puissance, 0 à 1000 (rond seulement, essais),
    `6` couper le son de l'incendie, `7` remise à zéro après incendie (le maître ne l'accepte qu'en SOL).
 4. **Façade** (carte r19 / r20) : `0x682` interrupteurs et incendie (maître → écrans, ≥ 1 Hz), `0x690` position du
-   bouton moteur (STM32 → écrans, 50 Hz), `0x691` profil des crans et `0x692` anneau de LED et LED moteur (rond → STM32),
+   bouton moteur (STM32 → écrans, 50 Hz), `0x691` profil des crans (dont la fin de la zone verte, `limit_pm`) et `0x692` anneau de LED et LED moteur (rond → STM32),
    `0x6F0` commandes. Voir [`docs/INTERFACE_facade_materiel_logiciel.md`](docs/INTERFACE_facade_materiel_logiciel.md).
 
 `gateway_sim/main/khepri_relay.c` est fait pour être copié dans le firmware du maître :
@@ -141,8 +141,8 @@ Deux interrupteurs en façade : celui du bas (trois positions, ARRÊT / SOL / VO
 tactile et options. Celui du haut, sous capot rouge, est la **coupure générale** (propulsion, BMS, MPPT). Ambre =
 mise en garde, rouge = danger immédiat (alarme vibratoire, incendie, alarme sonore indépendante du BMS).
 L'anneau de 16 LED porte l'information : **bleu fixe en MAINT, balayage rouge pour l'incendie (rapide) et
-l'alarme vibratoire (plus lent)**, arc vert de la puissance en vol. Une LED unique indique **vert = moteur en
-marche, rouge = puissance maximale**. L'anneau, la LED et le bouton moteur de la façade sont pilotés par le STM32
+l'alarme vibratoire (plus lent)**, arc de la puissance en vol (**vert jusqu'à 3,5 kW, ambre « OVERRIDE » au-delà,
+jamais plus de 100 % = 6 kW**). Une LED unique indique **vert = moteur en marche, rouge = puissance maximale**. L'anneau, la LED et le bouton moteur de la façade sont pilotés par le STM32
 avec le code de `khepri_proto` (`kh_ring.c`, `kh_haptic.c`).
 Tout est décrit pour la carte dans [`docs/INTERFACE_facade_materiel_logiciel.md`](docs/INTERFACE_facade_materiel_logiciel.md).
 Les cartes d'essai sans maître restent en MAINT (`KHEPRI_MODE_BENCH`, à désactiver dans l'instrument).

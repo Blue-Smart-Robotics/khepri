@@ -66,7 +66,7 @@ static float led_rel_deg(int i)
     return a;
 }
 
-void kh_ring_render(const kp_ring_t *in, uint32_t t_ms, kh_rgb_t out[KH_RING_N])
+void kh_ring_render(const kp_ring_t *in, uint16_t limit_pm, uint32_t t_ms, kh_rgb_t out[KH_RING_N])
 {
     float bright = (float)in->bright / 255.0f;
     if (bright < 0.04f) bright = 0.04f; /* jamais complètement éteint la nuit : on voit encore l'alarme */
@@ -105,9 +105,13 @@ void kh_ring_render(const kp_ring_t *in, uint32_t t_ms, kh_rgb_t out[KH_RING_N])
 
     const bool caution = in->alert == 1;
     const float pulse = caution ? 0.55f + 0.45f * tri(t_ms, 2000) : 1.0f;
-    const float theta_pow = KH_RING_DEG_PER_PM * (float)in->power_pm;
-    const float theta_set = KH_RING_DEG_PER_PM * (float)in->value_pm;
-    const float full_deg = KH_RING_DEG_PER_PM * 1000.0f;
+    /* jamais plus de 100 % : une valeur hors échelle (trame corrompue) est ramenée à la pleine puissance */
+    const float pow_pm = in->power_pm > 1000 ? 1000.0f : (float)in->power_pm;
+    const float set_pm = in->value_pm > 1000 ? 1000.0f : (float)in->value_pm;
+    const float theta_pow = KH_RING_DEG_PER_PM * pow_pm;
+    const float theta_set = KH_RING_DEG_PER_PM * set_pm;
+    /* fin de la zone verte : au-delà, les LED sont ambre (« OVERRIDE ») */
+    const float green_deg = KH_RING_DEG_PER_PM * ((limit_pm == 0 || limit_pm > 1000) ? 1000.0f : (float)limit_pm);
 
     int set_led = -1;
     float best = 1e9f;
@@ -126,7 +130,7 @@ void kh_ring_render(const kp_ring_t *in, uint32_t t_ms, kh_rgb_t out[KH_RING_N])
         if (cov < 0) cov = 0;
         if (cov > 1) cov = 1;
         if (cov > 0) {
-            const bool over = rel > full_deg;
+            const bool over = rel > green_deg;
             if (caution || over) { out[i].r = AMB_R; out[i].g = AMB_G; out[i].b = AMB_B; }
             else { out[i].r = GRN_R; out[i].g = GRN_G; out[i].b = GRN_B; }
             const float k = cov * 0.45f * pulse; /* l'anneau reste discret : la jauge ronde est l'indication principale */

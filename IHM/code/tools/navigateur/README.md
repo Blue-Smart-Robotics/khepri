@@ -51,9 +51,10 @@ et les lit (l'écran énergie suit par le relais, il n'ajoute que `maint()`) :
 | `maint()`, `prop_cut()`, `sw_fault()` | mode et états déduits par `kh_panel.c` |
 | `fire_input(0/1)`, `fire_ack()`, `fire_reset()` | détecteur d'incendie, appui sur la diode, remise à zéro (SOL seulement) |
 | `fire()`, `fire_led()`, `fire_led_mode()`, `fire_buzzer()` | état de l'incendie (0 à 3), diode rouge et buzzer à afficher |
-| `ring_n()`, `ring_ptr()` | anneau : 16 × RGB calculés par `kh_ring.c` (LED 0 à 11,25° du bas, sens horaire) ; bleu fixe en MAINT, balayages rouges pour l'incendie et la vibration |
+| `ring_n()`, `ring_ptr()` | anneau : 16 × RGB calculés par `kh_ring.c` (LED 0 à 11,25° du bas, sens horaire) ; bleu fixe en MAINT, balayages rouges pour l'incendie et la vibration, arc vert jusqu'à 3,5 kW puis ambre (OVERRIDE) en vol |
 | `motor_led()`, `motor_led_r()`, `_g()`, `_b()` | LED moteur unique : 0 éteinte, 1 verte (moteur en marche), 2 rouge (puissance maximale) et sa couleur |
-| `knob_force(pm)`, `knob_label(pm)`, `knob_locked()` | ressenti du bouton moteur à la position `pm` (‰) |
+| `knob_force(pm)`, `knob_label(pm)`, `knob_locked()` | ressenti du bouton moteur à la position `pm` (‰ de la pleine puissance, 0 à 1000) |
+| `limit_pm()`, `knob_override(pm)` | fin de la zone verte (≈ 583 ‰ = 3,5 kW sur 6 kW) et zone ambre « OVERRIDE » au-delà : la page peut dessiner la frontière vert / ambre |
 | `knob_detent_count()`, `knob_detent_pm(i)`, `knob_detent_kind(i)` | crans du profil courant (0 fin, 1 zéro, 2 soleil, 3 palier, 4 limite) |
 
 En MAINT le bouton est verrouillé : `knob_active()` renvoie 0 et la consigne retombe à zéro, comme sur la carte.

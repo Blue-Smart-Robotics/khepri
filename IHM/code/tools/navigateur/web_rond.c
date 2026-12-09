@@ -36,7 +36,7 @@
 #ifndef KH_FW
 #define KH_FW "?"
 #endif
-#define THROTTLE_MAX_PCT 122.0f  /* comme main.c */
+#define THROTTLE_MAX_PCT 100.0f  /* comme main.c : jamais plus de 100 % de la pleine puissance */
 #define BIND_WINDOW_MS 15000     /* comme khepri_link.c */
 #define RELAY_MAX 4
 
@@ -107,18 +107,19 @@ static void ui_on_fire_reset(void) { kh_demo_fire_reset(); } /* refusée par le 
 /* facade_tx de main.c : l'écran décide de l'anneau et du profil des crans ; ici on les calcule aussi (kh_ring, kh_haptic) */
 static void facade_tick(int64_t t)
 {
-    const float ref = s_local.thrust_ref_w > 0 ? s_local.thrust_ref_w : 3500.0f;
+    kh_pscale_t sc;
+    kh_pscale_init(&sc, s_local.thrust_ref_w, s_local.thrust_max_w);
     kh_panel_view(&s_model, t, false, &s_view);
     const kh_energy_cfg_t cfg = {.batt_wh = s_local.batt_wh, .pv_peak_w = s_local.pv_peak_w, .level_w = s_local.level_w};
     kh_energy(&s_model, t, &cfg, &s_energy);
     float w = 0;
     const bool ok = kh_power_total(&s_model, t, &w);
-    const float power_pm = ok && w > 0 ? w / ref * 1000.0f : 0.0f;
+    const float power_pm = ok ? kh_pscale_pm(&sc, w) : 0.0f; /* ‰ de la pleine puissance, jamais plus de 1000 */
     kh_alerts_t a;
-    kh_alerts(&s_model, &s_view, &s_energy, power_pm, false, t, &a);
+    kh_alerts(&s_model, &s_view, &s_energy, false, t, &a);
     kh_facade_ring(&a, &s_view, s_throttle, power_pm, (uint8_t)(s_local.brightness_pct * 255 / 100), &s_ring);
     kh_facade_motled(&s_motled, &s_view, power_pm, &s_ring);
-    kh_haptic_profile(&s_energy, &cfg, ref, KH_KNOB_DEFAULT_STRENGTH, &s_kcfg);
+    kh_haptic_profile(&s_energy, &cfg, &sc, KH_KNOB_DEFAULT_STRENGTH, &s_kcfg);
     if (s_view.maint) s_kcfg.profile = KP_KNOB_LOCKED;
     kh_demo_fire_outputs(t, &s_led, &s_buzzer, &s_led_mode);
 }
@@ -155,7 +156,8 @@ WEB_EXPORT(init) void web_init(double now_ms)
     s_local.demo = true;            /* CONFIG_KHEPRI_DEMO_DEFAULT */
     s_local.brightness_pct = 100;
     s_local.espnow_channel = 1;     /* CONFIG_KHEPRI_ESPNOW_CHANNEL */
-    s_local.thrust_ref_w = 3500;    /* CONFIG_KHEPRI_THRUST_REF_W */
+    s_local.thrust_ref_w = 3500;    /* CONFIG_KHEPRI_THRUST_REF_W : fin de la zone verte */
+    s_local.thrust_max_w = 6000;    /* CONFIG_KHEPRI_THRUST_MAX_W : 100 % */
     s_local.batt_wh = 4480;         /* CONFIG_KHEPRI_BATT_WH */
     s_local.pv_peak_w = 980;        /* CONFIG_KHEPRI_PV_PEAK_W */
     s_local.level_w = 2500;         /* CONFIG_KHEPRI_LEVEL_POWER_W */
@@ -184,7 +186,7 @@ WEB_EXPORT(step) void web_step(double now_ms)
     if (s_in_clicks) kh_screen_button();
     s_in_pushes = s_in_clicks = 0;
     s_roll_enabled = kh_screen_page() == KH_PAGE_MOTORS && !kh_screen_alarm_visible() && !s_view.maint;
-    kh_ring_render(&s_ring, (uint32_t)s_now, s_rgb);
+    kh_ring_render(&s_ring, s_kcfg.limit_pm, (uint32_t)s_now, s_rgb);
     s_mot_rgb = kh_motled_render(s_ring.mot, s_ring.bright);
     for (int i = 0; i < KH_RING_N; i++) s_rgb_bytes[i * 3] = s_rgb[i].r, s_rgb_bytes[i * 3 + 1] = s_rgb[i].g, s_rgb_bytes[i * 3 + 2] = s_rgb[i].b;
     kh_screen_set_throttle(s_throttle, s_throttle_ms);
@@ -238,6 +240,8 @@ WEB_EXPORT(motor_led) int web_motor_led(void) { return s_ring.mot; } /* KP_MOT_O
 WEB_EXPORT(motor_led_r) int web_motor_led_r(void) { return s_mot_rgb.r; } /* couleur de la LED moteur à cet instant */
 WEB_EXPORT(motor_led_g) int web_motor_led_g(void) { return s_mot_rgb.g; }
 WEB_EXPORT(motor_led_b) int web_motor_led_b(void) { return s_mot_rgb.b; }
+WEB_EXPORT(limit_pm) int web_limit_pm(void) { return kh_haptic_limit(&s_kcfg); } /* fin de la zone verte, ‰ de la pleine puissance (≈ 583) */
+WEB_EXPORT(knob_override) int web_knob_override(float pm) { return kh_haptic_override(&s_kcfg, pm); } /* zone ambre « OVERRIDE » */
 WEB_EXPORT(knob_locked) int web_knob_locked(void) { return s_kcfg.profile == KP_KNOB_LOCKED; }
 WEB_EXPORT(knob_force) float web_knob_force(float pm) { return s_kcfg.profile == KP_KNOB_LOCKED ? 0.0f : kh_haptic_force(&s_kcfg, pm); }
 WEB_EXPORT(knob_label) const char *web_knob_label(float pm)

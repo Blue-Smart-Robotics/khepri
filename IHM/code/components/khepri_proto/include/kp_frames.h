@@ -131,7 +131,7 @@ static inline void kp_panel_unpack(const uint8_t d[8], kp_panel_t *p)
     p->sw = d[0]; p->fire = d[1]; p->usb = d[2]; p->flags = d[3]; p->usb_w = (int16_t)kp_get_u16(d + 4); p->seq = d[6]; p->rsv = d[7];
 }
 
-/* Bouton : position dans le domaine de la consigne (‰ de la puissance de référence, 0 à 1220) et appui */
+/* Bouton : position dans le domaine de la consigne (‰ de la PLEINE puissance, 0 à 1000 : jamais plus de 100 %) et appui */
 enum { KP_KF_PRESSED = 1u << 0, KP_KF_FAULT = 1u << 1, KP_KF_ENDSTOP = 1u << 2 };
 typedef struct { uint16_t value_pm; uint8_t force; uint8_t flags; int16_t vel_pm_s; uint8_t seq; uint8_t rsv; } kp_knob_t;
 static inline void kp_knob_pack(uint8_t d[8], const kp_knob_t *k)
@@ -143,20 +143,26 @@ static inline void kp_knob_unpack(const uint8_t d[8], kp_knob_t *k)
     k->value_pm = kp_get_u16(d); k->force = d[2]; k->flags = d[3]; k->vel_pm_s = (int16_t)kp_get_u16(d + 4); k->seq = d[6]; k->rsv = d[7];
 }
 
-/* Profil des crans du bouton (le STM32 l'applique ; le calcul de référence est kh_haptic) */
+/* Profil des crans du bouton (le STM32 l'applique ; le calcul de référence est kh_haptic).
+ * Tous les ‰ sont ceux de la pleine puissance. `limit_pm` : fin de la zone verte (puissance de référence,
+ * 3,5 kW) ; au-delà, zone ambre « OVERRIDE » jusqu'à 1000 ‰. Octet 0 : profil (bits 0-3) et pas des crans
+ * fins en % (bits 4-7, 0 à 15). */
 enum { KP_KNOB_FREE = 0, KP_KNOB_THROTTLE = 1, KP_KNOB_LOCKED = 2 };
 #define KP_PM_NONE 0xFFFFu
-typedef struct { uint8_t profile; uint8_t fine_pm10; uint16_t solar_pm; uint16_t level_pm; uint8_t strength; uint8_t flags; } kp_knob_cfg_t;
+typedef struct { uint8_t profile; uint8_t fine_pm10; uint16_t solar_pm; uint16_t level_pm; uint16_t limit_pm; uint8_t strength; } kp_knob_cfg_t;
 static inline void kp_knob_cfg_pack(uint8_t d[8], const kp_knob_cfg_t *c)
 {
-    d[0] = c->profile; d[1] = c->fine_pm10; kp_put_u16(d + 2, c->solar_pm); kp_put_u16(d + 4, c->level_pm); d[6] = c->strength; d[7] = c->flags;
+    d[0] = (uint8_t)((c->profile & 0x0Fu) | ((c->fine_pm10 & 0x0Fu) << 4)); d[1] = c->strength;
+    kp_put_u16(d + 2, c->solar_pm); kp_put_u16(d + 4, c->level_pm); kp_put_u16(d + 6, c->limit_pm);
 }
 static inline void kp_knob_cfg_unpack(const uint8_t d[8], kp_knob_cfg_t *c)
 {
-    c->profile = d[0]; c->fine_pm10 = d[1]; c->solar_pm = kp_get_u16(d + 2); c->level_pm = kp_get_u16(d + 4); c->strength = d[6]; c->flags = d[7];
+    c->profile = d[0] & 0x0Fu; c->fine_pm10 = d[0] >> 4; c->strength = d[1];
+    c->solar_pm = kp_get_u16(d + 2); c->level_pm = kp_get_u16(d + 4); c->limit_pm = kp_get_u16(d + 6);
 }
 
 /* Anneau de LED : ce que l'écran rond demande d'afficher (le STM32 dessine, kh_ring).
+ * `value_pm` (consigne du bouton) et `power_pm` (puissance réelle) : ‰ de la pleine puissance, 0 à 1000.
  * `mot` : LED unique « moteur » (une seule diode pour la marche et la puissance maximale) :
  *   éteinte = moteurs arrêtés ou coupure générale, verte = moteur en marche, rouge = puissance maximale atteinte. */
 enum { KP_RING_OFF = 0, KP_RING_THROTTLE = 1, KP_RING_MAINT = 2 };

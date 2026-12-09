@@ -8,12 +8,22 @@ menu "KHEPRI - commun aux ecrans (liaison, avion, mises a jour)"
             Doit etre identique sur les ecrans et sur le maitre (ou la passerelle de simulation).
 
     config KHEPRI_THRUST_REF_W
-        int "Puissance electrique totale (W) affichee comme 100 % de poussee"
+        int "Puissance de reference (W) : fin de la zone verte"
         range 500 20000
         default 3500
         help
-            Somme M0 + M1 de la puissance de bus (U x I) mesuree par le BSR Drive
-            (trame CANSimple Get_Bus_Voltage_Current, 0x017). L'affichage peut depasser 100 %.
+            Puissance electrique totale M0 + M1 (U x I de bus, mesuree par le BSR Drive, trame CANSimple
+            Get_Bus_Voltage_Current, 0x017) jusqu'a laquelle la jauge reste verte. Au-dela, la jauge, l'anneau
+            de LED et le nombre passent a l'ambre avec la mention OVERRIDE. 2 x 1750 W = 3,5 kW.
+
+    config KHEPRI_THRUST_MAX_W
+        int "Pleine puissance (W) : 100 % de la jauge, jamais depasse"
+        range 500 20000
+        default 6000
+        help
+            Les deux moteurs au maximum (environ 2 x 2950 W). L'affichage et le bouton vont de 0 a 100 % de cette
+            valeur et ne la depassent jamais ; la zone ambre OVERRIDE va de la puissance de reference a 100 %.
+            Une valeur inferieure a la puissance de reference supprime la zone OVERRIDE.
 
     config KHEPRI_BATT_WH
         int "Autonomie : energie utile de la batterie pleine (Wh)"

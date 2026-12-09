@@ -91,6 +91,25 @@ int kh_vib_level(const kh_node_t *n, int64_t now_ms);
  * Un axe sans mesure récente compte pour 0. */
 bool kh_power_total(const kh_model_t *m, int64_t now_ms, float *w);
 
+/* ------------------------------------------------------------------ échelle de puissance
+ * Une seule échelle pour toute l'interface (jauge ronde, anneau de LED, bouton, LED moteur, trames) :
+ *   0 à 1000 ‰ de la PLEINE PUISSANCE (les deux moteurs au maximum, ≈ 6 kW). On n'affiche jamais plus de 100 %.
+ *   Zone verte jusqu'à la puissance de référence (3,5 kW, puissance continue) = `limit_pm` (≈ 583 ‰).
+ *   Au-delà : zone ambre « OVERRIDE ». Techniquement c'est la même puissance ; seule la présentation change,
+ *   pour ne pas surcharger le pilote (D. Colin). */
+#define KH_POWER_REF_W_DEFAULT 3500.0f /* limite de la zone verte (2 × 1750 W) */
+#define KH_POWER_MAX_W_DEFAULT 6000.0f /* pleine puissance (≈ 2 × 2950 W) */
+typedef struct {
+    float ref_w;       /* limite de la zone verte [W] */
+    float max_w;       /* pleine puissance = 100 % [W] */
+    uint16_t limit_pm; /* limite de la zone verte en ‰ de la pleine puissance (≤ 1000) */
+} kh_pscale_t;
+/* Réglages invalides (≤ 0) → valeurs par défaut ; une pleine puissance inférieure à la référence est relevée
+ * à la référence (pas de zone « OVERRIDE ») */
+void kh_pscale_init(kh_pscale_t *s, float ref_w, float max_w);
+/* Watts → ‰ de la pleine puissance, bornés à 0..1000 ; NAN, négatif (régénération) → 0 */
+float kh_pscale_pm(const kh_pscale_t *s, float w);
+
 /* Autonomie : réglages de l'avion et résultat */
 typedef struct {
     float batt_wh;      /* énergie utile de la batterie pleine */
@@ -129,7 +148,7 @@ void kh_demo_fire_ack(void);
 void kh_demo_fire_reset(void);
 /* Sorties de l'alarme incendie simulée (diode rouge et buzzer) à l'instant now_ms ; led_mode : kh_led_mode_t */
 void kh_demo_fire_outputs(int64_t now_ms, bool *led, bool *buzzer, int *led_mode);
-/* Consigne de régime simulée [% de 3,5 kW] : la puissance simulée la suit avec un retard */
+/* Consigne de régime simulée [% de la pleine puissance, 6 kW] : la puissance simulée la suit avec un retard */
 void kh_demo_set_throttle(float pct);
 
 #ifdef __cplusplus

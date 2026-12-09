@@ -111,6 +111,7 @@ WEB_EXPORT(init) void web_init(double now_ms)
     model_reset();
     s_local.espnow_channel = 1;
     s_local.thrust_ref_w = 3500;
+    s_local.thrust_max_w = 6000;
     s_local.batt_wh = 4480;
     s_local.pv_peak_w = 980;
     s_local.level_w = 2500;

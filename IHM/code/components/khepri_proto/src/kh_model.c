@@ -160,6 +160,23 @@ bool kh_power_total(const kh_model_t *m, int64_t now, float *w)
     return any;
 }
 
+void kh_pscale_init(kh_pscale_t *s, float ref_w, float max_w)
+{
+    if (!(ref_w > 0.0f)) ref_w = KH_POWER_REF_W_DEFAULT;
+    if (!(max_w > 0.0f)) max_w = KH_POWER_MAX_W_DEFAULT;
+    if (max_w < ref_w) max_w = ref_w;
+    s->ref_w = ref_w;
+    s->max_w = max_w;
+    s->limit_pm = (uint16_t)lroundf(ref_w / max_w * 1000.0f);
+}
+
+float kh_pscale_pm(const kh_pscale_t *s, float w)
+{
+    if (!(w > 0.0f)) return 0.0f; /* NAN, 0 ou régénération */
+    const float pm = w / s->max_w * 1000.0f;
+    return pm > 1000.0f ? 1000.0f : pm;
+}
+
 float kh_loss_pct(const kh_model_t *m)
 {
     uint32_t tot = m->rx_pkts + m->lost_pkts;
@@ -216,7 +233,8 @@ static void put(khn_frame_t *f, uint16_t id, const uint8_t d[8])
     memcpy(f->data, d, 8);
 }
 
-#define DEMO_REF_W 3500.0f
+#define DEMO_REF_W KH_POWER_REF_W_DEFAULT /* régime nominal des hélices (3,5 kW) */
+#define DEMO_MAX_W KH_POWER_MAX_W_DEFAULT /* 100 % de la consigne = pleine puissance */
 #ifndef KH_DEMO_DEFAULT_SW
 #define KH_DEMO_DEFAULT_SW (KP_SW_SOL | KP_SW_PROP_ON) /* carte d'essai : maintenance */
 #endif
@@ -262,7 +280,7 @@ int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
     float dt = s_demo_t ? (float)(now - s_demo_t) : 0.0f;
     s_demo_t = now;
     /* comme le vrai maître : plus de puissance à la coupure générale (interrupteur du haut) */
-    float target = kh_sw_decode(s_demo_sw).prop_cut ? 0.0f : s_demo_cmd / 100.0f * DEMO_REF_W;
+    float target = kh_sw_decode(s_demo_sw).prop_cut ? 0.0f : (s_demo_cmd > 100.0f ? 100.0f : s_demo_cmd) / 100.0f * DEMO_MAX_W;
     float a1 = dt / 500.0f; /* les moteurs répondent en ≈ 0,5 s */
     s_demo_p += (target - s_demo_p) * (a1 > 1.0f ? 1.0f : a1);
     float load = s_demo_p / DEMO_REF_W;
@@ -273,7 +291,7 @@ int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
         kp_put_f32(d, t * rpm[k] / 60.0f);
         kp_put_f32(d + 4, rpm[k] / 60.0f);
         put(&out[n++], (uint16_t)KP_ODRV_ID(k, KP_ODRV_CMD_ENCODER_EST), d);
-        /* Puissance : croisière vers 2,6 kW au total, montées au-delà de 3,5 kW (> 100 %) */
+        /* Puissance : croisière vers 2,6 kW au total, montées au-delà de 3,5 kW (zone « OVERRIDE », jusqu'à 6 kW) */
         float p = s_demo_p * (k == 0 ? 0.51f : 0.49f) + (s_demo_p > 20.0f ? 15.0f * sinf(t * 0.9f + k) : 0.0f);
         float v = 47.5f - p * 0.0008f; /* 14S LFP, légère chute sous charge */
         kp_put_f32(d, v);

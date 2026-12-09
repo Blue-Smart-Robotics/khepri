@@ -80,11 +80,12 @@ int main(int argc, char **argv)
     kh_screen_init(NULL);
     kh_model_t m;
     kh_model_init(&m);
-    kh_local_t loc = {.thrust_ref_w = 3500, .batt_wh = 4480, .pv_peak_w = 980, .level_w = 2500, .bound = true, .brightness_pct = 100, .master_mac = {0x24, 0x58, 0x7C, 0x1A, 0x2B, 0x3C}};
+    kh_local_t loc = {.thrust_ref_w = 3500, .thrust_max_w = 6000, .batt_wh = 4480, .pv_peak_w = 980, .level_w = 2500, .bound = true, .brightness_pct = 100, .master_mac = {0x24, 0x58, 0x7C, 0x1A, 0x2B, 0x3C}};
     const void *knob = NULL;
     int64_t t = 0;
-    kh_screen_set_throttle(80, 0);
-    kh_demo_set_throttle(80);
+#define CRUISE_PCT (2800.0f / 6000.0f * 100.0f) /* croisière : 2,8 kW = 46,7 % de la pleine puissance, zone verte */
+    kh_screen_set_throttle(CRUISE_PCT, 0);
+    kh_demo_set_throttle(CRUISE_PCT);
     kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON); /* les pages de vol : fond noir, pas de tactile */
 
     step(&m, &t, 20000, &loc, &knob);
@@ -129,13 +130,18 @@ int main(int argc, char **argv)
     kh_model_ack_alarm(&m, t);
     step(&m, &t, 200, &loc, &knob);
     dump(dir, "1b_moteurs_croisiere");
-    /* dépassement : consigne 112 % */
-    kh_screen_set_throttle(112, 0);
-    kh_demo_set_throttle(112);
-    step(&m, &t, 5000, &loc, &knob);
-    dump(dir, "1c_moteurs_depassement");
+    /* OVERRIDE : consigne 80 % de la pleine puissance (4,8 kW), au-delà des 3,5 kW de la zone verte */
     kh_screen_set_throttle(80, 0);
     kh_demo_set_throttle(80);
+    step(&m, &t, 5000, &loc, &knob);
+    dump(dir, "1c_moteurs_override");
+    /* pleine puissance : 100 %, jamais plus */
+    kh_screen_set_throttle(100, 0);
+    kh_demo_set_throttle(100);
+    step(&m, &t, 5000, &loc, &knob);
+    dump(dir, "1d_moteurs_pleine_puissance");
+    kh_screen_set_throttle(CRUISE_PCT, 0);
+    kh_demo_set_throttle(CRUISE_PCT);
     /* liaison perdue */
     kh_model_ack_alarm(&m, t);
     kh_screen_show_page(KH_PAGE_MOTORS, false);

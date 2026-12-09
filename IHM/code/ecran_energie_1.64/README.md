@@ -40,7 +40,7 @@ l'inverseur n'a jamais parlé ; à désactiver dans l'instrument.
 - **À droite, le bilan de la batterie.** Une flèche part du milieu : **vers le haut quand la
   batterie se charge** (verte), **vers le bas quand elle se vide** (blanche — consommer n'est pas
   une faute). Sa longueur suit la racine carrée du flux, même échelle dans les deux sens, pleine
-  longueur à 3,5 kW : les petits flux restent visibles. Sous 25 W, pas de flèche : le trait du
+  longueur à la pleine puissance des moteurs (6 kW) : les petits flux restent visibles. Sous 25 W, pas de flèche : le trait du
   zéro s'épaissit (bilan nul, la motorisation suit le soleil).
 - En haut, rien quand tout va bien ; sinon SIMULATION, ÉCRAN ROND PERDU, RECHERCHE ÉCRAN ROND,
   PAS DE DONNÉES (le rond répond mais n'a rien à relayer), COUPURE GÉNÉRALE, DÉFAUT INVERSEUR.
@@ -53,7 +53,7 @@ solaire moins les moteurs.
 ## Glisser le doigt vers la droite (MAINT seulement)
 
 1. **DÉTAILS** : SOC, tension, courant (+ en charge), Wh et Ah restants ; solaire total, % de la
-   crête, par aile ; bilan en W ; puissance des moteurs ; heures de palier, temps de recharge.
+   crête, par aile ; bilan en W ; puissance des moteurs, en % de la pleine puissance (jamais plus de 100 % ; **en ambre avec « OVERRIDE »** au-delà de 3,5 kW) ; heures de palier, temps de recharge.
 2. **RÉGLAGES** : écran rond (version, signal, canal ; RÉAPPAIRER), simulation locale,
    luminosité, Wi-Fi (liste des réseaux et clavier), mises à jour de cet écran (toucher pour
    vérifier) et du rond, révision de carte.
@@ -85,7 +85,7 @@ ou, depuis `IHM/code` : `python tools/publier_maj.py energie --compiler` (compil
 
 `menuconfig` → « KHEPRI - ecran energie 1.64 » : simulation au démarrage, broche CS, révision.
 Les réglages communs (canal ESP-NOW, batterie 4 480 Wh, solaire 980 W, palier 2 500 W,
-référence 3,5 kW, OTA) sont dans « KHEPRI - commun aux ecrans » : mêmes valeurs que l'écran rond.
+puissance de référence 3,5 kW et pleine puissance 6 kW, OTA) sont dans « KHEPRI - commun aux ecrans » : mêmes valeurs que l'écran rond.
 
 ## Simulation locale
 

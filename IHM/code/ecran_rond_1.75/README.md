@@ -25,12 +25,18 @@ ouverts ou fermés ensemble donnent VOL, coupure générale tenue pour active et
 
 **Anneau de LED** (dessiné par le STM32, voir `docs/apercus/anneau.png`) : **balayage rouge rapide à deux têtes
 pour l'incendie**, balayage rouge plus lent à une tête pour l'alarme vibratoire, bleu fixe en MAINT, arc vert de la
-puissance en vol (ambre au-delà de 100 % ou en mise en garde). **LED moteur** (une seule) : verte quand le moteur
-tourne, rouge à la puissance maximale, éteinte à la coupure générale.
+puissance en vol (verte jusqu'à 3,5 kW, ambre au-delà : « OVERRIDE » ; ambre aussi en mise en garde). **LED moteur**
+(une seule) : verte quand le moteur tourne, rouge à la puissance maximale (≥ 99 % de la pleine puissance), éteinte à
+la coupure générale.
 
-**Ambre = mise en garde** (*Caution* : batterie sous 15 %, autonomie sous 30 min, liaison perdue, régime au-delà de
-100 %, vibration à surveiller, inverseur douteux). **Rouge = danger immédiat** avec procédure du manuel de vol
-(*Warning* : alarme vibratoire, incendie). Atteindre le régime limite n'est donc qu'ambre.
+**Ambre = mise en garde** (*Caution* : batterie sous 15 %, autonomie sous 30 min, liaison perdue,
+vibration à surveiller, inverseur douteux). **Rouge = danger immédiat** avec procédure du manuel de vol
+(*Warning* : alarme vibratoire, incendie).
+
+**Puissance : jamais plus de 100 %** (demande de D. Colin, charge mentale). 100 % = pleine puissance (6 kW,
+`KHEPRI_THRUST_MAX_W`) ; **vert jusqu'à 3,5 kW** (`KHEPRI_THRUST_REF_W`, ≈ 58 %), **ambre avec la mention
+« OVERRIDE »** au-delà. C'est la même puissance qu'avant, présentée autrement : ce n'est pas une mise en garde,
+aucun niveau d'alerte.
 
 **Incendie** (chaîne indépendante du BMS, `kh_fire.c`) : plein écran rouge « INCENDIE — procédure du manuel de
 vol », diode rouge et buzzer de la façade. Couper le son : appui sur la diode, sur le bouton PWR / le bouton
@@ -42,7 +48,7 @@ Détail des échanges avec les cartes : [`../docs/INTERFACE_facade_materiel_logi
 
 | Page | Contenu |
 |---|---|
-| Principale | Une seule jauge verte sur le pourtour, sens horaire : 0 % à 20° après le bas, 100 % à 45° avant le bas (100 % = 3,5 kW électriques M0 + M1, réglable `KHEPRI_THRUST_REF_W`) ; au-delà, la jauge continue en ambre jusqu'à ≈ 122 %. Au centre, le pourcentage seul. Pastille blanche = consigne de régime ; « consigne NN % » s'affiche 2 s pendant le réglage. Les chaussettes n'apparaissent qu'en cas de vibration anormale |
+| Principale | Une seule jauge sur le pourtour, sens horaire : 0 % à 20° après le bas, 100 % à 45° avant le bas (100 % = pleine puissance, 6 kW électriques M0 + M1, `KHEPRI_THRUST_MAX_W`, jamais dépassé). **Verte jusqu'à 3,5 kW** (`KHEPRI_THRUST_REF_W`), **ambre au-delà** : la zone ambre se devine, très atténuée, avant d'y entrer ; dedans, la fin de l'arc, le nombre passent à l'ambre et « OVERRIDE » s'écrit au-dessus. Au centre, le pourcentage seul. Pastille blanche = consigne de régime (« consigne NN % » s'affiche 2 s pendant le réglage, en ambre dans la zone OVERRIDE). Les chaussettes n'apparaissent qu'en cas de vibration anormale |
 | Autonomie | Deux barres verticales (rien de circulaire, pour ne pas confondre avec le moteur) : à gauche l'état de charge de la batterie (vert, ambre < 30 %), à droite la production solaire (vide = rien, pleine = puissance crête installée, 980 W par défaut). Dessous : « X h de palier » = énergie restante / (puissance de palier − production solaire), « palier illimité » si le soleil suffit ; « pleine dans X h » = énergie manquante / production. Données : trames 0x680 (batterie) et 0x681 (solaire) émises par le maître |
 | VIBRATIONS | RMS vectoriel par chaussette, repères 3 000 / 6 000 mg, amplitudes 1P M0 · M1 |
 | SYSTÈME (MAINT) | Liaison radio, heure GPS, état et défauts des chaussettes ; LIER/DÉLIER, REPÈRE, SIMU, luminosité ; en bas : écran énergie et mises à jour |
@@ -63,9 +69,9 @@ reste vide si la liaison est bonne et n'indique que LIAISON PERDUE, NON APPAIRÉ
   - **petit coup vers l'arrière** (l'écran part vers −Z) → page suivante, ou acquittement de
     l'alerte affichée ; simule l'appui du futur bouton. Seuil 120 mg, 0,6 s de temps mort ;
   - **rouler l'écran vers la droite / la gauche** (rotation dans son plan, autour de Z) → la consigne
-    de régime monte / descend, de 0 à 122 %. Zone morte 3°, vitesse croissante jusqu'à 40 %/s à 13° ;
+    de régime monte / descend, de 0 à 100 %. Zone morte 3°, vitesse croissante jusqu'à 40 %/s à 13° ;
     revenir droit garde la consigne. Actif seulement sur la page principale, hors alerte.
-  La consigne pilote la simulation et part vers le maître (commande `KHN_CMD_THROTTLE`, ‰ 0-1220,
+  La consigne pilote la simulation et part vers le maître (commande `KHN_CMD_THROTTLE`, ‰ de la pleine puissance 0-1000,
   10 Hz au plus). L'écran doit être tenu à peu près debout pour lire le roulis. En vol, les
   accélérations de l'avion perturbent ces gestes : c'est une solution d'atelier.
 

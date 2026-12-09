@@ -272,14 +272,14 @@ static void test_frames(void)
     kp_panel_pack(d, &p);
     kp_panel_unpack(d, &q);
     CHECK(memcmp(&p, &q, sizeof p) == 0 || (p.sw == q.sw && p.fire == q.fire && p.usb == q.usb && p.flags == q.flags && p.usb_w == q.usb_w && p.seq == q.seq && p.rsv == q.rsv));
-    kp_knob_t k = {.value_pm = 1220, .force = 77, .flags = KP_KF_PRESSED | KP_KF_ENDSTOP, .vel_pm_s = -300, .seq = 4}, k2;
+    kp_knob_t k = {.value_pm = 1000, .force = 77, .flags = KP_KF_PRESSED | KP_KF_ENDSTOP, .vel_pm_s = -300, .seq = 4}, k2;
     kp_knob_pack(d, &k);
     kp_knob_unpack(d, &k2);
-    CHECK(k2.value_pm == 1220 && k2.force == 77 && k2.flags == k.flags && k2.vel_pm_s == -300 && k2.seq == 4);
-    kp_knob_cfg_t c = {.profile = KP_KNOB_THROTTLE, .fine_pm10 = 5, .solar_pm = 280, .level_pm = KP_PM_NONE, .strength = 160, .flags = 2}, c2;
+    CHECK(k2.value_pm == 1000 && k2.force == 77 && k2.flags == k.flags && k2.vel_pm_s == -300 && k2.seq == 4);
+    kp_knob_cfg_t c = {.profile = KP_KNOB_THROTTLE, .fine_pm10 = 5, .solar_pm = 280, .level_pm = KP_PM_NONE, .limit_pm = 583, .strength = 160}, c2;
     kp_knob_cfg_pack(d, &c);
     kp_knob_cfg_unpack(d, &c2);
-    CHECK(c2.profile == 1 && c2.fine_pm10 == 5 && c2.solar_pm == 280 && c2.level_pm == KP_PM_NONE && c2.strength == 160 && c2.flags == 2);
+    CHECK(c2.profile == 1 && c2.fine_pm10 == 5 && c2.solar_pm == 280 && c2.level_pm == KP_PM_NONE && c2.limit_pm == 583 && c2.strength == 160);
     kp_ring_t r = {.base = KP_RING_THROTTLE, .alert = 1, .fire = 2, .bright = 200, .value_pm = 800, .power_pm = 1100, .mot = KP_MOT_MAX}, r2;
     kp_ring_pack(d, &r);
     kp_ring_unpack(d, &r2);
@@ -328,16 +328,18 @@ static int bright_leds(const kh_rgb_t *o)
     return n;
 }
 
+#define LIM 583 /* limite de la zone verte : 3,5 kW sur 6 kW */
+
 static void test_ring(void)
 {
     kh_rgb_t o[KH_RING_N];
     kp_ring_t r = {.base = KP_RING_THROTTLE, .bright = 255};
 
     /* silence : consigne et puissance nulles = anneau éteint */
-    kh_ring_render(&r, 0, o);
+    kh_ring_render(&r, LIM, 0, o);
     CHECK(lit(o) == 0);
     kp_ring_t off = {.base = KP_RING_OFF, .bright = 255};
-    kh_ring_render(&off, 0, o);
+    kh_ring_render(&off, LIM, 0, o);
     CHECK(lit(o) == 0);
 
     /* l'arc suit la puissance, du départ vers l'arrière */
@@ -345,31 +347,46 @@ static void test_ring(void)
     for (int pm = 100; pm <= 1000; pm += 100) {
         r.power_pm = (uint16_t)pm;
         r.value_pm = 0;
-        kh_ring_render(&r, 0, o);
+        kh_ring_render(&r, LIM, 0, o);
         const int n = lit(o);
         CHECK(n >= prev);
         prev = n;
     }
     CHECK(prev >= 13 && prev <= 16);
-    /* à 100 % : vert ; au-delà : de l'ambre apparaît */
-    r.power_pm = 1000;
-    kh_ring_render(&r, 0, o);
+    /* vert jusqu'à la puissance de référence (LIM ≈ 58 %), ambre au-delà (« OVERRIDE »), jamais plus de 100 % */
     int green = 0, amber = 0;
-    for (int i = 0; i < KH_RING_N; i++) {
-        green += o[i].g > o[i].r * 2 && o[i].g > 0;
-        amber += o[i].r > 0 && o[i].r >= o[i].g && o[i].g > o[i].b;
-    }
-    CHECK(green >= 10 && amber == 0);
-    r.power_pm = 1220;
-    kh_ring_render(&r, 0, o);
-    amber = 0;
-    for (int i = 0; i < KH_RING_N; i++) amber += o[i].r > 0 && o[i].r >= o[i].g && o[i].g > o[i].b;
-    CHECK(amber >= 1);
+#define COUNT_COLOURS()                                                                    \
+    do {                                                                                   \
+        green = amber = 0;                                                                 \
+        for (int i = 0; i < KH_RING_N; i++) {                                              \
+            green += o[i].g > o[i].r * 2 && o[i].g > 0;                                    \
+            amber += o[i].r > 0 && o[i].r >= o[i].g && o[i].g > o[i].b;                    \
+        }                                                                                  \
+    } while (0)
+    r.power_pm = 500; /* sous la limite : tout est vert */
+    kh_ring_render(&r, LIM, 0, o);
+    COUNT_COLOURS();
+    CHECK(green >= 5 && amber == 0);
+    r.power_pm = 1000; /* pleine puissance : vert jusqu'à la limite, puis ambre */
+    kh_ring_render(&r, LIM, 0, o);
+    COUNT_COLOURS();
+    CHECK(green >= 6 && amber >= 5);
+    const int t_full = total(o);
+    kh_ring_render(&r, 1000, 0, o); /* sans zone OVERRIDE (limite = pleine puissance) : tout reste vert */
+    COUNT_COLOURS();
+    CHECK(green >= 11 && amber == 0);
+    kh_ring_render(&r, 0, 0, o); /* limite absente : pas d'ambre non plus */
+    COUNT_COLOURS();
+    CHECK(amber == 0);
+    r.power_pm = 1220; /* hors échelle (trame corrompue) : bornée à 100 %, rien de plus ne s'allume */
+    kh_ring_render(&r, LIM, 0, o);
+    CHECK(total(o) == t_full);
+    r.power_pm = 1000;
 
     /* consigne : un point blanc, même sans puissance */
     r.power_pm = 0;
     r.value_pm = 500;
-    kh_ring_render(&r, 0, o);
+    kh_ring_render(&r, LIM, 0, o);
     int white = 0;
     for (int i = 0; i < KH_RING_N; i++) white += o[i].r == o[i].g && o[i].g == o[i].b && o[i].r > 0;
     CHECK(white == 1 && lit(o) == 1);
@@ -378,41 +395,41 @@ static void test_ring(void)
     r.value_pm = 0;
     r.power_pm = 600;
     r.alert = 1;
-    kh_ring_render(&r, 0, o);
+    kh_ring_render(&r, LIM, 0, o);
     green = 0;
     for (int i = 0; i < KH_RING_N; i++) green += o[i].g > o[i].r;
     CHECK(green == 0 && lit(o) > 0);
     const int a0 = total(o);
-    kh_ring_render(&r, 1000, o);
+    kh_ring_render(&r, LIM, 1000, o);
     CHECK(total(o) != a0);
 
     /* alarme vibratoire : balayage rouge d'une seule tête, horaire ; le fond reste faiblement rouge */
     r.alert = 2;
-    kh_ring_render(&r, 0, o);
+    kh_ring_render(&r, LIM, 0, o);
     CHECK(lit(o) == KH_RING_N && o[head(o)].r > 100 && o[0].r > o[0].g);
     const int h0 = head(o);
-    kh_ring_render(&r, KH_RING_VIB_PERIOD_MS / 4, o); /* un quart de tour plus tard : quatre LED plus loin, sens horaire */
+    kh_ring_render(&r, LIM, KH_RING_VIB_PERIOD_MS / 4, o); /* un quart de tour plus tard : quatre LED plus loin, sens horaire */
     CHECK(head(o) == (h0 + 4) % KH_RING_N);
-    kh_ring_render(&r, KH_RING_VIB_PERIOD_MS / 2, o);
+    kh_ring_render(&r, LIM, KH_RING_VIB_PERIOD_MS / 2, o);
     CHECK(head(o) == (h0 + 8) % KH_RING_N);
     CHECK(bright_leds(o) >= 2 && bright_leds(o) <= 8); /* une comète, pas un anneau plein */
     for (int i = 0; i < KH_RING_N; i++) CHECK(o[i].g <= o[i].r && o[i].b <= o[i].r); /* rouge seulement */
 
     /* MAINT : bleu fixe sur tout l'anneau, sans respiration ; une alerte reste prioritaire */
     kp_ring_t m = {.base = KP_RING_MAINT, .bright = 255};
-    kh_ring_render(&m, 2000, o);
+    kh_ring_render(&m, LIM, 2000, o);
     CHECK(lit(o) == KH_RING_N && o[0].b > o[0].r && o[0].b > o[0].g);
     const int tb = total(o);
-    kh_ring_render(&m, 10, o);
+    kh_ring_render(&m, LIM, 10, o);
     CHECK(total(o) == tb);
-    kh_ring_render(&m, 777, o);
+    kh_ring_render(&m, LIM, 777, o);
     CHECK(total(o) == tb);
     m.bright = 0; /* même au minimum, le mode sol reste lisible */
-    kh_ring_render(&m, 10, o);
+    kh_ring_render(&m, LIM, 10, o);
     CHECK(lit(o) == KH_RING_N && o[0].b >= 40);
     m.bright = 255;
     m.alert = 1; /* mise en garde au sol : points ambre (une LED sur quatre) sur le fond bleu */
-    kh_ring_render(&m, 1000, o);
+    kh_ring_render(&m, LIM, 1000, o);
     int amb = 0, blue = 0;
     for (int i = 0; i < KH_RING_N; i++) {
         amb += o[i].r > o[i].b && o[i].g > o[i].b;
@@ -420,45 +437,45 @@ static void test_ring(void)
     }
     CHECK(amb == 4 && blue == KH_RING_N - 4);
     m.alert = 2;
-    kh_ring_render(&m, 10, o);
+    kh_ring_render(&m, LIM, 10, o);
     CHECK(o[0].r > o[0].b);
 
     /* incendie : prioritaire, même éteint ou en MAINT ; balayage rapide à deux têtes opposées */
     kp_ring_t fr = {.base = KP_RING_OFF, .fire = KP_FIRE_ALARM, .bright = 10};
-    kh_ring_render(&fr, 123, o);
+    kh_ring_render(&fr, LIM, 123, o);
     CHECK(lit(o) == KH_RING_N && o[head(o)].r > 100 && o[head(o)].g < o[head(o)].r); /* lisible même de nuit : plancher de luminosité */
-    kh_ring_render(&fr, 0, o);
+    kh_ring_render(&fr, LIM, 0, o);
     CHECK(o[0].r == o[KH_RING_N / 2].r && o[0].r == o[head(o)].r); /* deux têtes, à l'opposé l'une de l'autre */
     const int f0 = head(o);
-    kh_ring_render(&fr, KH_RING_FIRE_PERIOD_MS / 4, o);
+    kh_ring_render(&fr, LIM, KH_RING_FIRE_PERIOD_MS / 4, o);
     CHECK(head(o) == (f0 + 4) % KH_RING_N); /* plus rapide que la vibration, même sens */
     fr.fire = KP_FIRE_ACK; /* son coupé : le balayage continue */
-    kh_ring_render(&fr, 123, o);
+    kh_ring_render(&fr, LIM, 123, o);
     CHECK(lit(o) == KH_RING_N && o[head(o)].r > 100);
     fr.base = KP_RING_MAINT; /* le bleu du mode sol ne masque pas l'incendie */
-    kh_ring_render(&fr, 0, o);
+    kh_ring_render(&fr, LIM, 0, o);
     CHECK(o[head(o)].r > 100 && o[head(o)].b < o[head(o)].r);
     fr.base = KP_RING_OFF;
     fr.fire = KP_FIRE_LATCHED; /* rappel : un seul balayage lent, jamais plein, jamais complètement éteint */
     for (uint32_t t = 0; t < KH_RING_FIRE_LATCHED_PERIOD_MS; t += 150) {
-        kh_ring_render(&fr, t, o);
+        kh_ring_render(&fr, LIM, t, o);
         CHECK(lit(o) >= 1 && lit(o) < KH_RING_N);
     }
-    kh_ring_render(&fr, 0, o);
+    kh_ring_render(&fr, LIM, 0, o);
     const int l0 = head(o);
-    kh_ring_render(&fr, KH_RING_FIRE_LATCHED_PERIOD_MS / 2, o);
+    kh_ring_render(&fr, LIM, KH_RING_FIRE_LATCHED_PERIOD_MS / 2, o);
     CHECK(head(o) == (l0 + 8) % KH_RING_N);
     fr.alert = 2; /* l'incendie prime sur l'alarme vibratoire */
     fr.fire = KP_FIRE_ALARM;
-    kh_ring_render(&fr, 0, o);
+    kh_ring_render(&fr, LIM, 0, o);
     CHECK(o[0].r == o[KH_RING_N / 2].r);
 
     /* luminosité : jamais plus que demandé, jamais zéro en alarme */
     kp_ring_t dim = {.base = KP_RING_THROTTLE, .bright = 0, .power_pm = 800};
-    kh_ring_render(&dim, 0, o);
+    kh_ring_render(&dim, LIM, 0, o);
     const int t_dim = total(o);
     dim.bright = 255;
-    kh_ring_render(&dim, 0, o);
+    kh_ring_render(&dim, LIM, 0, o);
     CHECK(t_dim < total(o));
 }
 
@@ -468,14 +485,14 @@ static void test_motled(void)
     kh_motled_t s = {0};
     CHECK(kh_motled_update(&s, 0, false) == KP_MOT_OFF);
     CHECK(kh_motled_update(&s, NAN, false) == KP_MOT_OFF); /* mesure absente : éteinte, jamais verte */
-    CHECK(kh_motled_update(&s, 10, false) == KP_MOT_OFF); /* sous le seuil de marche */
+    CHECK(kh_motled_update(&s, 8, false) == KP_MOT_OFF); /* sous le seuil de marche (1 % de 6 kW ≈ 60 W) */
     CHECK(kh_motled_update(&s, 20, false) == KP_MOT_RUN); /* moteur en marche : verte */
     CHECK(kh_motled_update(&s, 10, false) == KP_MOT_RUN); /* hystérésis : ne retombe pas tout de suite */
-    CHECK(kh_motled_update(&s, 5, false) == KP_MOT_OFF);
+    CHECK(kh_motled_update(&s, 4, false) == KP_MOT_OFF);
     CHECK(kh_motled_update(&s, 600, false) == KP_MOT_RUN);
     CHECK(kh_motled_update(&s, 985, false) == KP_MOT_RUN); /* sous le seuil de puissance maximale */
     CHECK(kh_motled_update(&s, 995, false) == KP_MOT_MAX); /* puissance maximale : rouge */
-    CHECK(kh_motled_update(&s, 1150, false) == KP_MOT_MAX);
+    CHECK(kh_motled_update(&s, 1000, false) == KP_MOT_MAX); /* pleine puissance : jamais plus de 1000 ‰ */
     CHECK(kh_motled_update(&s, 970, false) == KP_MOT_MAX); /* hystérésis : pas de scintillement autour de la limite */
     CHECK(kh_motled_update(&s, 950, false) == KP_MOT_RUN);
     CHECK(kh_motled_update(&s, 1000, true) == KP_MOT_OFF); /* coupure générale : éteinte quelle que soit la mesure */
@@ -552,33 +569,32 @@ static void test_alerts(void)
     kh_alerts_t a;
     kh_model_init(&m);
     memset(&v, 0, sizeof v);
-    kh_alerts(&m, &v, &e, 500, false, 1000, &a);
+    kh_alerts(&m, &v, &e, false, 1000, &a);
     CHECK(a.level == 0);
-    /* le régime limite est une mise en garde, jamais une alarme rouge */
-    kh_alerts(&m, &v, &e, 1100, false, 1000, &a);
-    CHECK(a.level == 1 && a.regime_limit);
+    /* la zone « OVERRIDE » (au-delà de 3,5 kW) n'est pas une mise en garde : kh_alerts ne reçoit même pas la puissance,
+     * la couleur de la jauge et le mot OVERRIDE portent l'information (charge mentale du pilote) */
     e.soc_pct = 14;
-    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    kh_alerts(&m, &v, &e, false, 1000, &a);
     CHECK(a.level == 1 && a.soc_low);
     e.soc_pct = 20;
-    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    kh_alerts(&m, &v, &e, false, 1000, &a);
     CHECK(a.level == 0 && !a.soc_low);
     e.level_h = 0.4f;
-    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    kh_alerts(&m, &v, &e, false, 1000, &a);
     CHECK(a.level == 1 && a.endurance_low);
     e.level_h = INFINITY;
-    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    kh_alerts(&m, &v, &e, false, 1000, &a);
     CHECK(a.level == 0);
     /* liaison perdue seulement si un maître est attendu */
-    kh_alerts(&m, &v, &e, 0, true, 1000, &a);
+    kh_alerts(&m, &v, &e, true, 1000, &a);
     CHECK(a.level == 1 && a.link_lost);
     v.sw_fault = true;
-    kh_alerts(&m, &v, &e, 0, false, 1000, &a);
+    kh_alerts(&m, &v, &e, false, 1000, &a);
     CHECK(a.level == 1 && a.sw_fault);
     v.sw_fault = false;
     /* alarme vibratoire en attente = rouge, au-dessus de tout */
     m.alarm_pending = true;
-    kh_alerts(&m, &v, &e, 1100, true, 1000, &a);
+    kh_alerts(&m, &v, &e, true, 1000, &a);
     CHECK(a.level == 2 && a.vib_alarm);
 
     /* demande d'anneau */
@@ -588,52 +604,111 @@ static void test_alerts(void)
     CHECK(r.base == KP_RING_THROTTLE && r.alert == 2 && r.fire == KP_FIRE_ACK && r.bright == 200 && r.value_pm == 500 && r.power_pm == 600);
     kh_panel_view_t vm = {.maint = true};
     kh_alerts_t none = {0};
-    kh_facade_ring(&none, &vm, 150.0f, 9999, 255, &r);
-    CHECK(r.base == KP_RING_MAINT && r.alert == 0 && r.value_pm == 1220 && r.power_pm == 1220);
+    kh_facade_ring(&none, &vm, 150.0f, 9999, 255, &r); /* jamais plus de 100 % : bornées à 1000 ‰ */
+    CHECK(r.base == KP_RING_MAINT && r.alert == 0 && r.value_pm == 1000 && r.power_pm == 1000);
     kh_facade_ring(&none, &vm, -5.0f, NAN, 255, &r);
     CHECK(r.value_pm == 0 && r.power_pm == 0);
+}
+
+/* ------------------------------------------------------------------ échelle de puissance */
+static void colours(const kh_rgb_t *o, int *green, int *amber)
+{
+    *green = *amber = 0;
+    for (int i = 0; i < KH_RING_N; i++) {
+        *green += o[i].g > o[i].r * 2 && o[i].g > 0;
+        *amber += o[i].r > 0 && o[i].r >= o[i].g && o[i].g > o[i].b;
+    }
+}
+
+static void test_pscale(void)
+{
+    kh_pscale_t s;
+    kh_pscale_init(&s, 3500, 6000);
+    CHECK(s.limit_pm == 583 && s.ref_w == 3500 && s.max_w == 6000);
+    CHECK(fabsf(kh_pscale_pm(&s, 3500) - 583.3f) < 0.5f);
+    CHECK(kh_pscale_pm(&s, 6000) == 1000.0f);
+    CHECK(kh_pscale_pm(&s, 9000) == 1000.0f); /* on ne dépasse jamais 100 % : on peut tirer plus, on n'affiche pas plus */
+    CHECK(kh_pscale_pm(&s, -200) == 0.0f && kh_pscale_pm(&s, NAN) == 0.0f && kh_pscale_pm(&s, 0) == 0.0f);
+    kh_pscale_init(&s, 0, 0); /* réglages absents : valeurs par défaut */
+    CHECK(s.ref_w == KH_POWER_REF_W_DEFAULT && s.max_w == KH_POWER_MAX_W_DEFAULT && s.limit_pm == 583);
+    kh_pscale_init(&s, 5000, 4000); /* pleine puissance sous la référence : relevée, pas de zone OVERRIDE */
+    CHECK(s.max_w == 5000 && s.limit_pm == 1000);
+    kh_pscale_init(&s, 3500, 5900); /* 2 × 2950 W */
+    CHECK(s.limit_pm == 593);
+
+    /* de bout en bout : vert sous 3,5 kW ; au-delà, de l'ambre ; les ‰ restent à 1000 au plus */
+    kh_pscale_init(&s, 3500, 6000);
+    kh_alerts_t none = {0};
+    kh_panel_view_t v = {.mode = KH_MODE_VOL, .known = true, .fresh = true, .prop_known = true};
+    kp_ring_t rq;
+    kh_rgb_t o[KH_RING_N];
+    int green, amber;
+    kh_facade_ring(&none, &v, 50.0f, kh_pscale_pm(&s, 3000), 255, &rq); /* 3 kW : zone verte */
+    kh_ring_render(&rq, s.limit_pm, 0, o);
+    colours(o, &green, &amber);
+    CHECK(green >= 5 && amber == 0 && rq.power_pm == 500);
+    kh_facade_ring(&none, &v, 100.0f, kh_pscale_pm(&s, 5500), 255, &rq); /* 5,5 kW : OVERRIDE */
+    kh_ring_render(&rq, s.limit_pm, 0, o);
+    colours(o, &green, &amber);
+    CHECK(green >= 6 && amber >= 4 && rq.power_pm == 917);
+    kh_facade_ring(&none, &v, 100.0f, kh_pscale_pm(&s, 8000), 255, &rq); /* au-delà de la pleine puissance : bornée */
+    CHECK(rq.power_pm == 1000 && rq.value_pm == 1000);
+    /* l'information passe par la couleur, pas par une alerte : aucun niveau, aucune pulsation */
+    CHECK(rq.alert == 0);
 }
 
 /* ------------------------------------------------------------------ crans */
 static void test_haptic(void)
 {
-    kh_energy_t e = {.solar_ok = true, .solar_w = 700};
+    kh_pscale_t sc;
+    kh_pscale_init(&sc, 3500, 6000);
+    kh_energy_t e = {.solar_ok = true, .solar_w = 1200};
     kh_energy_cfg_t cfg = {.level_w = 2100};
     kp_knob_cfg_t c;
-    kh_haptic_profile(&e, &cfg, 3500, 160, &c);
-    CHECK(c.profile == KP_KNOB_THROTTLE && c.solar_pm == 200 && c.level_pm == 600 && c.strength == 160 && c.fine_pm10 == KH_KNOB_FINE_PM10);
+    kh_haptic_profile(&e, &cfg, &sc, 160, &c);
+    CHECK(c.profile == KP_KNOB_THROTTLE && c.solar_pm == 200 && c.level_pm == 350 && c.limit_pm == 583 && c.strength == 160 &&
+          c.fine_pm10 == KH_KNOB_FINE_PM10);
 
     kh_detent_t d[40];
     int n = kh_haptic_detents(&c, d, 40);
     CHECK(n >= 10 && n <= 40);
     CHECK(d[0].pm == 0 && d[0].kind == KH_DET_ZERO);
-    CHECK(d[n - 1].pm == KH_KNOB_LIMIT_PM && d[n - 1].kind == KH_DET_LIMIT);
+    CHECK(d[n - 1].pm == 583 && d[n - 1].kind == KH_DET_LIMIT); /* le cran dur est à la fin de la zone verte, pas à 100 % */
     int sol = 0, lev = 0;
     for (int i = 0; i < n; i++) {
         if (i) CHECK(d[i].pm > d[i - 1].pm); /* triés, sans doublon */
+        CHECK(d[i].pm <= 583);               /* aucun cran dans la zone OVERRIDE */
         sol += d[i].kind == KH_DET_SOLAR && d[i].pm == 200;
-        lev += d[i].kind == KH_DET_LEVEL && d[i].pm == 600;
+        lev += d[i].kind == KH_DET_LEVEL && d[i].pm == 350;
     }
     CHECK(sol == 1 && lev == 1);
 
     /* soleil introuvable : pas de cran « soleil » */
     e.solar_ok = false;
-    kh_haptic_profile(&e, &cfg, 3500, 160, &c);
+    kh_haptic_profile(&e, &cfg, &sc, 160, &c);
     CHECK(c.solar_pm == KP_PM_NONE);
     n = kh_haptic_detents(&c, d, 40);
     for (int i = 0; i < n; i++) CHECK(d[i].kind != KH_DET_SOLAR);
     /* soleil au-delà de la course : pas de cran */
     e.solar_ok = true;
     e.solar_w = 9000;
-    kh_haptic_profile(&e, &cfg, 3500, 160, &c);
+    kh_haptic_profile(&e, &cfg, &sc, 160, &c);
     CHECK(c.solar_pm == KP_PM_NONE);
-    /* référence invalide */
-    kh_haptic_profile(&e, &cfg, 0, 160, &c);
-    CHECK(c.solar_pm == KP_PM_NONE && c.level_pm == KP_PM_NONE);
+    /* soleil dans la zone OVERRIDE : dans la course mais pas de cran (la zone ambre n'en a pas) */
+    e.solar_w = 4000;
+    kh_haptic_profile(&e, &cfg, &sc, 160, &c);
+    n = kh_haptic_detents(&c, d, 40);
+    for (int i = 0; i < n; i++) CHECK(d[i].kind != KH_DET_SOLAR);
+    /* échelle invalide : aucun cran, pas de zone OVERRIDE */
+    const kh_pscale_t bad = {0};
+    kh_haptic_profile(&e, &cfg, &bad, 160, &c);
+    CHECK(c.solar_pm == KP_PM_NONE && c.level_pm == KP_PM_NONE && kh_haptic_limit(&c) == 1000);
+    kh_haptic_profile(&e, &cfg, NULL, 160, &c); /* sans échelle : valeurs par défaut */
+    CHECK(c.limit_pm == 583);
 
     /* force : le rappel pointe toujours vers le cran le plus proche, et s'annule sur les crans */
-    e.solar_w = 700;
-    kh_haptic_profile(&e, &cfg, 3500, 255, &c);
+    e.solar_w = 1200;
+    kh_haptic_profile(&e, &cfg, &sc, 255, &c);
     n = kh_haptic_detents(&c, d, 40);
     for (int i = 0; i < n; i++) CHECK(fabsf(kh_haptic_force(&c, (float)d[i].pm)) < 1e-3f);
     for (int i = 0; i + 1 < n; i++) {
@@ -641,17 +716,20 @@ static void test_haptic(void)
         CHECK(kh_haptic_force(&c, a + (b - a) * 0.25f) < 0.0f); /* vers le cran bas */
         CHECK(kh_haptic_force(&c, a + (b - a) * 0.75f) > 0.0f); /* vers le cran haut */
     }
-    for (float pm = 0; pm <= 1220; pm += 1.0f) CHECK(fabsf(kh_haptic_force(&c, pm)) <= 1.0f);
-    CHECK(kh_haptic_force(&c, 1100) < 0.0f && kh_haptic_force(&c, 1220) <= -0.99f); /* au-delà de 100 % : on repousse */
-    /* le cran dur de 100 % est plus ferme qu'un cran fin */
+    for (float pm = 0; pm <= (float)KH_KNOB_MAX_PM; pm += 1.0f) CHECK(fabsf(kh_haptic_force(&c, pm)) <= 1.0f);
+    /* zone OVERRIDE : on repousse vers la limite, de plus en plus fort, et la pleine puissance est une butée */
+    CHECK(kh_haptic_force(&c, 600) < 0.0f && kh_haptic_force(&c, 800) < 0.0f && kh_haptic_force(&c, 1000) <= -0.99f);
+    CHECK(fabsf(kh_haptic_force(&c, 800)) > fabsf(kh_haptic_force(&c, 590)));
+    CHECK(kh_haptic_override(&c, 584.0f) && !kh_haptic_override(&c, 583.0f) && !kh_haptic_override(&c, 200.0f));
+    /* le cran dur de la limite est plus ferme qu'un cran fin */
     float fine = 0, hard = 0;
     for (float pm = 205; pm <= 245; pm += 0.5f) fine = fmaxf(fine, fabsf(kh_haptic_force(&c, pm)));
-    for (float pm = 950; pm <= 1000; pm += 0.5f) hard = fmaxf(hard, fabsf(kh_haptic_force(&c, pm)));
+    for (float pm = 550; pm <= 583; pm += 0.5f) hard = fmaxf(hard, fabsf(kh_haptic_force(&c, pm)));
     CHECK(hard > fine);
     /* la force suit le réglage de puissance */
     kp_knob_cfg_t weak = c;
     weak.strength = 80;
-    CHECK(fabsf(kh_haptic_force(&weak, 970)) < fabsf(kh_haptic_force(&c, 970)));
+    CHECK(fabsf(kh_haptic_force(&weak, 570)) < fabsf(kh_haptic_force(&c, 570)));
     /* profil libre ou verrouillé : le STM32 décide, aucun cran calculé */
     kp_knob_cfg_t fr = c;
     fr.profile = KP_KNOB_FREE;
@@ -662,10 +740,9 @@ static void test_haptic(void)
     /* étiquettes */
     CHECK(strcmp(kh_haptic_label(&c, 0), "ARRET") == 0);
     CHECK(strcmp(kh_haptic_label(&c, 205), "SOLEIL") == 0);
-    CHECK(strcmp(kh_haptic_label(&c, 597), "PALIER") == 0);
-    CHECK(strcmp(kh_haptic_label(&c, 1000), "100 %") == 0);
+    CHECK(strcmp(kh_haptic_label(&c, 352), "PALIER") == 0);
+    CHECK(strcmp(kh_haptic_label(&c, 583), "LIMITE") == 0);
     CHECK(kh_haptic_label(&c, 400) == NULL); /* cran fin : pas d'étiquette */
-    CHECK(kh_haptic_overflow(1001.0f) && !kh_haptic_overflow(1000.0f));
     /* soleil et palier au même endroit : un seul cran marqué */
     kp_knob_cfg_t same = c;
     same.solar_pm = same.level_pm = 400;
@@ -675,6 +752,19 @@ static void test_haptic(void)
     CHECK(marked == 1);
     /* tampon trop petit : pas de débordement */
     CHECK(kh_haptic_detents(&c, d, 3) == 3);
+
+    /* limite à 100 % (pleine puissance = référence) : pas de zone OVERRIDE, le cran dur est en fin de course */
+    kh_pscale_t one;
+    kh_pscale_init(&one, 3500, 3500);
+    kh_haptic_profile(&e, &cfg, &one, 255, &c);
+    n = kh_haptic_detents(&c, d, 40);
+    CHECK(c.limit_pm == 1000 && d[n - 1].pm == 1000 && d[n - 1].kind == KH_DET_LIMIT);
+    CHECK(!kh_haptic_override(&c, 1000.0f) && kh_haptic_force(&c, 1000.0f) <= -0.99f);
+    /* trame sans limite (0 ou hors échelle) : même chose, jamais de division par zéro */
+    c.limit_pm = 0;
+    CHECK(kh_haptic_limit(&c) == 1000);
+    c.limit_pm = 4000;
+    CHECK(kh_haptic_limit(&c) == 1000);
 }
 
 /* ------------------------------------------------------------------ liaison filaire */
@@ -807,6 +897,7 @@ int main(void)
     test_frames();
     test_ring();
     test_motled();
+    test_pscale();
     test_alerts();
     test_haptic();
     test_wire();

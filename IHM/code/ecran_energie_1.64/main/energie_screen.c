@@ -297,11 +297,12 @@ static void update_energy(const kh_energy_t *e, const ke_local_t *loc)
     set_bar(ui.en.sol, e->solar_ok ? (int)lroundf(e->solar_pct * 10.0f) : 0);
 
     /* flèche : longueur en racine carrée du flux (les petits flux restent visibles), même échelle
-     * dans les deux sens, pleine longueur à la puissance de référence des moteurs */
+     * dans les deux sens, pleine longueur à la pleine puissance des moteurs */
     int len = 0;
     if (e->net_ok && fabsf(e->net_w) >= NET_DEAD_W) {
-        float full = loc->thrust_ref_w > 0 ? loc->thrust_ref_w : 3500.0f;
-        float f = sqrtf(fminf(fabsf(e->net_w) / full, 1.0f));
+        kh_pscale_t sc;
+        kh_pscale_init(&sc, loc->thrust_ref_w, loc->thrust_max_w);
+        float f = sqrtf(fminf(fabsf(e->net_w) / sc.max_w, 1.0f));
         len = ARR_HEAD_H + (int)lroundf(f * (ARR_LEN_MAX - ARR_HEAD_H));
         len = (len / 4) * 4; /* pas de 4 px : pas de redessin pour un watt */
         if (e->net_w < 0) len = -len;
@@ -371,14 +372,20 @@ static void update_details(const kh_model_t *m, const kh_energy_t *e, const ke_l
         set_text(ui.det.v[D_NET1], "---");
         set_text_color(ui.det.v[D_NET1], KH_COL_TEXT);
     }
+    bool override_on = false;
     if (!isnan(e->motor_w)) {
+        kh_pscale_t sc;
+        kh_pscale_init(&sc, loc->thrust_ref_w, loc->thrust_max_w);
         fmt_watts(x, sizeof x, e->motor_w, false);
-        float ref = loc->thrust_ref_w > 0 ? loc->thrust_ref_w : 3500.0f;
-        snprintf(b, sizeof b, "moteurs %s  ·  %d %%", x, (int)lroundf(e->motor_w / ref * 100.0f));
+        /* jamais plus de 100 % ; au-delà de la puissance de référence : ambre et « OVERRIDE » */
+        override_on = sc.limit_pm < 1000 && e->motor_w > sc.ref_w;
+        snprintf(b, sizeof b, "%s  %s  ·  %d %%", override_on ? "OVERRIDE" : "moteurs", x,
+                 (int)lroundf(kh_pscale_pm(&sc, e->motor_w) / 10.0f));
     } else {
         snprintf(b, sizeof b, "moteurs ---");
     }
     set_text(ui.det.v[D_MOT], b);
+    set_text_color(ui.det.v[D_MOT], override_on ? KH_COL_AMBER : KH_COL_TEXT_MID);
     if (!e->batt_ok) {
         set_text(ui.det.v[D_AUT1], "---");
         set_text(ui.det.v[D_AUT2], "");

@@ -6,10 +6,14 @@
  * Niveaux d'alerte (vocabulaire aéronautique, D. Colin) :
  *   0 rien : l'anneau et l'écran restent calmes ;
  *   1 mise en garde (ambre, « Caution ») : à surveiller, aucune action immédiate (batterie basse,
- *     autonomie courte, liaison perdue, régime au-delà de 100 %, inverseur douteux, vibration à surveiller) ;
+ *     autonomie courte, liaison perdue, inverseur douteux, vibration à surveiller) ;
  *   2 alarme (rouge, « Warning ») : danger immédiat, une procédure du manuel de vol s'applique
  *     (alarme vibratoire). L'incendie a sa propre chaîne (kh_fire) et prime sur tout.
- * Le rouge ne sert qu'au niveau 2 : atteindre le régime limite reste une mise en garde.
+ * Le rouge ne sert qu'au niveau 2.
+ *
+ * Puissance : on ne dépasse jamais 100 % (échelle kh_pscale_t, pleine puissance = 100 %). Utiliser plus que la
+ * puissance de référence (3,5 kW) n'est PAS une mise en garde : la jauge, l'anneau et le nombre passent de
+ * vert à ambre avec la mention « OVERRIDE » (charge mentale du pilote, D. Colin). Aucun niveau d'alerte.
  */
 #pragma once
 
@@ -31,20 +35,20 @@ extern "C" {
 
 typedef struct {
     int level; /* 0, 1 ou 2 */
-    bool soc_low, endurance_low, link_lost, regime_limit, sw_fault, vib_warn, vib_alarm;
+    bool soc_low, endurance_low, link_lost, sw_fault, vib_warn, vib_alarm;
 } kh_alerts_t;
 
-/* power_pm : puissance électrique des moteurs en ‰ de la référence (0 si inconnue) ;
- * link_expected : un maître est attendu (appairé, hors simulation locale) */
-void kh_alerts(const kh_model_t *m, const kh_panel_view_t *v, const kh_energy_t *e, float power_pm, bool link_expected,
-               int64_t now_ms, kh_alerts_t *out);
+/* link_expected : un maître est attendu (appairé, hors simulation locale) */
+void kh_alerts(const kh_model_t *m, const kh_panel_view_t *v, const kh_energy_t *e, bool link_expected, int64_t now_ms,
+               kh_alerts_t *out);
 
-/* Demande d'anneau (trame KP_ID_RING) : bright 0..255, thr_pct consigne en % de la référence */
+/* Demande d'anneau (trame KP_ID_RING) : bright 0..255, thr_pct consigne en % de la pleine puissance (0..100),
+ * power_pm puissance réelle en ‰ de la pleine puissance (0..1000 ; kh_pscale_pm). Les deux sont bornées à 100 %. */
 void kh_facade_ring(const kh_alerts_t *a, const kh_panel_view_t *v, float thr_pct, float power_pm, uint8_t bright, kp_ring_t *out);
 
-/* LED unique « moteur » (verte : moteur en marche, rouge : puissance maximale atteinte) : à appeler juste après
- * kh_facade_ring, avec le même `power_pm` ; `s` garde l'hystérésis d'un appel à l'autre. Remplit out->mot.
- * La coupure générale (interrupteur du haut) l'éteint. */
+/* LED unique « moteur » (verte : moteur en marche, rouge : puissance maximale atteinte, soit ≥ 99 % de la
+ * pleine puissance) : à appeler juste après kh_facade_ring, avec le même `power_pm` ; `s` garde l'hystérésis d'un
+ * appel à l'autre. Remplit out->mot. La coupure générale (interrupteur du haut) l'éteint. */
 void kh_facade_motled(kh_motled_t *s, const kh_panel_view_t *v, float power_pm, kp_ring_t *out);
 
 #ifdef __cplusplus

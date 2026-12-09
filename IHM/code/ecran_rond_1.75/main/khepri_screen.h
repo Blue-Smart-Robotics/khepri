@@ -47,7 +47,8 @@ typedef struct {
     int brightness_pct;
     uint8_t espnow_channel;  /* canal attendu par le maître */
     char reset_text[64];     /* cause du dernier redémarrage (page SYSTÈME) */
-    float thrust_ref_w;      /* puissance correspondant à 100 % (page principale) */
+    float thrust_ref_w;      /* puissance de référence : fin de la zone verte (page principale) */
+    float thrust_max_w;      /* pleine puissance = 100 % de la jauge, jamais dépassé */
     float batt_wh;           /* énergie utile batterie pleine (autonomie) */
     float pv_peak_w;         /* puissance solaire crête installée */
     float level_w;           /* puissance électrique du vol en palier */

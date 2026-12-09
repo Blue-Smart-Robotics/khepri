@@ -78,7 +78,7 @@ int main(int argc, char **argv)
     ke_screen_init(NULL);
     kh_model_t m;
     kh_model_init(&m);
-    ke_local_t loc = {.brightness_pct = 100, .espnow_channel = 1, .thrust_ref_w = 3500, .batt_wh = 4480,
+    ke_local_t loc = {.brightness_pct = 100, .espnow_channel = 1, .thrust_ref_w = 3500, .thrust_max_w = 6000, .batt_wh = 4480,
                       .pv_peak_w = 980, .level_w = 2500, .board = "V1.1"};
     loc.peer.paired = loc.peer.alive = true;
     loc.peer.rssi = -38;
@@ -97,16 +97,18 @@ int main(int argc, char **argv)
     kh_demo_set_throttle(0);
     step(&m, &t, 8000, &loc);
     dump(dir, "1_energie_charge");
-    /* croisière : la batterie se vide */
-    kh_demo_set_throttle(70);
+    /* croisière : la batterie se vide (2,45 kW = 40,8 % de la pleine puissance de 6 kW, zone verte) */
+    kh_demo_set_throttle(2450.0f / 6000.0f * 100.0f);
     step(&m, &t, 3000, &loc);
     dump(dir, "2_energie_decharge");
     /* suivi du soleil : bilan nul */
+    float thr_eq = 0;
     for (int i = 0; i < 6; i++) { /* consigne recalée sur la production : bilan ≈ 0 */
         kh_energy_cfg_t c = {.batt_wh = 4480, .pv_peak_w = 980, .level_w = 2500};
         kh_energy_t e;
         kh_energy(&m, t, &c, &e);
-        kh_demo_set_throttle(e.solar_w / 3500.0f * 100.0f);
+        thr_eq = e.solar_w / 6000.0f * 100.0f; /* % de la pleine puissance */
+        kh_demo_set_throttle(thr_eq);
         step(&m, &t, 600, &loc);
     }
     dump(dir, "3_energie_equilibre");
@@ -116,6 +118,12 @@ int main(int argc, char **argv)
     ke_screen_show_page(KE_PAGE_DETAILS, false);
     step(&m, &t, 500, &loc);
     dump(dir, "4_details");
+    /* OVERRIDE : 80 % de la pleine puissance (4,8 kW), au-delà des 3,5 kW de la zone verte */
+    kh_demo_set_throttle(80);
+    step(&m, &t, 5000, &loc);
+    dump(dir, "4b_details_override");
+    kh_demo_set_throttle(thr_eq);
+    step(&m, &t, 4000, &loc);
     /* réglages, Wi-Fi */
     loc.wifi.state = KH_WIFI_CONNECTED;
     strcpy(loc.wifi.ssid, "Atelier-KHEPRI");

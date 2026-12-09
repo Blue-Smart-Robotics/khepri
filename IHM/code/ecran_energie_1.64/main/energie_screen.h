@@ -48,7 +48,7 @@ typedef struct {
     bool bench;     /* carte d'essai sans maître : MAINT tant que l'inverseur n'a jamais parlé */
     int brightness_pct;
     uint8_t espnow_channel;
-    float thrust_ref_w, batt_wh, pv_peak_w, level_w;
+    float thrust_ref_w, thrust_max_w, batt_wh, pv_peak_w, level_w; /* fin de zone verte, pleine puissance (100 %) */
     char board[8]; /* révision de carte : « V1 » ou « V1.1 » */
     kh_wifi_status_t wifi;
     kh_ota_status_t ota;

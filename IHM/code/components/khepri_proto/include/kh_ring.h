@@ -11,9 +11,10 @@
  *   2. ALARME VIBRATOIRE (niveau 2) : balayage rouge d'une seule tête (un tour en 1,4 s) ;
  *   3. MAINT (inverseur sur SOL) : bleu fixe sur tout l'anneau ; une mise en garde y ajoute quatre points
  *      ambre qui respirent ;
- *   4. VOL : silence quand tout va bien (consigne et puissance nulles = anneau éteint) ; sinon vert =
- *      l'arc suit la puissance réelle comme la jauge ronde, ambre au-delà de 100 % ou en mise en garde ;
- *      un point blanc marque la consigne du bouton.
+ *   4. VOL : silence quand tout va bien (consigne et puissance nulles = anneau éteint) ; sinon l'arc suit la
+ *      puissance réelle comme la jauge ronde : VERT jusqu'à la puissance de référence (`limit_pm`, 3,5 kW),
+ *      AMBRE au-delà (zone « OVERRIDE », jusqu'à 100 % = pleine puissance, jamais plus) ; toutes les LED
+ *      ambre qui pulsent en mise en garde. Un point blanc marque la consigne du bouton.
  * Les balayages tournent dans le sens horaire (LED 0, 1, 2…), comme la jauge ronde.
  *
  * LED unique « moteur » (une seule diode, pas deux) : éteinte = moteurs arrêtés ou coupure générale,
@@ -21,7 +22,8 @@
  * hystérésis, kh_motled_render() donne sa couleur.
  *
  * Même géométrie que la jauge ronde : angles comptés dans le sens horaire depuis le bas de l'écran,
- * 0 % à 20°, 100 % à 315°, 1220 ‰ à 360° (retour au départ).
+ * 0 % à 20°, 100 % (pleine puissance) à 315° ; la zone verte s'arrête à `limit_pm` × 0,295°.
+ * `power_pm`, `value_pm` et `limit_pm` sont en ‰ de la pleine puissance (échelle kh_pscale_t).
  */
 #pragma once
 
@@ -46,9 +48,9 @@ extern "C" {
 #define KH_RING_FIRE_LATCHED_PERIOD_MS 3000u
 #define KH_RING_VIB_PERIOD_MS 1400u
 
-/* LED unique « moteur » : seuils en ‰ de la puissance de référence */
-#define KH_MOTLED_RUN_ON_PM 15  /* moteur en marche au-dessus de 1,5 % */
-#define KH_MOTLED_RUN_OFF_PM 8
+/* LED unique « moteur » : seuils en ‰ de la pleine puissance (6 kW : 1 % = 60 W) */
+#define KH_MOTLED_RUN_ON_PM 10  /* moteur en marche au-dessus de 1 % (≈ 60 W) */
+#define KH_MOTLED_RUN_OFF_PM 5
 #define KH_MOTLED_MAX_ON_PM 990 /* puissance maximale atteinte à 99 % */
 #define KH_MOTLED_MAX_OFF_PM 960
 
@@ -56,7 +58,9 @@ typedef struct {
     uint8_t r, g, b;
 } kh_rgb_t;
 
-void kh_ring_render(const kp_ring_t *in, uint32_t t_ms, kh_rgb_t out[KH_RING_N]);
+/* `limit_pm` : fin de la zone verte, en ‰ de la pleine puissance (kp_knob_cfg_t.limit_pm, trame 0x691) ;
+ * 0 ou plus de 1000 → pas de zone « OVERRIDE » (tout l'arc reste vert) */
+void kh_ring_render(const kp_ring_t *in, uint16_t limit_pm, uint32_t t_ms, kh_rgb_t out[KH_RING_N]);
 
 typedef struct {
     bool run, max;

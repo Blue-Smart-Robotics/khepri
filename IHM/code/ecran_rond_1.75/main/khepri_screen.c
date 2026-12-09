@@ -27,7 +27,7 @@ static struct {
     lv_obj_t *status;   /* liaison / simulation, en haut */
 
     struct {
-        lv_obj_t *ring, *over, *cmd, *pct, *cmd_txt, *vib[2];
+        lv_obj_t *ring, *over, *cmd, *pct, *ovr, *cmd_txt, *vib[2];
     } mot;
     struct {
         lv_obj_t *bar[2], *pct[2], *level, *full;
@@ -171,13 +171,13 @@ static lv_obj_t *button(lv_obj_t *par, const char *txt, int w, lv_obj_t **lbl_ou
 /* ------------------------------------------------------------------ pages */
 /* Jauge unique de régime, sur tout le pourtour, dans le sens horaire :
  *   0 %   à 20° après le bas de l'écran,
- *   100 % à 45° avant le bas (295° de course),
- *   au-delà, la jauge continue en ambre dans la zone restante, jusqu'à ≈ 122 %.
+ *   100 % à 45° avant le bas (295° de course) = pleine puissance, jamais dépassée.
+ * Vert jusqu'à la puissance de référence (3,5 kW), ambre au-delà (« OVERRIDE ») : même puissance, autre
+ * présentation, pour ne pas charger le pilote. La zone ambre reste visible, atténuée, avant d'y entrer.
  * Angles LVGL : 0° à droite, sens horaire ; le bas de l'écran est à 90°. */
 #define RING_START 110 /* 90 + 20 */
 #define RING_SPAN 295  /* 360 − 20 − 45 */
-#define RING_OVER_PM ((RING_SPAN_REST * 1000) / RING_SPAN)
-#define RING_SPAN_REST (360 - RING_SPAN) /* 65° = zone de dépassement */
+#define OVR_HYST_PM 10 /* l'étiquette OVERRIDE ne bat pas autour de la limite : 1 % de retenue */
 #define CMD_DOT 12   /* repère de consigne : pastille juste à l'intérieur de la jauge */
 #define CMD_R 190
 
@@ -202,11 +202,37 @@ static lv_obj_t *ring_arc(lv_obj_t *par, int size, int width, lv_color_t c, int 
     return a;
 }
 
+/* Limite de la zone verte (‰ de la pleine puissance) appliquée à l'arc ambre ; −1 tant qu'il n'est pas réglé */
+static int s_lim_pm = -1;
+static bool s_over; /* au-delà de la limite (avec retenue) */
+
+static void apply_limit(int lim)
+{
+    if (lim == s_lim_pm) return;
+    s_lim_pm = lim;
+    if (lim >= 1000) { /* pas de zone OVERRIDE */
+        lv_obj_add_flag(ui.mot.over, LV_OBJ_FLAG_HIDDEN);
+        return;
+    }
+    lv_obj_clear_flag(ui.mot.over, LV_OBJ_FLAG_HIDDEN);
+    lv_arc_set_rotation(ui.mot.over, (RING_START + RING_SPAN * lim / 1000) % 360);
+    lv_arc_set_bg_angles(ui.mot.over, 0, RING_SPAN * (1000 - lim) / 1000);
+    lv_arc_set_range(ui.mot.over, 0, 1000 - lim);
+}
+
 static void build_motors(lv_obj_t *t)
 {
     tile_base(t, KH_PAGE_MOTORS);
     ui.mot.ring = ring_arc(t, 446, 22, KH_COL_GREEN, RING_START, RING_SPAN, 1000, true);
-    ui.mot.over = ring_arc(t, 446, 22, KH_COL_AMBER, (RING_START + RING_SPAN) % 360, RING_SPAN_REST, RING_OVER_PM, false);
+    ui.mot.over = ring_arc(t, 446, 22, KH_COL_AMBER, RING_START, RING_SPAN, 1000, false);
+    /* la zone ambre se devine avant d'y entrer : piste ambre très atténuée */
+    lv_obj_set_style_arc_color(ui.mot.over, KH_COL_AMBER, LV_PART_MAIN);
+    lv_obj_set_style_arc_opa(ui.mot.over, LV_OPA_20, LV_PART_MAIN);
+    {
+        kh_pscale_t sc;
+        kh_pscale_init(&sc, 0, 0);
+        apply_limit(sc.limit_pm); /* valeurs par défaut ; recalé à chaque mise à jour d'après kh_local_t */
+    }
     /* consigne : petit repère blanc juste à l'intérieur de la jauge */
     ui.mot.cmd = lv_obj_create(t);
     lv_obj_remove_style_all(ui.mot.cmd);
@@ -218,6 +244,9 @@ static void build_motors(lv_obj_t *t)
 
     ui.mot.pct = label(t, &kh_font_64, KH_COL_TEXT, "---");
     lv_obj_align(ui.mot.pct, LV_ALIGN_CENTER, 0, -6);
+    ui.mot.ovr = label(t, &kh_font_24, KH_COL_AMBER, "");
+    lv_obj_set_style_text_letter_space(ui.mot.ovr, 3, 0);
+    lv_obj_align(ui.mot.ovr, LV_ALIGN_CENTER, 0, -66);
     ui.mot.cmd_txt = label(t, &kh_font_18, KH_COL_TEXT_MID, "");
     lv_obj_align(ui.mot.cmd_txt, LV_ALIGN_CENTER, 0, 52);
     ui.prop = label(t, &kh_font_18, KH_COL_AMBER, "");
@@ -669,15 +698,17 @@ void kh_screen_set_throttle(float pct, int64_t adjust_ms)
     bool moved = pct != s_thr;
     s_thr = pct;
     s_thr_ms = adjust_ms;
+    float c = pct < 0 ? 0 : pct > 100.0f ? 100.0f : pct; /* jamais plus de 100 % */
     if (adjust_ms) {
-        char b[32];
-        snprintf(b, sizeof b, "consigne %d %%", (int)lroundf(pct));
+        char b[40];
+        /* la consigne passe à l'ambre dès qu'elle entre dans la zone OVERRIDE ; le mot lui-même n'est écrit qu'une
+         * fois, au-dessus du nombre, quand la puissance y est réellement (pas de doublon sur l'écran) */
+        const bool over = s_lim_pm >= 0 && s_lim_pm < 1000 && c * 10.0f > (float)s_lim_pm;
+        snprintf(b, sizeof b, "consigne %d %%", (int)lroundf(c));
         set_text(ui.mot.cmd_txt, b);
+        set_text_color(ui.mot.cmd_txt, over ? KH_COL_AMBER : KH_COL_TEXT_MID, 0);
     }
     if (!moved) return;
-    float c = pct < 0 ? 0 : pct;
-    float cmax = 100.0f * 360.0f / RING_SPAN;
-    if (c > cmax) c = cmax;
     float a = (RING_START + c / 100.0f * RING_SPAN) * 0.0174533f; /* 0 = droite, sens horaire */
     lv_coord_t x = (lv_coord_t)lroundf(CMD_R * cosf(a)), y = (lv_coord_t)lroundf(CMD_R * sinf(a));
     if (lv_obj_get_x_aligned(ui.mot.cmd) != x || lv_obj_get_y_aligned(ui.mot.cmd) != y)
@@ -688,20 +719,29 @@ static void update_motors(const kh_model_t *m, const kh_local_t *loc, int64_t no
 {
     char b[48];
     float w = 0;
-    const float ref = loc->thrust_ref_w > 0 ? loc->thrust_ref_w : 3500.0f;
+    kh_pscale_t sc;
+    kh_pscale_init(&sc, loc->thrust_ref_w, loc->thrust_max_w);
     bool ok = kh_power_total(m, now, &w);
-    if (w < 0) w = 0; /* régénération : jauge à zéro */
-    int pm = ok ? (int)lroundf(w / ref * 1000.0f) : 0; /* pour mille */
-    int main_v = pm > 1000 ? 1000 : pm;
-    int over_v = pm > 1000 ? (pm - 1000 > RING_OVER_PM ? RING_OVER_PM : pm - 1000) : 0;
+    const int pm = ok ? (int)lroundf(kh_pscale_pm(&sc, w)) : 0; /* ‰ de la pleine puissance, 0 à 1000 : jamais plus de 100 % */
+    const int lim = sc.limit_pm;
+    apply_limit(lim);
+    /* vert jusqu'à la puissance de référence, ambre au-delà */
+    const int main_v = pm > lim ? lim : pm;
+    const int over_v = pm > lim ? pm - lim : 0;
     if (lv_arc_get_value(ui.mot.ring) != main_v) lv_arc_set_value(ui.mot.ring, main_v);
-    if (lv_arc_get_value(ui.mot.over) != over_v) lv_arc_set_value(ui.mot.over, over_v);
+    if (lim < 1000 && lv_arc_get_value(ui.mot.over) != over_v) lv_arc_set_value(ui.mot.over, over_v);
     set_arc_color(ui.mot.ring, ok ? KH_COL_GREEN : KH_COL_TEXT_DIM, LV_PART_INDICATOR);
+
+    /* « OVERRIDE » : on utilise plus que la puissance de référence. Pas une alerte, une couleur et un mot. */
+    if (!ok || lim >= 1000) s_over = false;
+    else if (pm > lim) s_over = true;
+    else if (pm < lim - OVR_HYST_PM) s_over = false;
 
     if (ok) snprintf(b, sizeof b, "%d %%", (pm + 5) / 10);
     else snprintf(b, sizeof b, "---");
     set_text(ui.mot.pct, b);
-    set_text_color(ui.mot.pct, !ok ? KH_COL_TEXT_DIM : pm > 1000 ? KH_COL_AMBER : KH_COL_TEXT, 0);
+    set_text_color(ui.mot.pct, !ok ? KH_COL_TEXT_DIM : s_over ? KH_COL_AMBER : KH_COL_TEXT, 0);
+    set_text(ui.mot.ovr, s_over ? "OVERRIDE" : "");
 
 
     /* on ne signale que les problèmes */

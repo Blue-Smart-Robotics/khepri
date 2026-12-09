@@ -99,7 +99,7 @@ static int s_in_pushes, s_in_clicks;
 static float s_throttle;
 static int64_t s_throttle_ms;
 static volatile bool s_roll_enabled = true;
-#define THROTTLE_MAX_PCT 122.0f
+#define THROTTLE_MAX_PCT 100.0f /* consigne en % de la pleine puissance : jamais plus de 100 % */
 
 /* Carte d'essai sans maître : MAINT tant que l'inverseur n'a jamais parlé (kh_panel_view) */
 #ifdef CONFIG_KHEPRI_MODE_BENCH
@@ -486,7 +486,8 @@ static void facade_tx(const kh_model_t *snap, int64_t t, float thr)
     static int64_t last_ring, last_cfg;
     static kp_knob_cfg_t last_kc;
     static kh_motled_t motled; /* hystérésis de la LED moteur (verte en marche, rouge à la puissance maximale) */
-    const float ref = s_local.thrust_ref_w > 0 ? s_local.thrust_ref_w : 3500.0f;
+    kh_pscale_t sc;
+    kh_pscale_init(&sc, s_local.thrust_ref_w, s_local.thrust_max_w);
     kh_panel_view_t v;
     kh_panel_view(snap, t, MODE_BENCH, &v);
     const kh_energy_cfg_t cfg = {.batt_wh = s_local.batt_wh, .pv_peak_w = s_local.pv_peak_w, .level_w = s_local.level_w};
@@ -494,9 +495,9 @@ static void facade_tx(const kh_model_t *snap, int64_t t, float thr)
     kh_energy(snap, t, &cfg, &e);
     float w = 0;
     const bool ok = kh_power_total(snap, t, &w);
-    const float power_pm = ok && w > 0 ? w / ref * 1000.0f : 0.0f;
+    const float power_pm = ok ? kh_pscale_pm(&sc, w) : 0.0f; /* ‰ de la pleine puissance, jamais plus de 1000 */
     kh_alerts_t a;
-    kh_alerts(snap, &v, &e, power_pm, s_local.bound && !s_local.demo, t, &a);
+    kh_alerts(snap, &v, &e, s_local.bound && !s_local.demo, t, &a);
 
     khn_frame_t f[2];
     int n = 0;
@@ -510,7 +511,7 @@ static void facade_tx(const kh_model_t *snap, int64_t t, float thr)
         n++;
     }
     kp_knob_cfg_t kc;
-    kh_haptic_profile(&e, &cfg, ref, CONFIG_KHEPRI_KNOB_STRENGTH, &kc);
+    kh_haptic_profile(&e, &cfg, &sc, CONFIG_KHEPRI_KNOB_STRENGTH, &kc);
     if (v.maint) kc.profile = KP_KNOB_LOCKED;
     if (memcmp(&kc, &last_kc, sizeof kc) != 0 || t - last_cfg >= 500) {
         last_kc = kc;
@@ -833,6 +834,7 @@ void app_main(void)
     s_local.bench = MODE_BENCH;
     s_local.espnow_channel = CONFIG_KHEPRI_ESPNOW_CHANNEL;
     s_local.thrust_ref_w = CONFIG_KHEPRI_THRUST_REF_W;
+    s_local.thrust_max_w = CONFIG_KHEPRI_THRUST_MAX_W;
     s_local.batt_wh = CONFIG_KHEPRI_BATT_WH;
     s_local.pv_peak_w = CONFIG_KHEPRI_PV_PEAK_W;
     s_local.level_w = CONFIG_KHEPRI_LEVEL_POWER_W;

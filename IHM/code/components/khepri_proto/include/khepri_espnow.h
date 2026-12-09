@@ -78,8 +78,9 @@ enum {
     KHN_CMD_MARK = 0x2,      /* arg : code de marqueur (16 bits) → « mark » sur les nœuds  */
     KHN_CMD_LOG = 0x3,       /* arg : 1 démarre, 0 arrête l'enregistrement des chaussettes */
     KHN_CMD_HEARTBEAT = 0x4, /* arg : compteur (16 bits), 1 Hz — l'écran est vivant         */
-    KHN_CMD_THROTTLE = 0x5,  /* arg : consigne de régime en ‰ de la puissance de référence   */
-                             /*       (0 à 1220) ; le maître décide s'il l'applique          */
+    KHN_CMD_THROTTLE = 0x5,  /* arg : consigne de régime en ‰ de la PLEINE puissance         */
+                             /*       (0 à 1000, jamais plus de 100 %) ; le maître décide    */
+                             /*       s'il l'applique                                         */
     KHN_CMD_ACK_FIRE = 0x6,  /* coupe le signal sonore d'incendie (comme un appui sur la diode rouge) */
     KHN_CMD_FIRE_RESET = 0x7, /* remise à zéro après incendie ; le maître ne l'accepte qu'en mode SOL */
 };
