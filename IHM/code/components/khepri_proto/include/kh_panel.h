@@ -2,11 +2,13 @@
  * kh_panel.h — KHÉPRI : commandes de la façade vues par le logiciel (inverseurs, mode, coupure
  * propulsion) et règles qui en découlent pour les écrans.
  *
- * Matériel (carte façade r19, carte de contrôle) :
- *   - inverseur à trois positions verrouillé, ARRÊT en bas, SOL au milieu, VOL en haut. ARRÊT coupe
- *     l'alimentation : le logiciel ne voit donc que deux états, VOL et SOL (maintenance). Le maître lit
+ * Matériel (carte façade r19, carte de contrôle) : deux interrupteurs.
+ *   - interrupteur du bas, à trois positions verrouillées : ARRÊT en bas, SOL au milieu, VOL en haut. ARRÊT
+ *     coupe l'alimentation : le logiciel ne voit donc que deux états, VOL et SOL (maintenance). Le maître lit
  *     deux contacts (SW_VOL, SW_SOL) et les envoie bruts dans la trame KP_ID_PANEL ;
- *   - coupure propulsion : inverseur sous capot rouge, deux contacts (MARCHE, COUPURE).
+ *   - interrupteur du haut, sous capot rouge : COUPURE GÉNÉRALE (propulsion, BMS et MPPT), deux contacts
+ *     (MARCHE, COUPURE). Les noms `prop_cut` / KP_SW_PROP_* viennent de la première version, où il ne coupait
+ *     que la propulsion.
  *
  * Règles de sûreté (suite aux remarques de D. Colin) :
  *   - l'état de repos du logiciel est VOL : la maintenance n'est active que si le maître la signale
@@ -41,7 +43,7 @@ typedef enum { KH_MODE_VOL = 0, KH_MODE_MAINT = 1 } kh_mode_t;
 typedef struct {
     kh_mode_t mode;
     bool mode_fault; /* contacts VOL / SOL incohérents */
-    bool prop_cut;   /* propulsion coupée (ou contacts incohérents) */
+    bool prop_cut;   /* coupure générale (ou contacts incohérents) */
     bool prop_fault;
 } kh_sw_state_t;
 kh_sw_state_t kh_sw_decode(uint8_t sw);
@@ -60,7 +62,7 @@ typedef struct {
     bool known;       /* le maître (ou la simulation) a déjà donné le mode depuis le démarrage */
     bool fresh;       /* trame récente */
     bool maint;       /* mode == KH_MODE_MAINT */
-    bool prop_cut;    /* propulsion coupée */
+    bool prop_cut;    /* coupure générale : propulsion, BMS et MPPT coupés */
     bool prop_known;
     bool sw_fault;    /* inverseur en défaut depuis plus de KH_SW_FAULT_SHOW_MS */
     uint8_t fire;     /* KP_FIRE_* (garde le dernier état si le maître se tait : l'alerte ne s'éteint pas toute seule) */

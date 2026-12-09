@@ -13,18 +13,18 @@ README du dossier parent).
 
 ## Deux modes : VOL et MAINT
 
-Le mode vient de l'inverseur ARRÊT / SOL / VOL de la façade, lu par le maître et reçu dans la trame
+Le mode vient de l'interrupteur ARRÊT / SOL / VOL de la façade, lu par le maître et reçu dans la trame
 `0x682` (relayée par l'écran rond), exactement comme sur l'écran rond :
 
-| | VOL (inverseur en haut) | MAINT (inverseur sur SOL) |
+| | VOL (interrupteur en haut) | MAINT (interrupteur sur SOL) |
 |---|---|---|
 | Fond | noir | **bleu** et mot « MAINT » en bas à gauche |
 | Tactile | **aucun** | oui |
 | Pages | ÉNERGIE seule | ÉNERGIE, DÉTAILS, RÉGLAGES |
 | Wi-Fi, mises à jour | **coupés** (la liaison avec le rond reste) | disponibles |
 
-Au repos, sans trame fraîche ou avec des contacts incohérents : VOL. Propulsion coupée : « PROPULSION
-COUPÉE » en ambre ; inverseur douteux : « DÉFAUT INVERSEUR » en ambre.
+Au repos, sans trame fraîche ou avec des contacts incohérents : VOL. Coupure générale (interrupteur du haut,
+sous capot rouge) : « COUPURE GÉNÉRALE » en ambre ; interrupteur douteux : « DÉFAUT INVERSEUR » en ambre.
 **Incendie** : plein écran rouge « INCENDIE — procédure du manuel de vol », prioritaire sur tout ; une fois
 l'incendie maîtrisé (profil LATCH), « INCENDIE MÉMORISÉ » reste affiché jusqu'à la remise à zéro en
 maintenance. Carte d'essai sans maître : `KHEPRI_MODE_BENCH` (par défaut oui) garde MAINT tant que
@@ -43,8 +43,8 @@ l'inverseur n'a jamais parlé ; à désactiver dans l'instrument.
   longueur à 3,5 kW : les petits flux restent visibles. Sous 25 W, pas de flèche : le trait du
   zéro s'épaissit (bilan nul, la motorisation suit le soleil).
 - En haut, rien quand tout va bien ; sinon SIMULATION, ÉCRAN ROND PERDU, RECHERCHE ÉCRAN ROND,
-  PAS DE DONNÉES (le rond répond mais n'a rien à relayer), PROPULSION COUPÉE, DÉFAUT INVERSEUR.
-- Couleurs : **ambre = mise en garde** (batterie basse, liaison perdue, propulsion coupée…), **rouge = danger
+  PAS DE DONNÉES (le rond répond mais n'a rien à relayer), COUPURE GÉNÉRALE, DÉFAUT INVERSEUR.
+- Couleurs : **ambre = mise en garde** (batterie basse, liaison perdue, coupure générale…), **rouge = danger
   immédiat** avec procédure du manuel de vol (incendie). Une batterie basse n'est donc qu'ambre.
 
 Le bilan est mesuré à la batterie (U × I du BMS, trame 0x680) ; sans BMS, il est déduit du

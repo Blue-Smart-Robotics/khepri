@@ -18,6 +18,7 @@
 
 #include "kh_model.h"
 #include "kh_panel.h"
+#include "kh_ring.h"
 #include "kp_frames.h"
 
 #ifdef __cplusplus
@@ -40,6 +41,11 @@ void kh_alerts(const kh_model_t *m, const kh_panel_view_t *v, const kh_energy_t 
 
 /* Demande d'anneau (trame KP_ID_RING) : bright 0..255, thr_pct consigne en % de la référence */
 void kh_facade_ring(const kh_alerts_t *a, const kh_panel_view_t *v, float thr_pct, float power_pm, uint8_t bright, kp_ring_t *out);
+
+/* LED unique « moteur » (verte : moteur en marche, rouge : puissance maximale atteinte) : à appeler juste après
+ * kh_facade_ring, avec le même `power_pm` ; `s` garde l'hystérésis d'un appel à l'autre. Remplit out->mot.
+ * La coupure générale (interrupteur du haut) l'éteint. */
+void kh_facade_motled(kh_motled_t *s, const kh_panel_view_t *v, float power_pm, kp_ring_t *out);
 
 #ifdef __cplusplus
 }

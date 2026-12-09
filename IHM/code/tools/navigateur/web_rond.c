@@ -54,6 +54,8 @@ static bool s_roll_enabled = true;
 
 /* façade : anneau de LED, profil du bouton, sorties de l'alarme incendie */
 static kp_ring_t s_ring;
+static kh_motled_t s_motled;
+static kh_rgb_t s_mot_rgb;
 static kh_rgb_t s_rgb[KH_RING_N];
 static uint8_t s_rgb_bytes[KH_RING_N * 3];
 static kp_knob_cfg_t s_kcfg;
@@ -115,6 +117,7 @@ static void facade_tick(int64_t t)
     kh_alerts_t a;
     kh_alerts(&s_model, &s_view, &s_energy, power_pm, false, t, &a);
     kh_facade_ring(&a, &s_view, s_throttle, power_pm, (uint8_t)(s_local.brightness_pct * 255 / 100), &s_ring);
+    kh_facade_motled(&s_motled, &s_view, power_pm, &s_ring);
     kh_haptic_profile(&s_energy, &cfg, ref, KH_KNOB_DEFAULT_STRENGTH, &s_kcfg);
     if (s_view.maint) s_kcfg.profile = KP_KNOB_LOCKED;
     kh_demo_fire_outputs(t, &s_led, &s_buzzer, &s_led_mode);
@@ -182,6 +185,7 @@ WEB_EXPORT(step) void web_step(double now_ms)
     s_in_pushes = s_in_clicks = 0;
     s_roll_enabled = kh_screen_page() == KH_PAGE_MOTORS && !kh_screen_alarm_visible() && !s_view.maint;
     kh_ring_render(&s_ring, (uint32_t)s_now, s_rgb);
+    s_mot_rgb = kh_motled_render(s_ring.mot, s_ring.bright);
     for (int i = 0; i < KH_RING_N; i++) s_rgb_bytes[i * 3] = s_rgb[i].r, s_rgb_bytes[i * 3 + 1] = s_rgb[i].g, s_rgb_bytes[i * 3 + 2] = s_rgb[i].b;
     kh_screen_set_throttle(s_throttle, s_throttle_ms);
     bool fresh = s_snap_new;
@@ -230,6 +234,10 @@ WEB_EXPORT(prop_cut) int web_prop_cut(void) { return s_view.prop_known && s_view
 WEB_EXPORT(sw_fault) int web_sw_fault(void) { return s_view.sw_fault; }
 WEB_EXPORT(ring_n) int web_ring_n(void) { return KH_RING_N; }
 WEB_EXPORT(ring_ptr) const uint8_t *web_ring_ptr(void) { return s_rgb_bytes; } /* 16 × (R, G, B), LED 0 à 11,25° du bas, sens horaire */
+WEB_EXPORT(motor_led) int web_motor_led(void) { return s_ring.mot; } /* KP_MOT_OFF 0, RUN 1 (vert), MAX 2 (rouge) */
+WEB_EXPORT(motor_led_r) int web_motor_led_r(void) { return s_mot_rgb.r; } /* couleur de la LED moteur à cet instant */
+WEB_EXPORT(motor_led_g) int web_motor_led_g(void) { return s_mot_rgb.g; }
+WEB_EXPORT(motor_led_b) int web_motor_led_b(void) { return s_mot_rgb.b; }
 WEB_EXPORT(knob_locked) int web_knob_locked(void) { return s_kcfg.profile == KP_KNOB_LOCKED; }
 WEB_EXPORT(knob_force) float web_knob_force(float pm) { return s_kcfg.profile == KP_KNOB_LOCKED ? 0.0f : kh_haptic_force(&s_kcfg, pm); }
 WEB_EXPORT(knob_label) const char *web_knob_label(float pm)

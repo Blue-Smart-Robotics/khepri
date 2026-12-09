@@ -485,6 +485,7 @@ static void facade_tx(const kh_model_t *snap, int64_t t, float thr)
 {
     static int64_t last_ring, last_cfg;
     static kp_knob_cfg_t last_kc;
+    static kh_motled_t motled; /* hystérésis de la LED moteur (verte en marche, rouge à la puissance maximale) */
     const float ref = s_local.thrust_ref_w > 0 ? s_local.thrust_ref_w : 3500.0f;
     kh_panel_view_t v;
     kh_panel_view(snap, t, MODE_BENCH, &v);
@@ -503,6 +504,7 @@ static void facade_tx(const kh_model_t *snap, int64_t t, float thr)
         last_ring = t;
         kp_ring_t r;
         kh_facade_ring(&a, &v, thr, power_pm, (uint8_t)(s_local.brightness_pct * 255 / 100), &r);
+        kh_facade_motled(&motled, &v, power_pm, &r);
         f[n] = (khn_frame_t){.id = KP_ID_RING, .dlc = 8};
         kp_ring_pack(f[n].data, &r);
         n++;

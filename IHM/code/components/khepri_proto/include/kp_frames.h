@@ -94,20 +94,23 @@ static inline float kp_get_f32(const uint8_t *p) { uint32_t u = kp_get_u32(p); f
 #define KP_ID_RING     0x692u
 #define KP_ID_CMD      0x6F0u
 
-/* Contacts des inverseurs lus par le maître (PCA9555 U42), 1 = contact fermé. L'inverseur ARRÊT / SOL / VOL
- * (C&K 7211) alimente l'instrument en SOL et en VOL ; il ne reste que le contact VOL et le contact SOL. */
+/* Contacts des deux interrupteurs de la façade lus par le maître (PCA9555 U42), 1 = contact fermé.
+ *   - interrupteur du bas (C&K 7211, trois positions verrouillées) : ARRÊT / SOL / VOL. Il alimente l'instrument
+ *     en SOL et en VOL ; il ne reste que le contact VOL et le contact SOL.
+ *   - interrupteur du haut, sous capot rouge : COUPURE GÉNÉRALE (propulsion, BMS et MPPT). Les noms PROP_* sont
+ *     ceux de la première version, où il ne coupait que la propulsion ; les contacts n'ont pas changé. */
 enum {
-    KP_SW_VOL = 1u << 0,      /* inverseur en haut : VOL */
-    KP_SW_SOL = 1u << 1,      /* inverseur au milieu : SOL (maintenance) */
-    KP_SW_PROP_ON = 1u << 2,  /* coupure propulsion : levier en haut = MARCHE */
-    KP_SW_PROP_CUT = 1u << 3, /* levier en bas = COUPURE */
+    KP_SW_VOL = 1u << 0,      /* interrupteur du bas en haut : VOL */
+    KP_SW_SOL = 1u << 1,      /* interrupteur du bas au milieu : SOL (maintenance) */
+    KP_SW_PROP_ON = 1u << 2,  /* interrupteur du haut, levier en haut = MARCHE (tout est alimenté) */
+    KP_SW_PROP_CUT = 1u << 3, /* levier en bas = COUPURE GÉNÉRALE */
 };
 /* Incendie : l'alarme est indépendante du BMS (détecteur propre) ; la machine à états est kh_fire */
 enum { KP_FIRE_CLEAR = 0, KP_FIRE_ALARM, KP_FIRE_ACK, KP_FIRE_LATCHED };
 enum { KP_USB_VBUS = 1u << 0, KP_USB_CHARGING = 1u << 1, KP_USB_DATA = 1u << 2, KP_USB_OUT = 1u << 3 };
 enum {
     KP_PF_BACKUP = 1u << 0,         /* l'instrument vit sur sa batterie de secours */
-    KP_PF_PROP_CUT_SENT = 1u << 1,  /* la coupure propulsion a bien été transmise au BMS et aux MPPT */
+    KP_PF_PROP_CUT_SENT = 1u << 1,  /* la coupure générale a bien été transmise au BMS et aux MPPT */
     KP_PF_FIRE_SENSOR_FAULT = 1u << 2, /* détecteur d'incendie en défaut */
 };
 typedef struct {
@@ -153,16 +156,21 @@ static inline void kp_knob_cfg_unpack(const uint8_t d[8], kp_knob_cfg_t *c)
     c->profile = d[0]; c->fine_pm10 = d[1]; c->solar_pm = kp_get_u16(d + 2); c->level_pm = kp_get_u16(d + 4); c->strength = d[6]; c->flags = d[7];
 }
 
-/* Anneau de LED : ce que l'écran rond demande d'afficher (le STM32 dessine, kh_ring) */
+/* Anneau de LED : ce que l'écran rond demande d'afficher (le STM32 dessine, kh_ring).
+ * `mot` : LED unique « moteur » (une seule diode pour la marche et la puissance maximale) :
+ *   éteinte = moteurs arrêtés ou coupure générale, verte = moteur en marche, rouge = puissance maximale atteinte. */
 enum { KP_RING_OFF = 0, KP_RING_THROTTLE = 1, KP_RING_MAINT = 2 };
-typedef struct { uint8_t base; uint8_t alert; uint8_t fire; uint8_t bright; uint16_t value_pm; uint16_t power_pm; } kp_ring_t;
+enum { KP_MOT_OFF = 0, KP_MOT_RUN = 1, KP_MOT_MAX = 2 };
+typedef struct { uint8_t base; uint8_t alert; uint8_t fire; uint8_t bright; uint16_t value_pm; uint16_t power_pm; uint8_t mot; } kp_ring_t;
 static inline void kp_ring_pack(uint8_t d[8], const kp_ring_t *r)
 {
-    d[0] = r->base; d[1] = r->alert; d[2] = r->fire; d[3] = r->bright; kp_put_u16(d + 4, r->value_pm); kp_put_u16(d + 6, r->power_pm);
+    d[0] = (uint8_t)((r->base & 0x0Fu) | ((r->mot & 0x0Fu) << 4)); /* octet 0 : base (bits 0-3), LED moteur (bits 4-7) */
+    d[1] = r->alert; d[2] = r->fire; d[3] = r->bright; kp_put_u16(d + 4, r->value_pm); kp_put_u16(d + 6, r->power_pm);
 }
 static inline void kp_ring_unpack(const uint8_t d[8], kp_ring_t *r)
 {
-    r->base = d[0]; r->alert = d[1]; r->fire = d[2]; r->bright = d[3]; r->value_pm = kp_get_u16(d + 4); r->power_pm = kp_get_u16(d + 6);
+    r->base = d[0] & 0x0Fu; r->mot = d[0] >> 4;
+    r->alert = d[1]; r->fire = d[2]; r->bright = d[3]; r->value_pm = kp_get_u16(d + 4); r->power_pm = kp_get_u16(d + 6);
 }
 
 /* Commande écran → maître : le mot de 32 bits de khepri_espnow.h (khn_cmd) */

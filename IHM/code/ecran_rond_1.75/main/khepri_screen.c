@@ -972,7 +972,7 @@ static void update_mode(const kh_model_t *m, const kh_local_t *loc, int64_t now)
     }
 
     if (v.sw_fault) set_text(ui.prop, "DÉFAUT INVERSEUR");
-    else if (v.prop_known && v.prop_cut) set_text(ui.prop, "PROPULSION COUPÉE");
+    else if (v.prop_known && v.prop_cut) set_text(ui.prop, "COUPURE GÉNÉRALE");
     else set_text(ui.prop, "");
 
     /* remise à zéro de l'incendie : seulement en MAINT, et à la place de l'heure GPS (secondaire) */

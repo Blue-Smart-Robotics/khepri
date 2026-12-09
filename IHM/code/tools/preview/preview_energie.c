@@ -167,12 +167,12 @@ int main(int argc, char **argv)
     loc.peer.alive = true;
     for (int i = 0; i < 3; i++) step(&m, &t, 1000, &loc);
 
-    /* ---- façade : propulsion coupée, MAINT, incendie ---- */
+    /* ---- façade : coupure générale, MAINT, incendie ---- */
     kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_CUT);
-    step(&m, &t, 600, &loc);
-    dump(dir, "10_propulsion_coupee");
+    step(&m, &t, 4000, &loc); /* le temps que les moteurs retombent à zéro */
+    dump(dir, "10_coupure_generale");
     kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
-    step(&m, &t, 600, &loc);
+    step(&m, &t, 4000, &loc);
     ke_screen_show_page(KE_PAGE_ENERGY, false);
     step(&m, &t, 300, &loc);
     dump(dir, "11_maint_energie");

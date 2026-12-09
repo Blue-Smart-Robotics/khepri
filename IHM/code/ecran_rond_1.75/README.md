@@ -6,22 +6,27 @@ rectangulaire voisin ([`../ecran_energie_1.64`](../ecran_energie_1.64)).
 
 ![Aperçus](../docs/apercus/rond/planche.png)
 
-## Deux modes : VOL et MAINT (inverseur ARRÊT / SOL / VOL de la façade)
+## Deux modes : VOL et MAINT (interrupteur ARRÊT / SOL / VOL de la façade)
 
-Le maître lit l'inverseur (PCA9555) et envoie les contacts dans la trame `0x682` ; l'écran en déduit le mode
+Le maître lit les deux interrupteurs (PCA9555) et envoie les contacts dans la trame `0x682` ; l'écran en déduit le mode
 (`kh_panel.c`, même code que le maître et l'écran énergie).
 
-| | VOL (inverseur en haut) | MAINT (inverseur sur SOL, au sol) |
+| | VOL (interrupteur du bas en haut) | MAINT (interrupteur du bas sur SOL, au sol) |
 |---|---|---|
 | Fond | noir | **bleu** et mot « MAINT » |
 | Tactile | **aucun** (le bouton ou un appui change de page) | oui |
 | Page SYSTÈME, réglages, Wi-Fi, mises à jour | **n'existent pas** | disponibles |
 | Bouton moteur | consigne de régime | **verrouillé** (consigne tenue à zéro) |
-| Anneau de LED | selon l'état | bleu respirant |
+| Anneau de LED | selon l'état | **bleu fixe** |
 
 Au repos : VOL. MAINT n'existe que sur une trame fraîche (< 3,5 s) aux contacts cohérents ; deux contacts
-ouverts ou fermés ensemble donnent VOL, propulsion tenue pour coupée et « DÉFAUT INVERSEUR » en ambre.
-« PROPULSION COUPÉE » (inverseur sous capot rouge) s'affiche en ambre.
+ouverts ou fermés ensemble donnent VOL, coupure générale tenue pour active et « DÉFAUT INVERSEUR » en ambre.
+« COUPURE GÉNÉRALE » (interrupteur du haut, sous capot rouge : propulsion, BMS et MPPT) s'affiche en ambre.
+
+**Anneau de LED** (dessiné par le STM32, voir `docs/apercus/anneau.png`) : **balayage rouge rapide à deux têtes
+pour l'incendie**, balayage rouge plus lent à une tête pour l'alarme vibratoire, bleu fixe en MAINT, arc vert de la
+puissance en vol (ambre au-delà de 100 % ou en mise en garde). **LED moteur** (une seule) : verte quand le moteur
+tourne, rouge à la puissance maximale, éteinte à la coupure générale.
 
 **Ambre = mise en garde** (*Caution* : batterie sous 15 %, autonomie sous 30 min, liaison perdue, régime au-delà de
 100 %, vibration à surveiller, inverseur douteux). **Rouge = danger immédiat** avec procédure du manuel de vol
@@ -102,8 +107,8 @@ Différences gérées par ce choix :
 - pas d'AXP2101 : le « bouton PWR » devient le bouton **BOOT** (GPIO0) ;
 - pas de QMI8658 : aucun geste, la consigne de régime vient du bouton moteur par la façade ;
 - **UART1** vers la carte façade (STM32) sur GPIO17 (TX) / GPIO18 (RX), 921 600 bauds par défaut
-  (`KHEPRI_FACADE_UART_BAUD`, cadrage `kh_wire.h`) : télémétrie du maître, trames `0x682` (inverseurs, incendie)
-  et `0x690` (bouton) en entrée ; trames `0x691` (profil des crans), `0x692` (anneau de LED) et `0x6F0`
+  (`KHEPRI_FACADE_UART_BAUD`, cadrage `kh_wire.h`) : télémétrie du maître, trames `0x682` (interrupteurs, incendie)
+  et `0x690` (bouton) en entrée ; trames `0x691` (profil des crans), `0x692` (anneau de LED et LED moteur) et `0x6F0`
   (commandes) en sortie. Ce qu'il reçoit est relayé à l'écran énergie en ESP-NOW.
 
 ## Compiler

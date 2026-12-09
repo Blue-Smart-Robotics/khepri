@@ -744,7 +744,7 @@ static void update_status(const kh_model_t *m, const ke_local_t *loc, int64_t no
         set_text(ui.status, LV_SYMBOL_WARNING " DÉFAUT INVERSEUR");
         set_text_color(ui.status, KH_COL_AMBER);
     } else if (v->prop_known && v->prop_cut) {
-        set_text(ui.status, "PROPULSION COUPÉE");
+        set_text(ui.status, "COUPURE GÉNÉRALE");
         set_text_color(ui.status, KH_COL_AMBER);
     } else if (loc->demo || (m->simulated && kh_link_ok(m, now))) {
         set_text(ui.status, "SIMULATION");

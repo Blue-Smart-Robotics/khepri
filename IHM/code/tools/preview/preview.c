@@ -145,15 +145,15 @@ int main(int argc, char **argv)
     lv_timer_handler();
     dump(dir, "7_liaison_perdue");
 
-    /* ---- façade : mode SOL (MAINT), propulsion coupée, incendie ---- */
+    /* ---- façade : mode SOL (MAINT), coupure générale, incendie ---- */
     loc.bound = true;
     for (int i = 0; i < 3; i++) step(&m, &t, 1000, &loc, &knob); /* la liaison revient */
     kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_CUT);
     kh_screen_show_page(KH_PAGE_MOTORS, false);
-    step(&m, &t, 600, &loc, &knob);
-    dump(dir, "9_propulsion_coupee");
+    step(&m, &t, 4000, &loc, &knob); /* le temps que les moteurs retombent à zéro */
+    dump(dir, "9_coupure_generale");
     kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
-    step(&m, &t, 600, &loc, &knob);
+    step(&m, &t, 4000, &loc, &knob);
     dump(dir, "10_maint_moteurs");
     kh_screen_show_page(KH_PAGE_SYSTEM, false);
     step(&m, &t, 600, &loc, &knob);

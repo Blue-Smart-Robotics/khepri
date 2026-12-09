@@ -32,6 +32,31 @@ static float tri(uint32_t t_ms, uint32_t period_ms) /* 0..1..0, respiration douc
     return 0.5f - 0.5f * cosf(6.2831853f * x);
 }
 
+/* Balayage : `heads` têtes équidistantes qui tournent dans le sens horaire (LED 0, 1, 2…), chacune suivie
+ * d'une queue de `tail` LED qui s'éteint ; `floor_k` éclaire faiblement le reste de l'anneau pour qu'il ne
+ * soit jamais complètement noir pendant l'alerte. k = luminosité de la tête (0..1). */
+static void sweep(kh_rgb_t *o, uint32_t t_ms, uint32_t period_ms, int heads, float tail, float floor_k, float peak_k, uint8_t r,
+                  uint8_t g, uint8_t b)
+{
+    const float pos = (float)(t_ms % period_ms) / (float)period_ms * (float)KH_RING_N; /* tête, en LED */
+    const float gap = (float)KH_RING_N / (float)heads;
+    for (int i = 0; i < KH_RING_N; i++) {
+        float k = floor_k;
+        for (int h = 0; h < heads; h++) {
+            float d = fmodf(pos + gap * (float)h - (float)i, (float)KH_RING_N); /* LED derrière la tête */
+            if (d < 0) d += (float)KH_RING_N;
+            if (d < tail) {
+                const float kk = floor_k + (peak_k - floor_k) * (1.0f - d / tail);
+                if (kk > k) k = kk;
+            }
+        }
+        if (k > 1.0f) k = 1.0f;
+        o[i].r = (uint8_t)(r * k);
+        o[i].g = (uint8_t)(g * k);
+        o[i].b = (uint8_t)(b * k);
+    }
+}
+
 /* angle de la LED i compté depuis le départ de la jauge (0 % = 0°), dans [0, 360[ */
 static float led_rel_deg(int i)
 {
@@ -50,16 +75,30 @@ void kh_ring_render(const kp_ring_t *in, uint32_t t_ms, kh_rgb_t out[KH_RING_N])
     /* incendie : prioritaire, visible même en plein soleil */
     if (in->fire != KP_FIRE_CLEAR) {
         const float k = bright < 0.7f ? 0.7f : bright;
-        if (in->fire == KP_FIRE_LATCHED) fill(out, RED_R, RED_G, RED_B, ((t_ms % 1000u) < 500u) ? k * 0.6f : 0.0f);
-        else fill(out, RED_R, RED_G, RED_B, k);
+        if (in->fire == KP_FIRE_LATCHED) /* rappel : un balayage lent, sans plus */
+            sweep(out, t_ms, KH_RING_FIRE_LATCHED_PERIOD_MS, 1, 8.0f, 0.0f, k * 0.6f, RED_R, RED_G, RED_B);
+        else /* alarme (son coupé ou non) : balayage rapide à deux têtes */
+            sweep(out, t_ms, KH_RING_FIRE_PERIOD_MS, 2, 5.0f, 0.12f * k, k, RED_R, RED_G, RED_B);
         return;
     }
+    /* alarme vibratoire : balayage rouge d'une seule tête, moins pressé que l'incendie */
     if (in->alert >= 2) {
-        fill(out, RED_R, RED_G, RED_B, ((t_ms % 250u) < 125u) ? (bright < 0.6f ? 0.6f : bright) : 0.0f);
+        const float k = bright < 0.6f ? 0.6f : bright;
+        sweep(out, t_ms, KH_RING_VIB_PERIOD_MS, 1, 6.0f, 0.08f * k, k, RED_R, RED_G, RED_B);
         return;
     }
-    if (in->alert == 0 && in->base == KP_RING_MAINT) {
-        fill(out, BLU_R, BLU_G, BLU_B, bright * (0.35f + 0.65f * tri(t_ms, 4000)));
+    /* mode sol (maintenance) : bleu fixe, lisible de loin ; une mise en garde ajoute quatre points ambre */
+    if (in->base == KP_RING_MAINT) {
+        const float kb = bright < 0.2f ? 0.2f : bright;
+        fill(out, BLU_R, BLU_G, BLU_B, kb * 0.85f);
+        if (in->alert == 1) {
+            const float p = 0.35f + 0.65f * tri(t_ms, 2000);
+            for (int i = 0; i < KH_RING_N; i += 4) {
+                out[i].r = (uint8_t)(AMB_R * kb * p);
+                out[i].g = (uint8_t)(AMB_G * kb * p);
+                out[i].b = (uint8_t)(AMB_B * kb * p);
+            }
+        }
         return;
     }
     if (in->base != KP_RING_THROTTLE) return;
@@ -100,4 +139,33 @@ void kh_ring_render(const kp_ring_t *in, uint32_t t_ms, kh_rgb_t out[KH_RING_N])
             out[i].r = out[i].g = out[i].b = w;
         }
     }
+}
+
+/* ------------------------------------------------------------------ LED unique « moteur » */
+uint8_t kh_motled_update(kh_motled_t *s, float power_pm, bool cut)
+{
+    if (cut || !(power_pm > 0.0f)) { /* coupure générale, moteurs arrêtés ou mesure absente : éteinte */
+        s->run = s->max = false;
+        return KP_MOT_OFF;
+    }
+    if (power_pm >= (float)KH_MOTLED_MAX_ON_PM) s->max = true;
+    else if (power_pm < (float)KH_MOTLED_MAX_OFF_PM) s->max = false;
+    if (power_pm >= (float)KH_MOTLED_RUN_ON_PM) s->run = true;
+    else if (power_pm < (float)KH_MOTLED_RUN_OFF_PM) s->run = false;
+    if (s->max) s->run = true;
+    return s->max ? KP_MOT_MAX : s->run ? KP_MOT_RUN : KP_MOT_OFF;
+}
+
+kh_rgb_t kh_motled_render(uint8_t mot, uint8_t bright)
+{
+    const float b = (float)bright / 255.0f;
+    kh_rgb_t c = {0, 0, 0};
+    if (mot == KP_MOT_RUN) { /* un voyant d'état : visible de jour comme de nuit */
+        const float k = b < 0.25f ? 0.25f : b;
+        c.r = (uint8_t)(GRN_R * k), c.g = (uint8_t)(GRN_G * k), c.b = (uint8_t)(GRN_B * k);
+    } else if (mot == KP_MOT_MAX) { /* limite atteinte : plus fort que le vert */
+        const float k = b < 0.7f ? 0.7f : b;
+        c.r = (uint8_t)(RED_R * k), c.g = (uint8_t)(RED_G * k), c.b = (uint8_t)(RED_B * k);
+    }
+    return c;
 }
