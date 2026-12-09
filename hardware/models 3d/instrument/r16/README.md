@@ -1,8 +1,11 @@
 # Instrument KHEPRI, pile r16 : export de présentation
 
 - **Date :** 7 décembre 2026, réexporté le 8 décembre (façade r19 : inverseur à trois positions ARRÊT / SOL / VOL à la
-  place de MARCHE/ARRÊT et VOL/SOL, capot rouge de la coupure propulsion retourné, encoches de détrompage, anneau
-  lumineux en C de r18)
+  place de MARCHE/ARRÊT et VOL/SOL, capot rouge de la coupure propulsion retourné, encoches de détrompage), puis le 9 décembre
+  (**r20** : l'anneau lumineux en C est remplacé par une carte LED annulaire de 16 LED autour du rotor, au-dessus de la face
+  (`Carte_LED_anneau`), et une bande transparente fixe sous le bouton (`Bande_LED`) ; le bas de la bague et du spacer remonte
+  de z 12,4 à 14,5, le capot reçoit une gorge et un trou de fils. Voir
+  [`ETUDE_carte_led_dediee.md`](../../../BSR%20flight%20power%20module/carte_facade/anneau_led/ETUDE_carte_led_dediee.md))
 - **Source :** `SmartKnob_KHEPRI_175_TDB.SLDASM`, configuration « Fiches coudées » (et « Fiches droites » pour les fichiers `_droites`), cartes façade, contrôle et BSR Drive r16
   (USB de façade, câble GH 4 J30 → J29).
 - **Apparences :** tableau de bord (`Tableau_de_bord_ep3`) en carbone (apparence SolidWorks « carbon fiber eproxy 2d ») ;
@@ -12,8 +15,8 @@
 
 | Fichier | Contenu |
 |---|---|
-| `instrument_KHEPRI_r16.step.zip` | STEP AP214 (`AUTOMOTIVE_DESIGN`) de l'assemblage complet, arbre et noms conservés, couleurs par face. 113 Mo décompressé (au-delà de la limite GitHub de 100 Mo, d'où le zip). |
-| `instrument_KHEPRI_r16.glb` | glTF binaire exporté par SolidWorks, **avec la texture carbone** (couleur, rugosité, normales). Extensions requises : `KHR_materials_sheen`, `KHR_materials_specular`. 1 326 maillages, pas de simplification. |
+| `instrument_KHEPRI_r16.step.zip` | STEP AP214 (`AUTOMOTIVE_DESIGN`) de l'assemblage complet, arbre et noms conservés, couleurs par face. 111 Mo décompressé (au-delà de la limite GitHub de 100 Mo, d'où le zip). |
+| `instrument_KHEPRI_r16.glb` | glTF binaire exporté par SolidWorks, **avec la texture carbone** (couleur, rugosité, normales). Extensions requises : `KHR_materials_sheen`, `KHR_materials_specular`. Pas de simplification. |
 | `instrument_KHEPRI_r16_*.png` | Vues iso avant, face, iso arrière, côté droit. |
 | `instrument_KHEPRI_r16_droites.step.zip`, `instrument_KHEPRI_r16_droites.glb`, `instrument_KHEPRI_r16_droites_iso_*.png` | Même instrument, configuration « Fiches droites » : fiches de phase et de bus DC droites au lieu de coudées. Mêmes apparences, même repère, même arbre (seules les fiches changent) : on peut basculer d'un modèle à l'autre sur le site. |
 
