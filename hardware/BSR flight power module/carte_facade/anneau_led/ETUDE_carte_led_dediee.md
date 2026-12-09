@@ -1,8 +1,10 @@
 # Étude r20 : anneau LED autour du rotor, bande transparente fixe sous le bouton
 
-Statut : **étude**. Rien n'est modifié dans les cartes, le capot, la bague, le spacer ni l'assemblage SolidWorks. Mesures faites sur
-l'export 3D de l'instrument (assemblage r19, [`../../../models 3d/instrument/r16/`](../../../models%203d/instrument/r16/)), repère de
-l'assemblage : axe du bouton à l'origine, z 0 = dessus de la carte façade, face du tableau = z 12.
+Statut : **réalisé dans SolidWorks le 9 décembre (r20)** : plaque du capot, bague, spacer et assemblage modifiés, `Carte_LED_anneau` et
+`Bande_LED` créées, ancien anneau en C retiré (voir [Réalisé dans SolidWorks](#réalisé-dans-solidworks-r20-9-déc)). **Les cartes
+KiCad ne sont pas modifiées** (en attente de validation de l'étude, voir « Travail de la r20 »). Mesures de l'étude faites sur
+l'export 3D de l'instrument avant modification (assemblage r19, [`../../../models 3d/instrument/r16/`](../../../models%203d/instrument/r16/)),
+repère de l'assemblage : axe du bouton à l'origine, z 0 = dessus de la carte façade, face du tableau = z 12.
 
 Idée étudiée (Antoine, 9 déc.) : le bouton s'arrête un peu plus haut ; une **bande immobile et transparente** est posée au-dessus du
 tableau, juste sous le bouton, et **éclairée de l'intérieur** par une carte LED qui entoure le rotor moteur, au-dessus de la face,
@@ -120,15 +122,43 @@ Jeux relevés ([`resultats_b.json`](../doc/etude_led_r20/resultats_b.json)) :
 8. **Fixation de la bande** : pied collé sur la plaque (surface de colle d'environ 80 mm²) ; sinon 3 ergots dans la plaque. Pas de pièce fixe plus proche que 0,4 mm du carbone à 180°.
 9. **Essai** de la bande (impression résine claire poncée, ou PMMA usiné) et de la carte de 1,0 mm dans sa gorge.
 
-## Si tu valides : travail de la r20
+## Réalisé dans SolidWorks (r20, 9 déc.)
 
-- KiCad : nouveau projet `carte_led_anneau` (1 anneau, 16 LED) ; carte façade : retirer D110 à D117 et C150 à C157, ajouter les 3 points de liaison ; DRC et vues.
-- SolidWorks : plaque du capot (gorge, trou, fente r18 rebouchée), raccourcir `Bague_Rotative_175_TDB` et `RotorSpacer_TDB` à z 14,5, créer
-  `Carte_LED_anneau` et `Bande_LED`, retirer `Anneau_LED_C`, MountBase opaque, interférences, vues, réexport STEP / GLB.
-- Liste de Halil : D110 à D117 et C150 à C157 retirés de la carte façade, 3 points ajoutés, U105 et C149 conservés.
+Pièces dans `V4_Carte_facade\02_reconstruction\` (modifiées, sauvegardes `*_avant_r20`) et `V4_Carte_facade\15_anneau_led_r20\` (neuves).
+Toutes dessinées dans le repère de l'assemblage (axe du bouton = Z, face du tableau à z 12).
+
+| Pièce | Modification | Volume avant → après |
+|---|---|---|
+| `Capot_Facade_Octo` | ancienne fente r18 rebouchée (`Logement_anneau_LED_r18` supprimée, +763,4 mm³) ; `Gorge_carte_LED_r20` : r 17,2 à 21,6, de z 11 à 12 (−536,3 mm³) ; `Trou_fils_LED_r20` : Ø 2 à 67,5°, r 18,6, de z 8 à 12 (−6,3 mm³, traverse les 2 mm de plaque sous la gorge) | 17 080,7 → 17 301,5 mm³ |
+| `Bague_Rotative_175_TDB` | `Remontee_bas_r20` : tout ce qui est sous z 14,5 est enlevé (peau, pattes de fixation des bras), bas de z 12,4 à z 14,5 | 11 358,8 → 9 853,0 mm³ |
+| `RotorSpacer_TDB` | idem : manchon et 5 bras raccourcis, bas à z 14,5 ; le disque du haut (z 18,8 à 20,25) est inchangé | 2 432,7 → 2 022,1 mm³ |
+| **`Carte_LED_anneau`** (neuve) | FR4 1,0 mm r 17,4 à 21,4 (z 11 à 12), trou Ø 1,6 pour les fils ; 16 LED SK6812 4,0 × 1,6 × 2,0 mm (z 12 à 14) tous les 22,5° à partir de 11,25°, face émettrice à r 21,2 ; 16 condensateurs 100 nF (0402) à r 18,6, z 12 à 12,5. 33 corps séparés (carte, LED, condensateurs), couleurs vert / blanc / brun | 694,4 mm³ |
+| **`Bande_LED`** (neuve) | PMMA r 21,6 à 27,5, z 12,2 à 14,2 (1 820,2 mm³) et pied de collage r 21,6 à 22,2, z 12,0 à 12,2 (16,5 mm³) ; un seul corps, apparence opale (transparence 35 %) | 1 836,7 mm³ |
+
+Assemblage `SmartKnob_KHEPRI_175_TDB.SLDASM` (sauvegarde `_avant_r20`) : `Anneau_LED_C-1` retiré, `Carte_LED_anneau-1` et `Bande_LED-1` posées
+(transformation identité, fixes). Boîtes vérifiées dans l'assemblage : ensemble bague z 14,5 à 35 ; carte LED z 11 à 14 (r ≤ 21,4) ;
+bande z 12 à 14,2 (r ≤ 27,5). `MountBase` était déjà opaque (transparence 0), rien à changer.
+
+**Interférences** (détection SolidWorks, coïncidences non comptées) : aucune entre la carte LED, la bande, le capot, la bague, le spacer,
+le rotor, `MountBase` et le bouton. La détection signale 596 interférences dans l'ensemble de l'assemblage (visserie, cartes, composants
+importés) : hors du périmètre de cette modification, non analysées.
+
+**Carte façade dans SolidWorks** : le sous-ensemble `Carte_facade_octo_r19b` garde encore ses 8 LED latérales D110 à D117 et leurs condensateurs
+C150 à C157 (sans effet sur les nouvelles pièces : z −1,6 à 2) ; ils partiront avec la modification KiCad si l'étude est validée.
+
+Scripts : `outils/sw_r20.py` (b : sauvegardes et pièces vides ; m : macros ; c, pf : couleurs ; a : assemblage ; i : interférences ; v : vues),
+`outils/gen_macros_r20.py` (écrit les macros VBA dans `outils/macros_r20/`). Piège rencontré : la coupe d'extrusion de SolidWorks part **vers −Z**
+depuis le plan de face (le décalage de départ est le **haut** de la coupe), contrairement à l'extrusion, qui part vers +Z.
+
+## Travail de la r20 : ce qui reste
+
+- **KiCad** : nouveau projet `carte_led_anneau` (1 anneau, 16 LED, trou de fils) ; carte façade : retirer D110 à D117 et C150 à C157, ajouter les 3 points de liaison ; DRC et vues. Pas fait (SolidWorks demandé d'abord).
+- **Liste de Halil** : D110 à D117 et C150 à C157 retirés de la carte façade, 3 points ajoutés, U105 et C149 conservés.
+- **À vérifier** : les 9 points de la section « À vérifier avant de décider » ci-dessus restent ouverts (tenue du spacer, dimension de la LED, VEML7700, essai de la bande).
 
 ## Reproduire
 
-`python outils/etude_led_r20/etude_led_r20b.py` (numpy, trimesh, shapely, matplotlib) relit le GLB, refait les coupes, les jeux
+`python outils/etude_led_r20/etude_led_r20b.py` (numpy, trimesh, shapely, matplotlib) relit le GLB **d'avant la r20**, refait les coupes, les jeux
 ([`resultats_b.json`](../doc/etude_led_r20/resultats_b.json)) et les deux vues. L'étude précédente (arcs dans la plaque) :
-`python outils/etude_led_r20/etude_led_r20.py`.
+`python outils/etude_led_r20/etude_led_r20.py`. Vérification du modèle construit, sur l'export d'après la r20 :
+`python outils/etude_led_r20/verif_r20_realise.py` (écrit `doc/etude_led_r20/resultats_r20_realise.json` et deux figures ; **pas encore lancé** sur l'export d'après la r20, non disponible au moment de l'écriture).

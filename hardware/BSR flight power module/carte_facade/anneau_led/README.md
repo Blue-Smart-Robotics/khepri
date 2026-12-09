@@ -1,8 +1,9 @@
 # Guide de lumière en L autour du bouton (r18, r18b)
 
-> **Étude r20 (9 déc.)** : remplacer ce guide en L par un anneau LED de 16 SK6812 autour du rotor, au-dessus de la face, qui éclaire
-> à travers une bande transparente fixe posée sous le bouton (le bouton remonte de 2,1 mm) ; cercle complet possible. Voir
-> [`ETUDE_carte_led_dediee.md`](ETUDE_carte_led_dediee.md). Pas encore décidé ; ce qui suit reste l'état de l'assemblage.
+> **r20 (9 déc.)** : ce guide en L est **remplacé dans l'assemblage SolidWorks** par un anneau de 16 SK6812 autour du rotor, au-dessus de la
+> face, qui éclaire à travers une bande transparente fixe posée sous le bouton (le bouton remonte de 2,1 mm). `Anneau_LED_C` n'est plus
+> dans l'assemblage ; les cartes KiCad ne sont pas encore modifiées (pas encore décidé). Voir
+> [`ETUDE_carte_led_dediee.md`](ETUDE_carte_led_dediee.md). Ce qui suit décrit l'état de r18, gardé pour l'historique.
 
 Les 8 LED SK6812 latérales de la carte façade (cercle de rayon 15 à 18 mm autour de l'axe du bouton, z 0 à 2, comme le
 SmartKnob View d'origine) éclairent une pièce translucide, `Anneau_LED_C`, qui affleure la façade autour de la bague.

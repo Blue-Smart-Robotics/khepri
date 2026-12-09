@@ -1,0 +1,107 @@
+Dim swApp As Object
+Dim Part As Object
+Dim LogF As String
+Dim NFail As Integer
+
+Sub Lg(s)
+    Open LogF For Append As #3
+    Print #3, s
+    Close #3
+End Sub
+
+Function PlaneFeat(idx)
+    Dim f As Object
+    Dim n As Integer
+    Set f = Part.FirstFeature
+    n = 0
+    Do While Not f Is Nothing
+        If f.GetTypeName2 = "RefPlane" Then
+            n = n + 1
+            If n = idx Then
+                Set PlaneFeat = f
+                Exit Function
+            End If
+        End If
+        Set f = f.GetNextFeature
+    Loop
+    Set PlaneFeat = Nothing
+End Function
+
+Function Vol()
+    On Error Resume Next
+    Dim mp As Object
+    Vol = -1
+    Set mp = Part.Extension.CreateMassProperty
+    If Not mp Is Nothing Then Vol = mp.Volume * 1000000000#
+End Function
+
+Function BoxStr()
+    On Error Resume Next
+    Dim v As Variant
+    v = Part.GetPartBox(True)
+    BoxStr = Format(v(0) * 1000, "0.000") & ";" & Format(v(1) * 1000, "0.000") & ";" & Format(v(2) * 1000, "0.000") & ";" & Format(v(3) * 1000, "0.000") & ";" & Format(v(4) * 1000, "0.000") & ";" & Format(v(5) * 1000, "0.000")
+End Function
+
+Sub Report(f, nm)
+    On Error Resume Next
+    If f Is Nothing Then
+        NFail = NFail + 1
+        Lg "FAIL|" & nm
+    Else
+        f.Name = nm
+        Lg "ok|" & nm & "|vol=" & Format(Vol(), "0.000") & "|box=" & BoxStr()
+    End If
+End Sub
+
+Sub main()
+    Set swApp = Application.SldWorks
+    LogF = "C:\Users\amass\Desktop\Smart Knob Facade\V4_Carte_facade\02_reconstruction\logs\RotorSpacer_TDB.log"
+    Open LogF For Output As #3
+    Print #3, "start|RotorSpacer_TDB"
+    Close #3
+    Dim SM As Object, FM As Object, pf As Object, sg As Object, ax As Object
+    Dim skf As Object, fe As Object, sd As Object
+    Dim vv As Variant
+    Dim NBad As Integer
+    Dim e1 As Long, w1 As Long, bb As Boolean
+    Set Part = swApp.OpenDoc6("C:\Users\amass\Desktop\Smart Knob Facade\V4_Carte_facade\02_reconstruction\RotorSpacer_TDB.SLDPRT", 1, 1, "", e1, w1)
+    If Part Is Nothing Then
+        Lg "FAIL|open"
+        Exit Sub
+    End If
+    swApp.ActivateDoc3 Part.GetTitle, False, 0, e1
+    Lg "init|vol=" & Format(Vol(), "0.000") & "|box=" & BoxStr()
+    Set SM = Part.SketchManager
+    Set FM = Part.FeatureManager
+    NFail = 0
+    SM.DisplayWhenAdded = False
+    On Error Resume Next
+    Set pf = PlaneFeat(1)
+    Part.ClearSelection2 True
+    pf.Select2 False, 0
+    SM.InsertSketch True
+    SM.AddToDB = True
+    NBad = 0
+    Set ax = Nothing
+    Set sg = SM.CreateCircleByRadius(0.000000000, 0.000000000, 0, 0.032000000)
+    If sg Is Nothing Then NBad = NBad + 1
+    SM.AddToDB = False
+    SM.InsertSketch True
+    Set skf = Part.FeatureByPositionReverse(0)
+    If skf.GetTypeName2 = "FlatPattern" Then Set skf = Part.FeatureByPositionReverse(1)
+    skf.Name = "Esquisse_Remontee_bas_r20"
+    Lg "sk|Esquisse_Remontee_bas_r20|n=1|bad=" & NBad
+    Part.ClearSelection2 True
+    skf.Select2 False, 0
+    Set fe = FM.FeatureCut4(True, False, False, 0, 0, 0.016000000, 0.0, False, False, False, False, 0, 0, False, False, False, False, False, True, True, True, True, False, 3, 0.014500000, False, False)
+    Call Report(fe, "Remontee_bas_r20")
+    SM.DisplayWhenAdded = True
+    Part.ClearSelection2 True
+    Part.ViewZoomtofit2
+    e1 = 0: w1 = 0
+    Part.ForceRebuild3 False
+    bb = Part.Save3(1, e1, w1)
+    Lg "save_prt|" & bb & "|" & e1
+    Lg "final|vol=" & Format(Vol(), "0.000") & "|box=" & BoxStr() & "|fails=" & NFail
+    Lg "end"
+End Sub
