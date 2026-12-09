@@ -1,0 +1,115 @@
+{
+ "fichier": "instrument_KHEPRI_r16.glb",
+ "groupes_presents": [
+  "MountBase",
+  "Rotor",
+  "Stator",
+  "bague",
+  "bande",
+  "capot",
+  "carte_led",
+  "ecran164",
+  "inverseur",
+  "spacer",
+  "tableau"
+ ],
+ "boites_mm_[xmin,ymin,zmin],[xmax,ymax,zmax]": {
+  "carte_led": [
+   [
+    -21.4,
+    -21.39,
+    11.0
+   ],
+   [
+    21.4,
+    21.39,
+    14.0
+   ]
+  ],
+  "bande": [
+   [
+    -27.5,
+    -27.49,
+    12.0
+   ],
+   [
+    27.5,
+    27.49,
+    14.2
+   ]
+  ],
+  "capot": [
+   [
+    -22.67,
+    -40.0,
+    -0.0
+   ],
+   [
+    57.33,
+    40.0,
+    12.0
+   ]
+  ],
+  "bague": [
+   [
+    -27.0,
+    -27.0,
+    14.5
+   ],
+   [
+    27.0,
+    27.0,
+    35.0
+   ]
+  ],
+  "spacer": [
+   [
+    -18.48,
+    -21.52,
+    14.5
+   ],
+   [
+    22.5,
+    21.52,
+    20.25
+   ]
+  ]
+ },
+ "rayons_mini_maxi_mm": {
+  "carte_led": [
+   17.4,
+   21.4
+  ],
+  "bande": [
+   21.6,
+   27.5
+  ],
+  "bague": [
+   20.91,
+   27.0
+  ],
+  "spacer": [
+   8.0,
+   22.5
+  ]
+ },
+ "carte_led_z_min_max_mm": [
+  11.0,
+  14.0
+ ],
+ "bas_du_spacer_z_mm": 14.5,
+ "bas_de_la_bague_z_mm": 14.5,
+ "jeux_mm": {
+  "carte_led_a_spacer": 0.5,
+  "carte_led_a_bague": 0.5,
+  "bande_a_bague": 0.3,
+  "bande_a_spacer": 0.3,
+  "bande_a_tableau_carbone": 0.2,
+  "bande_a_capot_(pied_collé : contact)": 0.0,
+  "carte_led_a_capot_(carte posée dans la gorge : contact)": 0.001,
+  "carte_led_a_bande": 0.163,
+  "carte_led_a_Rotor": 1.363,
+  "carte_led_a_MountBase": 5.537
+ },
+ "ancien_anneau_en_C_encore_present": false
+}

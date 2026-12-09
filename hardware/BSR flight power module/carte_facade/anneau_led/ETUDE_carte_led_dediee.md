@@ -146,6 +146,24 @@ importés) : hors du périmètre de cette modification, non analysées.
 **Carte façade dans SolidWorks** : le sous-ensemble `Carte_facade_octo_r19b` garde encore ses 8 LED latérales D110 à D117 et leurs condensateurs
 C150 à C157 (sans effet sur les nouvelles pièces : z −1,6 à 2) ; ils partiront avec la modification KiCad si l'étude est validée.
 
+**Mesuré sur l'export 3D d'après la r20** (`instrument_KHEPRI_r16.glb`, [`resultats_r20_realise.json`](../doc/etude_led_r20/resultats_r20_realise.json)) :
+l'ancien anneau en C a disparu, les boîtes et rayons sont ceux du tableau ci-dessus (carte r 17,4 à 21,4 et z 11 à 14 ; bande r 21,6 à 27,5 et z 12 à 14,2 ;
+bague et spacer à z 14,5). Jeux, mesurés sur la surface des maillages (valeurs un peu plus faibles que les cotes à cause du facettage des cercles) :
+
+| Jeu | Prévu | Mesuré sur l'export |
+|---|---|---|
+| Dessus des LED sous le spacer / sous la bague | 0,5 mm | 0,5 / 0,5 mm |
+| Bande sous la bague / sous le spacer | 0,3 mm | 0,3 / 0,3 mm |
+| Bande au carbone du tableau | 0,2 mm | 0,2 mm |
+| Bande sur le capot (pied collé) | contact | 0 |
+| Carte dans sa gorge (affleurement) | contact | 0,001 mm |
+| Carte à la bande | 0,2 mm (bord de carte à bande) | 0,163 mm |
+| Carte au rotor | n.c. | 1,36 mm |
+| Carte à `MountBase` | n.c. | 5,54 mm |
+
+Figures : [`coupes radiales`](../doc/etude_led_r20/r20_realise_coupes.png) (11,25° sur l'axe d'une LED, 0° sur un bras du spacer, 180° au bord du carbone) et
+[`coupe à z = 13`](../doc/etude_led_r20/r20_realise_plan.png) (16 LED dans la bande).
+
 Scripts : `outils/sw_r20.py` (b : sauvegardes et pièces vides ; m : macros ; c, pf : couleurs ; a : assemblage ; i : interférences ; v : vues),
 `outils/gen_macros_r20.py` (écrit les macros VBA dans `outils/macros_r20/`). Piège rencontré : la coupe d'extrusion de SolidWorks part **vers −Z**
 depuis le plan de face (le décalage de départ est le **haut** de la coupe), contrairement à l'extrusion, qui part vers +Z.
@@ -161,4 +179,5 @@ depuis le plan de face (le décalage de départ est le **haut** de la coupe), co
 `python outils/etude_led_r20/etude_led_r20b.py` (numpy, trimesh, shapely, matplotlib) relit le GLB **d'avant la r20**, refait les coupes, les jeux
 ([`resultats_b.json`](../doc/etude_led_r20/resultats_b.json)) et les deux vues. L'étude précédente (arcs dans la plaque) :
 `python outils/etude_led_r20/etude_led_r20.py`. Vérification du modèle construit, sur l'export d'après la r20 :
-`python outils/etude_led_r20/verif_r20_realise.py` (écrit `doc/etude_led_r20/resultats_r20_realise.json` et deux figures ; **pas encore lancé** sur l'export d'après la r20, non disponible au moment de l'écriture).
+`python outils/etude_led_r20/verif_r20_realise.py [instrument_KHEPRI_r16.glb]` (sans argument, lit le GLB du dépôt) écrit `doc/etude_led_r20/resultats_r20_realise.json`
+et les deux figures `r20_realise_coupes.png` et `r20_realise_plan.png` ; lancé le 9 décembre sur l'export d'après la r20 (numpy, scipy, trimesh, shapely, matplotlib).

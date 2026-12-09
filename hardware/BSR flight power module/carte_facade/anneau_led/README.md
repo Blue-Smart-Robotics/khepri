@@ -3,7 +3,9 @@
 > **r20 (9 déc.)** : ce guide en L est **remplacé dans l'assemblage SolidWorks** par un anneau de 16 SK6812 autour du rotor, au-dessus de la
 > face, qui éclaire à travers une bande transparente fixe posée sous le bouton (le bouton remonte de 2,1 mm). `Anneau_LED_C` n'est plus
 > dans l'assemblage ; les cartes KiCad ne sont pas encore modifiées (pas encore décidé). Voir
-> [`ETUDE_carte_led_dediee.md`](ETUDE_carte_led_dediee.md). Ce qui suit décrit l'état de r18, gardé pour l'historique.
+> [`ETUDE_carte_led_dediee.md`](ETUDE_carte_led_dediee.md). Nouvelles pièces (STEP dans `step/`) : `Carte_LED_anneau.step` (FR4 r 17,4 à 21,4,
+> 16 LED, 16 condensateurs, 33 corps) et `Bande_LED.step` (PMMA r 21,6 à 27,5, z 12,2 à 14,2, pied de collage). Le STEP du capot repris est
+> `../usb_c/step/Capot_Facade_Octo.step` (gorge, trou de fils, fente r18 rebouchée). Ce qui suit décrit l'état de r18, gardé pour l'historique.
 
 Les 8 LED SK6812 latérales de la carte façade (cercle de rayon 15 à 18 mm autour de l'axe du bouton, z 0 à 2, comme le
 SmartKnob View d'origine) éclairent une pièce translucide, `Anneau_LED_C`, qui affleure la façade autour de la bague.

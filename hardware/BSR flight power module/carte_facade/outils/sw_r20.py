@@ -121,3 +121,17 @@ if step == "v":
     vue("V5s_anneau_led_B_sans_bague.png", 7, garde=("Carte_LED", "Bande_LED", "Capot_Facade_Octo", "MountBase"), zoom=("Bande_LED",), k=0.8)
     sw.SetUserPreferenceIntegerValue(6, old[0]); sw.SetUserPreferenceIntegerValue(9, old[1]); sw.SetUserPreferenceToggle(28, old[2])
     t.ShowNamedView2("", 7); t.ViewZoomtofit2(); e, w = ref(), ref(); P("save", t.Save3(1, e, w)); P("RESULT OK")
+if step == "pf":    # couleurs posees aussi sur les faces des pieces neuves (le STEP les emporte)
+    OPALE = [0.97, 0.97, 0.95, 0.6, 0.8, 0.3, 0.3, 0.35, 0.15]; FR4 = [0.05, 0.45, 0.18, 0.6, 0.4, 0.3, 0.3, 0.0, 0.0]
+    LED = [0.96, 0.96, 0.92, 0.8, 0.5, 0.3, 0.3, 0.0, 0.0]; CAP = [0.55, 0.38, 0.2, 0.6, 0.4, 0.3, 0.3, 0.0, 0.0]
+    for nom in ("Bande_LED", "Carte_LED_anneau"):
+        e, w = ref(), ref(); d = sw.OpenDoc6(AN + "\\" + nom + ".SLDPRT", 1, 1, "", e, w); nf = 0
+        for b in (d.GetBodies2(-1, False) or []):
+            if nom == "Bande_LED": v = OPALE
+            else:
+                bx = b.GetBodyBox(); h = (bx[3] - bx[0]) * 1000
+                v = FR4 if h > 30 else (LED if h > 2 else CAP)
+            va = VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, v); b.MaterialPropertyValues2 = va
+            for f in (b.GetFaces() or []): f.MaterialPropertyValues = va; nf += 1
+        e1, w1 = ref(), ref(); P(nom, "faces", nf, "save", d.Save3(1, e1, w1), e1.value); sw.CloseDoc(d.GetTitle)
+    P("RESULT OK")
