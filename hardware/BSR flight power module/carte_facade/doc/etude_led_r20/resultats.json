@@ -1,0 +1,101 @@
+{
+ "secteurs_libres_deg": {
+  "mur_ecran_0.6": [
+   [
+    -112.0,
+    -31.0
+   ],
+   [
+    31.0,
+    112.0
+   ]
+  ],
+  "mur_ecran_1.0": [
+   [
+    -112.0,
+    -32.5
+   ],
+   [
+    32.5,
+    112.0
+   ]
+  ],
+  "mur_ecran_1.5": [
+   [
+    -110.5,
+    -34.5
+   ],
+   [
+    34.5,
+    110.5
+   ]
+  ]
+ },
+ "jeux_mini_de_la_fente_mm": {
+  "z9.2": {
+   "tableau": 1.42,
+   "ecran164": 16.03,
+   "visserie": 3.96,
+   "inverseur": 10.84,
+   "poche_ecran_capot": 1.68,
+   "bord_disque_facade": 1.25,
+   "interference_aire_mm2": 0.0
+  },
+  "z10.0": {
+   "tableau": 1.42,
+   "ecran164": 6.73,
+   "visserie": 3.96,
+   "inverseur": 10.84,
+   "poche_ecran_capot": 1.68,
+   "bord_disque_facade": 1.25,
+   "interference_aire_mm2": 0.0
+  },
+  "z10.5": {
+   "tableau": 1.42,
+   "ecran164": 2.84,
+   "visserie": 3.96,
+   "inverseur": 10.84,
+   "poche_ecran_capot": 1.68,
+   "bord_disque_facade": 1.25,
+   "interference_aire_mm2": 0.0
+  },
+  "z11.0": {
+   "tableau": 1.42,
+   "ecran164": 2.84,
+   "visserie": 3.96,
+   "inverseur": 10.84,
+   "poche_ecran_capot": 1.68,
+   "bord_disque_facade": 1.25,
+   "interference_aire_mm2": 0.0
+  },
+  "z11.8": {
+   "tableau": 1.42,
+   "ecran164": 1.34,
+   "visserie": 3.96,
+   "inverseur": 10.84,
+   "bord_disque_facade": 1.25,
+   "interference_aire_mm2": 0.0
+  }
+ },
+ "pas_des_LED": {
+  "4": {
+   "pas_mm": 9.75,
+   "ecart_entre_boitiers_mm": 5.75
+  },
+  "5": {
+   "pas_mm": 7.31,
+   "ecart_entre_boitiers_mm": 3.31
+  },
+  "6": {
+   "pas_mm": 5.85,
+   "ecart_entre_boitiers_mm": 1.85
+  },
+  "7": {
+   "pas_mm": 4.87,
+   "ecart_entre_boitiers_mm": 0.87
+  }
+ },
+ "longueur_arc_LED_mm": 35.2,
+ "distance_axe_bord_carbone_a_180deg_mm": 22.47,
+ "LED_r18b_sous_les_arcs": "au plus 2 par arc (LED à 67,6° et 112,6° sur la carte), 4 sur 8"
+}

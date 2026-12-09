@@ -1,5 +1,8 @@
 # Guide de lumière en L autour du bouton (r18, r18b)
 
+> **Étude r20 (9 déc.)** : une carte LED dédiée, à la hauteur du tableau, remplacerait ce guide en L par deux arcs plats de
+> 76,5° avec 10 LED ; voir [`ETUDE_carte_led_dediee.md`](ETUDE_carte_led_dediee.md). Pas encore décidé ; ce qui suit reste l'état de l'assemblage.
+
 Les 8 LED SK6812 latérales de la carte façade (cercle de rayon 15 à 18 mm autour de l'axe du bouton, z 0 à 2, comme le
 SmartKnob View d'origine) éclairent une pièce translucide, `Anneau_LED_C`, qui affleure la façade autour de la bague.
 
