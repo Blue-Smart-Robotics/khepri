@@ -1,0 +1,159 @@
+{
+ "parametres": {
+  "gorge_r0_r1_prof": [
+   17.2,
+   21.6,
+   1.0
+  ],
+  "pcb_r0_r1_ep": [
+   17.4,
+   21.4,
+   1.0
+  ],
+  "nb_led": 16,
+  "led_face_r": 21.2,
+  "bande": {
+   "r0": 21.6,
+   "r1": 27.5,
+   "z0": 12.2,
+   "z1": 14.2,
+   "pied_r1": 22.2,
+   "pied_z0": 12.0
+  },
+  "bas_bague_et_spacer_neuf": 14.5,
+  "bas_bague_et_spacer_actuel": 12.4
+ },
+ "releve_au_dessus_de_la_face_rayons_mini_maxi_mm": {
+  "z13.0": {
+   "inverseur": [
+    34.82,
+    40.0
+   ],
+   "spacer": [
+    16.09,
+    22.5
+   ],
+   "bague": [
+    20.91,
+    26.95
+   ],
+   "visM4": [
+    31.1,
+    37.9
+   ],
+   "Rotor": [
+    2.93,
+    16.0
+   ]
+  },
+  "z16.0": {
+   "inverseur": [
+    33.95,
+    40.0
+   ],
+   "spacer": [
+    16.06,
+    22.5
+   ],
+   "bague": [
+    20.91,
+    26.98
+   ],
+   "Rotor": [
+    2.93,
+    16.0
+   ]
+  },
+  "z20.0": {
+   "inverseur": [
+    35.93,
+    39.98
+   ],
+   "spacer": [
+    7.98,
+    22.5
+   ],
+   "bague": [
+    20.91,
+    27.0
+   ],
+   "support": [
+    1.5,
+    7.0
+   ]
+  }
+ },
+ "spacer": {
+  "manchon_r": "16,1 à 17,6",
+  "bras_nb": 5,
+  "bras_largeur_mm": 1.5,
+  "z": "12,4 à 20,25 (manchon et bras sur toute la hauteur)"
+ },
+ "bague_peau_r_int_ext": "22,5 à 27,0 de z 12,4 à 22 ; pattes de fixation des bras jusqu'à r 20,9",
+ "jeux_et_verifications": {
+  "paroi_entre_poche_du_rotor_et_gorge_mm": 0.77,
+  "rayon_poche_rotor_capot_mm": 16.43,
+  "gorge_au_bord_du_carbone_mm": 1.0,
+  "pied_de_bande_au_bord_du_carbone_mm": 0.4,
+  "distance_axe_bord_carbone_a_180deg_mm": 22.6,
+  "epaisseur_de_plaque_sous_la_gorge_mm": 2.0,
+  "bande_aux_tetes_de_vis_M4_mm": 3.6,
+  "autres_objets_fixes_au_dessus_de_la_face_dans_r_30": {
+   "inverseur": 34.8,
+   "visM4": 31.1
+  },
+  "bande_a_la_zone_active_ecran_mm": 0.25,
+  "bande_au_dessus_du_bord_de_l_ecran_aire_mm2": 31.9,
+  "bande_au_dessus_du_bord_de_l_ecran_x_mini_mm": 25.3,
+  "jeu_bande_sur_face_mm": 0.2,
+  "jeu_dessus_LED_sous_bras_et_bague_mm": 0.5,
+  "jeu_dessus_bande_sous_bague_mm": 0.3,
+  "remontee_de_la_bague_et_du_spacer_mm": 2.1,
+  "hauteur_de_prise_manchon_sur_rotor_mm": {
+   "actuelle": 6.3,
+   "apres": 4.2
+  },
+  "chemin_optique_face_LED_a_paroi_exterieure_mm": 6.3,
+  "coins_LED_rayon_mm": 21.29,
+  "coins_LED_au_bord_du_PCB_et_a_la_bande_mm": [
+   0.11,
+   0.31
+  ],
+  "liseré_visible_de_dessus_largeur_mm": 0.5,
+  "sous_le_trou_des_fils_(aire_occupee_mm2)": {
+   "z6.0": "libre",
+   "z7.5": "libre",
+   "z8.9": "libre"
+  }
+ },
+ "nombre_de_LED": {
+  "12": {
+   "pas_mm": 10.68,
+   "ecart_entre_boitiers_mm": 6.68,
+   "pas_angulaire_deg": 30.0,
+   "courant_blanc_12mA_A": 0.43,
+   "courant_blanc_20mA_A": 0.72
+  },
+  "16": {
+   "pas_mm": 8.01,
+   "ecart_entre_boitiers_mm": 4.01,
+   "pas_angulaire_deg": 22.5,
+   "courant_blanc_12mA_A": 0.58,
+   "courant_blanc_20mA_A": 0.96
+  },
+  "20": {
+   "pas_mm": 6.41,
+   "ecart_entre_boitiers_mm": 2.41,
+   "pas_angulaire_deg": 18.0,
+   "courant_blanc_12mA_A": 0.72,
+   "courant_blanc_20mA_A": 1.2
+  },
+  "24": {
+   "pas_mm": 5.34,
+   "ecart_entre_boitiers_mm": 1.34,
+   "pas_angulaire_deg": 15.0,
+   "courant_blanc_12mA_A": 0.86,
+   "courant_blanc_20mA_A": 1.44
+  }
+ }
+}

@@ -1,109 +1,134 @@
-# Étude r20 : carte LED dédiée, à la hauteur du tableau de bord
+# Étude r20 : anneau LED autour du rotor, bande transparente fixe sous le bouton
 
-Statut : **étude**. Rien n'est modifié dans les cartes, le capot ni l'assemblage SolidWorks. Mesures faites sur l'export 3D de
-l'instrument (assemblage r19, [`../../../models 3d/instrument/r16/`](../../../models%203d/instrument/r16/)), repère de l'assemblage :
-axe du bouton à l'origine, z 0 = dessus de la carte façade, face = z 12.
+Statut : **étude**. Rien n'est modifié dans les cartes, le capot, la bague, le spacer ni l'assemblage SolidWorks. Mesures faites sur
+l'export 3D de l'instrument (assemblage r19, [`../../../models 3d/instrument/r16/`](../../../models%203d/instrument/r16/)), repère de
+l'assemblage : axe du bouton à l'origine, z 0 = dessus de la carte façade, face du tableau = z 12.
 
-Idée étudiée : sortir les 8 SK6812 latérales de la carte façade (celle du moteur) et les mettre sur un circuit à part, à la
-hauteur du tableau, LED tournées vers l'extérieur en cercle autour de la bague.
+Idée étudiée (Antoine, 9 déc.) : le bouton s'arrête un peu plus haut ; une **bande immobile et transparente** est posée au-dessus du
+tableau, juste sous le bouton, et **éclairée de l'intérieur** par une carte LED qui entoure le rotor moteur, au-dessus de la face,
+LED tournées vers l'extérieur.
 
 ## Réponse courte
 
-**Faisable, plus simple que le guide en L de la r18b, mais pas en cercle complet** : à la hauteur du tableau il ne reste que
-**deux arcs de 76,5°** (haut et bas). Le gain : 10 LED qui éclairent vraiment le liseré (aujourd'hui au plus 4 sur 8), un chemin
-optique de 3 mm au lieu d'environ 18 mm, un guide plat qui affleure la face, et une carte façade qui perd 8 LED et 8 condensateurs.
+**Faisable, en cercle complet : 16 LED, une seule chaîne.** La contrainte n'est plus le carbone ni l'écran (la bande est au-dessus de
+la face), ce sont les **5 bras tournants du spacer**, qui balaient tout le cercle autour du rotor : la carte fixe doit passer sous eux.
+Le prix :
 
-## Pourquoi pas un cercle complet
+- le bas de la **bague et du spacer (bras et manchon) remonte de 2,1 mm** (z 12,4 → 14,5) : le bouton « s'arrête plus haut » de 2,1 mm ;
+- une **gorge de 1 mm** dans la plaque du capot pour que la carte affleure la face ;
+- un **trou de 2 mm** dans la plaque (pas dans le carbone) pour les 3 fils.
 
-| Limite | Valeur mesurée | Conséquence |
-|---|---|---|
-| Bague | r 27,0 au-dessus de la face (z 12,4) ; le liseré visible est à r 27,3 à 28,8 | La lumière doit sortir en dehors de la bague |
-| Tableau carbone | 3 mm (z 9 à 12) ; l'axe du bouton est à **22,5 mm** du bord de l'ouverture à 180° | À gauche, tout ce qui est au-delà de r 22,5 est sous le carbone (pas de trou dans le carbone, décision du 8 déc.) |
-| Écran 1,64" | x ≥ 25,3, y de −21,3 à 20,3, z 9,1 à 12, avec sa poche dans le capot | À droite, jusqu'à ±32,5° avec 1 mm de paroi autour de la poche (31° avec 0,6 mm, 34,5° avec 1,5 mm) |
-| Disque de façade du capot | Ø79,6 centré sur l'instrument | Le bord extérieur de l'arc est à 1,25 mm du bord du disque à 110,5° |
+Le gain : cercle complet (360°), chemin optique de 6,3 mm au lieu d'environ 18 mm, plus de fente ni de guide en L dans le capot, MountBase
+qui peut rester opaque, carte façade qui perd 8 LED et 8 condensateurs, **pas de second étage de niveau** (une chaîne, 3 fils).
 
-Secteurs libres (r 22,8 à 28,9, sur toute la hauteur z 9 à 12, 1 mm de paroi) : **de 32,5° à 112° en haut, et le symétrique en
-bas**. La r18b se limitait à 52° à 112° parce que le pied du guide, posé sur la carte façade, heurtait le SOIC-16 et un 0402 sous
-l'écran ; à z 9 à 12 ce problème disparaît.
+Vues : [`plan de dessus`](../doc/etude_led_r20/etude_led_b_plan.png) et
+[`3 coupes radiales`](../doc/etude_led_r20/etude_led_b_coupes.png) (36° entre deux bras, 0° sur un bras avec l'écran, 180° au bord du carbone).
+
+## Ce qu'il y a autour du rotor, au-dessus de la face (relevé)
+
+| Pièce | Rayons (mm) | Hauteurs (mm) | Remarque |
+|---|---|---|---|
+| Rotor | ≤ 16,0 | jusqu'à 18,7 | poche du capot à r 16,43 |
+| Manchon du spacer (tournant) | 16,1 à 17,6 | 12,4 à 20,25 | disque de 18,8 à 20,25 en haut |
+| **5 bras du spacer (tournants)** | 17,6 à 22,5 | 12,4 à 20,25 (pleine hauteur) | 1,5 mm de large, à 0°, 72°, 144°, 216°, 288° ; pattes de fixation à la bague jusqu'à r 20,9 |
+| Bague | peau de 22,5 à 27,0 | 12,4 à 22, puis plus mince jusqu'à 35 | |
+| Entre le manchon (17,6) et la bague (22,5) | | | **vide, sauf les 5 bras** |
+| Plaque du capot | pleine de r 16,43 jusqu'au carbone | 9 à 12 | à gauche le carbone commence à r 22,6 ; à droite la plaque va jusqu'à r 25,1 puis la poche de l'écran |
+| Objets fixes au-dessus de la face, r < 31 | aucun | | têtes de vis M4 à r ≥ 31,1 (z ≤ 14,2), capot rouge de l'inverseur à r ≥ 34 |
+| Écran 1,64" | à partir de x 25,3 | dalle à z 12 (affleure) | **zone active à partir de x 27,75** (bordure noire de 2,45 mm) |
 
 ## Solution proposée
 
-Vues : [`plan à z = 10,5`](../doc/etude_led_r20/etude_led_plan_z10p5.png) et
-[`coupe radiale actuel / proposé`](../doc/etude_led_r20/etude_led_coupe_radiale.png).
-
 | Élément | Définition |
 |---|---|
-| Fente dans la plaque avant du capot | r 22,8 à 28,9, de z 9 à 12 (la plaque fait justement 3 mm, du dessous du tableau à la face), deux arcs de 34° à 110,5° et leurs symétriques. Jeux relevés : 1,42 mm au carbone, 1,34 mm à la dalle de l'écran (z 11,8) et 1,68 mm à sa poche dans le capot, 1,25 mm au bord du disque, 3,96 mm aux vis ; aucune interférence à z 9,2 / 10 / 10,5 / 11 / 11,8 |
-| Circuit imprimé (un par arc) | FR4 de 1,0 mm, 2 couches, r 23,0 à 27,2, dessous à z 9,0 (au niveau du dessous du tableau), 35 mm de long au rayon des LED |
-| LED | SK6812 latérales (celles de la carte actuelle), **5 par arc**, centrées à r 26,4, fenêtre d'émission à r 27,2 tournée vers l'extérieur, dessus à z 12 (LED de 2,0 mm de haut sur un circuit de 1,0 mm), pas de 7,3 mm. Un 100 nF par LED côté intérieur |
-| Guide | PMMA opale (ou résine / PETG blanc translucide), r 27,3 à 28,8, z 9 à 12, affleure la face, 0,1 mm devant la fenêtre des LED, 0,3 mm de jeu avec la bague : même liseré de 1,5 mm que la r18b |
-| Capot | L'ancienne fente de la r18 (r 27,2 à 28,9, z 3,4 à 12,5, paroi restante de 0,6 mm) est rebouchée ; la fente neuve est dans la plaque. Le circuit s'insère par l'arrière du capot, avant la pose de la carte façade |
-| Liaison | Les fils descendent dans la cavité sous la plaque (entre le MountBase, r ≤ 21,5, et la paroi, r 27,2) jusqu'à la carte façade, à r 23 à 27 où il n'y a plus de composant une fois les LED parties |
+| Gorge dans la plaque du capot | r 17,2 à 21,6, profondeur 1,0 (z 11 à 12) : il reste 2,0 mm de plaque dessous, 0,77 mm de paroi vers la poche du rotor, 1,0 mm au bord du carbone à 180° |
+| Circuit imprimé | FR4 de 1,0 mm, 2 couches, **annulaire r 17,4 à 21,4**, affleure la face (dessus à z 12) ; coins des LED à 0,11 mm du bord |
+| LED | **16 SK6812 latérales** (celles de la carte actuelle), à 11,25° + 22,5° × i ; face émettrice à r 21,2 (centres à r 20,4), tournée vers l'extérieur ; dessus à z 14 ; pas de 8,0 mm, 4,0 mm entre boîtiers ; un 100 nF 0402 par LED côté intérieur (r 18,6) |
+| Bande transparente fixe | PMMA (clair givré ou opale peu dense), **r 21,6 à 27,5, z 12,2 à 14,2**, 0,4 mm devant la face des LED, pied de 0,6 mm (r 21,6 à 22,2) collé sur la plaque ; pied à 0,4 mm du bord du carbone à 180° |
+| Bague et spacer | bas remonté de **z 12,4 à 14,5** : bague raccourcie, manchon et bras raccourcis (bras de 7,85 à 5,75 mm de haut) ; le disque du haut du spacer ne change pas |
+| Capot | gorge, trou de passage Ø 2 à **67,5°, r 18,6** (entre deux LED) ; l'ancienne fente de la r18 (r 27,2 à 28,9, z 3,4 à 12,5) est rebouchée. Aucun trou dans le carbone |
+| Carte façade | retirer D110 à D117 et C150 à C157, ajouter **3 points (5 V, GND, `LED_D0`)** à l'emplacement de D111/C151 (67,6°, r 17,5), juste sous le trou : les fils descendent droit ; U105 et C149 restent |
+| MountBase | peut être opaque ; `Anneau_LED_C` supprimé |
+
+Jeux relevés ([`resultats_b.json`](../doc/etude_led_r20/resultats_b.json)) :
+
+| Jeu | Valeur |
+|---|---|
+| Dessus des LED (z 14) sous les bras et la bague (z 14,5) | 0,5 mm |
+| Dessus de la bande (z 14,2) sous la bague | 0,3 mm |
+| Bande sur la face (carbone, dalle de l'écran, plaque) | 0,2 mm |
+| Face des LED / coins des LED à la bande | 0,4 mm / 0,31 mm |
+| Bande aux têtes de vis M4 | 3,6 mm |
+| Bande à la zone active de l'écran (x 27,75) | 0,25 mm (la bande surplombe la bordure noire, comme la bague) |
+| Gorge au bord du carbone (r 22,6 à 180°) | 1,0 mm |
+| Paroi entre la poche du rotor et la gorge | 0,77 mm |
+| Sous le trou de 67,5° (z 3 à 9) et dehors r 21,6 à 27 | libre (le MountBase a sa fenêtre à cet endroit) |
 
 ## Comparaison
 
-| | Actuel (r18b) | Proposé |
-|---|---|---|
-| LED qui éclairent le liseré | au plus 4 sur 8 (LED à 67,6° et 112,6° sur la carte) | 10 sur 10 |
-| Longueur éclairée (r 28) | 2 × 29 mm (arcs de 60°) | 2 × 37 mm (arcs de 76,5°) |
-| Chemin optique | environ 18 mm : 3 mm dans le MountBase, pied de 5,7 mm, coude à 90°, branche de 9,5 mm | 0,1 mm d'air puis 3 mm |
-| Pièce translucide | L de 1,5 mm d'épaisseur sur 11,7 mm de haut | barre de 1,5 × 3,0 mm |
-| Capot | fente de 1,7 mm sur 9,1 mm de profondeur, paroi de 0,6 mm | fente de 6,1 mm sur 3 mm dans la plaque, paroi extérieure pleine (rebouchée) |
-| MountBase | doit être translucide (les LED sont dans sa paroi) | peut être opaque |
-| Carte façade | 8 LED + 8 condensateurs sur le cercle r 17 à 18 | cercle libre ; reste U105 et C149 (face arrière) |
-| Circuits | 0 | 2 petits circuits + 4 à 6 fils |
+| | Actuel (r18b) | Arcs dans la plaque (écartée) | **Anneau autour du rotor (proposé)** |
+|---|---|---|---|
+| LED qui éclairent le liseré | au plus 4 sur 8 | 10 sur 10 | **16 sur 16** |
+| Angle éclairé | 2 × 60° | 2 × 76,5° | **360°** |
+| Chemin optique | environ 18 mm | 3 mm | **6,3 mm (dont 0,4 mm d'air)** |
+| Bouton (bague, spacer) | inchangé | inchangé | **remonte de 2,1 mm** |
+| Capot | fente de 1,7 mm sur 9,1 mm, paroi de 0,6 mm | fente de 6,1 mm dans la plaque | **gorge de 1 mm + trou de 2 mm, fente r18 rebouchée** |
+| MountBase | translucide | opaque | **opaque** |
+| Carte façade | 8 LED + 8 condensateurs | retirés, connecteur 4 broches, second étage de niveau | **retirés, 3 points, pas de second étage** |
+| Circuits / fils | 0 / 0 | 2 arcs / 4 à 6 | **1 anneau / 3** |
 
 ## Électrique
 
-- Les nets actuels : `LED_DATA_3V3` → U105 (SN74LV1T34, 5 V) → `LED_D0` → 8 LED en chaîne (`LED_D1` à `LED_D7`). VCC = 5 V IHM.
-- **Deux chaînes de 5 LED, une par arc** (recommandé : pas de fil de données entre les arcs) : `LED_D0` pour l'arc du haut et
-  `LED_D1` pour l'arc du bas, ce qui demande un second étage de niveau SN74LV1T34 (SOT-23-5). Variante : une seule chaîne
-  et un fil de 2 cm dans la cavité entre la sortie de l'arc du haut et l'entrée de l'arc du bas.
-- Liaison carte façade → circuits : VCC, GND, `LED_D0`, `LED_D1` (4 conducteurs, AWG30, connecteur 4 broches à 1 mm côté carte façade,
-  pastilles soudées côté arcs ; ou une queue FPC ; à choisir).
-- Courant : SK6812SIDE-A à 12 ou 20 mA par canal selon la version (fiche OPSCO) ; 10 LED font au plus 0,36 à 0,6 A à pleine
-  luminosité blanche, très en dessous en usage normal (luminosité réglée par le VEML7700).
+- Nets actuels : `LED_DATA_3V3` → U105 (SN74LV1T34, 5 V) → `LED_D0` → 8 LED en chaîne. Après : `LED_D0` entre dans le premier SK6812 de
+  l'anneau, les 16 LED sont chaînées (sortie → entrée) sur l'anneau, la dernière sortie reste libre. VCC = 5 V IHM comme aujourd'hui.
+  Rafraîchissement : 16 × 24 bits à 800 kHz, environ 0,5 ms.
+- Liaison : 3 fils AWG30 d'environ 2 cm de l'anneau à la carte façade (pastilles soudées des deux côtés, ou petit connecteur 3 broches à 1 mm côté carte).
+- Courant à pleine luminosité blanche, SK6812SIDE-A à 12 ou 20 mA par canal selon la version : 12 LED 0,43 / 0,72 A ; **16 LED 0,58 / 0,96 A** ;
+  20 LED 0,72 / 1,2 A ; 24 LED 0,86 / 1,44 A (les 8 LED actuelles : 0,29 / 0,48 A). Limiter la luminosité au firmware (quelques dizaines de %).
 
 ## Optique
 
-- Fenêtre des LED 4,0 × 2,0 mm (angle annoncé de 120°), plaquée devant la face intérieure du guide : la hauteur de la
-  fenêtre (2 mm) est couverte par la hauteur du guide (3 mm), sans coude.
-- Le liseré visible reste de 1,5 mm de large : il faut que le guide diffuse (opale) pour que la lumière arrivée par le côté
-  ressorte par le dessus. Pas de 7,3 mm à 5 LED : à valider par un essai d'impression ; **6 LED par arc (pas de 5,85 mm)** si l'on voit des points.
-- Le dessus des LED (z 12) est sous la bague (surplomb de 0,4 mm) : invisible de face, un peu de lumière sort par le jeu.
+- LED annoncée à 120° : avec un demi-angle de 60°, les faisceaux de deux LED voisines (pas de 8,0 mm) se recouvrent dès 2,3 mm, et la
+  paroi extérieure est à 6,3 mm : pas de points visibles attendus, même en PMMA clair givré (**estimation à valider par un essai**).
+- Visible : la paroi latérale de la bande (2,0 mm de haut sur 173 mm de tour), de côté ; vu exactement de dessus, la bague la cache,
+  il ne reste que le liseré de 0,5 mm (r 27,0 à 27,5). On ne peut pas aller plus loin que r 27,7 sans passer sur la zone active de l'écran.
+- La lumière qui sort par le dessus de la bande passe par le jeu de 0,3 mm sous la bague : fin halo. Peindre dessus et dessous de la
+  bande en blanc pour garder la lumière, ou en noir pour supprimer le halo.
 
 ## Variantes écartées
 
-- **Cercle complet** : impossible sans détourer le carbone (22,5 mm à gauche) et sans déplacer l'écran.
-- **Circuit sous la plaque (z < 9) avec un guide en L court de 3 mm** : plaque presque intacte (fente de 1,7 mm), mais le coude à 90°
-  et le circuit en porte-à-faux dans la cavité ; repli possible si la fente de 6,1 mm gênait la rigidité de la plaque (rien ne
-  l'indique : la plaque reste reliée au reste par les secteurs gauche et droit).
-- **Halo sous la bague** (LED r 17 à 22, lumière dans le jeu de 0,4 mm) : visibilité très faible, et à gauche la lumière s'arrête à
-  r 22,5 (carbone).
-- **LED à émission par le dessus** (SK6812 mini, 2020) : demande au moins 3 mm de mélange sous un diffuseur, sinon points ; et ce
-  n'est plus « vers l'extérieur ».
+- **Deux arcs dans la plaque du capot, à la hauteur du tableau** (étude précédente : arcs de 34° à 110,5°, 5 LED par arc, fente de
+  r 22,8 à 28,9) : écartée par Antoine le 9 déc., ce n'était pas l'idée. Limites : carbone à 22,5 à 22,6 mm à gauche, écran à droite.
+  Figures conservées : [`plan à z = 10,5`](../doc/etude_led_r20/etude_led_plan_z10p5.png), [`coupe radiale`](../doc/etude_led_r20/etude_led_coupe_radiale.png).
+- **Carte posée sur la face, sans gorge** : le bouton remonte de 3,1 mm au lieu de 2,1 ; repli si la gorge gênait la plaque.
+- **Bande jusqu'à r 28,8** (ancien liseré) : recouvre 1 mm de zone active de l'écran à droite ; limite à r 27,7.
+- **Garder le bouton à z 12,4** : il ne reste que 0,4 mm au-dessus de la face, la carte et les LED (2 mm) passent dans les bras.
+- **Anneau flexible** (polyimide) au lieu du FR4 : possible, la queue serait intégrée ; plus cher, à garder en réserve.
 
 ## À vérifier avant de décider
 
-1. **Dimensions de la LED** : la fiche donne 4,0 × 2,0 × 1,6 mm sans dire quelle cote est la hauteur ; le modèle de la carte la met à
-   2,0 de haut et 1,6 de profondeur. Si la hauteur est de 1,6, circuit de 1,2 mm (dessus à z 10,2, LED jusqu'à 11,8) et guide inchangé.
-2. **Version de la LED** (12 ou 20 mA) et marge sur le 5 V IHM.
-3. **Place du connecteur sur la carte façade** à r 23 à 27, entre 90° et 110° : le fichier PCB n'y a, face avant, que les trous H101 et
-   H102 (r 29,8) ; la face arrière porte R146, C137, C138, R134, C139 et J103 vers r 23 à 30 (un connecteur face avant au-dessus d'eux
-   est possible, à placer dans KiCad).
-4. **Essai d'impression** du guide (homogénéité, planéité à la face), colle ou ergots pour tenir circuit et guide dans la fente.
-5. **VEML7700** (U106 à r 32,4 et 112°, corps de 7 × 3 mm à z 0 à 2,2) : à environ 1 mm en plan de l'extrémité gauche de l'arc du
-   haut, 7 mm plus bas ; garder la plaque pleine entre les deux (la lumière des LED ne doit pas fausser la mesure) et prévoir sa fenêtre.
+1. **Aspect du bouton** : 2,1 mm de moins en bas (bague de 20,5 mm de haut au lieu de 22,6).
+2. **Tenue du spacer** : prise du manchon sur le rotor 6,3 → 4,2 mm, bras de 7,85 → 5,75 mm de haut. Le disque du haut (z 18,8 à 20,25)
+   et ses vis restent ; à confirmer comment le spacer est fixé au rotor et que le couple passe par les 5 bras plus courts.
+3. **Bague et spacer sont des pièces SolidWorks** (`Bague_Rotative_175_TDB`, `RotorSpacer_TDB`) : les raccourcir (pattes comprises) est à faire dans les pièces.
+4. **Dimensions de la LED** : la fiche donne 4,0 × 2,0 × 1,6 mm sans dire quelle cote est la hauteur ; le modèle la met à 2,0 de haut et
+   1,6 de profondeur. Si la hauteur est de 1,6, la remontée tombe à 1,7 mm.
+5. **Version de la LED** (12 ou 20 mA) et marge sur le 5 V IHM.
+6. **Course axiale du bouton** : rien dans le dépôt n'en indique ; s'il y en a une (appui, traction), les jeux de 0,3 à 0,5 mm sous la bague sont à revoir.
+7. **VEML7700** (U106 à r 32,4, 112°) : la bande est à 4,9 mm, la lumière diffusée peut fausser la mesure. Lire l'éclairement entre deux
+   trames (LED éteintes quelques ms) ou rendre la bande opaque sur le secteur 100° à 125°.
+8. **Fixation de la bande** : pied collé sur la plaque (surface de colle d'environ 80 mm²) ; sinon 3 ergots dans la plaque. Pas de pièce fixe plus proche que 0,4 mm du carbone à 180°.
+9. **Essai** de la bande (impression résine claire poncée, ou PMMA usiné) et de la carte de 1,0 mm dans sa gorge.
 
 ## Si tu valides : travail de la r20
 
-- KiCad : nouveau projet `carte_led` (2 arcs en panneau) ; carte façade : retirer D110 à D117 et C150 à C157, ajouter le connecteur
-  de liaison et, si deux chaînes, le second niveau ; DRC et vues.
-- SolidWorks : reboucher la fente r18, ouvrir la fente dans la plaque, `Carte_LED_arc` et `Guide_LED_arc`, retirer `Anneau_LED_C`,
-  interférences, vues, réexport STEP / GLB.
-- Liste de Halil : D110 à D117 et C150 à C157 retirés de la carte façade, connecteur LED ajouté, second étage de niveau.
+- KiCad : nouveau projet `carte_led_anneau` (1 anneau, 16 LED) ; carte façade : retirer D110 à D117 et C150 à C157, ajouter les 3 points de liaison ; DRC et vues.
+- SolidWorks : plaque du capot (gorge, trou, fente r18 rebouchée), raccourcir `Bague_Rotative_175_TDB` et `RotorSpacer_TDB` à z 14,5, créer
+  `Carte_LED_anneau` et `Bande_LED`, retirer `Anneau_LED_C`, MountBase opaque, interférences, vues, réexport STEP / GLB.
+- Liste de Halil : D110 à D117 et C150 à C157 retirés de la carte façade, 3 points ajoutés, U105 et C149 conservés.
 
 ## Reproduire
 
-`python outils/etude_led_r20/etude_led_r20.py` (numpy, trimesh, shapely, matplotlib) relit le GLB, refait les coupes, les jeux
-([`resultats.json`](../doc/etude_led_r20/resultats.json)) et les deux vues.
+`python outils/etude_led_r20/etude_led_r20b.py` (numpy, trimesh, shapely, matplotlib) relit le GLB, refait les coupes, les jeux
+([`resultats_b.json`](../doc/etude_led_r20/resultats_b.json)) et les deux vues. L'étude précédente (arcs dans la plaque) :
+`python outils/etude_led_r20/etude_led_r20.py`.
