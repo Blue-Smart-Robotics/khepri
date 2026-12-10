@@ -25,9 +25,11 @@ Le mode vient de l'interrupteur ARRÊT / SOL / VOL de la façade, lu par le maî
 
 Au repos, sans trame fraîche ou avec des contacts incohérents : VOL. Coupure générale (interrupteur du haut,
 sous capot rouge) : « COUPURE GÉNÉRALE » en ambre ; interrupteur douteux : « DÉFAUT INVERSEUR » en ambre.
-**Incendie** : plein écran rouge « INCENDIE — procédure du manuel de vol », prioritaire sur tout ; une fois
-l'incendie maîtrisé (profil LATCH), « INCENDIE MÉMORISÉ » reste affiché jusqu'à la remise à zéro en
-maintenance. Carte d'essai sans maître : `KHEPRI_MODE_BENCH` (par défaut oui) garde MAINT tant que
+**Incendie et procédure thermique** : plein écran, prioritaire sur tout, sans consigne à lire : « INCENDIE », la source et
+**sa température en rouge**, puis « BATTERIE DÉCONNECTÉE », « SOLAIRE DÉCONNECTÉ », « LAND » au fil de la procédure que le maître
+déroule (puissance ramenée à 0 d'office) ; en **ambre** « COOLING » quand la température redescend ; « THERMAL RUNAWAY » si elle
+continue à monter. Mêmes textes et mêmes règles que l'écran rond (`kh_therm_ui`). Une fois l'incendie maîtrisé (profil LATCH),
+« INCENDIE MÉMORISÉ » reste affiché jusqu'à la remise à zéro en maintenance. Carte d'essai sans maître : `KHEPRI_MODE_BENCH` (par défaut oui) garde MAINT tant que
 l'inverseur n'a jamais parlé ; à désactiver dans l'instrument.
 
 ## Page ÉNERGIE (toujours affichée en vol)
@@ -45,7 +47,7 @@ l'inverseur n'a jamais parlé ; à désactiver dans l'instrument.
 - En haut, rien quand tout va bien ; sinon SIMULATION, ÉCRAN ROND PERDU, RECHERCHE ÉCRAN ROND,
   PAS DE DONNÉES (le rond répond mais n'a rien à relayer), COUPURE GÉNÉRALE, DÉFAUT INVERSEUR.
 - Couleurs : **ambre = mise en garde** (batterie basse, liaison perdue, coupure générale…), **rouge = danger
-  immédiat** avec procédure du manuel de vol (incendie). Une batterie basse n'est donc qu'ambre.
+  immédiat** (incendie, surchauffe). Une batterie basse n'est donc qu'ambre.
 
 Le bilan est mesuré à la batterie (U × I du BMS, trame 0x680) ; sans BMS, il est déduit du
 solaire moins les moteurs.

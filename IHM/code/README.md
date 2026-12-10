@@ -31,7 +31,7 @@ components/           commun aux deux écrans et à la passerelle
 gateway_sim/          passerelle de simulation (rôle du maître) + khepri_relay à copier dans le maître
 release/              binaires publiés et manifestes OTA (voir ci-dessous)
 tools/                publier_maj.py, aperçus PC (tools/preview), écrans dans le navigateur (tools/navigateur)
-tests/                tests PC (protocole, modèle, autonomie, gestes, interrupteurs, incendie, anneau, voyants de puissance, crans, liaison série)
+tests/                tests PC (protocole, modèle, autonomie, gestes, interrupteurs, incendie, procédure thermique, anneau, voyant moteur, crans, liaison série)
 docs/                 INTERFACE_facade_materiel_logiciel.md (fiche pour la carte façade) ; apercus/ : images des
                       deux écrans (rond/, energie/, cote_a_cote.png)
 ```
@@ -122,15 +122,17 @@ l'écran énergie affiche SIMULATION et sa flèche de bilan bouge quand on roule
    `Get_Bus_Voltage_Current` (0x017) des axes 0 et 1, **énergie 0x680 (batterie : SOC, U, I, Wh) et
    0x681 (solaire : W par aile, crête installée)** calculées par le maître à partir de l'EMUS G1 et
    des MPPT Victron.
+   **Températures et procédure thermique 0x683** (maître → écrans, ≥ 1 Hz) : batterie, moteurs, contrôleurs, source
+   fautive, phase (voir « Incendie et procédure thermique » ci-dessous).
 3. **Commandes écran → maître** (mot de 32 bits) : `1` acquittement d'alarme, `2` REPÈRE,
    `3` enregistrement, `4` battement de cœur 1 Hz, `5` consigne de régime en ‰ de la pleine puissance, 0 à 1000 (rond seulement, essais),
    `6` couper le son de l'incendie, `7` remise à zéro après incendie (le maître ne l'accepte qu'en SOL).
 4. **Façade** (carte r19 / r20) : `0x682` interrupteurs et incendie (maître → écrans, ≥ 1 Hz), `0x690` position du
-   bouton moteur (STM32 → écrans, 50 Hz), `0x691` profil des crans (dont la fin de la zone verte, `limit_pm`) et `0x692` anneau de LED : alarmes et voyants de puissance (rond → STM32),
+   bouton moteur (STM32 → écrans, 50 Hz), `0x691` profil des crans (dont la fin de la zone verte, `limit_pm`) et `0x692` anneau de LED : alarmes et voyant moteur (rond → STM32),
    `0x6F0` commandes. Voir [`docs/INTERFACE_facade_materiel_logiciel.md`](docs/INTERFACE_facade_materiel_logiciel.md).
 
 `gateway_sim/main/khepri_relay.c` est fait pour être copié dans le firmware du maître :
-`khepri_relay_init()` après le Wi-Fi, puis `khepri_relay_push(id, data, dlc)` pour chaque trame (dont `0x682`).
+`khepri_relay_init()` après le Wi-Fi, puis `khepri_relay_push(id, data, dlc)` pour chaque trame (dont `0x682` et `0x683`).
 La passerelle de simulation joue aussi les deux interrupteurs (bouton BOOT, appui court : SOL ⇄ VOL ; appui long : coupure
 générale) et un détecteur d'incendie d'essai.
 
@@ -141,11 +143,16 @@ Deux interrupteurs en façade : celui du bas (trois positions, ARRÊT / SOL / VO
 tactile et options. Celui du haut, sous capot rouge, est la **coupure générale** (propulsion, BMS, MPPT). Ambre =
 mise en garde, rouge = danger immédiat (alarme vibratoire, incendie, alarme sonore indépendante du BMS).
 L'anneau de 16 LED ne sert qu'à deux choses : **les alarmes** (balayage rouge sur 360° pour l'incendie, rapide, et
-l'alarme vibratoire, plus lent) et **les deux voyants de la CS-22** (annexe I, § 3), **une seule LED chacune en haut** de l'anneau : verte
-dès la puissance de référence (3,5 kW), rouge à ≥ 99 % de la pleine puissance (elles remplacent la LED moteur). Le reste est sur les écrans : la puissance en vol
+l'alarme vibratoire, plus lent) et **le voyant moteur**, **une seule LED en haut** de l'anneau : verte dès que le moteur tourne (1 % de la pleine
+puissance), rouge à ≥ 99 % (elle remplace la LED moteur ; voir l'écart avec la CS-22 dans la fiche d'interface). Le reste est sur les écrans : la puissance en vol
 (**vert jusqu'à 3,5 kW, ambre « OVERRIDE » au-delà, jamais plus de 100 % = 6 kW**), le mode MAINT, les mises en
 garde. L'anneau et le bouton moteur de la façade sont pilotés par le STM32
 avec le code de `khepri_proto` (`kh_ring.c`, `kh_haptic.c`).
+**Incendie et procédure thermique** : plus de renvoi au manuel de vol. Quand une température dépasse son seuil (ou que le
+détecteur parle), le maître déroule la procédure et les deux écrans la montrent : la **température fautive en rouge**,
+la puissance revient à 0 toute seule (bouton verrouillé), puis « BATTERIE DÉCONNECTÉE », « SOLAIRE DÉCONNECTÉ », « LAND » ;
+sous le seuil de refroidissement l'affichage passe à l'**ambre** « COOLING » ; si la température continue à monter après la
+coupure, « THERMAL RUNAWAY ». Machine à états `kh_thermal.c`, seuils **provisoires**, détail dans la fiche d'interface.
 Tout est décrit pour la carte dans [`docs/INTERFACE_facade_materiel_logiciel.md`](docs/INTERFACE_facade_materiel_logiciel.md).
 Les cartes d'essai sans maître restent en MAINT (`KHEPRI_MODE_BENCH`, à désactiver dans l'instrument).
 

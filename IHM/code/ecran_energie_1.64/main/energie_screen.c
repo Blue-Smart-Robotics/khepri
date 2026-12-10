@@ -50,11 +50,12 @@ static struct {
         char sel_ssid[33];
     } wf;
     struct {
-        lv_obj_t *root, *frame, *title, *sub, *hint;
+        lv_obj_t *root, *frame, *head, *who, *temp, *line[2], *land;
     } fire;
     lv_obj_t *mode; /* « MAINT » ou « INCENDIE », en bas à gauche */
     bool maint, bg_init;
     uint8_t fire_state;
+    bool fire_amber; /* page incendie en ambre (COOLING) */
     kh_panel_view_t view;
     bool demo;
     int lum;
@@ -810,14 +811,24 @@ static void build_fire(void)
     lv_obj_clear_flag(f, LV_OBJ_FLAG_CLICKABLE);
     ui.fire.frame = f;
 
-    ui.fire.title = label(r, &kh_font_32, KH_COL_RED, LV_SYMBOL_WARNING " INCENDIE");
-    lv_obj_align(ui.fire.title, LV_ALIGN_CENTER, 0, -84);
-    ui.fire.sub = label(r, &kh_font_24, KH_COL_TEXT, "procédure du\nmanuel de vol");
-    lv_obj_set_style_text_align(ui.fire.sub, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_align(ui.fire.sub, LV_ALIGN_CENTER, 0, -8);
-    ui.fire.hint = label(r, &kh_font_18, KH_COL_TEXT_DIM, "");
-    lv_obj_set_style_text_align(ui.fire.hint, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_align(ui.fire.hint, LV_ALIGN_CENTER, 0, 96);
+    /* procédure thermique (kh_therm_ui) : positions fixes depuis le haut, une ligne qui s'ajoute ne déplace rien ;
+     * les étapes passent à la ligne d'elles-mêmes (« BATTERIE / DÉCONNECTÉE ») */
+    ui.fire.head = label(r, &kh_font_32, KH_COL_RED, "INCENDIE");
+    lv_obj_set_width(ui.fire.head, KE_SCR_W - 48);
+    lv_obj_set_style_text_align(ui.fire.head, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(ui.fire.head, LV_ALIGN_TOP_MID, 0, 32);
+    ui.fire.who = label(r, &kh_font_24, KH_COL_TEXT, "");
+    lv_obj_align(ui.fire.who, LV_ALIGN_TOP_MID, 0, 76);
+    ui.fire.temp = label(r, &kh_font_64, KH_COL_RED, "");
+    lv_obj_align(ui.fire.temp, LV_ALIGN_TOP_MID, 0, 108);
+    for (int i = 0; i < 2; i++) {
+        ui.fire.line[i] = label(r, &kh_font_24, KH_COL_TEXT, "");
+        lv_obj_set_width(ui.fire.line[i], KE_SCR_W - 48);
+        lv_obj_set_style_text_align(ui.fire.line[i], LV_TEXT_ALIGN_CENTER, 0);
+        lv_obj_align(ui.fire.line[i], LV_ALIGN_TOP_MID, 0, 206 + 66 * i);
+    }
+    ui.fire.land = label(r, &kh_font_64, KH_COL_TEXT, "");
+    lv_obj_align(ui.fire.land, LV_ALIGN_TOP_MID, 0, 346);
     lv_obj_add_flag(r, LV_OBJ_FLAG_HIDDEN);
 }
 
@@ -850,17 +861,37 @@ static void update_mode(const kh_model_t *m, const ke_local_t *loc, int64_t now)
         set_text(ui.mode, "");
     }
 
-    const bool want = v->fire == KP_FIRE_ALARM || v->fire == KP_FIRE_ACK;
+    /* procédure incendie / thermique plein écran : température fautive en rouge, étapes, LAND ; COOLING en ambre ;
+     * THERMAL RUNAWAY en rouge (mêmes règles que l'écran rond : kh_therm_ui) */
+    kh_therm_ui_t u;
+    kh_therm_ui(v, &u);
     const bool shown = !lv_obj_has_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
-    if (want) {
-        set_text(ui.fire.hint, v->fire == KP_FIRE_ALARM ? "couper le son :\nécran rond ou diode rouge" : "alarme sonore coupée");
-        if (!shown) {
-            lv_obj_clear_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
-            lv_obj_move_foreground(ui.fire.root);
+    if (u.visible) {
+        const lv_color_t c = u.amber ? KH_COL_AMBER : KH_COL_RED;
+        set_bg_color(ui.fire.root, lv_color_hex(u.amber ? 0x2A1C05 : 0x2A0505), 0);
+        if (lv_obj_get_style_border_color(ui.fire.frame, 0).full != c.full) lv_obj_set_style_border_color(ui.fire.frame, c, 0);
+        /* « THERMAL RUNAWAY » ne tient pas sur une ligne : corps 24, sur deux lignes, un peu plus haut */
+        const bool long_head = strlen(u.header) > 10;
+        const lv_font_t *hf = long_head ? &kh_font_24 : &kh_font_32;
+        if (lv_obj_get_style_text_font(ui.fire.head, 0) != hf) {
+            lv_obj_set_style_text_font(ui.fire.head, hf, 0);
+            lv_obj_align(ui.fire.head, LV_ALIGN_TOP_MID, 0, long_head ? 18 : 32);
         }
-        if (!shown || ui.fire_state != v->fire) {
+        set_text(ui.fire.head, u.header);
+        set_text_color(ui.fire.head, c);
+        set_text(ui.fire.who, u.culprit);
+        set_text(ui.fire.temp, u.temp);
+        set_text_color(ui.fire.temp, c);
+        const int steps = u.n_lines - (u.land ? 1 : 0);
+        for (int i = 0; i < 2; i++) set_text(ui.fire.line[i], i < steps ? u.line[i] : "");
+        set_text(ui.fire.land, u.land ? u.line[u.n_lines - 1] : "");
+        if (!shown) lv_obj_clear_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
+        /* toujours devant (même la fenêtre Wi-Fi qui s'ouvrirait après) */
+        lv_obj_t *lay = lv_layer_top();
+        if (lv_obj_get_child(lay, (int32_t)lv_obj_get_child_cnt(lay) - 1) != ui.fire.root) lv_obj_move_foreground(ui.fire.root);
+        if (!shown || ui.fire_state != v->fire || ui.fire_amber != u.amber) {
             lv_anim_del(ui.fire.frame, frame_anim);
-            if (v->fire == KP_FIRE_ALARM) frame_flash_start(125);
+            if (!u.amber && v->fire == KP_FIRE_ALARM) frame_flash_start(125);
             else frame_anim(ui.fire.frame, LV_OPA_COVER);
         }
     } else if (shown) {
@@ -868,6 +899,7 @@ static void update_mode(const kh_model_t *m, const ke_local_t *loc, int64_t now)
         lv_obj_add_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
     }
     ui.fire_state = v->fire;
+    ui.fire_amber = u.amber;
 }
 
 static void tv_cb(lv_event_t *e)

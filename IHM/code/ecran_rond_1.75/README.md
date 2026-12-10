@@ -26,15 +26,14 @@ ouverts ou fermés ensemble donnent VOL, coupure générale tenue pour active et
 
 **Anneau de LED** (dessiné par le STM32, voir `docs/apercus/anneau.png`) : il ne sert qu'à deux choses, le reste est
 sur les écrans. **Alarmes**, sur 360° : balayage rouge rapide à deux têtes pour l'incendie, balayage rouge plus lent à
-une tête pour l'alarme vibratoire. **Deux voyants de puissance**, ceux de la CS-22 (annexe I, § 3), une seule LED chacun, en haut de l'anneau (ils
-remplacent la LED moteur, qui n'existe plus) : une LED **verte** quand le moteur donne la puissance des performances
-annoncées (la puissance de référence, 3,5 kW), une LED **rouge** à côté, à 99 % de la pleine puissance (limite
-atteinte), le vert restant allumé ; éteints à la coupure générale. Ni arc de puissance, ni point de consigne, ni bleu en MAINT, ni ambre de
-mise en garde, ni vert « moteur en marche » sur l'anneau.
+une tête pour l'alarme vibratoire. **Voyant moteur** (celui de la CS-22, annexe I, § 3, remplace la LED moteur qui n'existe plus) : **une seule LED**, en haut de
+l'anneau, **verte dès que le moteur tourne** (1 % de la pleine puissance) et **rouge à 99 %** de la pleine puissance (limite
+atteinte) ; éteinte à la coupure générale. Ni arc de puissance, ni point de consigne, ni bleu en MAINT, ni ambre de
+mise en garde sur l'anneau.
 
 **Ambre = mise en garde** (*Caution* : batterie sous 15 %, autonomie sous 30 min, liaison perdue,
 vibration à surveiller, inverseur douteux). Les deux premières ne sont plus expliquées sur l'écran rond : l'anneau
-passe à l'ambre et le détail se lit sur l'écran énergie. **Rouge = danger immédiat** avec procédure du manuel de vol
+passe à l'ambre et le détail se lit sur l'écran énergie. **Rouge = danger immédiat**
 (*Warning* : alarme vibratoire, incendie).
 
 **Puissance : jamais plus de 100 %** (demande de D. Colin, charge mentale). 100 % = pleine puissance (6 kW,
@@ -42,10 +41,16 @@ passe à l'ambre et le détail se lit sur l'écran énergie. **Rouge = danger im
 « OVERRIDE »** au-delà. C'est la même puissance qu'avant, présentée autrement : ce n'est pas une mise en garde,
 aucun niveau d'alerte.
 
-**Incendie** (chaîne indépendante du BMS, `kh_fire.c`) : plein écran rouge « INCENDIE — procédure du manuel de
-vol », diode rouge et buzzer de la façade. Couper le son : appui sur la diode, sur le bouton PWR / le bouton
-moteur, ou commande `6`. L'incendie maîtrisé, « INCENDIE MÉMORISÉ » reste affiché (profil LATCH) jusqu'à la
-remise à zéro, **en MAINT seulement** (bouton de la page SYSTÈME, commande `7`).
+**Incendie et procédure thermique** (chaîne indépendante du BMS, `kh_fire.c` et `kh_thermal.c`, exécutées par le maître) :
+plein écran, sans consigne à lire. **« INCENDIE »**, la source (BATTERIE, MOTEURS, CONTRÔLEUR ou DÉTECTEUR) et **sa température
+en rouge** ; la puissance revient à 0 toute seule (le bouton est verrouillé) ; puis, au fil de la procédure,
+« BATTERIE DÉCONNECTÉE », « SOLAIRE DÉCONNECTÉ » et **« LAND »**. Quand la température redescend sous le seuil, tout passe à
+l'**ambre** : « COOLING » ; si elle continue à monter après la coupure : **« THERMAL RUNAWAY »**. Le cadre clignote tant que
+l'alarme sonne. Couper le son (toucher en MAINT, poussée ou PWR, diode, commande `6`) marche toujours mais n'est plus écrit à
+l'écran. L'incendie maîtrisé, « INCENDIE MÉMORISÉ » (profil LATCH) reste affiché jusqu'à la remise à zéro, **en MAINT seulement**
+(bouton de la page SYSTÈME, commande `7`). Simulation sur la carte d'essai : trois appuis rapides sur PWR = batterie à 70 °C
+pendant 12 s (toute la procédure puis COOLING) ; trois appuis de plus pendant la procédure = emballement. Seuils provisoires :
+voir la fiche d'interface.
 Détail des échanges avec les cartes : [`../docs/INTERFACE_facade_materiel_logiciel.md`](../docs/INTERFACE_facade_materiel_logiciel.md).
 
 ## Pages
@@ -117,7 +122,7 @@ Différences gérées par ce choix :
 - pas de QMI8658 : aucun geste, la consigne de régime vient du bouton moteur par la façade ;
 - **UART1** vers la carte façade (STM32) sur GPIO17 (TX) / GPIO18 (RX), 921 600 bauds par défaut
   (`KHEPRI_FACADE_UART_BAUD`, cadrage `kh_wire.h`) : télémétrie du maître, trames `0x682` (interrupteurs, incendie)
-  et `0x690` (bouton) en entrée ; trames `0x691` (profil des crans), `0x692` (anneau de LED : alarmes et voyants de puissance) et `0x6F0`
+  et `0x690` (bouton) en entrée ; trames `0x691` (profil des crans), `0x692` (anneau de LED : alarmes et voyant moteur) et `0x6F0`
   (commandes) en sortie. Ce qu'il reçoit est relayé à l'écran énergie en ESP-NOW.
 
 ## Compiler

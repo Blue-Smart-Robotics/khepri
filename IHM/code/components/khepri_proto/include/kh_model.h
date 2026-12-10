@@ -48,6 +48,11 @@ typedef struct {
     kp_batt_t batt;
     kp_solar_t solar;
 
+    /* Températures et procédure thermique du maître (trame 0x683) */
+    int64_t t_therm;
+    bool therm_seen;
+    kp_therm_t therm;
+
     /* Façade : inverseurs, incendie, USB-C (trame 0x682) et bouton (0x690) */
     int64_t t_panel, t_knob, panel_fault_t; /* panel_fault_t : début du défaut d'inverseur en cours, 0 = aucun */
     bool panel_seen;
@@ -150,6 +155,14 @@ void kh_demo_fire_reset(void);
 void kh_demo_fire_outputs(int64_t now_ms, bool *led, bool *buzzer, int *led_mode);
 /* Consigne de régime simulée [% de la pleine puissance, 6 kW] : la puissance simulée la suit avec un retard */
 void kh_demo_set_throttle(float pct);
+/* Température simulée forcée [°C] d'une source (KP_TH_BATT, KP_TH_MOTOR, KP_TH_CTRL) ; NAN : retour à la température normale.
+ * Elle y monte et en redescend avec une constante de temps de quelques secondes. */
+void kh_demo_set_temp(int src, float celsius);
+/* Procédure thermique simulée (kh_thermal.c) : phase KP_THP_* en cours */
+uint8_t kh_demo_therm_phase(void);
+/* Le maître simulé a-t-il ouvert la batterie / le solaire ? (retour de contacteur simulé) */
+bool kh_demo_batt_open(void);
+bool kh_demo_pv_open(void);
 
 #ifdef __cplusplus
 }

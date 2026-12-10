@@ -43,7 +43,7 @@ static struct {
         lv_obj_t *root, *ver, *pct, *hint;
     } upd;
     struct {
-        lv_obj_t *root, *ring, *title, *sub, *hint;
+        lv_obj_t *root, *ring, *head, *who, *temp, *line[2], *land;
     } fire;
     lv_obj_t *mode;       /* « MAINT » ou « INCENDIE » en haut */
     lv_obj_t *prop;       /* « PROPULSION COUPÉE » sur la page principale */
@@ -52,6 +52,7 @@ static struct {
     bool maint;           /* mode affiché */
     bool bg_init;
     uint8_t fire_state;   /* KP_FIRE_* affiché */
+    bool fire_amber;      /* page incendie en ambre (COOLING) */
     int lum;
 } ui;
 
@@ -399,9 +400,12 @@ static void build_alarm(void)
 }
 
 /* ------------------------------------------------------------------ incendie
- * Plein écran rouge tant que l'alarme est active (ALARM, puis ACK une fois le son coupé). L'incendie
- * mémorisé (LATCHED) n'occupe pas l'écran : mot « INCENDIE » rouge en haut, le reste reste lisible
- * (l'export des données après un incendie est une opération de maintenance). */
+ * Plein écran tant que la procédure thermique tourne (voir kh_therm_ui, kh_panel.h) : la température fautive en
+ * ROUGE, puis au fil de la procédure « BATTERIE DÉCONNECTÉE », « SOLAIRE DÉCONNECTÉ » et « LAND » ; en AMBRE
+ * « COOLING » quand elle redescend ; « THERMAL RUNAWAY » si elle continue à monter. Aucune consigne à lire ni à
+ * exécuter : la puissance est déjà revenue à 0. Un toucher, une poussée ou PWR coupent encore le son, sans qu'il soit
+ * besoin de l'écrire. L'incendie mémorisé (LATCHED) n'occupe pas l'écran : mot « INCENDIE » rouge en haut, le reste
+ * reste lisible (l'export des données après un incendie est une opération de maintenance). */
 static void fire_cb(lv_event_t *e)
 {
     (void)e;
@@ -432,14 +436,19 @@ static void build_fire(void)
     lv_obj_set_style_arc_color(ring, KH_COL_RED, LV_PART_MAIN);
     ui.fire.ring = ring;
 
-    ui.fire.title = label(r, &kh_font_64, KH_COL_RED, "INCENDIE");
-    lv_obj_align(ui.fire.title, LV_ALIGN_CENTER, 0, -76);
-    ui.fire.sub = label(r, &kh_font_24, KH_COL_TEXT, "procédure du\nmanuel de vol");
-    lv_obj_set_style_text_align(ui.fire.sub, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_align(ui.fire.sub, LV_ALIGN_CENTER, 0, 14);
-    ui.fire.hint = label(r, &kh_font_18, KH_COL_TEXT_DIM, "");
-    lv_obj_set_style_text_align(ui.fire.hint, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_align(ui.fire.hint, LV_ALIGN_CENTER, 0, 96);
+    /* positions fixes : une ligne qui s'ajoute ne déplace rien */
+    ui.fire.head = label(r, &kh_font_32, KH_COL_RED, "INCENDIE");
+    lv_obj_align(ui.fire.head, LV_ALIGN_CENTER, 0, -136);
+    ui.fire.who = label(r, &kh_font_24, KH_COL_TEXT, "");
+    lv_obj_align(ui.fire.who, LV_ALIGN_CENTER, 0, -98);
+    ui.fire.temp = label(r, &kh_font_64, KH_COL_RED, "");
+    lv_obj_align(ui.fire.temp, LV_ALIGN_CENTER, 0, -46);
+    for (int i = 0; i < 2; i++) {
+        ui.fire.line[i] = label(r, &kh_font_24, KH_COL_TEXT, "");
+        lv_obj_align(ui.fire.line[i], LV_ALIGN_CENTER, 0, 14 + 34 * i);
+    }
+    ui.fire.land = label(r, &kh_font_64, KH_COL_TEXT, "");
+    lv_obj_align(ui.fire.land, LV_ALIGN_CENTER, 0, 116);
     lv_obj_add_flag(r, LV_OBJ_FLAG_HIDDEN);
 }
 
@@ -927,26 +936,40 @@ static void update_mode(const kh_model_t *m, const kh_local_t *loc, int64_t now)
         else lv_obj_clear_flag(ui.sys.gps, LV_OBJ_FLAG_HIDDEN);
     }
 
-    /* alarme incendie plein écran */
-    const bool want = v.fire == KP_FIRE_ALARM || v.fire == KP_FIRE_ACK;
+    /* procédure incendie / thermique plein écran */
+    kh_therm_ui_t u;
+    kh_therm_ui(&v, &u);
     const bool shown = !lv_obj_has_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
-    if (want) {
-        set_text(ui.fire.hint, v.fire == KP_FIRE_ALARM ? (v.maint ? "Toucher, pousser ou PWR\npour couper le son" : "Pousser ou PWR\npour couper le son")
-                                                       : "alarme sonore coupée");
-        if (!shown) {
-            lv_obj_clear_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
-            lv_obj_move_foreground(ui.fire.root);
-        }
-        if (!shown || ui.fire_state != v.fire) {
+    if (u.visible) {
+        const lv_color_t c = u.amber ? KH_COL_AMBER : KH_COL_RED;
+        set_bg_color(ui.fire.root, lv_color_hex(u.amber ? 0x2A1C05 : 0x2A0505), 0);
+        set_arc_color(ui.fire.ring, c, LV_PART_MAIN);
+        /* « THERMAL RUNAWAY » est plus large que la corde du cercle à cette hauteur : corps 24 */
+        const lv_font_t *hf = strlen(u.header) > 10 ? &kh_font_24 : &kh_font_32;
+        if (lv_obj_get_style_text_font(ui.fire.head, 0) != hf) lv_obj_set_style_text_font(ui.fire.head, hf, 0);
+        set_text(ui.fire.head, u.header);
+        set_text_color(ui.fire.head, c, 0);
+        set_text(ui.fire.who, u.culprit);
+        set_text(ui.fire.temp, u.temp);
+        set_text_color(ui.fire.temp, c, 0);
+        const int steps = u.n_lines - (u.land ? 1 : 0);
+        for (int i = 0; i < 2; i++) set_text(ui.fire.line[i], i < steps ? u.line[i] : "");
+        set_text(ui.fire.land, u.land ? u.line[u.n_lines - 1] : "");
+        if (!shown) lv_obj_clear_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
+        /* toujours devant : une alerte de vibration qui arrive après ne doit pas la recouvrir */
+        lv_obj_t *lay = lv_layer_top();
+        if (lv_obj_get_child(lay, (int32_t)lv_obj_get_child_cnt(lay) - 1) != ui.fire.root) lv_obj_move_foreground(ui.fire.root);
+        if (!shown || ui.fire_state != v.fire || ui.fire_amber != u.amber) {
             lv_anim_del(ui.fire.ring, alarm_ring_anim);
-            if (v.fire == KP_FIRE_ALARM) ring_flash_start(ui.fire.ring, 125, LV_OPA_30);
-            else alarm_ring_anim(ui.fire.ring, LV_OPA_COVER); /* son coupé : le cadre reste, fixe */
+            if (!u.amber && v.fire == KP_FIRE_ALARM) ring_flash_start(ui.fire.ring, 125, LV_OPA_30);
+            else alarm_ring_anim(ui.fire.ring, LV_OPA_COVER); /* son coupé ou refroidissement : le cadre reste, fixe */
         }
     } else if (shown) {
         lv_anim_del(ui.fire.ring, alarm_ring_anim);
         lv_obj_add_flag(ui.fire.root, LV_OBJ_FLAG_HIDDEN);
     }
     ui.fire_state = v.fire;
+    ui.fire_amber = u.amber;
 }
 
 void kh_screen_update(const kh_model_t *m, const kh_local_t *loc, int64_t now)

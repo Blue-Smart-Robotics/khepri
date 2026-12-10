@@ -69,11 +69,39 @@ typedef struct {
     uint8_t usb;      /* KP_USB_* */
     int16_t usb_w;
     uint8_t flags;    /* KP_PF_* */
+    /* Procédure thermique (trame 0x683) : garde la dernière phase si le maître se tait, mais les températures
+     * deviennent inconnues (KP_I16_INVALID) au bout de KH_STALE_MS */
+    uint8_t th_phase;   /* KP_THP_* */
+    uint8_t th_culprit; /* KP_THS_* */
+    uint8_t th_flags;   /* KP_THF_* : batterie / solaire réellement déconnectés */
+    int16_t th_c10[KP_TH_N];
 } kh_panel_view_t;
 
 /* `bench` : carte d'essai sans maître, le mode est alors SOL tant qu'aucune trame n'a jamais été reçue
  * (sinon VOL : tactile coupé, rien de modifiable). Dans l'instrument définitif : false. */
 void kh_panel_view(const kh_model_t *m, int64_t now_ms, bool bench, kh_panel_view_t *v);
+
+/* ------------------------------------------------------------------ page « incendie » : procédure automatique
+ * Une seule définition des textes et des règles d'affichage pour les deux écrans.
+ *   CUT .. LAND   en-tête « INCENDIE » rouge, étiquette de la source (« BATTERIE »…) et sa température en grand, ROUGE ;
+ *                 puis, au fil de la procédure : « BATTERIE DÉCONNECTÉE », « SOLAIRE DÉCONNECTÉ », « LAND » ;
+ *   COOLING       AMBRE : « COOLING » (affichée en vol seulement : en maintenance elle laisserait le bouton de remise
+ *                 à zéro caché) ;
+ *   RUNAWAY       ROUGE : « THERMAL RUNAWAY ».
+ * Maître sans trame 0x683 (phase OK) : repli sur l'état de l'alarme (ALARM / ACK) avec l'en-tête seul, sans consigne. */
+typedef struct {
+    bool visible;        /* la page couvre l'écran */
+    bool amber;          /* COOLING : tout en ambre, sinon en rouge */
+    const char *header;  /* « INCENDIE », « COOLING » ou « THERMAL RUNAWAY » */
+    const char *culprit; /* « BATTERIE », « MOTEURS », « CONTRÔLEUR », « DÉTECTEUR » ou "" */
+    char temp[12];       /* « 78 °C », « --- °C » (inconnue), « FEU » (détecteur seul) ou "" */
+    int n_lines;         /* lignes d'étapes déjà franchies, dans l'ordre */
+    const char *line[3];
+    bool land;           /* la dernière ligne est « LAND » : à mettre en valeur */
+} kh_therm_ui_t;
+void kh_therm_ui(const kh_panel_view_t *v, kh_therm_ui_t *u);
+/* Procédure thermique en cours ou mémorisée : le maître tient la puissance à 0, le bouton doit être verrouillé (consigne 0) */
+static inline bool kh_therm_locked(const kh_panel_view_t *v) { return v->th_phase >= KP_THP_CUT && v->th_phase <= KP_THP_RUNAWAY; }
 
 /* Règles */
 static inline bool kh_touch_allowed(const kh_panel_view_t *v) { return v->maint; }

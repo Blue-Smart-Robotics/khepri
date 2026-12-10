@@ -3,6 +3,7 @@
  * le modèle avec la simulation (même chemin que la radio) et écrit une image par situation.
  *   make -C tools/preview && ./tools/preview/preview_energie <dossier>
  */
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -58,6 +59,12 @@ static void step(kh_model_t *m, int64_t *t, int ms, const ke_local_t *loc)
         ke_screen_update(m, loc, *t);
         lv_timer_handler();
     }
+}
+
+/* avance jusqu'à ce que le maître simulé atteigne cette phase de la procédure thermique (au plus 120 s) */
+static void until_phase(kh_model_t *m, int64_t *t, int phase, const ke_local_t *loc)
+{
+    for (int i = 0; i < 1200 && kh_demo_therm_phase() != phase; i++) step(m, t, 100, loc);
 }
 
 int main(int argc, char **argv)
@@ -186,17 +193,49 @@ int main(int argc, char **argv)
     dump(dir, "11_maint_energie");
     kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
     step(&m, &t, 600, &loc);
-    kh_demo_fire_input(true);
-    step(&m, &t, 600, &loc);
-    dump(dir, "12_incendie");
-    kh_demo_fire_ack();
-    step(&m, &t, 600, &loc);
-    dump(dir, "13_incendie_son_coupe");
-    kh_demo_fire_input(false);
-    step(&m, &t, 11000, &loc);
-    dump(dir, "14_incendie_memorise_vol");
+    /* ---- procédure incendie / thermique : la batterie chauffe, tout se déroule seul ---- */
+    kh_demo_set_temp(KP_TH_BATT, 72.0f);
+    until_phase(&m, &t, KP_THP_CUT, &loc);
+    step(&m, &t, 400, &loc);
+    dump(dir, "12_incendie_temperature");
+    until_phase(&m, &t, KP_THP_BATT_OFF, &loc);
+    step(&m, &t, 400, &loc);
+    dump(dir, "13_incendie_batterie_deconnectee");
+    until_phase(&m, &t, KP_THP_PV_OFF, &loc);
+    step(&m, &t, 400, &loc);
+    dump(dir, "14_incendie_solaire_deconnecte");
+    until_phase(&m, &t, KP_THP_LAND, &loc);
+    step(&m, &t, 400, &loc);
+    dump(dir, "15_incendie_land");
+    kh_demo_set_temp(KP_TH_BATT, NAN); /* elle redescend */
+    until_phase(&m, &t, KP_THP_COOLING, &loc);
+    step(&m, &t, 400, &loc);
+    dump(dir, "16_cooling");
+    step(&m, &t, 11000, &loc); /* l'alarme est « maîtrisée » */
     kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
     step(&m, &t, 600, &loc);
-    dump(dir, "15_incendie_memorise_maint");
+    dump(dir, "17_incendie_memorise_maint");
+    kh_demo_fire_reset();
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    step(&m, &t, 1000, &loc);
+    /* elle continue à monter après la coupure : emballement */
+    kh_demo_set_temp(KP_TH_BATT, 70.0f);
+    until_phase(&m, &t, KP_THP_CUT, &loc);
+    kh_demo_set_temp(KP_TH_BATT, 110.0f);
+    until_phase(&m, &t, KP_THP_RUNAWAY, &loc);
+    step(&m, &t, 400, &loc);
+    dump(dir, "18_thermal_runaway");
+    kh_demo_set_temp(KP_TH_BATT, NAN);
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    step(&m, &t, 40000, &loc);
+    kh_demo_fire_reset();
+    step(&m, &t, 12000, &loc);
+    kh_demo_fire_reset();
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    step(&m, &t, 1000, &loc);
+    /* détecteur d'incendie seul : pas de température */
+    kh_demo_fire_input(true);
+    step(&m, &t, 1000, &loc);
+    dump(dir, "19_incendie_detecteur");
     return 0;
 }

@@ -406,7 +406,7 @@ static uint8_t ota_refusal(void)
     for (int k = 0; k < 2; k++)
         if (!s_local.demo && kh_fresh(s_model.t_motor[k], t, KH_STALE_MS) && fabsf(s_model.rpm[k]) > 30.0f) r = KHP_REFUSE_MOTORS;
     if (!kh_update_allowed(&v)) r = KHP_REFUSE_MODE;
-    if (s_model.alarm_pending || v.fire == KP_FIRE_ALARM || v.fire == KP_FIRE_ACK) r = KHP_REFUSE_ALARM;
+    if (s_model.alarm_pending || v.fire == KP_FIRE_ALARM || v.fire == KP_FIRE_ACK || kh_therm_locked(&v)) r = KHP_REFUSE_ALARM;
     xSemaphoreGive(s_model_mux);
     return r;
 }
@@ -479,13 +479,14 @@ static void on_rx(const khn_hdr_t *h, const khn_frame_t *f, int n, int8_t rssi)
  *  Façade : anneau de LED et crans du bouton (sorties de l'écran rond)
  * ══════════════════════════════════════════════ */
 /* L'écran décide de ce qui doit s'afficher et se ressentir ; le STM32 de la façade dessine l'anneau
- * (kh_ring : alarmes et voyants de puissance, rien d'autre) et applique les crans (kh_haptic). Anneau 10 Hz ; profil des crans à chaque changement et 2 Hz.
- * En MAINT le bouton est verrouillé (consigne forcée à zéro côté STM32) : on ne règle pas le régime au sol. */
+ * (kh_ring : alarmes et voyant moteur, rien d'autre) et applique les crans (kh_haptic). Anneau 10 Hz ; profil des crans à chaque changement et 2 Hz.
+ * En MAINT le bouton est verrouillé (consigne forcée à zéro côté STM32) : on ne règle pas le régime au sol. Il l'est
+ * aussi pendant toute la procédure thermique (incendie, surchauffe) : la puissance est ramenée à 0 d'office. */
 static void facade_tx(const kh_model_t *snap, int64_t t, float thr)
 {
     static int64_t last_ring, last_cfg;
     static kp_knob_cfg_t last_kc;
-    static kh_motled_t motled; /* hystérésis des voyants moteur : vert à la puissance de référence, rouge à la puissance maximale */
+    static kh_motled_t motled; /* hystérésis du voyant moteur : LED verte en marche, rouge à la puissance maximale */
     kh_pscale_t sc;
     kh_pscale_init(&sc, s_local.thrust_ref_w, s_local.thrust_max_w);
     kh_panel_view_t v;
@@ -505,14 +506,14 @@ static void facade_tx(const kh_model_t *snap, int64_t t, float thr)
         last_ring = t;
         kp_ring_t r;
         kh_facade_ring(&a, &v, thr, power_pm, (uint8_t)(s_local.brightness_pct * 255 / 100), &r);
-        kh_facade_motled(&motled, &v, power_pm, (float)sc.limit_pm, &r);
+        kh_facade_motled(&motled, &v, power_pm, &r);
         f[n] = (khn_frame_t){.id = KP_ID_RING, .dlc = 8};
         kp_ring_pack(f[n].data, &r);
         n++;
     }
     kp_knob_cfg_t kc;
     kh_haptic_profile(&e, &cfg, &sc, CONFIG_KHEPRI_KNOB_STRENGTH, &kc);
-    if (v.maint) kc.profile = KP_KNOB_LOCKED;
+    if (v.maint || kh_therm_locked(&v)) kc.profile = KP_KNOB_LOCKED; /* procédure thermique : la puissance repart à 0 toute seule */
     if (memcmp(&kc, &last_kc, sizeof kc) != 0 || t - last_cfg >= 500) {
         last_kc = kc;
         last_cfg = t;
@@ -578,6 +579,17 @@ static void ui_task(void *arg)
         }
         snap = s_model;
         xSemaphoreGive(s_model_mux);
+
+        /* procédure thermique : la consigne retombe à 0 d'office (le maître tient déjà la puissance à 0) */
+        {
+            kh_panel_view_t pv;
+            kh_panel_view(&snap, t, MODE_BENCH, &pv);
+            if (kh_therm_locked(&pv)) {
+                portENTER_CRITICAL(&s_in_lock);
+                s_throttle = 0;
+                portEXIT_CRITICAL(&s_in_lock);
+            }
+        }
 
         /* consigne de régime : vers la simulation, et vers le maître (10 Hz au plus, et à chaque changement) */
         portENTER_CRITICAL(&s_in_lock);
@@ -650,8 +662,9 @@ static void input_task(void *arg)
         bool click = btn && !btn_prev;
         btn_prev = btn;
 
-        /* Simulation, sans inverseur ni détecteur : PWR maintenu 1,5 s = inverseur VOL ↔ SOL ;
-         * trois appuis en moins de 1,5 s = incendie simulé pendant 4 s */
+        /* Simulation, sans inverseur ni capteur : PWR maintenu 1,5 s = inverseur VOL ↔ SOL ;
+         * trois appuis en moins de 1,5 s = surchauffe de la batterie simulée (70 °C pendant 12 s : toute la procédure
+         * puis COOLING) ; trois appuis encore pendant la procédure = elle continue à monter (THERMAL RUNAWAY) */
         if (click) {
             btn_down = tnow;
             long_done = false;
@@ -674,17 +687,24 @@ static void input_task(void *arg)
             }
             if (clicks_n >= 3) {
                 clicks_n = 0;
-                fire_test_until = tnow + 4000;
                 xSemaphoreTake(s_model_mux, portMAX_DELAY);
-                kh_demo_fire_input(true);
+                const uint8_t ph = kh_demo_therm_phase();
+                if (ph >= KP_THP_CUT && ph != KP_THP_RUNAWAY) {
+                    kh_demo_set_temp(KP_TH_BATT, 110.0f);
+                    fire_test_until = tnow + 20000;
+                    ESP_LOGW(TAG, "simulation : emballement thermique");
+                } else {
+                    kh_demo_set_temp(KP_TH_BATT, 70.0f);
+                    fire_test_until = tnow + 12000;
+                    ESP_LOGW(TAG, "simulation : surchauffe de la batterie");
+                }
                 xSemaphoreGive(s_model_mux);
-                ESP_LOGW(TAG, "simulation : incendie");
             }
         }
         if (fire_test_until && tnow >= fire_test_until) {
             fire_test_until = 0;
             xSemaphoreTake(s_model_mux, portMAX_DELAY);
-            kh_demo_fire_input(false);
+            kh_demo_set_temp(KP_TH_BATT, NAN);
             xSemaphoreGive(s_model_mux);
         }
 

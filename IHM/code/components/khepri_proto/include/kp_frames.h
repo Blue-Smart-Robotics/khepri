@@ -11,6 +11,7 @@
  *   0x621 à 0x63F    chaussette 1          → id = 0x600 + 32 × chaussette + décalage
  *   0x000 à 0x03F    axes du BSR Drive (CANSimple, nœud × 32 + commande)
  *   0x680, 0x681     synthèse énergie émise par le maître (batterie, solaire)
+ *   0x683            températures et procédure thermique émises par le maître (voir plus bas)
  *
  * Les trames d'énergie sont propres à KHEPRI : le maître les calcule à partir du BMS (EMUS G1) et
  * des deux MPPT Victron (VE.Can), dont les protocoles restent internes au maître. L'écran n'a ainsi
@@ -83,12 +84,14 @@ static inline float kp_get_f32(const uint8_t *p) { uint32_t u = kp_get_u32(p); f
  * telles quelles par ESP-NOW (essais) et par l'UART du STM32 du bouton (instrument définitif).
  *
  *   0x682  PANEL     maître → écrans : inverseurs, incendie, USB-C        1 Hz, 10 Hz si changement ou feu
+ *   0x683  THERM     maître → écrans : températures, procédure thermique  1 Hz, 10 Hz pendant la procédure
  *   0x690  KNOB      bouton (STM32) → écrans : position et appui          50 Hz
  *   0x691  KNOB_CFG  écran rond → bouton : profil des crans               à chaque changement + 2 Hz
  *   0x692  RING      écran rond → bouton : état de l'anneau de LED        10 Hz
  *   0x6F0  CMD       écran → maître (par le STM32) : mot de commande KHN_CMD_*
  */
 #define KP_ID_PANEL    0x682u
+#define KP_ID_THERM    0x683u
 #define KP_ID_KNOB     0x690u
 #define KP_ID_KNOB_CFG 0x691u
 #define KP_ID_RING     0x692u
@@ -162,18 +165,15 @@ static inline void kp_knob_cfg_unpack(const uint8_t d[8], kp_knob_cfg_t *c)
 }
 
 /* Anneau de LED : ce que l'écran rond demande d'afficher (le STM32 dessine, kh_ring).
- * L'anneau ne montre que les alarmes (`fire`, `alert` = 2, sur 360°) et les deux voyants de la CS-22 (annexe I, § 3,
- * CS 22.1305), une seule LED chacun, en haut de l'anneau (ils remplacent la LED moteur) :
- *   - VERT : « le moteur donne la puissance des performances annoncées » (≥ puissance de référence, 3,5 kW) ;
- *   - ROUGE : « limite atteinte » (≥ 99 % de la pleine puissance ; le vert est alors allumé aussi).
- * `mot` : état du voyant moteur : KP_MOT_OFF = moteurs arrêtés ou coupure générale, KP_MOT_RUN = moteur en marche
- *   (aucune lumière : l'écran suffit), KP_MOT_PERF = puissance des performances annoncées atteinte (vert),
- *   KP_MOT_MAX = puissance maximale atteinte (rouge, et vert). PERF porte le numéro 3 pour ne pas changer le sens
- *   de RUN (1) ni de MAX (2) dans les trames déjà émises.
+ * L'anneau ne montre que les alarmes (`fire`, `alert` = 2, sur 360°) et le voyant moteur de la CS-22 (annexe I, § 3,
+ * CS 22.1305) : UNE SEULE LED, en haut de l'anneau (elle remplace la LED moteur), VERTE dès que le moteur donne de
+ * la puissance (≥ 1 %), ROUGE à la puissance maximale (≥ 99 % de la pleine puissance).
+ * `mot` : état du voyant moteur : KP_MOT_OFF = moteurs arrêtés ou coupure générale (LED éteinte), KP_MOT_RUN = moteur
+ *   en marche (LED verte), KP_MOT_MAX = puissance maximale atteinte (LED rouge).
  * `base`, `value_pm` (consigne du bouton) et `power_pm` (puissance réelle, ‰ de la pleine puissance, 0 à 1000) ne
  * sont plus utilisés par kh_ring_render : ils restent dans la trame, pour information et pour ne pas changer le format. */
 enum { KP_RING_OFF = 0, KP_RING_THROTTLE = 1, KP_RING_MAINT = 2 };
-enum { KP_MOT_OFF = 0, KP_MOT_RUN = 1, KP_MOT_MAX = 2, KP_MOT_PERF = 3 };
+enum { KP_MOT_OFF = 0, KP_MOT_RUN = 1, KP_MOT_MAX = 2 };
 typedef struct { uint8_t base; uint8_t alert; uint8_t fire; uint8_t bright; uint16_t value_pm; uint16_t power_pm; uint8_t mot; } kp_ring_t;
 static inline void kp_ring_pack(uint8_t d[8], const kp_ring_t *r)
 {
@@ -284,6 +284,33 @@ static inline void kp_alarm_pack(uint8_t d[8], const kp_alarm_t *a)
 static inline void kp_alarm_unpack(const uint8_t d[8], kp_alarm_t *a)
 {
     a->level = d[0]; a->axis = d[1]; a->rms_mg = kp_get_u16(d + 2); a->rpm[0] = kp_get_u16(d + 4); a->rpm[1] = kp_get_u16(d + 6);
+}
+
+/* Thermique : trame 0x683 du maître. Trois températures (°C × 10, KP_I16_INVALID si inconnue) : batterie (cellule la plus
+ * chaude, BMS), moteurs (le plus chaud), contrôleurs BSR Drive (le plus chaud) ; `culprit` : ce qui a déclenché la
+ * procédure ; `phase` : où elle en est ; `flags` : état réel des contacteurs vu par le maître (les écrans n'affichent
+ * « déconnecté » que si c'est vrai). Le déroulement est exécuté par le maître (kh_thermal.c) : les écrans ne font que
+ * l'afficher. Phases :
+ *   OK        rien ;
+ *   CUT       température fautive en rouge ; la puissance est ramenée à 0 d'office ;
+ *   BATT_OFF  « BATTERIE DÉCONNECTÉE » ;   PV_OFF   « SOLAIRE DÉCONNECTÉ » ;   LAND   « LAND » ;
+ *   COOLING   la température est redescendue sous le seuil : ambre, « COOLING » ;
+ *   RUNAWAY   elle continue à monter après la coupure : « THERMAL RUNAWAY » (mémorisé jusqu'à la remise à zéro). */
+enum { KP_TH_BATT = 0, KP_TH_MOTOR = 1, KP_TH_CTRL = 2, KP_TH_N = 3 };
+enum { KP_THS_NONE = 0, KP_THS_BATT = 1, KP_THS_MOTOR = 2, KP_THS_CTRL = 3, KP_THS_DETECTOR = 4 };
+enum { KP_THP_OK = 0, KP_THP_CUT, KP_THP_BATT_OFF, KP_THP_PV_OFF, KP_THP_LAND, KP_THP_COOLING, KP_THP_RUNAWAY };
+enum { KP_THF_BATT_OPEN = 0x1, KP_THF_PV_OPEN = 0x2 }; /* batterie / solaire réellement déconnectés */
+typedef struct { int16_t t_c10[KP_TH_N]; uint8_t culprit; uint8_t flags; uint8_t phase; } kp_therm_t;
+/* octet 6 : culprit (poids faible) | flags << 4 ; octet 7 : phase */
+static inline void kp_therm_pack(uint8_t d[8], const kp_therm_t *t)
+{
+    for (int i = 0; i < KP_TH_N; i++) kp_put_u16(d + 2 * i, (uint16_t)t->t_c10[i]);
+    d[6] = (uint8_t)((t->culprit & 0x0Fu) | ((t->flags & 0x0Fu) << 4)); d[7] = t->phase;
+}
+static inline void kp_therm_unpack(const uint8_t d[8], kp_therm_t *t)
+{
+    for (int i = 0; i < KP_TH_N; i++) t->t_c10[i] = (int16_t)kp_get_u16(d + 2 * i);
+    t->culprit = d[6] & 0x0Fu; t->flags = d[6] >> 4; t->phase = d[7];
 }
 
 /* Batterie (BMS) : état de charge, tension, courant (+ = charge), énergie restante */

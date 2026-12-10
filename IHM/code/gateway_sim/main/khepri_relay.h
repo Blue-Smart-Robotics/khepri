@@ -18,6 +18,11 @@
  * à chaque changement. Les écrans en déduisent le mode (VOL ou MAINT) avec kh_panel.c ; sans trame
  * fraîche (3,5 s) ils retombent en VOL. Les commandes KHN_CMD_ACK_FIRE et KHN_CMD_FIRE_RESET
  * arrivent par on_cmd : le maître applique la remise à zéro seulement en mode SOL.
+ *
+ * Procédure thermique : le maître exécute kh_thermal.c (déclenchement par seuils de température ou détecteur,
+ * puissance à 0, ouverture de la batterie puis du solaire, retours de contacteurs) et pousse la trame
+ * KP_ID_THERM (0x683, kp_therm_t) au moins une fois par seconde, à chaque changement de phase et à 10 Hz tant qu'elle
+ * n'est pas à l'état OK. Les écrans ne font que l'afficher.
  */
 #pragma once
 

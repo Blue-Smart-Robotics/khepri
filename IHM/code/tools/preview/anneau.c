@@ -16,10 +16,10 @@ typedef struct {
 int main(void)
 {
     const scene_t sc[] = {
-        {"VOL : 40 % (2,4 kW) : rien", {.base = KP_RING_THROTTLE, .bright = 230, .value_pm = 400, .power_pm = 400, .mot = KP_MOT_RUN}},
-        {"VOL : 60 % (3,6 kW), perf. annoncées : vert", {.base = KP_RING_THROTTLE, .bright = 230, .value_pm = 600, .power_pm = 600, .mot = KP_MOT_PERF}},
-        {"VOL : OVERRIDE 80 % (4,8 kW) : vert seul", {.base = KP_RING_THROTTLE, .bright = 230, .value_pm = 800, .power_pm = 800, .mot = KP_MOT_PERF}},
-        {"VOL : 100 % pleine puissance : vert + rouge", {.base = KP_RING_THROTTLE, .bright = 230, .value_pm = 1000, .power_pm = 1000, .mot = KP_MOT_MAX}},
+        {"VOL : moteur à l'arrêt (< 1 %) : rien", {.base = KP_RING_THROTTLE, .bright = 230, .value_pm = 0, .power_pm = 0, .mot = KP_MOT_OFF}},
+        {"VOL : 1 % : voyant vert", {.base = KP_RING_THROTTLE, .bright = 230, .value_pm = 10, .power_pm = 10, .mot = KP_MOT_RUN}},
+        {"VOL : 60 % : voyant vert (inchangé)", {.base = KP_RING_THROTTLE, .bright = 230, .value_pm = 600, .power_pm = 600, .mot = KP_MOT_RUN}},
+        {"VOL : 100 % pleine puissance : voyant rouge", {.base = KP_RING_THROTTLE, .bright = 230, .value_pm = 1000, .power_pm = 1000, .mot = KP_MOT_MAX}},
         {"SOL (MAINT) ou mise en garde : rien", {.base = KP_RING_MAINT, .alert = 1, .bright = 230}},
         {"ALARME VIBRATION : balayage rouge, 1 tête, 360°", {.base = KP_RING_THROTTLE, .alert = 2, .bright = 230, .value_pm = 400, .power_pm = 380, .mot = KP_MOT_RUN}},
         {"INCENDIE : balayage rouge rapide, 2 têtes", {.base = KP_RING_THROTTLE, .fire = KP_FIRE_ALARM, .bright = 230}},

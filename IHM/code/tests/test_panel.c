@@ -11,6 +11,7 @@
 #include "kh_model.h"
 #include "kh_panel.h"
 #include "kh_ring.h"
+#include "kh_thermal.h"
 #include "kh_wire.h"
 #include "khepri_espnow.h"
 
@@ -288,10 +289,6 @@ static void test_frames(void)
     kp_ring_pack(d, &r);
     kp_ring_unpack(d, &r2);
     CHECK(r2.base == KP_RING_MAINT && r2.mot == KP_MOT_RUN);
-    r.mot = KP_MOT_PERF; /* le vert tient dans les 4 bits : 3 */
-    kp_ring_pack(d, &r);
-    kp_ring_unpack(d, &r2);
-    CHECK(r2.mot == KP_MOT_PERF && KP_MOT_RUN == 1 && KP_MOT_MAX == 2); /* RUN et MAX gardent leur numéro */
     d[0] = KP_RING_THROTTLE; /* émetteur sans LED moteur : éteinte */
     kp_ring_unpack(d, &r2);
     CHECK(r2.base == KP_RING_THROTTLE && r2.mot == KP_MOT_OFF);
@@ -344,8 +341,8 @@ static void test_ring(void)
     kh_rgb_t o[KH_RING_N];
     kp_ring_t r = {.base = KP_RING_THROTTLE, .bright = 255};
 
-    /* silence : consigne, puissance (même en zone OVERRIDE), mode sol et mise en garde n'allument plus rien ;
-     * seuls les alarmes et les deux voyants (performances annoncées, limite) existent */
+    /* silence : consigne, puissance (même en zone OVERRIDE), mode sol et mise en garde n'allument plus rien tant que
+     * le voyant moteur est éteint ; seuls les alarmes et le voyant moteur existent */
     const uint8_t bases[] = {KP_RING_OFF, KP_RING_THROTTLE, KP_RING_MAINT};
     for (unsigned b = 0; b < sizeof bases; b++)
         for (int pm = 0; pm <= 900; pm += 150)
@@ -354,58 +351,61 @@ static void test_ring(void)
                 r.value_pm = (uint16_t)pm;
                 r.power_pm = (uint16_t)pm;
                 r.alert = (uint8_t)alert;
-                r.mot = pm ? KP_MOT_RUN : KP_MOT_OFF; /* moteur en marche : aucune lumière */
+                r.mot = KP_MOT_OFF;
                 kh_ring_render(&r, 0, o);
                 CHECK(lit(o) == 0);
                 kh_ring_render(&r, 1234, o);
                 CHECK(lit(o) == 0);
             }
-    /* géométrie : une seule LED par voyant, les deux plus proches du haut de l'écran, de part et d'autre de la
-     * verticale (le haut tombe entre deux LED) : vert à gauche, rouge à droite */
-    CHECK(from_top(KH_RING_LED_PERF) < 0 && from_top(KH_RING_LED_MAX) > 0);
-    CHECK(fabsf(from_top(KH_RING_LED_PERF)) <= 11.3f && fabsf(from_top(KH_RING_LED_MAX)) <= 11.3f);
+
+    /* géométrie : une seule LED, l'une des deux plus proches du haut de l'écran (le haut tombe entre deux LED),
+     * à droite de la verticale */
+    CHECK(from_top(KH_RING_LED_MOTOR) > 0 && fabsf(from_top(KH_RING_LED_MOTOR)) <= 11.3f);
     for (int i = 0; i < KH_RING_N; i++)
-        if (i != KH_RING_LED_PERF && i != KH_RING_LED_MAX) CHECK(fabsf(from_top(i)) > 11.3f);
+        if (i != KH_RING_LED_MOTOR && i != KH_RING_LED_MOTOR - 1) CHECK(fabsf(from_top(i)) > 11.3f);
 
-    /* voyant vert « puissance des performances annoncées atteinte » : une seule LED, fixe */
-    kp_ring_t pf = {.base = KP_RING_THROTTLE, .bright = 255, .mot = KP_MOT_PERF, .value_pm = 700, .power_pm = 700};
-    kh_ring_render(&pf, 0, o);
+    /* moteur en marche (≥ 1 %) : l'unique LED est VERTE, fixe, quels que soient la consigne, le mode et les mises en garde */
+    kp_ring_t rn = {.base = KP_RING_THROTTLE, .bright = 255, .mot = KP_MOT_RUN, .value_pm = 700, .power_pm = 700};
+    kh_ring_render(&rn, 0, o);
     CHECK(lit(o) == 1);
-    CHECK(o[KH_RING_LED_PERF].g > 150 && o[KH_RING_LED_PERF].g > 2 * o[KH_RING_LED_PERF].r && o[KH_RING_LED_PERF].g > o[KH_RING_LED_PERF].b);
-    const int tpf = total(o);
-    kh_ring_render(&pf, 1111, o);
-    CHECK(total(o) == tpf && lit(o) == 1);
+    CHECK(o[KH_RING_LED_MOTOR].g > 150 && o[KH_RING_LED_MOTOR].g > 2 * o[KH_RING_LED_MOTOR].r && o[KH_RING_LED_MOTOR].g > o[KH_RING_LED_MOTOR].b);
+    const int trn = total(o);
+    for (int pm = 0; pm <= 1000; pm += 250) { /* la consigne et la puissance du champ ne comptent pas : seul `mot` décide */
+        rn.value_pm = rn.power_pm = (uint16_t)pm;
+        kh_ring_render(&rn, 1111 + (uint32_t)pm, o);
+        CHECK(total(o) == trn && lit(o) == 1);
+    }
+    rn.alert = 1; /* mise en garde : rien de plus */
+    rn.base = KP_RING_MAINT;
+    kh_ring_render(&rn, 0, o);
+    CHECK(total(o) == trn && lit(o) == 1);
 
-    /* voyant rouge « limite atteinte » (pleine puissance) : une seule LED rouge, et le vert reste allumé : ils
-     * se tiennent côte à côte, ce sont les deux seules LED allumées */
+    /* puissance maximale atteinte (≥ 99 %) : c'est la MÊME LED, qui passe au rouge */
     kp_ring_t mx = {.base = KP_RING_THROTTLE, .bright = 255, .mot = KP_MOT_MAX, .value_pm = 1000, .power_pm = 1000};
     kh_ring_render(&mx, 0, o);
-    CHECK(lit(o) == 2);
-    CHECK(o[KH_RING_LED_MAX].r > 150 && o[KH_RING_LED_MAX].g < o[KH_RING_LED_MAX].r / 2 && o[KH_RING_LED_MAX].b < o[KH_RING_LED_MAX].r / 2); /* rouge franc */
-    CHECK(o[KH_RING_LED_PERF].g > 150 && o[KH_RING_LED_PERF].g > 2 * o[KH_RING_LED_PERF].r); /* vert */
-    for (int i = 0; i < KH_RING_N; i++)
-        if (i != KH_RING_LED_PERF && i != KH_RING_LED_MAX) CHECK((o[i].r | o[i].g | o[i].b) == 0); /* le reste de l'anneau est éteint */
+    CHECK(lit(o) == 1);
+    CHECK(o[KH_RING_LED_MOTOR].r > 150 && o[KH_RING_LED_MOTOR].g < o[KH_RING_LED_MOTOR].r / 2 && o[KH_RING_LED_MOTOR].b < o[KH_RING_LED_MOTOR].r / 2); /* rouge franc */
     const int tmx = total(o);
-    kh_ring_render(&mx, 777, o); /* fixes : ni respiration ni balayage */
-    CHECK(total(o) == tmx);
+    kh_ring_render(&mx, 777, o); /* fixe : ni respiration ni balayage */
+    CHECK(total(o) == tmx && lit(o) == 1);
     kh_ring_render(&mx, 2000, o);
     CHECK(total(o) == tmx);
     mx.alert = 1; /* une mise en garde ne change rien sur l'anneau */
     kh_ring_render(&mx, 1000, o);
     CHECK(total(o) == tmx);
     mx.alert = 0;
-    mx.base = KP_RING_MAINT; /* ni le mode sol : les voyants ne dépendent que de `mot` */
+    mx.base = KP_RING_MAINT; /* ni le mode sol : le voyant ne dépend que de `mot` */
     kh_ring_render(&mx, 0, o);
     CHECK(total(o) == tmx);
     mx.base = KP_RING_THROTTLE;
-    mx.bright = 0; /* même au minimum, les voyants restent lisibles de jour (plancher de luminosité) */
+    mx.bright = 0; /* même au minimum, le voyant reste lisible de jour (plancher de luminosité), vert comme rouge */
     kh_ring_render(&mx, 0, o);
-    CHECK(lit(o) == 2 && o[KH_RING_LED_MAX].r >= 150 && o[KH_RING_LED_PERF].g >= 150);
+    CHECK(lit(o) == 1 && o[KH_RING_LED_MOTOR].r >= 150);
+    rn.bright = 0;
+    kh_ring_render(&rn, 0, o);
+    CHECK(lit(o) == 1 && o[KH_RING_LED_MOTOR].g >= 150);
     mx.bright = 255;
-    mx.mot = KP_MOT_OFF; /* la puissance retombée, tout s'éteint */
-    kh_ring_render(&mx, 0, o);
-    CHECK(lit(o) == 0);
-    mx.mot = KP_MOT_RUN; /* en marche : aucune lumière */
+    mx.mot = KP_MOT_OFF; /* le moteur arrêté, la LED s'éteint */
     kh_ring_render(&mx, 0, o);
     CHECK(lit(o) == 0);
     mx.mot = 9; /* valeur inconnue (émetteur plus récent) : éteint, pas de lumière au hasard */
@@ -414,7 +414,7 @@ static void test_ring(void)
     mx.mot = KP_MOT_MAX;
 
     /* alarme vibratoire : balayage rouge d'une seule tête, horaire, sur 360° ; le fond reste faiblement rouge.
-     * Elle prime sur les voyants de puissance. */
+     * Elle prime sur le voyant moteur. */
     mx.alert = 2;
     kh_ring_render(&mx, 0, o);
     CHECK(lit(o) == KH_RING_N && o[head(o)].r > 100 && o[0].r > o[0].g);
@@ -443,7 +443,7 @@ static void test_ring(void)
     kh_ring_render(&fr, 0, o);
     CHECK(o[head(o)].r > 100 && o[head(o)].b < o[head(o)].r);
     fr.base = KP_RING_OFF;
-    fr.mot = KP_MOT_MAX; /* l'incendie prime aussi sur les voyants de puissance */
+    fr.mot = KP_MOT_MAX; /* l'incendie prime aussi sur le voyant moteur */
     kh_ring_render(&fr, 0, o);
     CHECK(lit(o) == KH_RING_N);
     fr.mot = KP_MOT_OFF;
@@ -473,58 +473,39 @@ static void test_ring(void)
 /* ------------------------------------------------------------------ LED unique « moteur » */
 static void test_motled(void)
 {
-    const float PERF = 583.0f; /* 3,5 kW sur 6 kW : limite de la zone verte */
     kh_motled_t s = {0};
-    CHECK(kh_motled_update(&s, 0, PERF, false) == KP_MOT_OFF);
-    CHECK(kh_motled_update(&s, NAN, PERF, false) == KP_MOT_OFF); /* mesure absente : éteinte, jamais verte */
-    CHECK(kh_motled_update(&s, 8, PERF, false) == KP_MOT_OFF); /* sous le seuil de marche (1 % de 6 kW ≈ 60 W) */
-    CHECK(kh_motled_update(&s, 20, PERF, false) == KP_MOT_RUN); /* moteur en marche : aucune lumière */
-    CHECK(kh_motled_update(&s, 10, PERF, false) == KP_MOT_RUN); /* hystérésis : ne retombe pas tout de suite */
-    CHECK(kh_motled_update(&s, 4, PERF, false) == KP_MOT_OFF);
-    CHECK(kh_motled_update(&s, 300, PERF, false) == KP_MOT_RUN);
-    CHECK(kh_motled_update(&s, 575, PERF, false) == KP_MOT_RUN); /* sous la puissance de référence : pas de vert */
-    CHECK(kh_motled_update(&s, 590, PERF, false) == KP_MOT_PERF); /* puissance des performances annoncées : vert */
-    CHECK(kh_motled_update(&s, 570, PERF, false) == KP_MOT_PERF); /* hystérésis : le vert ne tombe pas tout de suite */
-    CHECK(kh_motled_update(&s, 550, PERF, false) == KP_MOT_RUN);
-    CHECK(kh_motled_update(&s, 800, PERF, false) == KP_MOT_PERF); /* le vert reste en zone OVERRIDE */
-    CHECK(kh_motled_update(&s, 985, PERF, false) == KP_MOT_PERF); /* sous le seuil de puissance maximale */
-    CHECK(kh_motled_update(&s, 995, PERF, false) == KP_MOT_MAX); /* puissance maximale : rouge (et vert) */
-    CHECK(kh_motled_update(&s, 1000, PERF, false) == KP_MOT_MAX); /* pleine puissance : jamais plus de 1000 ‰ */
-    CHECK(kh_motled_update(&s, 970, PERF, false) == KP_MOT_MAX); /* hystérésis : pas de scintillement autour de la limite */
-    CHECK(kh_motled_update(&s, 950, PERF, false) == KP_MOT_PERF);
-    CHECK(kh_motled_update(&s, 1000, PERF, true) == KP_MOT_OFF); /* coupure générale : éteinte quelle que soit la mesure */
-    CHECK(kh_motled_update(&s, 600, PERF, false) == KP_MOT_PERF); /* et repart proprement après */
+    CHECK(kh_motled_update(&s, 0, false) == KP_MOT_OFF);
+    CHECK(kh_motled_update(&s, NAN, false) == KP_MOT_OFF); /* mesure absente : éteinte, jamais verte */
+    CHECK(kh_motled_update(&s, 8, false) == KP_MOT_OFF); /* sous le seuil de marche (1 % de 6 kW ≈ 60 W) */
+    CHECK(kh_motled_update(&s, 20, false) == KP_MOT_RUN); /* moteur en marche : verte */
+    CHECK(kh_motled_update(&s, 10, false) == KP_MOT_RUN); /* hystérésis : ne retombe pas tout de suite */
+    CHECK(kh_motled_update(&s, 4, false) == KP_MOT_OFF);
+    CHECK(kh_motled_update(&s, 600, false) == KP_MOT_RUN);
+    CHECK(kh_motled_update(&s, 985, false) == KP_MOT_RUN); /* sous le seuil de puissance maximale */
+    CHECK(kh_motled_update(&s, 995, false) == KP_MOT_MAX); /* puissance maximale : la LED passe au rouge */
+    CHECK(kh_motled_update(&s, 1000, false) == KP_MOT_MAX); /* pleine puissance : jamais plus de 1000 ‰ */
+    CHECK(kh_motled_update(&s, 970, false) == KP_MOT_MAX); /* hystérésis : pas de scintillement autour de la limite */
+    CHECK(kh_motled_update(&s, 950, false) == KP_MOT_RUN);
+    CHECK(kh_motled_update(&s, 1000, true) == KP_MOT_OFF); /* coupure générale : éteinte quelle que soit la mesure */
+    CHECK(kh_motled_update(&s, 600, false) == KP_MOT_RUN); /* et repart proprement après */
 
-    /* réglage de la puissance de référence : sans zone OVERRIDE (1000 ‰), absent ou aberrant, le vert ne passe jamais
-     * après le rouge : il s'allume au plus tard avec lui */
-    const float odd[] = {1000.0f, NAN, 0.0f, -5.0f, 5.0f};
-    for (unsigned k = 0; k < sizeof odd / sizeof odd[0]; k++) {
-        kh_motled_t o = {0};
-        CHECK(kh_motled_update(&o, 500, odd[k], false) == KP_MOT_RUN);
-        CHECK(kh_motled_update(&o, 985, odd[k], false) == KP_MOT_RUN);
-        CHECK(kh_motled_update(&o, 995, odd[k], false) == KP_MOT_MAX);
-    }
-    kh_motled_t lo = {0}; /* référence très basse (20 ‰ = 120 W) : le vert suit la référence, après la marche */
-    CHECK(kh_motled_update(&lo, 15, 20.0f, false) == KP_MOT_RUN);
-    CHECK(kh_motled_update(&lo, 25, 20.0f, false) == KP_MOT_PERF);
-
-    /* sans scintillement : une puissance qui bruite de ±15 ‰ autour de 975 ‰ ne fait qu'un seul changement ; ±10 ‰
-     * autour de la puissance de référence non plus */
+    /* sans scintillement : une puissance qui bruite de ±15 ‰ autour de 975 ‰ ne fait qu'un seul changement ;
+     * ±3 ‰ autour de 1 % (le seuil de marche) non plus */
     kh_motled_t h = {0};
-    int changes = 0, prev = kh_motled_update(&h, 600, PERF, false);
+    int changes = 0, prev = kh_motled_update(&h, 600, false);
     for (int i = 0; i < 200; i++) {
         const float p = 975.0f + ((i * 37) % 31 - 15);
-        const int st = kh_motled_update(&h, p, PERF, false);
+        const int st = kh_motled_update(&h, p, false);
         changes += st != prev;
         prev = st;
     }
     CHECK(changes <= 1);
-    kh_motled_t hp = {0};
+    kh_motled_t hr = {0};
     changes = 0;
-    prev = kh_motled_update(&hp, 300, PERF, false);
+    prev = kh_motled_update(&hr, 3, false);
     for (int i = 0; i < 200; i++) {
-        const float p = 583.0f + ((i * 37) % 21 - 10);
-        const int st = kh_motled_update(&hp, p, PERF, false);
+        const float p = 8.0f + ((i * 37) % 7 - 3);
+        const int st = kh_motled_update(&hr, p, false);
         changes += st != prev;
         prev = st;
     }
@@ -536,24 +517,19 @@ static void test_motled(void)
     kh_motled_t st = {0};
     kp_ring_t rq;
     kh_facade_ring(&none, &v, 40.0f, 400, 255, &rq);
-    kh_facade_motled(&st, &v, 400, PERF, &rq);
+    kh_facade_motled(&st, &v, 400, &rq);
     CHECK(rq.mot == KP_MOT_RUN);
     kh_rgb_t ro[KH_RING_N];
     kh_ring_render(&rq, 0, ro);
-    CHECK(lit(ro) == 0); /* moteur en marche : l'anneau reste éteint (l'écran suffit) */
-    kh_facade_ring(&none, &v, 70.0f, 700, 255, &rq);
-    kh_facade_motled(&st, &v, 700, PERF, &rq);
-    CHECK(rq.mot == KP_MOT_PERF);
-    kh_ring_render(&rq, 0, ro);
-    CHECK(lit(ro) == 1 && ro[KH_RING_LED_PERF].g > 150); /* performances annoncées : une LED verte en haut */
+    CHECK(lit(ro) == 1 && ro[KH_RING_LED_MOTOR].g > 150); /* moteur en marche : la LED du haut, verte */
     kh_facade_ring(&none, &v, 100.0f, 1000, 255, &rq);
-    kh_facade_motled(&st, &v, 1000, PERF, &rq);
+    kh_facade_motled(&st, &v, 1000, &rq);
     CHECK(rq.mot == KP_MOT_MAX);
     kh_ring_render(&rq, 0, ro);
-    CHECK(lit(ro) == 2 && ro[KH_RING_LED_MAX].r > 150 && ro[KH_RING_LED_PERF].g > 150); /* limite : la LED rouge s'ajoute à la verte */
+    CHECK(lit(ro) == 1 && ro[KH_RING_LED_MOTOR].r > 150 && ro[KH_RING_LED_MOTOR].g < 100); /* puissance maximale : la même LED, rouge */
     v.prop_cut = true;
     kh_facade_ring(&none, &v, 100.0f, 1000, 255, &rq);
-    kh_facade_motled(&st, &v, 1000, PERF, &rq);
+    kh_facade_motled(&st, &v, 1000, &rq);
     CHECK(rq.mot == KP_MOT_OFF);
     kh_ring_render(&rq, 0, ro);
     CHECK(lit(ro) == 0); /* coupure générale : éteint */
@@ -653,29 +629,25 @@ static void test_pscale(void)
     CHECK(s.limit_pm == 593);
 
     /* de bout en bout : les ‰ restent à 1000 au plus ; l'anneau ne montre ni arc vert ni ambre (la jauge de l'écran le
-     * fait) : seulement la LED verte du haut dès la puissance de référence (3,5 kW), et la rouge à la pleine puissance */
+     * fait) : une seule LED, verte dès que le moteur tourne (même en zone OVERRIDE), rouge à la pleine puissance */
     kh_pscale_init(&s, 3500, 6000);
     kh_alerts_t none = {0};
     kh_panel_view_t v = {.mode = KH_MODE_VOL, .known = true, .fresh = true, .prop_known = true};
     kp_ring_t rq;
     kh_rgb_t o[KH_RING_N];
     kh_motled_t ms = {0};
-    kh_facade_ring(&none, &v, 50.0f, kh_pscale_pm(&s, 3000), 255, &rq); /* 3 kW : zone verte, sous la référence */
-    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 3000), (float)s.limit_pm, &rq);
+    kh_facade_ring(&none, &v, 50.0f, kh_pscale_pm(&s, 3000), 255, &rq); /* 3 kW : zone verte */
+    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 3000), &rq);
     kh_ring_render(&rq, 0, o);
-    CHECK(lit(o) == 0 && rq.power_pm == 500);
-    kh_facade_ring(&none, &v, 60.0f, kh_pscale_pm(&s, 3600), 255, &rq); /* 3,6 kW : la référence est atteinte */
-    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 3600), (float)s.limit_pm, &rq);
-    kh_ring_render(&rq, 0, o);
-    CHECK(lit(o) == 1 && o[KH_RING_LED_PERF].g > 150 && rq.power_pm == 600);
+    CHECK(lit(o) == 1 && o[KH_RING_LED_MOTOR].g > 150 && rq.power_pm == 500);
     kh_facade_ring(&none, &v, 100.0f, kh_pscale_pm(&s, 5500), 255, &rq); /* 5,5 kW : OVERRIDE (ambre sur l'écran) */
-    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 5500), (float)s.limit_pm, &rq);
+    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 5500), &rq);
     kh_ring_render(&rq, 0, o);
-    CHECK(lit(o) == 1 && rq.power_pm == 917); /* ... toujours la seule LED verte, pas d'ambre ni de rouge */
+    CHECK(lit(o) == 1 && o[KH_RING_LED_MOTOR].g > 150 && rq.power_pm == 917); /* ... toujours la LED verte : ni ambre ni rouge */
     kh_facade_ring(&none, &v, 100.0f, kh_pscale_pm(&s, 6000), 255, &rq); /* pleine puissance */
-    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 6000), (float)s.limit_pm, &rq);
+    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 6000), &rq);
     kh_ring_render(&rq, 0, o);
-    CHECK(lit(o) == 2 && o[KH_RING_LED_MAX].r > 150 && rq.power_pm == 1000);
+    CHECK(lit(o) == 1 && o[KH_RING_LED_MOTOR].r > 150 && rq.power_pm == 1000);
     kh_facade_ring(&none, &v, 100.0f, kh_pscale_pm(&s, 8000), 255, &rq); /* au-delà de la pleine puissance : bornée */
     CHECK(rq.power_pm == 1000 && rq.value_pm == 1000);
     /* l'information passe par la couleur à l'écran, pas par une alerte : aucun niveau, aucune pulsation */
@@ -912,6 +884,525 @@ static void test_wire(void)
     CHECK(d.n <= KH_WIRE_MAX);
 }
 
+/* ------------------------------------------------------------------ procédure thermique */
+/* banc : machine à états + un « avion » minimal (puissance qui retombe à la coupure, contacteurs qui répondent en 300 ms) */
+typedef struct {
+    kh_thermal_t s;
+    kh_thermal_in_t in;
+    int64_t t, t_batt, t_pv;
+    kh_thermal_out_t out;
+    int visited[8]; /* ordre des phases rencontrées */
+    int nvisited;
+    int max_jump;   /* plus grand saut de phase en un pas (hors emballement et retours) */
+} th_rig_t;
+
+static void rig_init(th_rig_t *r)
+{
+    memset(r, 0, sizeof *r);
+    kh_thermal_init(&r->s, NULL);
+    r->in = (kh_thermal_in_t){.t_c10 = {300, 400, 350}, .power_w = 3000.0f};
+    r->t = 10000;
+    r->visited[r->nvisited++] = KP_THP_OK;
+}
+
+static void rig_run(th_rig_t *r, int ms)
+{
+    for (int done = 0; done < ms; done += 100) {
+        r->t += 100;
+        const uint8_t before = r->s.phase;
+        kh_thermal_step(&r->s, &r->in, r->t);
+        r->out = kh_thermal_outputs(&r->s);
+        if (r->s.phase != before) {
+            if (r->s.phase != KP_THP_RUNAWAY && r->s.phase > before && r->s.phase - before > r->max_jump) r->max_jump = r->s.phase - before;
+            if (r->nvisited < 8) r->visited[r->nvisited++] = r->s.phase;
+        }
+        /* l'avion obéit : la puissance retombe, les contacteurs suivent avec 300 ms de retard */
+        if (r->out.cut_power) r->in.power_w *= 0.6f;
+        if (r->out.open_batt) {
+            if (!r->t_batt) r->t_batt = r->t;
+            if (r->t - r->t_batt >= 300) r->in.batt_open = true;
+        } else {
+            r->t_batt = 0;
+            r->in.batt_open = false;
+        }
+        if (r->out.open_pv) {
+            if (!r->t_pv) r->t_pv = r->t;
+            if (r->t - r->t_pv >= 300) r->in.pv_open = true;
+        } else {
+            r->t_pv = 0;
+            r->in.pv_open = false;
+        }
+    }
+}
+
+static void test_thermal(void)
+{
+    /* trame : aller-retour, drapeaux dans le quartet haut de l'octet 6 */
+    {
+        kp_therm_t a = {.t_c10 = {-123, 678, KP_I16_INVALID}, .culprit = KP_THS_CTRL, .flags = KP_THF_BATT_OPEN | KP_THF_PV_OPEN, .phase = KP_THP_RUNAWAY};
+        uint8_t d[8];
+        kp_therm_pack(d, &a);
+        kp_therm_t b;
+        kp_therm_unpack(d, &b);
+        CHECK(b.t_c10[0] == -123 && b.t_c10[1] == 678 && b.t_c10[2] == KP_I16_INVALID);
+        CHECK(b.culprit == KP_THS_CTRL && b.flags == 3 && b.phase == KP_THP_RUNAWAY);
+        CHECK(d[6] == 0x33 && d[7] == KP_THP_RUNAWAY);
+        CHECK(KP_ID_THERM == 0x683 && KP_ID_THERM != KP_ID_PANEL && KP_ID_THERM != KP_ID_BATT && KP_ID_THERM != KP_ID_SOLAR);
+    }
+    kh_thermal_cfg_t cfg;
+    kh_thermal_cfg_default(&cfg);
+    CHECK(cfg.alarm_c10[KP_TH_BATT] == 650 && cfg.cool_hyst_c10 == 100);
+    for (int i = 0; i < KP_TH_N; i++) CHECK(cfg.alarm_c10[i] < cfg.runaway_c10[i] && cfg.rise_c10[i] > 0);
+
+    th_rig_t r;
+    /* 1. rien tant que tout est sous les seuils */
+    rig_init(&r);
+    rig_run(&r, 60000);
+    CHECK(r.s.phase == KP_THP_OK && !r.out.cut_power && !r.out.open_batt && !r.out.open_pv && !r.out.alarm);
+    CHECK(!kh_thermal_active(&r.s));
+
+    /* 2. dépassement bref (< 1 s) : pas de déclenchement ; au-delà : déclenchement, batterie fautive */
+    rig_init(&r);
+    r.in.t_c10[KP_TH_BATT] = 700;
+    rig_run(&r, 800);
+    CHECK(r.s.phase == KP_THP_OK);
+    r.in.t_c10[KP_TH_BATT] = 600;
+    rig_run(&r, 2000);
+    CHECK(r.s.phase == KP_THP_OK);
+    r.in.t_c10[KP_TH_BATT] = 700;
+    rig_run(&r, 1200);
+    CHECK(r.s.phase != KP_THP_OK && r.s.culprit == KP_THS_BATT && r.out.cut_power && r.out.alarm);
+    CHECK(r.s.t_trig_c10 == 700);
+
+    /* 3. la procédure suit l'ordre, une étape à la fois, au moins 1,5 s chacune, jamais en avance sur les contacteurs */
+    rig_init(&r);
+    r.in.t_c10[KP_TH_BATT] = 700;
+    int64_t t_cut = 0;
+    int phase_t[8] = {0}; /* instant d'entrée dans chaque phase */
+    for (int i = 0; i < 400; i++) {
+        const uint8_t before = r.s.phase;
+        rig_run(&r, 100);
+        if (r.s.phase != before) {
+            phase_t[r.s.phase] = (int)(r.t - 10000);
+            if (r.s.phase == KP_THP_CUT) t_cut = r.t;
+            if (r.s.phase == KP_THP_BATT_OFF) CHECK(r.in.batt_open);
+            if (r.s.phase == KP_THP_PV_OFF) CHECK(r.in.pv_open);
+        }
+        if (r.s.phase == KP_THP_CUT || r.s.phase == KP_THP_BATT_OFF) CHECK(r.out.cut_power);
+        /* la batterie ne s'ouvre qu'une fois la puissance retombée (ou après 2 s) */
+        if (r.out.open_batt) CHECK(r.in.power_w <= KH_TH_POWER_ZERO_W || r.t - t_cut >= KH_TH_CUT_WAIT_MS);
+        /* le solaire ne s'ouvre qu'après la batterie */
+        if (r.out.open_pv) CHECK(r.out.open_batt && r.in.batt_open);
+    }
+    CHECK(r.nvisited == 5);
+    CHECK(r.visited[1] == KP_THP_CUT && r.visited[2] == KP_THP_BATT_OFF && r.visited[3] == KP_THP_PV_OFF && r.visited[4] == KP_THP_LAND);
+    CHECK(r.max_jump == 1);
+    CHECK(phase_t[KP_THP_BATT_OFF] - phase_t[KP_THP_CUT] >= KH_TH_DWELL_MS);
+    CHECK(phase_t[KP_THP_PV_OFF] - phase_t[KP_THP_BATT_OFF] >= KH_TH_DWELL_MS);
+    CHECK(phase_t[KP_THP_LAND] - phase_t[KP_THP_PV_OFF] >= KH_TH_DWELL_MS);
+    CHECK(r.s.phase == KP_THP_LAND && r.out.cut_power && r.out.open_batt && r.out.open_pv && r.out.alarm);
+    CHECK(r.in.power_w < KH_TH_POWER_ZERO_W);
+
+    /* 4. température qui redescend : COOLING sous (seuil − 10 °C), hystérésis, retour à LAND si elle remonte */
+    r.in.t_c10[KP_TH_BATT] = 600; /* sous le seuil mais pas assez */
+    rig_run(&r, 5000);
+    CHECK(r.s.phase == KP_THP_LAND);
+    r.in.t_c10[KP_TH_BATT] = 540;
+    rig_run(&r, 300);
+    CHECK(r.s.phase == KP_THP_COOLING && !r.out.alarm && r.out.cut_power && r.out.open_batt && r.out.open_pv);
+    r.in.t_c10[KP_TH_BATT] = 620; /* dans l'hystérésis : on reste en COOLING */
+    rig_run(&r, 3000);
+    CHECK(r.s.phase == KP_THP_COOLING);
+    r.in.t_c10[KP_TH_BATT] = 655; /* retour au seuil : LAND */
+    rig_run(&r, 300);
+    CHECK(r.s.phase == KP_THP_LAND && r.out.alarm);
+    r.in.t_c10[KP_TH_BATT] = 500;
+    rig_run(&r, 300);
+    CHECK(r.s.phase == KP_THP_COOLING);
+
+    /* 5. remise à zéro : seulement froid, détecteur muet ; les commandes retombent */
+    r.in.reset = true;
+    r.in.t_c10[KP_TH_BATT] = 600;
+    rig_run(&r, 200);
+    CHECK(r.s.phase == KP_THP_COOLING); /* trop chaud */
+    r.in.t_c10[KP_TH_BATT] = 500;
+    r.in.detector = true;
+    rig_run(&r, 200);
+    CHECK(r.s.phase != KP_THP_OK); /* détecteur actif */
+    r.in.detector = false;
+    r.in.t_c10[KP_TH_MOTOR] = 1190; /* une autre source encore chaude */
+    rig_run(&r, 200);
+    CHECK(r.s.phase != KP_THP_OK);
+    r.in.t_c10[KP_TH_MOTOR] = 400;
+    rig_run(&r, 200);
+    CHECK(r.s.phase == KP_THP_OK && !r.out.cut_power && !r.out.open_batt && !r.out.open_pv && !r.out.alarm && r.s.culprit == KP_THS_NONE);
+    r.in.reset = false;
+    rig_run(&r, 500);
+    CHECK(r.s.phase == KP_THP_OK && !r.in.batt_open && !r.in.pv_open); /* les contacteurs sont relâchés */
+
+    /* 6. emballement par la montée : elle continue après la coupure (batterie : +5 °C) */
+    rig_init(&r);
+    r.in.t_c10[KP_TH_BATT] = 700;
+    rig_run(&r, 1200);
+    CHECK(r.s.phase == KP_THP_CUT);
+    r.in.t_c10[KP_TH_BATT] = 740; /* + 4 °C pendant le premier délai : pas encore une conclusion */
+    rig_run(&r, 1000);
+    CHECK(r.s.phase != KP_THP_RUNAWAY);
+    r.in.t_c10[KP_TH_BATT] = 760; /* le délai d'établissement (3 s) est passé : elle continue à monter */
+    rig_run(&r, 3000);
+    CHECK(r.s.phase == KP_THP_RUNAWAY && r.out.cut_power && r.out.open_batt && r.out.open_pv && r.out.alarm);
+    /* mémorisé : même froide, elle reste en RUNAWAY ; la remise à zéro n'est prise que froid */
+    r.in.t_c10[KP_TH_BATT] = 300;
+    rig_run(&r, 20000);
+    CHECK(r.s.phase == KP_THP_RUNAWAY);
+    r.in.reset = true;
+    r.in.t_c10[KP_TH_BATT] = 560;
+    rig_run(&r, 200);
+    CHECK(r.s.phase == KP_THP_RUNAWAY);
+    r.in.t_c10[KP_TH_BATT] = 540;
+    rig_run(&r, 200);
+    CHECK(r.s.phase == KP_THP_OK);
+
+    /* 7. emballement par le seuil absolu : immédiat, même avant le délai d'établissement, et pour n'importe quelle source */
+    for (int src = 0; src < KP_TH_N; src++) {
+        rig_init(&r);
+        r.in.t_c10[src] = (int16_t)(cfg.alarm_c10[src] + 20);
+        rig_run(&r, 1200);
+        CHECK(r.s.phase == KP_THP_CUT);
+        r.in.t_c10[(src + 1) % KP_TH_N] = cfg.runaway_c10[(src + 1) % KP_TH_N];
+        rig_run(&r, 100);
+        CHECK(r.s.phase == KP_THP_RUNAWAY && r.out.open_batt && r.out.open_pv);
+    }
+    /* la montée est propre à chaque source : moteurs +20 °C, pas +5 */
+    rig_init(&r);
+    r.in.t_c10[KP_TH_MOTOR] = 1210;
+    rig_run(&r, 1200);
+    CHECK(r.s.culprit == KP_THS_MOTOR);
+    r.in.t_c10[KP_TH_MOTOR] = 1260; /* +5 °C seulement */
+    rig_run(&r, 5000);
+    CHECK(r.s.phase != KP_THP_RUNAWAY);
+    r.in.t_c10[KP_TH_MOTOR] = 1420; /* +21 °C */
+    rig_run(&r, 300);
+    CHECK(r.s.phase == KP_THP_RUNAWAY);
+
+    /* 8. le fautif est la source la plus en dépassement */
+    rig_init(&r);
+    r.in.t_c10[KP_TH_BATT] = 800;   /* +15 °C */
+    r.in.t_c10[KP_TH_MOTOR] = 1250; /* +5 °C */
+    rig_run(&r, 1200);
+    CHECK(r.s.culprit == KP_THS_BATT);
+    rig_init(&r);
+    r.in.t_c10[KP_TH_BATT] = 700;   /* +5 °C */
+    r.in.t_c10[KP_TH_CTRL] = 1200;  /* +20 °C */
+    rig_run(&r, 1200);
+    CHECK(r.s.culprit == KP_THS_CTRL);
+
+    /* 9. détecteur seul : immédiat, sans température ; le son suit le détecteur ; COOLING après 10 s de silence */
+    rig_init(&r);
+    r.in.detector = true;
+    rig_run(&r, 100);
+    CHECK(r.s.phase == KP_THP_CUT && r.s.culprit == KP_THS_DETECTOR && r.s.t_trig_c10 == KP_I16_INVALID && r.out.alarm && r.out.cut_power);
+    rig_run(&r, 8000);
+    CHECK(r.s.phase == KP_THP_LAND && r.out.alarm);
+    r.in.detector = false;
+    rig_run(&r, 100);
+    CHECK(!r.out.alarm); /* kh_fire compte déjà ses 10 s de silence : pas de double attente */
+    rig_run(&r, 8000);
+    CHECK(r.s.phase == KP_THP_LAND);
+    rig_run(&r, 2500);
+    CHECK(r.s.phase == KP_THP_COOLING);
+    r.in.detector = true; /* reprise de feu */
+    rig_run(&r, 200);
+    CHECK(r.s.phase == KP_THP_LAND && r.out.alarm);
+    /* un détecteur qui s'ajoute à une température déjà au-dessus du seuil (non confirmée) désigne cette source */
+    rig_init(&r);
+    r.in.t_c10[KP_TH_MOTOR] = 1250;
+    r.in.detector = true;
+    rig_run(&r, 100);
+    CHECK(r.s.phase == KP_THP_CUT && r.s.culprit == KP_THS_MOTOR);
+
+    /* 10. capteurs absents : aucun déclenchement, pas de COOLING sans mesure du fautif, pas de remise à zéro à l'aveugle */
+    rig_init(&r);
+    for (int i = 0; i < KP_TH_N; i++) r.in.t_c10[i] = KP_I16_INVALID;
+    rig_run(&r, 10000);
+    CHECK(r.s.phase == KP_THP_OK);
+    r.in.t_c10[KP_TH_CTRL] = 1100;
+    rig_run(&r, 1200);
+    CHECK(r.s.culprit == KP_THS_CTRL);
+    r.in.t_c10[KP_TH_CTRL] = KP_I16_INVALID;
+    rig_run(&r, 20000);
+    CHECK(r.s.phase == KP_THP_LAND);
+    r.in.reset = true;
+    rig_run(&r, 300);
+    CHECK(r.s.phase == KP_THP_LAND);
+    r.in.t_c10[KP_TH_CTRL] = 800;
+    rig_run(&r, 300);
+    CHECK(r.s.phase == KP_THP_OK);
+
+    /* 11. retour de contacteur absent : après 10 s on passe quand même à LAND (la consigne doit toujours arriver) */
+    rig_init(&r);
+    r.in.t_c10[KP_TH_BATT] = 700;
+    for (int i = 0; i < 200; i++) {
+        rig_run(&r, 100);
+        r.in.batt_open = false; /* le contacteur ne répond jamais */
+        r.in.pv_open = false;
+    }
+    CHECK(r.s.phase == KP_THP_LAND && r.visited[2] == KP_THP_LAND);
+    CHECK(r.out.open_batt && r.out.open_pv);
+    /* puissance inconnue (NAN) : la batterie s'ouvre quand même, après 2 s */
+    rig_init(&r);
+    r.in.t_c10[KP_TH_BATT] = 700;
+    r.in.power_w = NAN;
+    rig_run(&r, 1100);
+    CHECK(r.s.phase == KP_THP_CUT && !r.out.open_batt);
+    r.in.power_w = NAN;
+    rig_run(&r, 1000);
+    CHECK(!r.out.open_batt); /* 1 s après la coupure : pas encore */
+    r.in.power_w = NAN;
+    rig_run(&r, 1200);
+    CHECK(r.out.open_batt);
+}
+
+/* page incendie : textes et règles communs aux deux écrans */
+static void test_therm_ui(void)
+{
+    kh_panel_view_t v;
+    kh_therm_ui_t u;
+    memset(&v, 0, sizeof v);
+    for (int i = 0; i < KP_TH_N; i++) v.th_c10[i] = KP_I16_INVALID;
+    kh_therm_ui(&v, &u);
+    CHECK(!u.visible);
+    v.fire = KP_FIRE_LATCHED;
+    kh_therm_ui(&v, &u);
+    CHECK(!u.visible);
+    /* maître sans procédure : repli sur l'alarme, en-tête seul, aucune consigne */
+    v.fire = KP_FIRE_ALARM;
+    kh_therm_ui(&v, &u);
+    CHECK(u.visible && !u.amber && !strcmp(u.header, "INCENDIE") && u.n_lines == 0 && !u.land && !u.culprit[0] && !u.temp[0]);
+    v.fire = KP_FIRE_ACK;
+    kh_therm_ui(&v, &u);
+    CHECK(u.visible);
+
+    /* CUT : la température fautive, en rouge */
+    memset(&v, 0, sizeof v);
+    v.th_c10[KP_TH_BATT] = 678;
+    v.th_c10[KP_TH_MOTOR] = 951;
+    v.th_c10[KP_TH_CTRL] = KP_I16_INVALID;
+    v.th_phase = KP_THP_CUT;
+    v.th_culprit = KP_THS_BATT;
+    kh_therm_ui(&v, &u);
+    CHECK(u.visible && !u.amber && !strcmp(u.header, "INCENDIE") && !strcmp(u.culprit, "BATTERIE"));
+    CHECK(!strcmp(u.temp, "68 \xC2\xB0" "C") && u.n_lines == 0 && !u.land);
+    v.th_culprit = KP_THS_MOTOR;
+    kh_therm_ui(&v, &u);
+    CHECK(!strcmp(u.culprit, "MOTEURS") && !strcmp(u.temp, "95 \xC2\xB0" "C"));
+    v.th_culprit = KP_THS_CTRL; /* capteur muet : jamais un faux chiffre */
+    kh_therm_ui(&v, &u);
+    CHECK(!strcmp(u.culprit, "CONTR\xC3\x94LEUR") && !strcmp(u.temp, "--- \xC2\xB0" "C"));
+    v.th_culprit = KP_THS_DETECTOR;
+    kh_therm_ui(&v, &u);
+    CHECK(!strcmp(u.culprit, "D\xC3\x89TECTEUR") && !strcmp(u.temp, "FEU"));
+    v.th_culprit = KP_THS_BATT;
+
+    /* les étapes : cumulatives, et seulement pour ce qui est réellement déconnecté */
+    v.th_phase = KP_THP_BATT_OFF;
+    kh_therm_ui(&v, &u);
+    CHECK(u.n_lines == 0); /* retour de contacteur absent : pas de fausse annonce */
+    v.th_flags = KP_THF_BATT_OPEN;
+    kh_therm_ui(&v, &u);
+    CHECK(u.n_lines == 1 && !strcmp(u.line[0], "BATTERIE D\xC3\x89" "CONNECT\xC3\x89" "E") && !u.land);
+    v.th_phase = KP_THP_PV_OFF;
+    v.th_flags = KP_THF_BATT_OPEN | KP_THF_PV_OPEN;
+    kh_therm_ui(&v, &u);
+    CHECK(u.n_lines == 2 && !strcmp(u.line[0], "BATTERIE D\xC3\x89" "CONNECT\xC3\x89" "E") && !strcmp(u.line[1], "SOLAIRE D\xC3\x89" "CONNECT\xC3\x89") && !u.land);
+    v.th_phase = KP_THP_LAND;
+    kh_therm_ui(&v, &u);
+    CHECK(u.n_lines == 3 && !strcmp(u.line[2], "LAND") && u.land && !u.amber && !strcmp(u.header, "INCENDIE"));
+    v.th_flags = 0; /* contacteurs sans retour : LAND quand même, sans le reste */
+    kh_therm_ui(&v, &u);
+    CHECK(u.n_lines == 1 && !strcmp(u.line[0], "LAND") && u.land);
+    v.th_flags = KP_THF_BATT_OPEN | KP_THF_PV_OPEN;
+
+    /* COOLING : ambre, vol seulement ; RUNAWAY : rouge, toujours */
+    v.th_phase = KP_THP_COOLING;
+    v.maint = false;
+    kh_therm_ui(&v, &u);
+    CHECK(u.visible && u.amber && !strcmp(u.header, "COOLING") && !strcmp(u.temp, "68 \xC2\xB0" "C") && u.n_lines == 3);
+    v.maint = true;
+    kh_therm_ui(&v, &u);
+    CHECK(!u.visible); /* en maintenance elle cacherait le bouton de remise à zéro */
+    v.th_phase = KP_THP_RUNAWAY;
+    kh_therm_ui(&v, &u);
+    CHECK(u.visible && !u.amber && !strcmp(u.header, "THERMAL RUNAWAY") && u.land);
+    v.maint = false;
+    kh_therm_ui(&v, &u);
+    CHECK(u.visible);
+    /* la procédure en cours couvre l'écran dans les deux modes */
+    for (uint8_t p = KP_THP_CUT; p <= KP_THP_LAND; p++) {
+        v.th_phase = p;
+        v.maint = false;
+        kh_therm_ui(&v, &u);
+        CHECK(u.visible);
+        v.maint = true;
+        kh_therm_ui(&v, &u);
+        CHECK(u.visible);
+    }
+    v.th_phase = KP_THP_OK;
+    v.fire = KP_FIRE_CLEAR;
+    kh_therm_ui(&v, &u);
+    CHECK(!u.visible);
+    v.th_phase = 77; /* trame corrompue : rien d'affiché */
+    kh_therm_ui(&v, &u);
+    CHECK(!u.visible);
+
+    /* trame → modèle → vue : phase gardée si le maître se tait, températures périmées → inconnues */
+    kh_model_t m;
+    kh_model_init(&m);
+    kh_panel_view(&m, 1000, false, &v);
+    CHECK(v.th_phase == KP_THP_OK && v.th_c10[0] == KP_I16_INVALID);
+    kp_therm_t tf = {.t_c10 = {701, 450, 380}, .culprit = KP_THS_BATT, .flags = KP_THF_BATT_OPEN, .phase = KP_THP_BATT_OFF};
+    uint8_t d[8];
+    kp_therm_pack(d, &tf);
+    kh_model_apply_frame(&m, KP_ID_THERM, d, 8, 5000);
+    kh_panel_view(&m, 5500, false, &v);
+    CHECK(v.th_phase == KP_THP_BATT_OFF && v.th_culprit == KP_THS_BATT && v.th_flags == KP_THF_BATT_OPEN);
+    CHECK(v.th_c10[0] == 701 && v.th_c10[1] == 450 && v.th_c10[2] == 380);
+    kh_panel_view(&m, 5000 + KH_STALE_MS + 1, false, &v);
+    CHECK(v.th_phase == KP_THP_BATT_OFF && v.th_culprit == KP_THS_BATT); /* l'alerte ne s'éteint pas toute seule */
+    CHECK(v.th_c10[0] == KP_I16_INVALID && v.th_c10[1] == KP_I16_INVALID);
+    kh_therm_ui(&v, &u);
+    CHECK(u.visible && !strcmp(u.temp, "--- \xC2\xB0" "C"));
+    kh_model_apply_frame(&m, KP_ID_THERM, d, 7, 6000); /* trame trop courte : ignorée */
+    CHECK(m.t_therm == 5000);
+}
+
+/* simulation de bout en bout : surchauffe de la batterie → procédure → refroidissement → remise à zéro en maintenance */
+static void test_demo_thermal(void)
+{
+    kh_model_t m;
+    kh_panel_view_t v;
+    kh_therm_ui_t u;
+    khn_frame_t f[KHN_MAX_FRAMES];
+    kh_model_init(&m);
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    kh_demo_set_throttle(40.0f);
+    int64_t t = 500000;
+    int visited[8], nv = 0, last = -1;
+    float p_before = 0, p_after = 0;
+    float solar_before = 0, solar_after = -1;
+    float i_before = 0, i_after = -1;
+#define DEMO_TICK(ms)                                                                                    \
+    do {                                                                                                 \
+        const int n_ = kh_demo_frames(t, f, KHN_MAX_FRAMES);                                             \
+        CHECK(n_ > 0 && n_ <= KHN_MAX_FRAMES);                                                           \
+        for (int k_ = 0; k_ < n_; k_++) kh_model_apply_frame(&m, f[k_].id, f[k_].data, f[k_].dlc, t);    \
+        kh_panel_view(&m, t, false, &v);                                                                 \
+        if ((int)v.th_phase != last) {                                                                   \
+            last = v.th_phase;                                                                           \
+            if (nv < 8) visited[nv++] = last;                                                            \
+        }                                                                                                \
+        t += (ms);                                                                                       \
+    } while (0)
+    for (int i = 0; i < 80; i++) DEMO_TICK(100); /* 8 s de vol en croisière */
+    kh_energy_t e;
+    kh_energy_cfg_t cfg = {.batt_wh = 4480.0f, .pv_peak_w = 980.0f, .level_w = 2000.0f};
+    kh_energy(&m, t, &cfg, &e);
+    p_before = e.motor_w;
+    solar_before = e.solar_w;
+    i_before = e.batt_a;
+    CHECK(p_before > 1000.0f && solar_before > 100.0f && v.th_phase == KP_THP_OK && !m.simulated);
+    CHECK(v.th_c10[KP_TH_BATT] != KP_I16_INVALID && v.th_c10[KP_TH_BATT] < 600 && v.th_c10[KP_TH_MOTOR] < 1000);
+    kh_therm_ui(&v, &u);
+    CHECK(!u.visible);
+
+    kh_demo_set_temp(KP_TH_BATT, 72.0f); /* la batterie chauffe */
+    int saw_red_temp = 0;
+    for (int i = 0; i < 300; i++) {
+        DEMO_TICK(100);
+        kh_therm_ui(&v, &u);
+        if (v.th_phase == KP_THP_CUT && u.visible && !u.amber && !strcmp(u.culprit, "BATTERIE") && strstr(u.temp, "\xC2\xB0" "C") && !strstr(u.temp, "---")) saw_red_temp = 1;
+    }
+    CHECK(saw_red_temp);
+    CHECK(nv >= 5 && visited[0] == KP_THP_OK && visited[1] == KP_THP_CUT && visited[2] == KP_THP_BATT_OFF && visited[3] == KP_THP_PV_OFF && visited[4] == KP_THP_LAND);
+    CHECK(nv == 5); /* à 72 °C : ni COOLING ni emballement */
+    CHECK(v.th_phase == KP_THP_LAND && v.fire == KP_FIRE_ALARM);
+    kh_therm_ui(&v, &u);
+    CHECK(u.visible && u.n_lines == 3 && u.land && !strcmp(u.temp, "72 \xC2\xB0" "C"));
+    /* la puissance est revenue à 0 toute seule, la batterie et le solaire sont déconnectés pour de bon */
+    kh_energy(&m, t, &cfg, &e);
+    p_after = e.motor_w;
+    solar_after = e.solar_w;
+    i_after = e.batt_a;
+    CHECK(p_after < 100.0f && p_before > 1000.0f);
+    CHECK(solar_after == 0.0f && solar_before > 100.0f);
+    CHECK(i_after == 0.0f && fabsf(i_before) > 0.01f);
+    CHECK((m.solar.flags & (KP_SOL_MPPT0 | KP_SOL_MPPT1)) == 0);
+    CHECK(kh_demo_batt_open() && kh_demo_pv_open() && (v.th_flags & (KP_THF_BATT_OPEN | KP_THF_PV_OPEN)) == (KP_THF_BATT_OPEN | KP_THF_PV_OPEN));
+    /* la consigne de puissance est refusée tant que la procédure est active */
+    kh_demo_set_throttle(100.0f);
+    for (int i = 0; i < 30; i++) DEMO_TICK(100);
+    kh_energy(&m, t, &cfg, &e);
+    CHECK(e.motor_w < 100.0f);
+
+    /* elle refroidit : COOLING en ambre (en vol), puis le feu est « maîtrisé » côté alarme (diode clignotante) */
+    kh_demo_set_temp(KP_TH_BATT, NAN);
+    int saw_cooling = 0;
+    for (int i = 0; i < 400 && v.th_phase != KP_THP_COOLING; i++) DEMO_TICK(100);
+    kh_therm_ui(&v, &u);
+    if (v.th_phase == KP_THP_COOLING && u.visible && u.amber && !strcmp(u.header, "COOLING")) saw_cooling = 1;
+    CHECK(saw_cooling);
+    CHECK(v.th_c10[KP_TH_BATT] <= 550);
+    for (int i = 0; i < 130; i++) DEMO_TICK(100);
+    CHECK(v.th_phase == KP_THP_COOLING && v.fire == KP_FIRE_LATCHED);
+    /* remise à zéro : refusée en vol, acceptée en maintenance ; puis le moteur repart */
+    kh_demo_fire_reset();
+    for (int i = 0; i < 5; i++) DEMO_TICK(100);
+    CHECK(v.th_phase == KP_THP_COOLING && v.fire == KP_FIRE_LATCHED);
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    kh_demo_fire_reset();
+    for (int i = 0; i < 5; i++) DEMO_TICK(100);
+    CHECK(v.th_phase == KP_THP_OK && v.fire == KP_FIRE_CLEAR && v.maint);
+    for (int i = 0; i < 60; i++) DEMO_TICK(100);
+    CHECK(!kh_demo_batt_open() && !kh_demo_pv_open());
+    kh_energy(&m, t, &cfg, &e);
+    CHECK(e.motor_w > 1000.0f && e.solar_w > 100.0f); /* la consigne (100 %) est de nouveau suivie */
+
+    /* emballement simulé : la température continue à monter après la coupure */
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    kh_demo_set_throttle(40.0f);
+    kh_demo_set_temp(KP_TH_BATT, 70.0f);
+    nv = 0;
+    last = -1;
+    for (int i = 0; i < 80; i++) DEMO_TICK(100);
+    CHECK(v.th_phase != KP_THP_OK && v.th_phase != KP_THP_RUNAWAY);
+    kh_demo_set_temp(KP_TH_BATT, 110.0f);
+    for (int i = 0; i < 100; i++) DEMO_TICK(100);
+    CHECK(v.th_phase == KP_THP_RUNAWAY);
+    kh_therm_ui(&v, &u);
+    CHECK(u.visible && !u.amber && !strcmp(u.header, "THERMAL RUNAWAY"));
+    /* mémorisé ; remise à zéro seulement en maintenance et refroidi */
+    kh_demo_set_temp(KP_TH_BATT, NAN);
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    for (int i = 0; i < 300; i++) DEMO_TICK(100);
+    CHECK(v.th_phase == KP_THP_RUNAWAY);
+    kh_demo_fire_reset();
+    for (int i = 0; i < 5; i++) DEMO_TICK(100);
+    CHECK(v.th_phase == KP_THP_OK);
+
+    /* retour à l'état initial pour les autres tests */
+    kh_demo_set_throttle(0.0f);
+    for (int i = 0; i < KP_TH_N; i++) kh_demo_set_temp(i, NAN);
+    /* après la remise à zéro de la procédure, l'alarme compte encore ses 10 s de silence avant d'être « maîtrisée » :
+     * une seconde remise à zéro (la diode clignote) l'efface */
+    for (int i = 0; i < 130; i++) DEMO_TICK(100);
+    CHECK(v.th_phase == KP_THP_OK && v.fire == KP_FIRE_LATCHED);
+    kh_demo_fire_reset();
+    for (int i = 0; i < 5; i++) DEMO_TICK(100);
+    CHECK(v.th_phase == KP_THP_OK && v.fire == KP_FIRE_CLEAR);
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+#undef DEMO_TICK
+}
+
 int main(void)
 {
     test_decode();
@@ -920,6 +1411,9 @@ int main(void)
     test_fire();
     test_demo_fire();
     test_frames();
+    test_thermal();
+    test_therm_ui();
+    test_demo_thermal();
     test_ring();
     test_motled();
     test_pscale();

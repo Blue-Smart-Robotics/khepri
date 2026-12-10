@@ -2,6 +2,7 @@
 
 #include "kh_fire.h"
 #include "kh_panel.h"
+#include "kh_thermal.h"
 
 #include <math.h>
 #include <string.h>
@@ -59,6 +60,12 @@ void kh_model_apply_frame(kh_model_t *m, uint16_t id, const uint8_t *d, uint8_t 
     if (id == KP_ID_SOLAR && dlc >= 8) {
         kp_solar_unpack(d, &m->solar);
         m->t_solar = now;
+        return;
+    }
+    if (id == KP_ID_THERM && dlc >= 8) {
+        kp_therm_unpack(d, &m->therm);
+        m->t_therm = now;
+        m->therm_seen = true;
         return;
     }
     if (id == KP_ID_PANEL && dlc >= 8) {
@@ -240,13 +247,26 @@ static void put(khn_frame_t *f, uint16_t id, const uint8_t d[8])
 #endif
 static uint8_t s_demo_sw = KH_DEMO_DEFAULT_SW;
 static kh_fire_t s_demo_fire;
+static kh_thermal_t s_demo_th;
 static bool s_demo_fire_init, s_demo_det, s_demo_ack, s_demo_reset;
+static float s_demo_temp[KP_TH_N] = {NAN, NAN, NAN};     /* température simulée [°C], NAN = pas encore initialisée */
+static float s_demo_temp_set[KP_TH_N] = {NAN, NAN, NAN}; /* forçage, NAN = aucun */
+static bool s_demo_batt_open, s_demo_pv_open;
+static int64_t s_demo_t_batt_cmd, s_demo_t_pv_cmd;       /* depuis quand le maître simulé demande l'ouverture, 0 = non */
+#define DEMO_CONTACTOR_MS 300 /* temps d'ouverture d'un contacteur simulé */
 
 void kh_demo_set_switches(uint8_t sw) { s_demo_sw = sw & 0x0Fu; }
 uint8_t kh_demo_switches(void) { return s_demo_sw; }
 void kh_demo_fire_input(bool detected) { s_demo_det = detected; }
 void kh_demo_fire_ack(void) { s_demo_ack = true; }
 void kh_demo_fire_reset(void) { s_demo_reset = true; }
+void kh_demo_set_temp(int src, float celsius)
+{
+    if (src >= 0 && src < KP_TH_N) s_demo_temp_set[src] = celsius;
+}
+uint8_t kh_demo_therm_phase(void) { return s_demo_th.phase; }
+bool kh_demo_batt_open(void) { return s_demo_batt_open; }
+bool kh_demo_pv_open(void) { return s_demo_pv_open; }
 void kh_demo_fire_outputs(int64_t now_ms, bool *led, bool *buzzer, int *led_mode)
 {
     kh_fire_out_t o = s_demo_fire_init ? kh_fire_outputs(&s_demo_fire, now_ms) : (kh_fire_out_t){0};
@@ -266,7 +286,7 @@ void kh_demo_set_throttle(float pct) { s_demo_cmd = pct < 0 ? 0 : pct; }
 
 int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
 {
-    if (max < 18) return 0;
+    if (max < 20) return 0;
     const float t = (float)now / 1000.0f;
     int n = 0;
     uint8_t d[8];
@@ -278,9 +298,46 @@ int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
 
     /* Puissance : suit la consigne (premier ordre, ~0,5 s) ; régime ≈ racine cubique de la puissance */
     float dt = s_demo_t ? (float)(now - s_demo_t) : 0.0f;
+    if (dt < 0.0f) dt = 0.0f; /* horloge qui recule (redémarrage de la simulation) : on ne remonte pas le temps */
     s_demo_t = now;
-    /* comme le vrai maître : plus de puissance à la coupure générale (interrupteur du haut) */
-    float target = kh_sw_decode(s_demo_sw).prop_cut ? 0.0f : (s_demo_cmd > 100.0f ? 100.0f : s_demo_cmd) / 100.0f * DEMO_MAX_W;
+
+    /* Températures simulées (elles suivent la charge, ou le forçage de kh_demo_set_temp) et procédure thermique du
+     * maître : mêmes règles que le vrai (kh_thermal.c) */
+    static bool th_init;
+    if (!th_init) {
+        kh_thermal_init(&s_demo_th, NULL);
+        th_init = true;
+    }
+    const float load0 = s_demo_p < 0.0f ? 0.0f : s_demo_p / DEMO_REF_W;
+    const float t_base[KP_TH_N] = {29.0f + 8.0f * load0, 28.0f + 40.0f * load0, 30.0f + 35.0f * load0};
+    kh_thermal_in_t th_in = {.power_w = s_demo_p, .detector = s_demo_det, .batt_open = s_demo_batt_open, .pv_open = s_demo_pv_open,
+                             .reset = s_demo_reset && kh_sw_decode(s_demo_sw).mode == KH_MODE_MAINT};
+    for (int k = 0; k < KP_TH_N; k++) {
+        const float tgt = isnan(s_demo_temp_set[k]) ? t_base[k] : s_demo_temp_set[k];
+        if (isnan(s_demo_temp[k])) s_demo_temp[k] = tgt;
+        float a = dt / (tgt > s_demo_temp[k] ? 2000.0f : 6000.0f);
+        s_demo_temp[k] += (tgt - s_demo_temp[k]) * (a > 1.0f ? 1.0f : a);
+        th_in.t_c10[k] = (int16_t)lroundf(s_demo_temp[k] * 10.0f);
+    }
+    kh_thermal_step(&s_demo_th, &th_in, now);
+    const kh_thermal_out_t th = kh_thermal_outputs(&s_demo_th);
+    if (th.open_batt) {
+        if (!s_demo_t_batt_cmd) s_demo_t_batt_cmd = now ? now : 1;
+        if (now - s_demo_t_batt_cmd >= DEMO_CONTACTOR_MS) s_demo_batt_open = true;
+    } else {
+        s_demo_t_batt_cmd = 0;
+        s_demo_batt_open = false;
+    }
+    if (th.open_pv) {
+        if (!s_demo_t_pv_cmd) s_demo_t_pv_cmd = now ? now : 1;
+        if (now - s_demo_t_pv_cmd >= DEMO_CONTACTOR_MS) s_demo_pv_open = true;
+    } else {
+        s_demo_t_pv_cmd = 0;
+        s_demo_pv_open = false;
+    }
+
+    /* comme le vrai maître : plus de puissance à la coupure générale (interrupteur du haut) ni pendant la procédure thermique */
+    float target = kh_sw_decode(s_demo_sw).prop_cut || th.cut_power ? 0.0f : (s_demo_cmd > 100.0f ? 100.0f : s_demo_cmd) / 100.0f * DEMO_MAX_W;
     float a1 = dt / 500.0f; /* les moteurs répondent en ≈ 0,5 s */
     s_demo_p += (target - s_demo_p) * (a1 > 1.0f ? 1.0f : a1);
     float load = s_demo_p / DEMO_REF_W;
@@ -304,8 +361,8 @@ int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
     for (int k = 0; k < 2; k++)
         g[k] = 840.0f + 120.0f * sinf(t * 0.05f + k * 1.3f) - (fmodf(t + k * 7.0f, 45.0f) < 6.0f ? 380.0f : 0.0f);
     float psol[2];
-    for (int k = 0; k < 2; k++) psol[k] = g[k] / 1000.0f * DEMO_PV_PEAK_W / 2.0f * 0.85f;
-    float net = psol[0] + psol[1] - s_demo_p; /* + = charge */
+    for (int k = 0; k < 2; k++) psol[k] = s_demo_pv_open ? 0.0f : g[k] / 1000.0f * DEMO_PV_PEAK_W / 2.0f * 0.85f;
+    float net = s_demo_batt_open ? 0.0f : psol[0] + psol[1] - s_demo_p; /* + = charge ; batterie déconnectée : plus de courant */
     s_demo_e += net * dt / 3.6e6f;
     if (s_demo_e > DEMO_BATT_WH) s_demo_e = DEMO_BATT_WH;
     if (s_demo_e < 0) s_demo_e = 0;
@@ -316,7 +373,7 @@ int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
     kp_batt_pack(d, &bt);
     put(&out[n++], KP_ID_BATT, d);
     kp_solar_t so = {.p_w = {(uint16_t)lroundf(psol[0]), (uint16_t)lroundf(psol[1])}, .installed_w = (uint16_t)DEMO_PV_PEAK_W,
-                     .flags = KP_SOL_MPPT0 | KP_SOL_MPPT1};
+                     .flags = s_demo_pv_open ? 0 : KP_SOL_MPPT0 | KP_SOL_MPPT1};
     kp_solar_pack(d, &so);
     put(&out[n++], KP_ID_SOLAR, d);
 
@@ -325,12 +382,16 @@ int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
         kh_fire_init(&s_demo_fire, KH_FIRE_PROFILE_LATCH);
         s_demo_fire_init = true;
     }
-    kh_fire_step(&s_demo_fire, s_demo_det, s_demo_ack, s_demo_reset && kh_sw_decode(s_demo_sw).mode == KH_MODE_MAINT, now);
+    kh_fire_step(&s_demo_fire, s_demo_det || th.alarm, s_demo_ack, th_in.reset, now);
     s_demo_ack = s_demo_reset = false;
     static uint8_t panel_seq;
     kp_panel_t pn = {.sw = s_demo_sw, .fire = s_demo_fire.state, .seq = panel_seq++};
     kp_panel_pack(d, &pn);
     put(&out[n++], KP_ID_PANEL, d);
+    kp_therm_t tf;
+    kh_thermal_frame(&s_demo_th, &th_in, &tf);
+    kp_therm_pack(d, &tf);
+    put(&out[n++], KP_ID_THERM, d);
 
     /* Alarme de démonstration : chaussette 1, 4 s toutes les 90 s */
     const float cyc = fmodf(t, 90.0f);

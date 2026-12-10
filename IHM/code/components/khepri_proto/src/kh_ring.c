@@ -67,41 +67,29 @@ void kh_ring_render(const kp_ring_t *in, uint32_t t_ms, kh_rgb_t out[KH_RING_N])
         sweep(out, t_ms, KH_RING_VIB_PERIOD_MS, 1, 6.0f, 0.08f * k, k, RED_R, RED_G, RED_B);
         return;
     }
-    /* les deux voyants de la CS-22 (ils remplacent la LED moteur) : une LED chacune, en haut de l'anneau. Vert :
-     * puissance des performances annoncées atteinte (PERF, puis MAX qui la dépasse) ; rouge : limite atteinte (MAX).
-     * Le reste de l'anneau reste éteint. Rien d'autre : ni arc de puissance, ni consigne, ni mode sol, ni mise en
-     * garde (les écrans les montrent). */
-    const float k = bright < 0.7f ? 0.7f : bright; /* plus fort que n'importe quel reflet : on les voit de jour */
-    if (in->mot == KP_MOT_PERF || in->mot == KP_MOT_MAX) {
-        out[KH_RING_LED_PERF].r = (uint8_t)(GRN_R * k);
-        out[KH_RING_LED_PERF].g = (uint8_t)(GRN_G * k);
-        out[KH_RING_LED_PERF].b = (uint8_t)(GRN_B * k);
-    }
-    if (in->mot == KP_MOT_MAX) {
-        out[KH_RING_LED_MAX].r = (uint8_t)(RED_R * k);
-        out[KH_RING_LED_MAX].g = (uint8_t)(RED_G * k);
-        out[KH_RING_LED_MAX].b = (uint8_t)(RED_B * k);
+    /* le voyant moteur de la CS-22 (il remplace la LED moteur) : une seule LED, en haut de l'anneau, verte dès que le
+     * moteur donne de la puissance (RUN), rouge à la puissance maximale (MAX). Le reste de l'anneau reste éteint.
+     * Rien d'autre : ni arc de puissance, ni consigne, ni mode sol, ni mise en garde (les écrans les montrent). */
+    if (in->mot == KP_MOT_RUN || in->mot == KP_MOT_MAX) {
+        const float k = bright < 0.7f ? 0.7f : bright; /* plus fort que n'importe quel reflet : on le voit de jour */
+        const bool max = in->mot == KP_MOT_MAX;
+        out[KH_RING_LED_MOTOR].r = (uint8_t)((max ? RED_R : GRN_R) * k);
+        out[KH_RING_LED_MOTOR].g = (uint8_t)((max ? RED_G : GRN_G) * k);
+        out[KH_RING_LED_MOTOR].b = (uint8_t)((max ? RED_B : GRN_B) * k);
     }
 }
 
 /* ------------------------------------------------------------------ état du voyant « moteur » */
-uint8_t kh_motled_update(kh_motled_t *s, float power_pm, float perf_pm, bool cut)
+uint8_t kh_motled_update(kh_motled_t *s, float power_pm, bool cut)
 {
     if (cut || !(power_pm > 0.0f)) { /* coupure générale, moteurs arrêtés ou mesure absente : éteinte */
-        s->run = s->perf = s->max = false;
+        s->run = s->max = false;
         return KP_MOT_OFF;
     }
-    /* puissance des performances annoncées : jamais au-delà du seuil du rouge (le vert doit précéder ou accompagner
-     * le rouge), jamais en dessous du seuil de marche ; réglage invalide (NAN, ≤ 0) : on retombe sur le seuil du rouge */
-    float on = perf_pm;
-    if (!(on > (float)KH_MOTLED_RUN_ON_PM) || on > (float)KH_MOTLED_MAX_ON_PM) on = (float)KH_MOTLED_MAX_ON_PM;
     if (power_pm >= (float)KH_MOTLED_MAX_ON_PM) s->max = true;
     else if (power_pm < (float)KH_MOTLED_MAX_OFF_PM) s->max = false;
-    if (power_pm >= on) s->perf = true;
-    else if (power_pm < on - (float)KH_MOTLED_PERF_HYST_PM) s->perf = false;
     if (power_pm >= (float)KH_MOTLED_RUN_ON_PM) s->run = true;
     else if (power_pm < (float)KH_MOTLED_RUN_OFF_PM) s->run = false;
-    if (s->max) s->perf = true;
-    if (s->perf) s->run = true;
-    return s->max ? KP_MOT_MAX : s->perf ? KP_MOT_PERF : s->run ? KP_MOT_RUN : KP_MOT_OFF;
+    if (s->max) s->run = true;
+    return s->max ? KP_MOT_MAX : s->run ? KP_MOT_RUN : KP_MOT_OFF;
 }

@@ -3,6 +3,7 @@
  * modèle avec la simulation (même chemin que la radio) et écrit une image PNG par page.
  *   make -C tools/preview && ./tools/preview/preview <dossier>
  */
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -60,6 +61,12 @@ static void step(kh_model_t *m, int64_t *t, int ms, const kh_local_t *loc, const
         kh_screen_update(m, loc, *t);
         lv_timer_handler();
     }
+}
+
+/* avance jusqu'à ce que le maître simulé atteigne cette phase de la procédure thermique (au plus 120 s) */
+static void until_phase(kh_model_t *m, int64_t *t, int phase, const kh_local_t *loc, const void *k)
+{
+    for (int i = 0; i < 1200 && kh_demo_therm_phase() != phase; i++) step(m, t, 100, loc, k);
 }
 
 int main(int argc, char **argv)
@@ -167,19 +174,53 @@ int main(int argc, char **argv)
     kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
     step(&m, &t, 600, &loc, &knob); /* retour en VOL : la page SYSTÈME disparaît */
     dump(dir, "12_retour_vol");
-    kh_demo_fire_input(true);
-    step(&m, &t, 600, &loc, &knob);
-    dump(dir, "13_incendie");
-    kh_demo_fire_ack();
-    step(&m, &t, 600, &loc, &knob);
-    dump(dir, "14_incendie_son_coupe");
-    kh_demo_fire_input(false);
-    step(&m, &t, 11000, &loc, &knob);
-    dump(dir, "15_incendie_memorise_vol");
+    /* ---- procédure incendie / thermique : la batterie chauffe, tout se déroule seul ---- */
+    kh_demo_set_temp(KP_TH_BATT, 72.0f);
+    until_phase(&m, &t, KP_THP_CUT, &loc, &knob);
+    step(&m, &t, 400, &loc, &knob);
+    dump(dir, "13_incendie_temperature");
+    until_phase(&m, &t, KP_THP_BATT_OFF, &loc, &knob);
+    step(&m, &t, 400, &loc, &knob);
+    dump(dir, "14_incendie_batterie_deconnectee");
+    until_phase(&m, &t, KP_THP_PV_OFF, &loc, &knob);
+    step(&m, &t, 400, &loc, &knob);
+    dump(dir, "15_incendie_solaire_deconnecte");
+    until_phase(&m, &t, KP_THP_LAND, &loc, &knob);
+    step(&m, &t, 400, &loc, &knob);
+    dump(dir, "16_incendie_land");
+    kh_demo_fire_ack(); /* son coupé : le cadre reste fixe, rien ne change au texte */
+    step(&m, &t, 400, &loc, &knob);
+    kh_demo_set_temp(KP_TH_BATT, NAN); /* elle redescend */
+    until_phase(&m, &t, KP_THP_COOLING, &loc, &knob);
+    step(&m, &t, 400, &loc, &knob);
+    dump(dir, "17_cooling");
+    step(&m, &t, 11000, &loc, &knob); /* l'alarme est « maîtrisée » : seul le mot INCENDIE reste en haut */
     kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
-    step(&m, &t, 600, &loc, &knob); /* le mode MAINT arrive avant que la page SYSTÈME existe */
+    step(&m, &t, 600, &loc, &knob); /* en maintenance la page COOLING s'efface : le bouton de remise à zéro est accessible */
     kh_screen_show_page(KH_PAGE_SYSTEM, false);
     step(&m, &t, 600, &loc, &knob);
-    dump(dir, "16_incendie_memorise_maint");
+    dump(dir, "18_incendie_memorise_maint");
+    kh_demo_fire_reset();
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    step(&m, &t, 1000, &loc, &knob);
+    /* elle continue à monter après la coupure : emballement */
+    kh_demo_set_temp(KP_TH_BATT, 70.0f);
+    until_phase(&m, &t, KP_THP_CUT, &loc, &knob);
+    kh_demo_set_temp(KP_TH_BATT, 110.0f);
+    until_phase(&m, &t, KP_THP_RUNAWAY, &loc, &knob);
+    step(&m, &t, 400, &loc, &knob);
+    dump(dir, "19_thermal_runaway");
+    kh_demo_set_temp(KP_TH_BATT, NAN);
+    kh_demo_set_switches(KP_SW_SOL | KP_SW_PROP_ON);
+    step(&m, &t, 40000, &loc, &knob);
+    kh_demo_fire_reset(); /* le pack refroidi : remise à zéro de la procédure */
+    step(&m, &t, 12000, &loc, &knob);
+    kh_demo_fire_reset(); /* puis de l'alarme */
+    kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON);
+    step(&m, &t, 1000, &loc, &knob);
+    /* détecteur d'incendie seul : pas de température */
+    kh_demo_fire_input(true);
+    step(&m, &t, 1000, &loc, &knob);
+    dump(dir, "20_incendie_detecteur");
     return 0;
 }

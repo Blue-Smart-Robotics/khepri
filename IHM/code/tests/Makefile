@@ -1,5 +1,5 @@
 P := ../components/khepri_proto
-SRCS := $(P)/src/khepri_espnow.c $(P)/src/kh_model.c $(P)/src/kh_panel.c $(P)/src/kh_fire.c $(P)/src/kh_ring.c $(P)/src/kh_haptic.c $(P)/src/kh_wire.c $(P)/src/kh_facade.c
+SRCS := $(P)/src/khepri_espnow.c $(P)/src/kh_model.c $(P)/src/kh_panel.c $(P)/src/kh_fire.c $(P)/src/kh_ring.c $(P)/src/kh_haptic.c $(P)/src/kh_wire.c $(P)/src/kh_facade.c $(P)/src/kh_thermal.c
 all: test_proto test_panel test_knob
 test_proto: test_proto.c $(SRCS)
 	$(CC) -std=c11 -Wall -Wextra -Werror -O1 -I$(P)/include -o $@ $^ -lm

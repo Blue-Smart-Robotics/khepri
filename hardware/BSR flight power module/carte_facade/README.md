@@ -406,9 +406,19 @@ carte de contrôle :
     la limite, avec procédure). Concerne le voyant de puissance maximale (`KP_MOT_MAX`) : **décision d'Antoine (9 déc.) : on
     reste en rouge pour l'instant** (annexe I de la CS-22 § 3) et la question est posée à D. Colin (procédure au manuel de vol, ou
     puissance plafonnée pour que le voyant ne soit plus exigé). **Décision d'Antoine (10 déc.) : l'anneau ne sert plus qu'aux alarmes
-    (incendie, vibration, sur 360°) et aux deux voyants de la CS-22 (annexe I, § 3), qui remplacent la LED moteur : une seule LED chacun, en haut de
-    l'anneau, de part et d'autre de la verticale (LED 7 verte « puissance des performances annoncées atteinte », LED 8 rouge « limite atteinte » ;
-    le vert reste allumé avec le rouge) ; plus de LED moteur dédiée, plus de bleu en MAINT ni d'ambre de mise en garde sur l'anneau.**
+    (incendie, vibration, sur 360°) et au voyant moteur, qui remplace la LED moteur : une seule LED, en haut de l'anneau (LED 8, à droite
+    de la verticale), verte dès que le moteur tourne (1 % de la pleine puissance) et rouge à 100 % ; plus de LED moteur dédiée, plus de
+    bleu en MAINT ni d'ambre de mise en garde sur l'anneau.** (Une première version, plus tôt le même jour, mettait deux LED, une
+    verte « puissance des performances annoncées » et une rouge ; la lecture stricte de l'annexe I de la CS-22 les demande : écart
+    assumé, voir `IHM/code/docs/INTERFACE_facade_materiel_logiciel.md`.)
+  - **Procédure incendie / thermique** (décision d'Antoine, 10 déc., 11 h 17) : les écrans ne renvoient plus au manuel de vol et
+    n'écrivent plus comment couper le son. Le maître déroule une procédure automatique : la **température incriminée en rouge**, la
+    puissance **ramenée à 0** toute seule (bouton verrouillé), puis « BATTERIE DÉCONNECTÉE », « SOLAIRE DÉCONNECTÉ », « LAND » ;
+    sous un seuil de refroidissement, **ambre** et « COOLING » ; si la température continue à monter, « THERMAL RUNAWAY ».
+    Trame `0x683`, machine à états `kh_thermal.c`. **Les seuils sont provisoires** (batterie 65 °C, moteurs 120 °C, contrôleurs
+    100 °C ; refroidissement −10 °C ; emballement +5 °C batterie / +20 °C moteurs et contrôleurs, ou 100 / 180 / 150 °C) :
+    à fixer avec le BMS et le dossier de qualification. **Matériel à prévoir** : températures batterie / moteurs / contrôleurs
+    jusqu'au maître, retours de position des contacteurs de batterie et de solaire.
   - **Incendie** : diode rouge séparée en partie haute de l'instrument, alarme sonore si les conséquences sont très graves,
     coupée par un appui sur la diode (qui continue) ; soit tout s'éteint à l'incendie maîtrisé, soit (panachage) son plus diode
     fixe, puis diode qui clignote sans son pour rappeler que le système a brûlé. **Aucun de ces organes n'existe sur les cartes ni
