@@ -83,3 +83,10 @@ recouvraient : SH_C_3 et SH_C_2 sur Top Layer, VCC sur Layer Power.
 - Les violations héritées de l'import Altium (isolement 0,2 mm contre zone à 0,5 mm, etc.) ne changent pas.
   - Total r04 : 1671 violations (toutes sévérités).
   - Total r05 : 1721. La différence vient des courts-circuits ci-dessus, des pistes en l'air et du masque de J1.
+
+## Suite : routage r17 (10 décembre 2026)
+
+Les liaisons de ce guide ont été refaites en r17 (voir le README, « Routage r17 ») : **26 des 27** connexions de r05 et les 6 de J29
+sont routées ; il ne reste que **R62.1 (VCC)**, qui recouvre toujours M0_CH_1 et M0_CL_1 et demande un déplacement de R62. Les
+courts-circuits de C55, de R71 et de J1 sont supprimés. Le groupe `r05_deplacements` de User.Comments est conservé.
+

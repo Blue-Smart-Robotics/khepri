@@ -34,13 +34,41 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 |---|---|---|
 | r00 | import brut | modèles 3D manquants |
 | r01 | modèles 3D de la bibliothèque KiCad | en-tête J3 mal orienté |
-| r16 | **Fichier actuel** = r07 + **J29**, JST GH 4 vertical face B en (100,9 ; 101,0) : USB du F405 (USB1_1_P / N, côté prise de J1) vers J30 de la carte de contrôle, pour l'USB de façade. Zones non remplies. DRC : 6 non connectés de plus (pastilles de J29, à router), sérigraphie. Script [`outils/drive_usb_r16.py`](outils/drive_usb_r16.py). | voir « Pile r16 » |
+| r17 | **Fichier actuel** = r16 + **routage refait** après r05, r07 et r16 (pistes et vias seulement, aucun composant déplacé) : J1 USB-C, J29 (USB1_1_P / N, GND), C55, C60, C85, C87, C91 (R68), C92, C94, C97, R63, R69, R71 ; restes de J9 retirés. Modèle géométrique du PCB entier : **33 → 1 connexion manquante** (R62.1), 24 courts-circuits en moins, 0 défaut d'isolement nouveau hors remplissages. **Pas de DRC KiCad** (PC hors ligne). Liste des modifications [`outils/routage_r17_modifs.json`](outils/routage_r17_modifs.json). | voir « Routage r17 » |
+| r16 | r07 + **J29**, JST GH 4 vertical face B en (100,9 ; 101,0) : USB du F405 (USB1_1_P / N, côté prise de J1) vers J30 de la carte de contrôle, pour l'USB de façade. Zones non remplies. DRC : 6 non connectés de plus (pastilles de J29, à router), sérigraphie. Script [`outils/drive_usb_r16.py`](outils/drive_usb_r16.py). | voir « Pile r16 » |
 | r07 | **Pile tournée de 180° (base du fichier actuel)** : repart de r05. J9 (XT60 2+4) retirée avec ses 11 segments de pistes (CAN et GND vers les broches 1 à 3) ; **pas de J30** (la r06 est abandonnée). Le **CAN monte par J3** (barrette mâle 1 × 20 existante, broches 1 à 5 : VCC non repris, GND, CAN_H, CAN_L, GND) ; **la puissance de la carte de contrôle et de la PMP monte par l'épine du bus DC** (coudes en cuivre vissés, voir « Pile r07 »). DRC par rapport à r05 : aucun nouveau court-circuit, mêmes 27 non connectés ; seuls ajouts : 2 pistes et 1 via GND orphelins de l'ancienne J9 (à supprimer ou garder pour le plan). STEP [`step/bsr_drive_instrument_r07.step`](step/bsr_drive_instrument_r07.step) (origine utilisateur 78,2511 × 130,0036 mm comme les précédents). Scripts [`outils/r07_pile.py`](outils/r07_pile.py), [`outils/pile_r07.ps1`](outils/pile_r07.ps1). | voir « Pile r07 » |
 | r06 | *(abandonnée au profit de r07)* **Liaison de pile sans XT60** : J9 (XT60 2+4) retirée ; **J30, barrette mâle 2 × 10 au pas de 2,54** au même endroit (face B, X 80,7 / 83,2, Y 103,5 → 126,4) : 8 broches PGND (côté USB-C), 8 DCBUS, une rangée CAN_L / CAN_H, une rangée GND. Puissance et CAN de la carte de contrôle passent par là ; la Drive est alimentée par les barrettes du bus DC. Pistes CAN de l'ancienne J9 supprimées : **CAN_H / CAN_L à router jusqu'à J30**. DRC : pas de nouveau court-circuit, 31 non connectés (27 de r05 + CAN). [`outils/r06_pile.py`](outils/r06_pile.py), [`outils/r06_pile_fill.py`](outils/r06_pile_fill.py). | voir « Pile r06 » |
 | r05 | **25 composants déplacés hors des zones de vissage** (rondelles côté F, têtes de vis côté B), dont J1 USB-C (+2,5 mm le long du bord) et C79 (posé sur la languette). **Routage d'origine conservé**, repères sur User.Comments, liste dans [`REPRISE_ROUTAGE_r05.md`](REPRISE_ROUTAGE_r05.md). **Bus DC : languette de 16 mm, 6 bornes CMS REDCUBE 746600430 (M4, 50 A), 3 par polarité en triangle** (150 A par polarité), pastille Ø8 avec trou métallisé Ø4,5 au centre, 111 vias de couture. DRC : 27 non connectés (à router), courts-circuits volontaires listés. Scripts [`outils/r05.py`](outils/r05.py), [`outils/deplacements2.py`](outils/deplacements2.py). | voir « État r05 » |
 | r04 | **Languette bus DC de 14 mm** au bout opposé au XT90 (Edge.Cuts prolongé, carte X 78,25 → 232,78), zones PGND / DCBUS sur F, B et couches internes ; **4 bornes REDCUBE WP-SMBU 7466005** (M5, Ø9, h 5, 70 A) côté pile : JDC1-JDC2 PGND, JDC3-JDC4 DCBUS (2 × 70 A par polarité). **20 zones keep-out** (pas de composant) autour des trous H2-H12 : Ø8 côté F (rondelle Ø7), Ø6,5 côté B (tête de vis). DRC : 808 violations (héritées), 0 non connecté. Script [`outils/r04c.py`](outils/r04c.py), analyse [`outils/analyse_r04.py`](outils/analyse_r04.py). | voir « État r04 » |
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
+
+### Routage r17 : reprise du routage après r05, r07 et r16 (10 décembre 2026)
+
+Le routage était resté celui de r04 alors que r05 avait déplacé 25 composants, r07 retiré J9 et r16 ajouté J29. Cette révision
+refait **les pistes et les vias seulement** : le reste du fichier est identique octet pour octet (62 blocs de pistes/vias
+retirés, 106 pistes et 5 vias ajoutés). Aucun composant ne bouge, les zones ne sont pas recalculées.
+
+| Zone | Ce qui a été refait |
+|---|---|
+| Liaisons simples | C94, C92, C87, C85, C97 : leurs anciennes pistes retirées, liaison de pastille à pastille ; R63.1, R69.1, R71.1 (DCBUS) et C87.2 (SH_C_2) reliées au bus voisin. |
+| **J1 (USB-C, décalée de 2,5 mm)** | Face B, **sans via** : GND (B12/A1, A12/B1, blindage), lignes CC (A5 et B5) vers R84 et R85, D+ / D− par deux boucles de 1 mm de part et d'autre de la fiche (D+ est à l'ouest de la fiche, D− à l'est, alors que U7 / L1 les attendent dans l'autre ordre : les deux pistes se croisent), puis jonction avec les anciennes pistes côté U7. |
+| **J29 (JST GH 4)** | **D+ (broche 2)** : B.Cu, avec **un saut de 4 mm sur In2.Cu** (piste de 0,2 mm, vias en (96,0 ; 95,3) et (95,4 ; 91,45)) pour croiser D− ; **D− (broche 3)** : B.Cu jusqu'à (91,05 ; 92,60) ; **GND** : broche 4 vers C56.1, broche 1 par-dessous les pastilles, pattes de fixation MP1 (via GND en (95,2 ; 100,0)) et MP2. **Le via de M1_TEMP_1 est déplacé de 0,2 mm** (de (100,75 ; 95,80) à (100,55 ; 95,70)) pour élargir à 1,1 mm le passage entre ce via et C56.1. |
+| C55 | Le bus DC contourne C55 par l'ouest (piste F.Cu de 0,5 mm en x = 86,45) au lieu de passer sous sa pastille PGND ; PGND relié par une liaison de 1,7 mm vers la piste existante. |
+| R68 / C91 | Piste F.Cu de 0,5 mm de (170,05 ; 121,90) à (175,54 ; 120,96). Elle traverse le remplissage SH_C_2 d'Altium (isolement 0,14 mm contre le remplissage, qui est de toute façon à recalculer). |
+| C60 | Via DCBUS en (218,0 ; 96,3), piste B.Cu de 0,5 mm vers C60.2, piste F.Cu vers le via DCBUS voisin en (214,85 ; 104,1). |
+| Restes de J9 | Les deux diagonales CAN_H_1 / CAN_L_1 sans pastille (de (86,45 ; 90,08) vers (95,08 ; 81,46) et de (86,86 ; 95,30) vers (93,55 ; 88,60)) sont retirées : le CAN reste connecté (vérifié). Le via GND orphelin en (81,05 ; 100,80) est **gardé** (couture des plans). |
+
+**Contrôle.** Fait : modèle géométrique du PCB entier (cuivre, vias, pastilles, clearance 0,2 mm, remplissages à 0,5 mm), relu
+sur le fichier réécrit : 33 → **1** connexion manquante, 24 courts-circuits en moins (C55, J1, R71…), **aucune nouvelle violation
+d'isolement hors remplissages**. **Pas fait** : DRC KiCad ni ERC (le PC SolidWorks/KiCad était hors ligne), aucun contrôle 3D, aucun
+contrôle électrique du saut D+ sur In2.Cu. Compter environ 17 violations de plus « piste / via contre remplissage » : les remplissages
+sont ceux d'Altium et ne sont pas recalculés ; elles disparaissent au prochain remplissage (B) dans KiCad.
+
+**Reste à décider : R62.** Ses pastilles sont posées sur les pistes M0_CH_1 (y = 97,50) et M0_CL_1 (y = 97,91), serrées entre les
+pistes M0_BL_1 (y = 96,82) et M0_TEMP_1 (y = 98,31) au pas de 0,4 mm : pas de place pour un détour ni pour des vias de saut.
+R62.1 (VCC) reste donc non connectée et R62 court-circuite CH / CL. Il faut **déplacer R62** (ou refaire le faisceau M0_xx) ; ce n'est pas
+un choix de routage.
 
 ### Pile r16 : USB de données par la prise de façade (6 décembre 2026, nuit)
 
