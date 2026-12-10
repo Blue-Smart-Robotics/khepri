@@ -89,7 +89,7 @@ int main(int argc, char **argv)
     kh_demo_set_switches(KP_SW_VOL | KP_SW_PROP_ON); /* les pages de vol : fond noir, pas de tactile */
 
     step(&m, &t, 20000, &loc, &knob);
-    const char *names[KH_PAGE_COUNT] = {"1_moteurs", "2_autonomie", "3_vibrations", "4_systeme"}; /* 4_systeme : voir 11_maint_systeme */
+    const char *names[KH_PAGE_COUNT] = {"1_moteurs", "3_vibrations", "4_systeme"}; /* 4_systeme : voir 11_maint_systeme ; plus de page autonomie sur le rond */
     /* écran énergie voisin, connecté au Wi-Fi, rond à jour */
     loc.espnow_channel = 1;
     strcpy(loc.fw, "1.6.0");

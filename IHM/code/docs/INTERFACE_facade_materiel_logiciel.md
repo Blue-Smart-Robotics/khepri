@@ -198,6 +198,10 @@ Une seule LED sert aux deux indications « moteur en marche » et « puissance m
   vers la limite (il faut vouloir y rester), butée à 100 %. `strength` règle la force globale. Le rappel dans
   la zone OVERRIDE, large (≈ 40 % de la course), est à régler sur le vrai bouton : trop ferme, il fatigue
   le pilote en montée ; trop mou, on y entre sans le savoir.
+- **L'écran rond n'affiche ni batterie ni solaire** (ni charge, ni production, ni durée de palier : tout est sur
+  l'écran énergie). Il en garde deux usages sans affichage : la mise en garde ambre de l'anneau (batterie sous 15 %,
+  autonomie sous 30 min) et les crans « SOLEIL » / « PALIER » du bouton, calculés à partir des trames `0x680` /
+  `0x681`.
 - Profils : `KNOB_THROTTLE` (en vol), `KNOB_LOCKED` (MAINT : le STM32 maintient zéro), `KNOB_FREE`.
 - Appui (HX711) = `KP_KF_PRESSED` dans `0x690` ; l'écran rond s'en sert pour acquitter / changer de page.
 - Les forces par défaut (`KHEPRI_KNOB_STRENGTH` = 160/255) sont un point de départ : **seul le bouton réel,

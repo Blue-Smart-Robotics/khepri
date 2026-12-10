@@ -1,8 +1,9 @@
 # Écran rond 1,75" — régime moteur (Waveshare ESP32-S3-Touch-AMOLED-1.75)
 
 Écran rond 466×466 (CO5300, tactile CST9217, IMU QMI8658, extenseur TCA9554, AXP2101). Rôle :
-**commande et effet** — la jauge de régime, la consigne, les alertes. L'énergie est sur l'écran
-rectangulaire voisin ([`../ecran_energie_1.64`](../ecran_energie_1.64)).
+**commande et effet** — la jauge de régime, la consigne, les alertes. **Aucune information de batterie ni de solaire
+sur cet écran** (ni état de charge, ni production, ni durée de palier) : tout cela est sur l'écran rectangulaire voisin
+([`../ecran_energie_1.64`](../ecran_energie_1.64)).
 
 ![Aperçus](../docs/apercus/rond/planche.png)
 
@@ -30,7 +31,8 @@ puissance en vol (verte jusqu'à 3,5 kW, ambre au-delà : « OVERRIDE » ; ambre
 la coupure générale.
 
 **Ambre = mise en garde** (*Caution* : batterie sous 15 %, autonomie sous 30 min, liaison perdue,
-vibration à surveiller, inverseur douteux). **Rouge = danger immédiat** avec procédure du manuel de vol
+vibration à surveiller, inverseur douteux). Les deux premières ne sont plus expliquées sur l'écran rond : l'anneau
+passe à l'ambre et le détail se lit sur l'écran énergie. **Rouge = danger immédiat** avec procédure du manuel de vol
 (*Warning* : alarme vibratoire, incendie).
 
 **Puissance : jamais plus de 100 %** (demande de D. Colin, charge mentale). 100 % = pleine puissance (6 kW,
@@ -49,7 +51,6 @@ Détail des échanges avec les cartes : [`../docs/INTERFACE_facade_materiel_logi
 | Page | Contenu |
 |---|---|
 | Principale | Une seule jauge sur le pourtour, sens horaire : 0 % à 20° après le bas, 100 % à 45° avant le bas (100 % = pleine puissance, 6 kW électriques M0 + M1, `KHEPRI_THRUST_MAX_W`, jamais dépassé). **Verte jusqu'à 3,5 kW** (`KHEPRI_THRUST_REF_W`), **ambre au-delà** : la zone ambre se devine, très atténuée, avant d'y entrer ; dedans, la fin de l'arc, le nombre passent à l'ambre et « OVERRIDE » s'écrit au-dessus. Au centre, le pourcentage seul. Pastille blanche = consigne de régime (« consigne NN % » s'affiche 2 s pendant le réglage, en ambre dans la zone OVERRIDE). Les chaussettes n'apparaissent qu'en cas de vibration anormale |
-| Autonomie | Deux barres verticales (rien de circulaire, pour ne pas confondre avec le moteur) : à gauche l'état de charge de la batterie (vert, ambre < 30 %), à droite la production solaire (vide = rien, pleine = puissance crête installée, 980 W par défaut). Dessous : « X h de palier » = énergie restante / (puissance de palier − production solaire), « palier illimité » si le soleil suffit ; « pleine dans X h » = énergie manquante / production. Données : trames 0x680 (batterie) et 0x681 (solaire) émises par le maître |
 | VIBRATIONS | RMS vectoriel par chaussette, repères 3 000 / 6 000 mg, amplitudes 1P M0 · M1 |
 | SYSTÈME (MAINT) | Liaison radio, heure GPS, état et défauts des chaussettes ; LIER/DÉLIER, REPÈRE, SIMU, luminosité ; en bas : écran énergie et mises à jour |
 | Alerte | Plein écran rouge sur trame ALARME niveau 2 ; acquittée au toucher (MAINT), par une poussée ou au bouton PWR, puis 30 s de silence pour cette chaussette |

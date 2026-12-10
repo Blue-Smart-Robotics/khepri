@@ -17,7 +17,7 @@
 
 #define VIB_MAX 8000
 
-static const char *PAGE_TITLE[KH_PAGE_COUNT] = {"MOTEURS", "AUTONOMIE", "VIBRATIONS", "SYSTÈME"};
+static const char *PAGE_TITLE[KH_PAGE_COUNT] = {"MOTEURS", "VIBRATIONS", "SYSTÈME"};
 
 static kh_screen_cb_t s_cb;
 
@@ -29,9 +29,6 @@ static struct {
     struct {
         lv_obj_t *ring, *over, *cmd, *pct, *ovr, *cmd_txt, *vib[2];
     } mot;
-    struct {
-        lv_obj_t *bar[2], *pct[2], *level, *full;
-    } en;
     struct {
         lv_obj_t *bar[2], *val[2], *ord[2], *peak;
     } vib;
@@ -145,7 +142,7 @@ static void tile_base(lv_obj_t *t, kh_page_t p)
     lv_obj_set_style_bg_color(t, KH_COL_BG, 0);
     lv_obj_set_style_bg_opa(t, LV_OPA_COVER, 0);
     lv_obj_clear_flag(t, LV_OBJ_FLAG_SCROLLABLE);
-    if (p == KH_PAGE_MOTORS || p == KH_PAGE_ENERGY) return; /* pages de vol : pas de titre, le dessin se suffit */
+    if (p == KH_PAGE_MOTORS) return; /* page de vol : pas de titre, le dessin se suffit */
     lv_obj_t *title = label(t, &kh_font_18, KH_COL_TEXT_DIM, PAGE_TITLE[p]);
     lv_obj_set_style_text_letter_space(title, 3, 0);
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 72);
@@ -255,44 +252,6 @@ static void build_motors(lv_obj_t *t)
         ui.mot.vib[k] = label(t, &kh_font_18, KH_COL_TEXT_DIM, "");
         lv_obj_align(ui.mot.vib[k], LV_ALIGN_CENTER, k == 0 ? -66 : 66, 112);
     }
-}
-
-/* Page AUTONOMIE : deux barres verticales, volontairement différentes de la jauge circulaire du
- * moteur pour ne pas les confondre sous stress. À gauche l'état de charge, à droite la production
- * solaire (vide : rien, pleine : puissance crête installée). Dessous, les deux durées utiles. */
-#define EN_BAR_H 196
-static lv_obj_t *energy_bar(lv_obj_t *t, int x, lv_color_t c)
-{
-    lv_obj_t *b = lv_bar_create(t);
-    lv_obj_set_size(b, 66, EN_BAR_H);
-    lv_obj_align(b, LV_ALIGN_CENTER, x, -22);
-    lv_bar_set_range(b, 0, 1000);
-    lv_obj_set_style_radius(b, 12, LV_PART_MAIN);
-    lv_obj_set_style_radius(b, 8, LV_PART_INDICATOR);
-    lv_obj_set_style_bg_color(b, KH_COL_CARD, LV_PART_MAIN);
-    lv_obj_set_style_border_color(b, KH_COL_CARD2, LV_PART_MAIN);
-    lv_obj_set_style_border_width(b, 2, LV_PART_MAIN);
-    lv_obj_set_style_pad_all(b, 5, LV_PART_MAIN);
-    lv_obj_set_style_bg_color(b, c, LV_PART_INDICATOR);
-    return b;
-}
-
-static void build_energy(lv_obj_t *t)
-{
-    tile_base(t, KH_PAGE_ENERGY);
-    const int x[2] = {-78, 70}; /* batterie un peu à gauche, soleil à droite */
-    const char *sym[2] = {LV_SYMBOL_BATTERY_FULL, LV_SYMBOL_CHARGE};
-    for (int k = 0; k < 2; k++) {
-        ui.en.bar[k] = energy_bar(t, x[k], k == 0 ? KH_COL_GREEN : KH_COL_SUN);
-        ui.en.pct[k] = label(t, k == 0 ? &kh_font_32 : &kh_font_24, k == 0 ? KH_COL_TEXT : KH_COL_TEXT_MID, "---");
-        lv_obj_align_to(ui.en.pct[k], ui.en.bar[k], LV_ALIGN_OUT_TOP_MID, 0, -6);
-        lv_obj_t *s = label(t, &kh_font_18, KH_COL_TEXT_DIM, sym[k]);
-        lv_obj_align_to(s, ui.en.bar[k], LV_ALIGN_OUT_BOTTOM_MID, 0, 6);
-    }
-    ui.en.level = label(t, &kh_font_24, KH_COL_TEXT, "---");
-    lv_obj_align(ui.en.level, LV_ALIGN_CENTER, 0, 126);
-    ui.en.full = label(t, &kh_font_18, KH_COL_TEXT_MID, "");
-    lv_obj_align(ui.en.full, LV_ALIGN_CENTER, 0, 160);
 }
 
 static void build_vib(lv_obj_t *t)
@@ -591,7 +550,6 @@ void kh_screen_init(const kh_screen_cb_t *cb)
         ui.tile[i] = lv_tileview_add_tile(ui.tv, (uint8_t)i, 0, dir);
     }
     build_motors(ui.tile[KH_PAGE_MOTORS]);
-    build_energy(ui.tile[KH_PAGE_ENERGY]);
     build_vib(ui.tile[KH_PAGE_VIB]);
     build_system(ui.tile[KH_PAGE_SYSTEM]);
     build_overlay();
@@ -752,61 +710,6 @@ static void update_motors(const kh_model_t *m, const kh_local_t *loc, int64_t no
         set_text(ui.mot.vib[k], b);
         set_text_color(ui.mot.vib[k], level_color(lvl), 0);
     }
-}
-
-/* « 3 h 20 », « 45 min », « > 99 h » */
-static void fmt_hours(char *b, size_t n, float h)
-{
-    if (h >= 99.5f) { snprintf(b, n, "> 99 h"); return; }
-    int min = (int)lroundf(h * 60.0f);
-    if (min < 60) snprintf(b, n, "%d min", min);
-    else snprintf(b, n, "%d h %02d", min / 60, min % 60);
-}
-
-static void update_energy(const kh_model_t *m, const kh_local_t *loc, int64_t now)
-{
-    char b[48], h[16];
-    kh_energy_cfg_t cfg = {.batt_wh = loc->batt_wh, .pv_peak_w = loc->pv_peak_w, .level_w = loc->level_w};
-    kh_energy_t e;
-    kh_energy(m, now, &cfg, &e);
-
-    /* état de charge : vert, ambre sous 30 % ; jamais rouge, le rouge est réservé au danger immédiat
-     * (la mise en garde sous 15 % est donnée par l'anneau de LED et reste ambre) */
-    lv_color_t sc = e.soc_pct < KH_SOC_DIM_PCT ? KH_COL_AMBER : KH_COL_GREEN;
-    set_bar(ui.en.bar[0], e.batt_ok ? (int)lroundf(e.soc_pct * 10.0f) : 0);
-    set_bg_color(ui.en.bar[0], sc, LV_PART_INDICATOR);
-    if (e.batt_ok) snprintf(b, sizeof b, "%d %%", (int)lroundf(e.soc_pct));
-    else snprintf(b, sizeof b, "---");
-    set_text(ui.en.pct[0], b);
-    set_text_color(ui.en.pct[0], !e.batt_ok ? KH_COL_TEXT_DIM : e.soc_pct < 30.0f ? sc : KH_COL_TEXT, 0);
-
-    set_bar(ui.en.bar[1], e.solar_ok ? (int)lroundf(e.solar_pct * 10.0f) : 0);
-    if (e.solar_ok) snprintf(b, sizeof b, "%d %%", (int)lroundf(e.solar_pct));
-    else snprintf(b, sizeof b, "---");
-    set_text(ui.en.pct[1], b);
-
-    if (!e.batt_ok) {
-        snprintf(b, sizeof b, "--- de palier");
-    } else if (isinf(e.level_h)) {
-        snprintf(b, sizeof b, "palier illimité");
-    } else {
-        fmt_hours(h, sizeof h, e.level_h);
-        snprintf(b, sizeof b, "%s de palier", h);
-    }
-    set_text(ui.en.level, b);
-    set_text_color(ui.en.level, e.batt_ok && e.level_h < KH_ENDURANCE_CAUTION_H ? KH_COL_AMBER : KH_COL_TEXT, 0);
-
-    if (!e.batt_ok) {
-        b[0] = 0;
-    } else if (e.full_h == 0) {
-        snprintf(b, sizeof b, "batterie pleine");
-    } else if (isnan(e.full_h)) {
-        snprintf(b, sizeof b, "pas de recharge solaire");
-    } else {
-        fmt_hours(h, sizeof h, e.full_h);
-        snprintf(b, sizeof b, "pleine dans %s", h);
-    }
-    set_text(ui.en.full, b);
 }
 
 static void update_vib(const kh_model_t *m, int64_t now)
@@ -1053,7 +956,6 @@ void kh_screen_update(const kh_model_t *m, const kh_local_t *loc, int64_t now)
     /* seule la page visible est mise à jour ; les autres le seront quand on y arrivera */
     switch (kh_screen_page()) {
     case KH_PAGE_MOTORS: update_motors(m, loc, now); break;
-    case KH_PAGE_ENERGY: update_energy(m, loc, now); break;
     case KH_PAGE_VIB: update_vib(m, now); break;
     case KH_PAGE_SYSTEM: update_system(m, loc, now); break;
     default: break;

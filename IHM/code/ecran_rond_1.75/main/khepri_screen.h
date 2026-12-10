@@ -5,7 +5,7 @@
  * noir pur (pixel AMOLED éteint), mise à jour périodique à partir d'une structure de données
  * partagée, et rappels vers la couche radio.
  *
- * Pages : PRINCIPALE · AUTONOMIE · VIBRATIONS · SYSTÈME, plus l'alerte vibratoire plein écran, l'alarme
+ * Pages : PRINCIPALE · VIBRATIONS · SYSTÈME, plus l'alerte vibratoire plein écran, l'alarme
  * incendie plein écran et la progression d'une mise à jour reçue de l'écran énergie (seul connecté au Wi-Fi).
  *
  * Deux modes, donnés par l'inverseur de la façade (kh_panel.h) :
@@ -34,7 +34,8 @@ extern "C" {
 
 /* Couleurs : kh_theme.h (communes aux deux écrans) */
 
-typedef enum { KH_PAGE_MOTORS = 0, KH_PAGE_ENERGY, KH_PAGE_VIB, KH_PAGE_SYSTEM, KH_PAGE_COUNT } kh_page_t;
+/* Aucune information de batterie ni de solaire sur l'écran rond : elles sont sur l'écran énergie (1,64"). */
+typedef enum { KH_PAGE_MOTORS = 0, KH_PAGE_VIB, KH_PAGE_SYSTEM, KH_PAGE_COUNT } kh_page_t;
 
 
 /* Informations locales à l'écran (pas transmises par la radio) */
@@ -49,9 +50,9 @@ typedef struct {
     char reset_text[64];     /* cause du dernier redémarrage (page SYSTÈME) */
     float thrust_ref_w;      /* puissance de référence : fin de la zone verte (page principale) */
     float thrust_max_w;      /* pleine puissance = 100 % de la jauge, jamais dépassé */
-    float batt_wh;           /* énergie utile batterie pleine (autonomie) */
-    float pv_peak_w;         /* puissance solaire crête installée */
-    float level_w;           /* puissance électrique du vol en palier */
+    float batt_wh;           /* énergie utile batterie pleine : alertes et crans du bouton seulement, rien d'affiché */
+    float pv_peak_w;         /* puissance solaire crête installée (idem) */
+    float level_w;           /* puissance électrique du vol en palier (idem : cran « PALIER ») */
     kh_peer_status_t peer;   /* écran énergie voisin (liaison automatique) */
     bool bench;              /* carte d'essai sans maître : MAINT tant que l'inverseur n'a jamais parlé */
     bool upd_rx;             /* mise à jour en cours de réception depuis l'écran énergie */
