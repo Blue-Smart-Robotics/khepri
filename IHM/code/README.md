@@ -134,7 +134,8 @@ l'écran énergie affiche SIMULATION et sa flèche de bilan bouge quand on roule
 `gateway_sim/main/khepri_relay.c` est fait pour être copié dans le firmware du maître :
 `khepri_relay_init()` après le Wi-Fi, puis `khepri_relay_push(id, data, dlc)` pour chaque trame (dont `0x682` et `0x683`).
 La passerelle de simulation joue aussi les deux interrupteurs (bouton BOOT, appui court : SOL ⇄ VOL ; appui long : coupure
-générale) et un détecteur d'incendie d'essai.
+générale). Aucune alarme n'y part toute seule (ni incendie, ni surchauffe, ni vibrations) : en simulation, on les déclenche
+exprès (sur l'écran rond : 3 appuis PWR = surchauffe batterie ; sur le site, un bouton de la maquette).
 
 ## Modes VOL / MAINT et façade
 

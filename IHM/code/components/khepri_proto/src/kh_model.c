@@ -252,6 +252,7 @@ static bool s_demo_fire_init, s_demo_det, s_demo_ack, s_demo_reset;
 static float s_demo_temp[KP_TH_N] = {NAN, NAN, NAN};     /* température simulée [°C], NAN = pas encore initialisée */
 static float s_demo_temp_set[KP_TH_N] = {NAN, NAN, NAN}; /* forçage, NAN = aucun */
 static bool s_demo_batt_open, s_demo_pv_open;
+static uint8_t s_demo_vib[2]; /* niveau de vibration forcé par chaussette : 0 normal, 1 avertissement, 2 alarme */
 static int64_t s_demo_t_batt_cmd, s_demo_t_pv_cmd;       /* depuis quand le maître simulé demande l'ouverture, 0 = non */
 #define DEMO_CONTACTOR_MS 300 /* temps d'ouverture d'un contacteur simulé */
 
@@ -263,6 +264,10 @@ void kh_demo_fire_reset(void) { s_demo_reset = true; }
 void kh_demo_set_temp(int src, float celsius)
 {
     if (src >= 0 && src < KP_TH_N) s_demo_temp_set[src] = celsius;
+}
+void kh_demo_set_vibration(int node, int level)
+{
+    if (node >= 0 && node < 2) s_demo_vib[node] = (uint8_t)(level < 0 ? 0 : level > 2 ? 2 : level);
 }
 uint8_t kh_demo_therm_phase(void) { return s_demo_th.phase; }
 bool kh_demo_batt_open(void) { return s_demo_batt_open; }
@@ -393,15 +398,11 @@ int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
     kp_therm_pack(d, &tf);
     put(&out[n++], KP_ID_THERM, d);
 
-    /* Alarme de démonstration : chaussette 1, 4 s toutes les 90 s */
-    const float cyc = fmodf(t, 90.0f);
-    const bool alarm1 = cyc > 60.0f && cyc < 64.0f;
-    const bool warn1 = cyc > 55.0f && cyc < 68.0f;
-
+    /* Vibrations : normales ; l'avertissement ou l'alarme n'arrivent que sur demande (kh_demo_set_vibration), jamais tout seuls */
     for (uint8_t node = 0; node < 2; node++) {
         const float ph = node * 1.3f;
         float base = 250.0f + (node == 0 ? 1100.0f : 1300.0f) * load;
-        if (node == 1 && warn1) base = alarm1 ? 6600.0f : 3600.0f;
+        if (s_demo_vib[node]) base = s_demo_vib[node] >= 2 ? 6600.0f : 3600.0f;
 
         kp_vib_rms_t r = {.rms_mg = {(int16_t)(base * 0.55f + 90.0f * sinf(t * 1.7f + ph)),
                                      (int16_t)(base * 0.70f + 120.0f * sinf(t * 1.1f + ph)),
@@ -434,7 +435,7 @@ int kh_demo_frames(int64_t now, khn_frame_t *out, int max)
         kp_status_pack(d, &st);
         put(&out[n++], (uint16_t)kp_id(node, KP_O_STATUS), d);
 
-        if (node == 1 && alarm1) {
+        if (s_demo_vib[node] >= 2 && n < max) { /* un lot tient 20 trames : deux alarmes à la fois ne passeraient pas toutes */
             kp_alarm_t a = {.level = 2, .axis = KP_AX_VEC, .rms_mg = (uint16_t)vec, .rpm = {(uint16_t)rpm[0], (uint16_t)rpm[1]}};
             kp_alarm_pack(d, &a);
             put(&out[n++], (uint16_t)kp_id(node, KP_O_ALARM), d);

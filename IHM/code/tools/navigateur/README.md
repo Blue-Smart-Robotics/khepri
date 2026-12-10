@@ -51,6 +51,7 @@ et les lit (l'écran énergie suit par le relais, il n'ajoute que `maint()`) :
 | `maint()`, `prop_cut()`, `sw_fault()` | mode et états déduits par `kh_panel.c` |
 | `fire_input(0/1)`, `fire_ack()`, `fire_reset()` | détecteur d'incendie, appui sur la diode, remise à zéro (SOL seulement) |
 | `therm_temp(src, °C)`, `therm_phase()` | procédure thermique simulée : forcer la température d'une source (0 batterie, 1 moteurs, 2 contrôleurs ; `NaN` = la libérer ; 70 °C → toute la procédure, puis 110 °C → emballement) ; phase en cours (`KP_THP_*`, 0 à 6) |
+| `vib_level(chaussette, niveau)` | vibrations de la chaussette 0 ou 1 : 0 normales, 1 avertissement, 2 alarme (page d'alerte, balayage rouge de l'anneau) ; **la simulation ne déclenche plus aucune alarme toute seule** (ni vibrations, ni incendie, ni surchauffe) : la page les demande, par un bouton |
 | `fire()`, `fire_led()`, `fire_led_mode()`, `fire_buzzer()` | état de l'incendie (0 à 3), diode rouge et buzzer à afficher |
 | `ring_n()`, `ring_ptr()` | anneau : 16 × RGB calculés par `kh_ring.c` (LED 0 à 11,25° du bas, sens horaire) ; **seulement** les balayages rouges pour l'incendie et la vibration (360°) et le voyant moteur (haut de l'anneau : une seule LED, la 8, verte en marche, rouge à la puissance maximale) ; éteint le reste du temps |
 | `motor_led()` | voyant moteur : 0 éteint, 1 moteur en marche (LED 8 verte), 2 puissance maximale (la même LED, rouge) ; il n'y a plus de LED moteur séparée |

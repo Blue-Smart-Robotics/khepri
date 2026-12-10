@@ -48,6 +48,10 @@ static void step(kh_model_t *m, int64_t *t, int ms, const kh_local_t *loc, const
 {
     for (int i = 0; i < ms / 100; i++) {
         *t += 100;
+        /* Scénario des aperçus : avertissement de la chaussette 1 de 55 à 68 s, alarme de 60 à 64 s. La simulation ne le fait
+         * plus toute seule : ici on le rejoue exprès pour produire les images. */
+        const float cyc = fmodf((float)*t / 1000.0f, 90.0f);
+        kh_demo_set_vibration(1, cyc > 60.0f && cyc < 64.0f ? 2 : cyc > 55.0f && cyc < 68.0f ? 1 : 0);
         khn_frame_t fr[KHN_MAX_FRAMES];
         int n = kh_demo_frames(*t, fr, KHN_MAX_FRAMES);
         uint8_t buf[KHN_PAYLOAD_MAX];

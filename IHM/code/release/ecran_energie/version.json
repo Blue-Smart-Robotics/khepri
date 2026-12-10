@@ -1,9 +1,9 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "url_V1": "https://raw.githubusercontent.com/Blue-Smart-Robotics/khepri/main/IHM/code/release/ecran_energie/khepri_ecran_energie_V1_app.bin",
-  "size_V1": 1529504,
-  "sha256_V1": "20d04fe2eaa7539f4fbc01cd42245a743034b59b244ed2be7887d874d204fb3f",
+  "size_V1": 1529312,
+  "sha256_V1": "d5df84b1ec57eb4bef500b8378172821b06a65ba46291598bf6583340014380f",
   "url_V1.1": "https://raw.githubusercontent.com/Blue-Smart-Robotics/khepri/main/IHM/code/release/ecran_energie/khepri_ecran_energie_V1.1_app.bin",
-  "size_V1.1": 1529504,
-  "sha256_V1.1": "22285dcbe4ac3ed04dfbdb5ceb510a328c09d925359dec3612f6270b8a6810ea"
+  "size_V1.1": 1529312,
+  "sha256_V1.1": "26d67559c8b176e42d703c30ed664371386f4cb3a91febb0e577a34e4c23c161"
 }

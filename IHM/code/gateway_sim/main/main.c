@@ -11,7 +11,7 @@
  *   - bouton BOOT (GPIO0), appui court : interrupteur du bas, SOL (maintenance, fond bleu, tactile) ⇄ VOL
  *     (fond noir, sans tactile) ;
  *   - bouton BOOT, appui long (1,5 s) : interrupteur du haut, COUPURE GÉNÉRALE ⇄ MARCHE ;
- *   - alarme incendie d'essai : Kconfig KHEPRI_GW_FIRE_TEST_PERIOD_S (0 = jamais), durée 8 s ;
+ *   - aucune alarme (incendie, surchauffe, vibrations) ne part toute seule : la simulation reste calme ;
  *   - acquittement et remise à zéro : commandes de l'écran rond (ou de l'écran énergie en MAINT).
  */
 #include "esp_event.h"
@@ -99,13 +99,6 @@ void app_main(void)
         }
         if (btn) held = 0;
         btn_prev = btn;
-#if CONFIG_KHEPRI_GW_FIRE_TEST_PERIOD_S > 0
-        {
-            uint32_t s = (uint32_t)(esp_timer_get_time() / 1000000);
-            bool det = (s % CONFIG_KHEPRI_GW_FIRE_TEST_PERIOD_S) >= CONFIG_KHEPRI_GW_FIRE_TEST_PERIOD_S - 8 && s > 20;
-            kh_demo_fire_input(det);
-        }
-#endif
         khn_frame_t f[KHN_MAX_FRAMES];
         int n = kh_demo_frames(esp_timer_get_time() / 1000, f, KHN_MAX_FRAMES);
         for (int i = 0; i < n; i++) khepri_relay_push(f[i].id, f[i].data, f[i].dlc);

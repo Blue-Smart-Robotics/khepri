@@ -139,9 +139,11 @@ static inline float kh_power_axis(const kh_model_t *m, int k) { return m->vbus[k
 float kh_loss_pct(const kh_model_t *m);
 
 /* ------------------------------------------------------------------ simulation
- * Génère un jeu complet de trames plausibles pour l'instant now_ms (vol au moteur, soleil,
- * alarme vibratoire de la chaussette 1 environ toutes les 90 s). Utilisé par le mode démo de
- * l'écran, par la passerelle de simulation et par les aperçus. Retourne le nombre de trames.
+ * Génère un jeu complet de trames plausibles pour l'instant now_ms (vol au moteur, soleil).
+ * Aucune alarme n'est déclenchée toute seule : incendie, surchauffe et vibrations ne viennent que
+ * de kh_demo_fire_input, kh_demo_set_temp et kh_demo_set_vibration (sur le site : un bouton).
+ * Utilisé par le mode démo de l'écran, par la passerelle de simulation et par les aperçus.
+ * Retourne le nombre de trames.
  */
 int kh_demo_frames(int64_t now_ms, khn_frame_t *out, int max);
 /* Façade simulée : contacts des inverseurs (KP_SW_*), détecteur d'incendie, appui sur la diode rouge,
@@ -158,6 +160,9 @@ void kh_demo_set_throttle(float pct);
 /* Température simulée forcée [°C] d'une source (KP_TH_BATT, KP_TH_MOTOR, KP_TH_CTRL) ; NAN : retour à la température normale.
  * Elle y monte et en redescend avec une constante de temps de quelques secondes. */
 void kh_demo_set_temp(int src, float celsius);
+/* Vibrations simulées de la chaussette node (0 ou 1) : level 0 normales, 1 avertissement (l'écran se colore),
+ * 2 alarme (trame d'alarme, page d'alerte et balayage rouge de l'anneau). Le niveau reste tant qu'on ne le change pas. */
+void kh_demo_set_vibration(int node, int level);
 /* Procédure thermique simulée (kh_thermal.c) : phase KP_THP_* en cours */
 uint8_t kh_demo_therm_phase(void);
 /* Le maître simulé a-t-il ouvert la batterie / le solaire ? (retour de contacteur simulé) */

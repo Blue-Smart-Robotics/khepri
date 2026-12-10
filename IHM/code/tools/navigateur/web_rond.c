@@ -15,7 +15,8 @@
  *
  * Façade (révision r20 de l'instrument) : l'inverseur ARRÊT/SOL/VOL, la coupure propulsion et le détecteur
  * d'incendie sont simulés par kh_model.c ; la page les pilote avec sw(), fire_input(), fire_ack() et
- * fire_reset(). L'anneau de 16 LED (kh_ring) et les crans du bouton moteur (kh_haptic) sont calculés ici
+ * fire_reset(). Aucune alarme ne part toute seule : incendie, surchauffe (therm_temp) et vibrations (vib_level)
+ * sont déclenchés par la page, par un bouton. L'anneau de 16 LED (kh_ring) et les crans du bouton moteur (kh_haptic) sont calculés ici
  * avec le code de la carte : ring_ptr() donne 16 × RGB, knob_force(pm) et knob_label(pm) le ressenti du
  * bouton à la position pm (‰). En SOL (MAINT) le bouton est verrouillé, comme sur la carte.
  * Au démarrage : VOL, propulsion en marche (fond noir, pas de tactile).
@@ -233,6 +234,9 @@ WEB_EXPORT(fire_buzzer) int web_fire_buzzer(void) { return s_buzzer; }
 /* Procédure thermique (kh_thermal.c, exécutée par le maître simulé) : forcer la température d'une source (0 batterie,
  * 1 moteurs, 2 contrôleurs) ; NaN la libère. Exemple : therm_temp(0, 70) → toute la procédure, therm_temp(0, 110) → emballement. */
 WEB_EXPORT(therm_temp) void web_therm_temp(int src, float celsius) { kh_demo_set_temp(src, celsius); }
+/* Vibrations de la chaussette node (0 ou 1) : level 0 normales, 1 avertissement, 2 alarme (page d'alerte, balayage rouge).
+ * La simulation ne le fait plus toute seule : c'est la page (un bouton) qui le demande. */
+WEB_EXPORT(vib_level) void web_vib_level(int node, int level) { kh_demo_set_vibration(node, level); }
 WEB_EXPORT(therm_phase) int web_therm_phase(void) { return s_view.th_phase; } /* KP_THP_* : OK 0, CUT 1, BATT_OFF 2, PV_OFF 3, LAND 4, COOLING 5, RUNAWAY 6 */
 WEB_EXPORT(prop_cut) int web_prop_cut(void) { return s_view.prop_known && s_view.prop_cut; }
 WEB_EXPORT(sw_fault) int web_sw_fault(void) { return s_view.sw_fault; }

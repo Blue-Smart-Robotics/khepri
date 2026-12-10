@@ -283,9 +283,11 @@ L'état est calculé par l'écran rond (`kh_motled_update`, avec hystérésis) e
 
 - **Passerelle de simulation** (`gateway_sim`, tout ESP32-S3) : joue le maître, les deux interrupteurs et le
   détecteur. Bouton **BOOT** : appui court = interrupteur du bas SOL ⇄ VOL, **appui long (1,5 s)** =
-  interrupteur du haut, COUPURE GÉNÉRALE ⇄ MARCHE (la puissance simulée tombe à zéro) ; Kconfig
-  `KHEPRI_GW_FIRE_TEST_PERIOD_S` = alarme d'essai périodique. Elle reçoit les commandes d'acquittement et de
-  remise à zéro.
+  interrupteur du haut, COUPURE GÉNÉRALE ⇄ MARCHE (la puissance simulée tombe à zéro). **Aucune alarme ne part
+  toute seule** (10 déc. : plus d'essai d'incendie périodique ni d'alarme vibratoire tous les 90 s) : en simulation,
+  incendie, surchauffe et vibrations se déclenchent à la demande (`kh_demo_fire_input`, `kh_demo_set_temp`,
+  `kh_demo_set_vibration` ; sur le site, un bouton de la maquette ; sur l'écran rond, 3 appuis PWR = surchauffe
+  batterie). Elle reçoit les commandes d'acquittement et de remise à zéro.
 - **Écrans seuls** : `KHEPRI_MODE_BENCH` (par défaut oui) laisse l'écran en MAINT tant que l'interrupteur n'a
   jamais parlé, pour les régler sur table. **À désactiver dans l'instrument définitif.**
 - **PC** : `make -C tests` (tables de vérité des interrupteurs, antirebond, incendie PLAIN/LATCH, trames,

@@ -66,7 +66,7 @@ int main(void)
             kh_model_ack_alarm(&m, t);
         }
     }
-    CHECK(alarms == 1); /* acquittée puis muette 30 s : une seule alerte pour la rafale */
+    CHECK(alarms == 0); /* la simulation ne déclenche aucune alarme toute seule, même après 100 s */
     CHECK(m.lost_pkts > 0 && kh_loss_pct(&m) < 5.0f);
     float w = 0;
     CHECK(kh_power_total(&m, 99900, &w) && fabsf(w - 4800.0f) < 200.0f); /* 80 % de la pleine puissance (6 kW) : zone OVERRIDE */
@@ -75,6 +75,42 @@ int main(void)
     CHECK(kh_vib_level(&m.node[0], 99900) == 0);
     CHECK(m.sync.flags == (KP_SYNC_UTC | KP_SYNC_PPS));
     CHECK(kh_link_ok(&m, 99900) && !kh_link_ok(&m, 120000));
+    CHECK(kh_vib_level(&m.node[1], 99900) == 0 && !m.alarm_pending);
+
+    /* alarmes vibratoires sur demande seulement : normal → avertissement → alarme (une seule alerte, acquittée) → normal */
+    {
+        kh_model_t m2;
+        kh_model_init(&m2);
+        int64_t t2 = 200000;
+        int warn_seen = 0, alerts = 0;
+        for (int phase = 0; phase < 4; phase++) {
+            kh_demo_set_vibration(1, phase == 1 ? 1 : phase == 2 ? 2 : 0);
+            for (int i = 0; i < 40; i++, t2 += 100) {
+                khn_frame_t df[KHN_MAX_FRAMES];
+                int nf = kh_demo_frames(t2, df, KHN_MAX_FRAMES);
+                CHECK(nf > 0 && nf <= KHN_MAX_FRAMES);
+                len = khn_pack(buf, sizeof buf, (uint16_t)(t2 / 100), KHN_HF_DEMO, df, (size_t)nf);
+                n = khn_unpack(buf, len, &h, g, KHN_MAX_FRAMES);
+                CHECK(n == nf);
+                kh_model_apply_packet(&m2, &h, g, n, -60, t2);
+                if (i == 39) {
+                    const int lv = kh_vib_level(&m2.node[1], t2);
+                    CHECK(lv == (phase == 1 ? 1 : phase == 2 ? 2 : 0));
+                    CHECK(kh_vib_level(&m2.node[0], t2) == 0); /* l'autre chaussette n'est pas touchée */
+                }
+                if (phase == 1 && m2.alarm_pending) warn_seen++; /* l'avertissement colore l'écran mais ne lève pas d'alerte */
+                if (m2.alarm_pending) {
+                    alerts++;
+                    CHECK(phase == 2 && m2.alarm_node == 1);
+                    kh_model_ack_alarm(&m2, t2);
+                }
+            }
+        }
+        CHECK(warn_seen == 0 && alerts == 1); /* acquittée puis muette : une seule alerte pour toute la durée */
+        kh_demo_set_vibration(1, 7); /* niveau hors plage : borné à 2 */
+        kh_demo_set_vibration(5, 2); /* chaussette inconnue : ignorée */
+        kh_demo_set_vibration(1, 0);
+    }
 
     /* liaison entre écrans : HELLO, proposition, réponse */
     {
