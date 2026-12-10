@@ -328,155 +328,125 @@ static int bright_leds(const kh_rgb_t *o)
     return n;
 }
 
-#define LIM 583 /* limite de la zone verte : 3,5 kW sur 6 kW */
+/* LED du haut de l'écran : géométrie recalculée ici, indépendamment de kh_ring.c (LED 0 à 11,25° du bas, pas de 22,5°) */
+static bool top_led(int i)
+{
+    return fabsf(11.25f + 22.5f * (float)i - 180.0f) < 90.0f;
+}
 
 static void test_ring(void)
 {
     kh_rgb_t o[KH_RING_N];
     kp_ring_t r = {.base = KP_RING_THROTTLE, .bright = 255};
 
-    /* silence : consigne et puissance nulles = anneau éteint */
-    kh_ring_render(&r, LIM, 0, o);
-    CHECK(lit(o) == 0);
-    kp_ring_t off = {.base = KP_RING_OFF, .bright = 255};
-    kh_ring_render(&off, LIM, 0, o);
-    CHECK(lit(o) == 0);
+    /* silence : consigne, puissance (même en zone OVERRIDE), mode sol et mise en garde n'allument plus rien ;
+     * seuls les alarmes et le voyant de puissance maximale existent */
+    const uint8_t bases[] = {KP_RING_OFF, KP_RING_THROTTLE, KP_RING_MAINT};
+    for (unsigned b = 0; b < sizeof bases; b++)
+        for (int pm = 0; pm <= 900; pm += 150)
+            for (int alert = 0; alert <= 1; alert++) {
+                r.base = bases[b];
+                r.value_pm = (uint16_t)pm;
+                r.power_pm = (uint16_t)pm;
+                r.alert = (uint8_t)alert;
+                r.mot = pm ? KP_MOT_RUN : KP_MOT_OFF; /* moteur en marche : aucune lumière */
+                kh_ring_render(&r, 0, o);
+                CHECK(lit(o) == 0);
+                kh_ring_render(&r, 1234, o);
+                CHECK(lit(o) == 0);
+            }
+    CHECK(top_led(4) && top_led(7) && top_led(8) && top_led(11) && !top_led(3) && !top_led(12) && !top_led(0) && !top_led(15));
 
-    /* l'arc suit la puissance, du départ vers l'arrière */
-    int prev = 0;
-    for (int pm = 100; pm <= 1000; pm += 100) {
-        r.power_pm = (uint16_t)pm;
-        r.value_pm = 0;
-        kh_ring_render(&r, LIM, 0, o);
-        const int n = lit(o);
-        CHECK(n >= prev);
-        prev = n;
+    /* voyant « puissance maximale atteinte » : rouge fixe, sur le haut de l'anneau seulement (LED 4 à 11) */
+    kp_ring_t mx = {.base = KP_RING_THROTTLE, .bright = 255, .mot = KP_MOT_MAX, .value_pm = 1000, .power_pm = 1000};
+    kh_ring_render(&mx, 0, o);
+    int n_top = 0;
+    for (int i = 0; i < KH_RING_N; i++) {
+        if (top_led(i)) {
+            n_top++;
+            CHECK(o[i].r > 150 && o[i].g < o[i].r / 2 && o[i].b < o[i].r / 2); /* rouge franc */
+        } else {
+            CHECK((o[i].r | o[i].g | o[i].b) == 0); /* le bas de l'anneau reste éteint */
+        }
     }
-    CHECK(prev >= 13 && prev <= 16);
-    /* vert jusqu'à la puissance de référence (LIM ≈ 58 %), ambre au-delà (« OVERRIDE »), jamais plus de 100 % */
-    int green = 0, amber = 0;
-#define COUNT_COLOURS()                                                                    \
-    do {                                                                                   \
-        green = amber = 0;                                                                 \
-        for (int i = 0; i < KH_RING_N; i++) {                                              \
-            green += o[i].g > o[i].r * 2 && o[i].g > 0;                                    \
-            amber += o[i].r > 0 && o[i].r >= o[i].g && o[i].g > o[i].b;                    \
-        }                                                                                  \
-    } while (0)
-    r.power_pm = 500; /* sous la limite : tout est vert */
-    kh_ring_render(&r, LIM, 0, o);
-    COUNT_COLOURS();
-    CHECK(green >= 5 && amber == 0);
-    r.power_pm = 1000; /* pleine puissance : vert jusqu'à la limite, puis ambre */
-    kh_ring_render(&r, LIM, 0, o);
-    COUNT_COLOURS();
-    CHECK(green >= 6 && amber >= 5);
-    const int t_full = total(o);
-    kh_ring_render(&r, 1000, 0, o); /* sans zone OVERRIDE (limite = pleine puissance) : tout reste vert */
-    COUNT_COLOURS();
-    CHECK(green >= 11 && amber == 0);
-    kh_ring_render(&r, 0, 0, o); /* limite absente : pas d'ambre non plus */
-    COUNT_COLOURS();
-    CHECK(amber == 0);
-    r.power_pm = 1220; /* hors échelle (trame corrompue) : bornée à 100 %, rien de plus ne s'allume */
-    kh_ring_render(&r, LIM, 0, o);
-    CHECK(total(o) == t_full);
-    r.power_pm = 1000;
+    CHECK(n_top == 8 && lit(o) == 8);
+    const int tmx = total(o);
+    kh_ring_render(&mx, 777, o); /* fixe : ni respiration ni balayage */
+    CHECK(total(o) == tmx);
+    kh_ring_render(&mx, 2000, o);
+    CHECK(total(o) == tmx);
+    mx.alert = 1; /* une mise en garde ne change rien sur l'anneau */
+    kh_ring_render(&mx, 1000, o);
+    CHECK(total(o) == tmx);
+    mx.alert = 0;
+    mx.base = KP_RING_MAINT; /* ni le mode sol : le voyant ne dépend que de `mot` */
+    kh_ring_render(&mx, 0, o);
+    CHECK(total(o) == tmx);
+    mx.base = KP_RING_THROTTLE;
+    mx.bright = 0; /* même au minimum, le voyant reste lisible de jour (plancher de luminosité) */
+    kh_ring_render(&mx, 0, o);
+    CHECK(lit(o) == 8 && o[4].r >= 150);
+    mx.bright = 255;
+    mx.mot = KP_MOT_OFF; /* la puissance maximale retombée, le haut s'éteint */
+    kh_ring_render(&mx, 0, o);
+    CHECK(lit(o) == 0);
+    mx.mot = KP_MOT_MAX;
 
-    /* consigne : un point blanc, même sans puissance */
-    r.power_pm = 0;
-    r.value_pm = 500;
-    kh_ring_render(&r, LIM, 0, o);
-    int white = 0;
-    for (int i = 0; i < KH_RING_N; i++) white += o[i].r == o[i].g && o[i].g == o[i].b && o[i].r > 0;
-    CHECK(white == 1 && lit(o) == 1);
-
-    /* mise en garde : arc ambre qui respire, jamais de vert */
-    r.value_pm = 0;
-    r.power_pm = 600;
-    r.alert = 1;
-    kh_ring_render(&r, LIM, 0, o);
-    green = 0;
-    for (int i = 0; i < KH_RING_N; i++) green += o[i].g > o[i].r;
-    CHECK(green == 0 && lit(o) > 0);
-    const int a0 = total(o);
-    kh_ring_render(&r, LIM, 1000, o);
-    CHECK(total(o) != a0);
-
-    /* alarme vibratoire : balayage rouge d'une seule tête, horaire ; le fond reste faiblement rouge */
-    r.alert = 2;
-    kh_ring_render(&r, LIM, 0, o);
+    /* alarme vibratoire : balayage rouge d'une seule tête, horaire, sur 360° ; le fond reste faiblement rouge.
+     * Elle prime sur le voyant de puissance maximale. */
+    mx.alert = 2;
+    kh_ring_render(&mx, 0, o);
     CHECK(lit(o) == KH_RING_N && o[head(o)].r > 100 && o[0].r > o[0].g);
     const int h0 = head(o);
-    kh_ring_render(&r, LIM, KH_RING_VIB_PERIOD_MS / 4, o); /* un quart de tour plus tard : quatre LED plus loin, sens horaire */
+    kh_ring_render(&mx, KH_RING_VIB_PERIOD_MS / 4, o); /* un quart de tour plus tard : quatre LED plus loin, sens horaire */
     CHECK(head(o) == (h0 + 4) % KH_RING_N);
-    kh_ring_render(&r, LIM, KH_RING_VIB_PERIOD_MS / 2, o);
+    kh_ring_render(&mx, KH_RING_VIB_PERIOD_MS / 2, o);
     CHECK(head(o) == (h0 + 8) % KH_RING_N);
     CHECK(bright_leds(o) >= 2 && bright_leds(o) <= 8); /* une comète, pas un anneau plein */
     for (int i = 0; i < KH_RING_N; i++) CHECK(o[i].g <= o[i].r && o[i].b <= o[i].r); /* rouge seulement */
-
-    /* MAINT : bleu fixe sur tout l'anneau, sans respiration ; une alerte reste prioritaire */
-    kp_ring_t m = {.base = KP_RING_MAINT, .bright = 255};
-    kh_ring_render(&m, LIM, 2000, o);
-    CHECK(lit(o) == KH_RING_N && o[0].b > o[0].r && o[0].b > o[0].g);
-    const int tb = total(o);
-    kh_ring_render(&m, LIM, 10, o);
-    CHECK(total(o) == tb);
-    kh_ring_render(&m, LIM, 777, o);
-    CHECK(total(o) == tb);
-    m.bright = 0; /* même au minimum, le mode sol reste lisible */
-    kh_ring_render(&m, LIM, 10, o);
-    CHECK(lit(o) == KH_RING_N && o[0].b >= 40);
-    m.bright = 255;
-    m.alert = 1; /* mise en garde au sol : points ambre (une LED sur quatre) sur le fond bleu */
-    kh_ring_render(&m, LIM, 1000, o);
-    int amb = 0, blue = 0;
-    for (int i = 0; i < KH_RING_N; i++) {
-        amb += o[i].r > o[i].b && o[i].g > o[i].b;
-        blue += o[i].b > o[i].r && o[i].b > o[i].g;
-    }
-    CHECK(amb == 4 && blue == KH_RING_N - 4);
-    m.alert = 2;
-    kh_ring_render(&m, LIM, 10, o);
-    CHECK(o[0].r > o[0].b);
+    mx.alert = 0;
 
     /* incendie : prioritaire, même éteint ou en MAINT ; balayage rapide à deux têtes opposées */
     kp_ring_t fr = {.base = KP_RING_OFF, .fire = KP_FIRE_ALARM, .bright = 10};
-    kh_ring_render(&fr, LIM, 123, o);
+    kh_ring_render(&fr, 123, o);
     CHECK(lit(o) == KH_RING_N && o[head(o)].r > 100 && o[head(o)].g < o[head(o)].r); /* lisible même de nuit : plancher de luminosité */
-    kh_ring_render(&fr, LIM, 0, o);
+    kh_ring_render(&fr, 0, o);
     CHECK(o[0].r == o[KH_RING_N / 2].r && o[0].r == o[head(o)].r); /* deux têtes, à l'opposé l'une de l'autre */
     const int f0 = head(o);
-    kh_ring_render(&fr, LIM, KH_RING_FIRE_PERIOD_MS / 4, o);
+    kh_ring_render(&fr, KH_RING_FIRE_PERIOD_MS / 4, o);
     CHECK(head(o) == (f0 + 4) % KH_RING_N); /* plus rapide que la vibration, même sens */
     fr.fire = KP_FIRE_ACK; /* son coupé : le balayage continue */
-    kh_ring_render(&fr, LIM, 123, o);
+    kh_ring_render(&fr, 123, o);
     CHECK(lit(o) == KH_RING_N && o[head(o)].r > 100);
-    fr.base = KP_RING_MAINT; /* le bleu du mode sol ne masque pas l'incendie */
-    kh_ring_render(&fr, LIM, 0, o);
+    fr.base = KP_RING_MAINT; /* le mode sol ne masque pas l'incendie */
+    kh_ring_render(&fr, 0, o);
     CHECK(o[head(o)].r > 100 && o[head(o)].b < o[head(o)].r);
     fr.base = KP_RING_OFF;
+    fr.mot = KP_MOT_MAX; /* l'incendie prime aussi sur le voyant de puissance maximale */
+    kh_ring_render(&fr, 0, o);
+    CHECK(lit(o) == KH_RING_N);
+    fr.mot = KP_MOT_OFF;
     fr.fire = KP_FIRE_LATCHED; /* rappel : un seul balayage lent, jamais plein, jamais complètement éteint */
     for (uint32_t t = 0; t < KH_RING_FIRE_LATCHED_PERIOD_MS; t += 150) {
-        kh_ring_render(&fr, LIM, t, o);
+        kh_ring_render(&fr, t, o);
         CHECK(lit(o) >= 1 && lit(o) < KH_RING_N);
     }
-    kh_ring_render(&fr, LIM, 0, o);
+    kh_ring_render(&fr, 0, o);
     const int l0 = head(o);
-    kh_ring_render(&fr, LIM, KH_RING_FIRE_LATCHED_PERIOD_MS / 2, o);
+    kh_ring_render(&fr, KH_RING_FIRE_LATCHED_PERIOD_MS / 2, o);
     CHECK(head(o) == (l0 + 8) % KH_RING_N);
     fr.alert = 2; /* l'incendie prime sur l'alarme vibratoire */
     fr.fire = KP_FIRE_ALARM;
-    kh_ring_render(&fr, LIM, 0, o);
+    kh_ring_render(&fr, 0, o);
     CHECK(o[0].r == o[KH_RING_N / 2].r);
 
     /* luminosité : jamais plus que demandé, jamais zéro en alarme */
-    kp_ring_t dim = {.base = KP_RING_THROTTLE, .bright = 0, .power_pm = 800};
-    kh_ring_render(&dim, LIM, 0, o);
+    kp_ring_t dim = {.base = KP_RING_THROTTLE, .bright = 0, .mot = KP_MOT_MAX, .power_pm = 1000};
+    kh_ring_render(&dim, 0, o);
     const int t_dim = total(o);
     dim.bright = 255;
-    kh_ring_render(&dim, LIM, 0, o);
-    CHECK(t_dim < total(o));
+    kh_ring_render(&dim, 0, o);
+    CHECK(t_dim <= total(o));
 }
 
 /* ------------------------------------------------------------------ LED unique « moteur » */
@@ -509,14 +479,6 @@ static void test_motled(void)
     }
     CHECK(changes <= 1);
 
-    /* couleurs : vert, rouge, éteinte ; plancher de lisibilité, rouge plus fort que le vert */
-    const kh_rgb_t off = kh_motled_render(KP_MOT_OFF, 255), g = kh_motled_render(KP_MOT_RUN, 0), r = kh_motled_render(KP_MOT_MAX, 0);
-    CHECK((off.r | off.g | off.b) == 0);
-    CHECK(g.g > g.r && g.g > g.b && g.g >= 50);
-    CHECK(r.r > r.g && r.r > r.b && r.r >= 150);
-    const kh_rgb_t gb = kh_motled_render(KP_MOT_RUN, 255);
-    CHECK(gb.g >= g.g);
-
     /* de bout en bout : la demande d'anneau porte l'état, la coupure générale l'éteint */
     kh_alerts_t none = {0};
     kh_panel_view_t v = {.mode = KH_MODE_VOL, .known = true, .fresh = true, .prop_known = true};
@@ -525,13 +487,20 @@ static void test_motled(void)
     kh_facade_ring(&none, &v, 50.0f, 600, 255, &rq);
     kh_facade_motled(&st, &v, 600, &rq);
     CHECK(rq.mot == KP_MOT_RUN);
+    kh_rgb_t ro[KH_RING_N];
+    kh_ring_render(&rq, 0, ro);
+    CHECK(lit(ro) == 0); /* moteur en marche : l'anneau reste éteint (l'écran suffit) */
     kh_facade_ring(&none, &v, 100.0f, 1000, 255, &rq);
     kh_facade_motled(&st, &v, 1000, &rq);
     CHECK(rq.mot == KP_MOT_MAX);
+    kh_ring_render(&rq, 0, ro);
+    CHECK(lit(ro) == 8 && ro[4].r > 150 && ro[0].r == 0); /* puissance maximale : le haut de l'anneau en rouge */
     v.prop_cut = true;
     kh_facade_ring(&none, &v, 100.0f, 1000, 255, &rq);
     kh_facade_motled(&st, &v, 1000, &rq);
     CHECK(rq.mot == KP_MOT_OFF);
+    kh_ring_render(&rq, 0, ro);
+    CHECK(lit(ro) == 0); /* coupure générale : éteint */
 
     /* simulation : le « maître » simulé ne délivre plus de puissance quand l'interrupteur du haut coupe tout */
     kh_model_t m;
@@ -611,15 +580,6 @@ static void test_alerts(void)
 }
 
 /* ------------------------------------------------------------------ échelle de puissance */
-static void colours(const kh_rgb_t *o, int *green, int *amber)
-{
-    *green = *amber = 0;
-    for (int i = 0; i < KH_RING_N; i++) {
-        *green += o[i].g > o[i].r * 2 && o[i].g > 0;
-        *amber += o[i].r > 0 && o[i].r >= o[i].g && o[i].g > o[i].b;
-    }
-}
-
 static void test_pscale(void)
 {
     kh_pscale_t s;
@@ -636,24 +596,29 @@ static void test_pscale(void)
     kh_pscale_init(&s, 3500, 5900); /* 2 × 2950 W */
     CHECK(s.limit_pm == 593);
 
-    /* de bout en bout : vert sous 3,5 kW ; au-delà, de l'ambre ; les ‰ restent à 1000 au plus */
+    /* de bout en bout : les ‰ restent à 1000 au plus ; l'anneau ne montre ni vert ni ambre (la jauge de l'écran le fait),
+     * seule la pleine puissance allume le haut de l'anneau en rouge */
     kh_pscale_init(&s, 3500, 6000);
     kh_alerts_t none = {0};
     kh_panel_view_t v = {.mode = KH_MODE_VOL, .known = true, .fresh = true, .prop_known = true};
     kp_ring_t rq;
     kh_rgb_t o[KH_RING_N];
-    int green, amber;
+    kh_motled_t ms = {0};
     kh_facade_ring(&none, &v, 50.0f, kh_pscale_pm(&s, 3000), 255, &rq); /* 3 kW : zone verte */
-    kh_ring_render(&rq, s.limit_pm, 0, o);
-    colours(o, &green, &amber);
-    CHECK(green >= 5 && amber == 0 && rq.power_pm == 500);
-    kh_facade_ring(&none, &v, 100.0f, kh_pscale_pm(&s, 5500), 255, &rq); /* 5,5 kW : OVERRIDE */
-    kh_ring_render(&rq, s.limit_pm, 0, o);
-    colours(o, &green, &amber);
-    CHECK(green >= 6 && amber >= 4 && rq.power_pm == 917);
+    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 3000), &rq);
+    kh_ring_render(&rq, 0, o);
+    CHECK(lit(o) == 0 && rq.power_pm == 500);
+    kh_facade_ring(&none, &v, 100.0f, kh_pscale_pm(&s, 5500), 255, &rq); /* 5,5 kW : OVERRIDE (ambre sur l'écran) */
+    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 5500), &rq);
+    kh_ring_render(&rq, 0, o);
+    CHECK(lit(o) == 0 && rq.power_pm == 917); /* ... mais rien sur l'anneau */
+    kh_facade_ring(&none, &v, 100.0f, kh_pscale_pm(&s, 6000), 255, &rq); /* pleine puissance */
+    kh_facade_motled(&ms, &v, kh_pscale_pm(&s, 6000), &rq);
+    kh_ring_render(&rq, 0, o);
+    CHECK(lit(o) == 8 && rq.power_pm == 1000);
     kh_facade_ring(&none, &v, 100.0f, kh_pscale_pm(&s, 8000), 255, &rq); /* au-delà de la pleine puissance : bornée */
     CHECK(rq.power_pm == 1000 && rq.value_pm == 1000);
-    /* l'information passe par la couleur, pas par une alerte : aucun niveau, aucune pulsation */
+    /* l'information passe par la couleur à l'écran, pas par une alerte : aucun niveau, aucune pulsation */
     CHECK(rq.alert == 0);
 }
 

@@ -479,13 +479,13 @@ static void on_rx(const khn_hdr_t *h, const khn_frame_t *f, int n, int8_t rssi)
  *  Façade : anneau de LED et crans du bouton (sorties de l'écran rond)
  * ══════════════════════════════════════════════ */
 /* L'écran décide de ce qui doit s'afficher et se ressentir ; le STM32 de la façade dessine l'anneau
- * (kh_ring) et applique les crans (kh_haptic). Anneau 10 Hz ; profil des crans à chaque changement et 2 Hz.
+ * (kh_ring : alarmes et voyant de puissance maximale, rien d'autre) et applique les crans (kh_haptic). Anneau 10 Hz ; profil des crans à chaque changement et 2 Hz.
  * En MAINT le bouton est verrouillé (consigne forcée à zéro côté STM32) : on ne règle pas le régime au sol. */
 static void facade_tx(const kh_model_t *snap, int64_t t, float thr)
 {
     static int64_t last_ring, last_cfg;
     static kp_knob_cfg_t last_kc;
-    static kh_motled_t motled; /* hystérésis de la LED moteur (verte en marche, rouge à la puissance maximale) */
+    static kh_motled_t motled; /* hystérésis du voyant moteur : rouge sur le haut de l'anneau à la puissance maximale */
     kh_pscale_t sc;
     kh_pscale_init(&sc, s_local.thrust_ref_w, s_local.thrust_max_w);
     kh_panel_view_t v;

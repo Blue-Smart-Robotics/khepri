@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dessine le CSV de ./anneau : une ligne par situation, une colonne par instant. LED 0 à 11,25° du bas, sens horaire."""
+"""Dessine le CSV de ./anneau : une ligne par situation, une colonne par instant. LED 0 à 11,25° du bas, sens horaire. Le haut de l'écran est en haut de l'image."""
 import math
 import sys
 
@@ -8,12 +8,11 @@ from PIL import Image, ImageDraw, ImageFont
 rows = {}
 order = []
 for line in open(sys.argv[1], encoding="utf-8"):
-    name, t, mot, motrgb, leds = line.rstrip("\n").split(";")
+    name, t, mot, leds = line.rstrip("\n").split(";")
     if name not in rows:
         rows[name] = []
         order.append(name)
-    rows[name].append((int(t), int(mot), tuple(map(int, motrgb.split())),
-                       [tuple(map(int, c.split())) for c in leds.split(",")]))
+    rows[name].append((int(t), int(mot), [tuple(map(int, c.split())) for c in leds.split(",")]))
 
 CELL, LABEL, TOP = 150, 440, 34
 cols = len(rows[order[0]])
@@ -30,7 +29,7 @@ for c, (t, *_r) in enumerate(rows[order[0]]):
 for r, name in enumerate(order):
     y0 = TOP + r * CELL
     d.text((12, y0 + CELL // 2 - 9), name, fill=(225, 228, 236), font=f)
-    for c, (t, mot, mrgb, leds) in enumerate(rows[name]):
+    for c, (t, mot, leds) in enumerate(rows[name]):
         cx, cy = LABEL + c * CELL + CELL // 2, y0 + CELL // 2
         R = 52
         d.ellipse([cx - R - 14, cy - R - 14, cx + R + 14, cy + R + 14], outline=(34, 38, 48), width=1)
@@ -38,8 +37,4 @@ for r, name in enumerate(order):
             th = math.radians(11.25 + 22.5 * i)  # sens horaire depuis le bas de l'écran
             x, y = cx - R * math.sin(th), cy + R * math.cos(th)
             d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(rr, gg, bb), outline=(52, 56, 66))
-        # LED unique « moteur » : au centre, petit disque (la place réelle reste à fixer sur la carte)
-        d.ellipse([cx - 10, cy - 10, cx + 10, cy + 10], fill=mrgb, outline=(52, 56, 66))
-        if c == 0:
-            d.text((cx - 18, cy + 14), "LED moteur", fill=(110, 116, 130), font=fs)
 img.save(sys.argv[2])

@@ -37,5 +37,5 @@ Interférences : aucune avec l'anneau (598 paires dans l'assemblage, les mêmes 
 [`V5s_anneau_led_C_seul.png`](../doc/mecanique_V5/V5s_anneau_led_C_seul.png) (anneau, carte et MountBase seuls).
 
 À faire : maintien de l'anneau (collage dans le logement, ou ergots), essai d'impression pour l'homogénéité de la
-lumière entre deux LED ; usage proposé : bleu en mode SOL, vert quand la propulsion délivre sa puissance, luminosité
-réglée par le VEML7700. Scripts : `outils/anneau_led_r18.py` (macros), `outils/sw_r18.py` (pose, interférences, vues).
+lumière entre deux LED ; usage retenu (10 déc.) : alarmes (balayages rouges sur 360°) et voyant de puissance maximale (rouge, moitié haute
+seulement), rien d'autre ; luminosité réglée par le VEML7700. Scripts : `outils/anneau_led_r18.py` (macros), `outils/sw_r18.py` (pose, interférences, vues).

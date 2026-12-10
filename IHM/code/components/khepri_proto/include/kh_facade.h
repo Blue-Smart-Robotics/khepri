@@ -42,13 +42,15 @@ typedef struct {
 void kh_alerts(const kh_model_t *m, const kh_panel_view_t *v, const kh_energy_t *e, bool link_expected, int64_t now_ms,
                kh_alerts_t *out);
 
-/* Demande d'anneau (trame KP_ID_RING) : bright 0..255, thr_pct consigne en % de la pleine puissance (0..100),
- * power_pm puissance réelle en ‰ de la pleine puissance (0..1000 ; kh_pscale_pm). Les deux sont bornées à 100 %. */
+/* Demande d'anneau (trame KP_ID_RING) : bright 0..255, alarmes (fire, alert), plus thr_pct (consigne en % de la
+ * pleine puissance, 0..100) et power_pm (puissance réelle en ‰ de la pleine puissance, 0..1000 ; kh_pscale_pm),
+ * bornées à 100 %, transmises pour information : l'anneau ne montre que les alarmes et le voyant de puissance maximale. */
 void kh_facade_ring(const kh_alerts_t *a, const kh_panel_view_t *v, float thr_pct, float power_pm, uint8_t bright, kp_ring_t *out);
 
-/* LED unique « moteur » (verte : moteur en marche, rouge : puissance maximale atteinte, soit ≥ 99 % de la
- * pleine puissance) : à appeler juste après kh_facade_ring, avec le même `power_pm` ; `s` garde l'hystérésis d'un
- * appel à l'autre. Remplit out->mot. La coupure générale (interrupteur du haut) l'éteint. */
+/* Voyant « moteur » : KP_MOT_MAX quand la puissance maximale est atteinte (≥ 99 % de la pleine puissance), c'est lui
+ * qui allume le haut de l'anneau en rouge ; KP_MOT_RUN = moteur en marche, sans lumière. À appeler juste après
+ * kh_facade_ring, avec le même `power_pm` ; `s` garde l'hystérésis d'un appel à l'autre. Remplit out->mot.
+ * La coupure générale (interrupteur du haut) l'éteint. */
 void kh_facade_motled(kh_motled_t *s, const kh_panel_view_t *v, float power_pm, kp_ring_t *out);
 
 #ifdef __cplusplus

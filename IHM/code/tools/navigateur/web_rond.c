@@ -55,7 +55,6 @@ static bool s_roll_enabled = true;
 /* façade : anneau de LED, profil du bouton, sorties de l'alarme incendie */
 static kp_ring_t s_ring;
 static kh_motled_t s_motled;
-static kh_rgb_t s_mot_rgb;
 static kh_rgb_t s_rgb[KH_RING_N];
 static uint8_t s_rgb_bytes[KH_RING_N * 3];
 static kp_knob_cfg_t s_kcfg;
@@ -186,8 +185,7 @@ WEB_EXPORT(step) void web_step(double now_ms)
     if (s_in_clicks) kh_screen_button();
     s_in_pushes = s_in_clicks = 0;
     s_roll_enabled = kh_screen_page() == KH_PAGE_MOTORS && !kh_screen_alarm_visible() && !s_view.maint;
-    kh_ring_render(&s_ring, s_kcfg.limit_pm, (uint32_t)s_now, s_rgb);
-    s_mot_rgb = kh_motled_render(s_ring.mot, s_ring.bright);
+    kh_ring_render(&s_ring, (uint32_t)s_now, s_rgb);
     for (int i = 0; i < KH_RING_N; i++) s_rgb_bytes[i * 3] = s_rgb[i].r, s_rgb_bytes[i * 3 + 1] = s_rgb[i].g, s_rgb_bytes[i * 3 + 2] = s_rgb[i].b;
     kh_screen_set_throttle(s_throttle, s_throttle_ms);
     bool fresh = s_snap_new;
@@ -235,11 +233,8 @@ WEB_EXPORT(fire_buzzer) int web_fire_buzzer(void) { return s_buzzer; }
 WEB_EXPORT(prop_cut) int web_prop_cut(void) { return s_view.prop_known && s_view.prop_cut; }
 WEB_EXPORT(sw_fault) int web_sw_fault(void) { return s_view.sw_fault; }
 WEB_EXPORT(ring_n) int web_ring_n(void) { return KH_RING_N; }
-WEB_EXPORT(ring_ptr) const uint8_t *web_ring_ptr(void) { return s_rgb_bytes; } /* 16 × (R, G, B), LED 0 à 11,25° du bas, sens horaire */
-WEB_EXPORT(motor_led) int web_motor_led(void) { return s_ring.mot; } /* KP_MOT_OFF 0, RUN 1 (vert), MAX 2 (rouge) */
-WEB_EXPORT(motor_led_r) int web_motor_led_r(void) { return s_mot_rgb.r; } /* couleur de la LED moteur à cet instant */
-WEB_EXPORT(motor_led_g) int web_motor_led_g(void) { return s_mot_rgb.g; }
-WEB_EXPORT(motor_led_b) int web_motor_led_b(void) { return s_mot_rgb.b; }
+WEB_EXPORT(ring_ptr) const uint8_t *web_ring_ptr(void) { return s_rgb_bytes; } /* 16 × (R, G, B), LED 0 à 11,25° du bas, sens horaire : alarmes + voyant de puissance maximale (haut, rouge) */
+WEB_EXPORT(motor_led) int web_motor_led(void) { return s_ring.mot; } /* voyant moteur : KP_MOT_OFF 0, RUN 1 (sans lumière), MAX 2 (haut de l'anneau en rouge) */
 WEB_EXPORT(limit_pm) int web_limit_pm(void) { return kh_haptic_limit(&s_kcfg); } /* fin de la zone verte, ‰ de la pleine puissance (≈ 583) */
 WEB_EXPORT(knob_override) int web_knob_override(float pm) { return kh_haptic_override(&s_kcfg, pm); } /* zone ambre « OVERRIDE » */
 WEB_EXPORT(knob_locked) int web_knob_locked(void) { return s_kcfg.profile == KP_KNOB_LOCKED; }

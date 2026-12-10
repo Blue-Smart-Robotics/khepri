@@ -400,12 +400,14 @@ carte de contrôle :
   - **Pas de vol de nuit** : à écrire dans le manuel de vol (ou le manuel du kit) ; pas de rétroéclairage du marquage (déjà admis
     ci-dessus). Écrit nulle part pour l'instant : à ajouter au manuel.
   - **Mode SOL = MAINT (maintenance), en bleu** (ambre possible, mais alors avec le libellé « MAINT ») : libellé du marquage changé
-    en « MAINT » (`hardware/models 3d/instrument/r16/marquage/`) ; le logiciel de l'écran dit déjà MAINT, fond et anneau bleus.
+    en « MAINT » (`hardware/models 3d/instrument/r16/marquage/`) ; le logiciel de l'écran dit déjà MAINT, fond bleu (l'anneau, lui, n'est plus bleu depuis le 10 déc. : voir ci-dessous).
   - **Couleurs** : ambre = mise en garde (anomalie, vigilance, action à court terme) ; rouge = danger immédiat avec action
     immédiate et procédure du manuel de vol. Il refuse le rouge pour « régime limite atteint » (le rouge serait un dépassement de
-    la limite, avec procédure). Concerne la LED moteur (rouge à la puissance maximale, `KP_MOT_MAX`) : **décision d'Antoine (9 déc.) : on
+    la limite, avec procédure). Concerne le voyant de puissance maximale (`KP_MOT_MAX`) : **décision d'Antoine (9 déc.) : on
     reste en rouge pour l'instant** (annexe I de la CS-22 § 3) et la question est posée à D. Colin (procédure au manuel de vol, ou
-    puissance plafonnée pour que le voyant ne soit plus exigé).
+    puissance plafonnée pour que le voyant ne soit plus exigé). **Décision d'Antoine (10 déc.) : l'anneau ne sert plus qu'aux alarmes
+    (incendie, vibration, sur 360°) et à ce voyant, qui remplace la LED moteur : rouge fixe sur le haut de l'anneau seulement (moitié haute,
+    LED 4 à 11) ; plus de LED moteur dédiée, plus de bleu en MAINT ni d'ambre de mise en garde sur l'anneau.**
   - **Incendie** : diode rouge séparée en partie haute de l'instrument, alarme sonore si les conséquences sont très graves,
     coupée par un appui sur la diode (qui continue) ; soit tout s'éteint à l'incendie maîtrisé, soit (panachage) son plus diode
     fixe, puis diode qui clignote sans son pour rappeler que le système a brûlé. **Aucun de ces organes n'existe sur les cartes ni

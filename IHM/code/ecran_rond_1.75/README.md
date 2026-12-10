@@ -18,17 +18,18 @@ Le maître lit les deux interrupteurs (PCA9555) et envoie les contacts dans la t
 | Tactile | **aucun** (le bouton ou un appui change de page) | oui |
 | Page SYSTÈME, réglages, Wi-Fi, mises à jour | **n'existent pas** | disponibles |
 | Bouton moteur | consigne de régime | **verrouillé** (consigne tenue à zéro) |
-| Anneau de LED | selon l'état | **bleu fixe** |
+| Anneau de LED | alarmes et puissance maximale seulement | **éteint** (sauf alarmes) |
 
 Au repos : VOL. MAINT n'existe que sur une trame fraîche (< 3,5 s) aux contacts cohérents ; deux contacts
 ouverts ou fermés ensemble donnent VOL, coupure générale tenue pour active et « DÉFAUT INVERSEUR » en ambre.
 « COUPURE GÉNÉRALE » (interrupteur du haut, sous capot rouge : propulsion, BMS et MPPT) s'affiche en ambre.
 
-**Anneau de LED** (dessiné par le STM32, voir `docs/apercus/anneau.png`) : **balayage rouge rapide à deux têtes
-pour l'incendie**, balayage rouge plus lent à une tête pour l'alarme vibratoire, bleu fixe en MAINT, arc vert de la
-puissance en vol (verte jusqu'à 3,5 kW, ambre au-delà : « OVERRIDE » ; ambre aussi en mise en garde). **LED moteur**
-(une seule) : verte quand le moteur tourne, rouge à la puissance maximale (≥ 99 % de la pleine puissance), éteinte à
-la coupure générale.
+**Anneau de LED** (dessiné par le STM32, voir `docs/apercus/anneau.png`) : il ne sert qu'à deux choses, le reste est
+sur les écrans. **Alarmes**, sur 360° : balayage rouge rapide à deux têtes pour l'incendie, balayage rouge plus lent à
+une tête pour l'alarme vibratoire. **Voyant de puissance maximale** (il remplace la LED moteur, qui n'existe plus) :
+rouge fixe sur le **haut** de l'anneau seulement (moitié haute, 8 LED) quand la puissance atteint 99 % de la pleine
+puissance ; éteint à la coupure générale. Ni arc de puissance, ni point de consigne, ni bleu en MAINT, ni ambre de
+mise en garde, ni vert « moteur en marche » sur l'anneau.
 
 **Ambre = mise en garde** (*Caution* : batterie sous 15 %, autonomie sous 30 min, liaison perdue,
 vibration à surveiller, inverseur douteux). Les deux premières ne sont plus expliquées sur l'écran rond : l'anneau
@@ -115,7 +116,7 @@ Différences gérées par ce choix :
 - pas de QMI8658 : aucun geste, la consigne de régime vient du bouton moteur par la façade ;
 - **UART1** vers la carte façade (STM32) sur GPIO17 (TX) / GPIO18 (RX), 921 600 bauds par défaut
   (`KHEPRI_FACADE_UART_BAUD`, cadrage `kh_wire.h`) : télémétrie du maître, trames `0x682` (interrupteurs, incendie)
-  et `0x690` (bouton) en entrée ; trames `0x691` (profil des crans), `0x692` (anneau de LED et LED moteur) et `0x6F0`
+  et `0x690` (bouton) en entrée ; trames `0x691` (profil des crans), `0x692` (anneau de LED : alarmes et voyant de puissance maximale) et `0x6F0`
   (commandes) en sortie. Ce qu'il reçoit est relayé à l'écran énergie en ESP-NOW.
 
 ## Compiler
