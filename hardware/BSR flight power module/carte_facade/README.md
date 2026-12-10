@@ -406,8 +406,9 @@ carte de contrôle :
     la limite, avec procédure). Concerne le voyant de puissance maximale (`KP_MOT_MAX`) : **décision d'Antoine (9 déc.) : on
     reste en rouge pour l'instant** (annexe I de la CS-22 § 3) et la question est posée à D. Colin (procédure au manuel de vol, ou
     puissance plafonnée pour que le voyant ne soit plus exigé). **Décision d'Antoine (10 déc.) : l'anneau ne sert plus qu'aux alarmes
-    (incendie, vibration, sur 360°) et à ce voyant, qui remplace la LED moteur : rouge fixe sur le haut de l'anneau seulement (moitié haute,
-    LED 4 à 11) ; plus de LED moteur dédiée, plus de bleu en MAINT ni d'ambre de mise en garde sur l'anneau.**
+    (incendie, vibration, sur 360°) et aux deux voyants de la CS-22 (annexe I, § 3), qui remplacent la LED moteur : une seule LED chacun, en haut de
+    l'anneau, de part et d'autre de la verticale (LED 7 verte « puissance des performances annoncées atteinte », LED 8 rouge « limite atteinte » ;
+    le vert reste allumé avec le rouge) ; plus de LED moteur dédiée, plus de bleu en MAINT ni d'ambre de mise en garde sur l'anneau.**
   - **Incendie** : diode rouge séparée en partie haute de l'instrument, alarme sonore si les conséquences sont très graves,
     coupée par un appui sur la diode (qui continue) ; soit tout s'éteint à l'incendie maîtrisé, soit (panachage) son plus diode
     fixe, puis diode qui clignote sans son pour rappeler que le système a brûlé. **Aucun de ces organes n'existe sur les cartes ni

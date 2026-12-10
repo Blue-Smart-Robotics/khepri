@@ -26,9 +26,10 @@ ouverts ou fermés ensemble donnent VOL, coupure générale tenue pour active et
 
 **Anneau de LED** (dessiné par le STM32, voir `docs/apercus/anneau.png`) : il ne sert qu'à deux choses, le reste est
 sur les écrans. **Alarmes**, sur 360° : balayage rouge rapide à deux têtes pour l'incendie, balayage rouge plus lent à
-une tête pour l'alarme vibratoire. **Voyant de puissance maximale** (il remplace la LED moteur, qui n'existe plus) :
-rouge fixe sur le **haut** de l'anneau seulement (moitié haute, 8 LED) quand la puissance atteint 99 % de la pleine
-puissance ; éteint à la coupure générale. Ni arc de puissance, ni point de consigne, ni bleu en MAINT, ni ambre de
+une tête pour l'alarme vibratoire. **Deux voyants de puissance**, ceux de la CS-22 (annexe I, § 3), une seule LED chacun, en haut de l'anneau (ils
+remplacent la LED moteur, qui n'existe plus) : une LED **verte** quand le moteur donne la puissance des performances
+annoncées (la puissance de référence, 3,5 kW), une LED **rouge** à côté, à 99 % de la pleine puissance (limite
+atteinte), le vert restant allumé ; éteints à la coupure générale. Ni arc de puissance, ni point de consigne, ni bleu en MAINT, ni ambre de
 mise en garde, ni vert « moteur en marche » sur l'anneau.
 
 **Ambre = mise en garde** (*Caution* : batterie sous 15 %, autonomie sous 30 min, liaison perdue,
@@ -116,7 +117,7 @@ Différences gérées par ce choix :
 - pas de QMI8658 : aucun geste, la consigne de régime vient du bouton moteur par la façade ;
 - **UART1** vers la carte façade (STM32) sur GPIO17 (TX) / GPIO18 (RX), 921 600 bauds par défaut
   (`KHEPRI_FACADE_UART_BAUD`, cadrage `kh_wire.h`) : télémétrie du maître, trames `0x682` (interrupteurs, incendie)
-  et `0x690` (bouton) en entrée ; trames `0x691` (profil des crans), `0x692` (anneau de LED : alarmes et voyant de puissance maximale) et `0x6F0`
+  et `0x690` (bouton) en entrée ; trames `0x691` (profil des crans), `0x692` (anneau de LED : alarmes et voyants de puissance) et `0x6F0`
   (commandes) en sortie. Ce qu'il reçoit est relayé à l'écran énergie en ESP-NOW.
 
 ## Compiler

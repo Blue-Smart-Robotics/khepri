@@ -41,7 +41,7 @@ void kh_facade_ring(const kh_alerts_t *a, const kh_panel_view_t *v, float thr_pc
     out->mot = KP_MOT_OFF;
 }
 
-void kh_facade_motled(kh_motled_t *s, const kh_panel_view_t *v, float power_pm, kp_ring_t *out)
+void kh_facade_motled(kh_motled_t *s, const kh_panel_view_t *v, float power_pm, float perf_pm, kp_ring_t *out)
 {
-    out->mot = kh_motled_update(s, power_pm, v->prop_known && v->prop_cut);
+    out->mot = kh_motled_update(s, power_pm, perf_pm, v->prop_known && v->prop_cut);
 }

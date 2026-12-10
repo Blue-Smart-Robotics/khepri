@@ -117,7 +117,7 @@ static void facade_tick(int64_t t)
     kh_alerts_t a;
     kh_alerts(&s_model, &s_view, &s_energy, false, t, &a);
     kh_facade_ring(&a, &s_view, s_throttle, power_pm, (uint8_t)(s_local.brightness_pct * 255 / 100), &s_ring);
-    kh_facade_motled(&s_motled, &s_view, power_pm, &s_ring);
+    kh_facade_motled(&s_motled, &s_view, power_pm, (float)sc.limit_pm, &s_ring);
     kh_haptic_profile(&s_energy, &cfg, &sc, KH_KNOB_DEFAULT_STRENGTH, &s_kcfg);
     if (s_view.maint) s_kcfg.profile = KP_KNOB_LOCKED;
     kh_demo_fire_outputs(t, &s_led, &s_buzzer, &s_led_mode);
@@ -233,8 +233,8 @@ WEB_EXPORT(fire_buzzer) int web_fire_buzzer(void) { return s_buzzer; }
 WEB_EXPORT(prop_cut) int web_prop_cut(void) { return s_view.prop_known && s_view.prop_cut; }
 WEB_EXPORT(sw_fault) int web_sw_fault(void) { return s_view.sw_fault; }
 WEB_EXPORT(ring_n) int web_ring_n(void) { return KH_RING_N; }
-WEB_EXPORT(ring_ptr) const uint8_t *web_ring_ptr(void) { return s_rgb_bytes; } /* 16 × (R, G, B), LED 0 à 11,25° du bas, sens horaire : alarmes + voyant de puissance maximale (haut, rouge) */
-WEB_EXPORT(motor_led) int web_motor_led(void) { return s_ring.mot; } /* voyant moteur : KP_MOT_OFF 0, RUN 1 (sans lumière), MAX 2 (haut de l'anneau en rouge) */
+WEB_EXPORT(ring_ptr) const uint8_t *web_ring_ptr(void) { return s_rgb_bytes; } /* 16 × (R, G, B), LED 0 à 11,25° du bas, sens horaire : alarmes + voyants de la CS-22 (haut : LED 7 verte, LED 8 rouge) */
+WEB_EXPORT(motor_led) int web_motor_led(void) { return s_ring.mot; } /* voyant moteur : KP_MOT_OFF 0, RUN 1 (sans lumière), MAX 2 (LED du haut rouge et verte), PERF 3 (LED du haut verte) */
 WEB_EXPORT(limit_pm) int web_limit_pm(void) { return kh_haptic_limit(&s_kcfg); } /* fin de la zone verte, ‰ de la pleine puissance (≈ 583) */
 WEB_EXPORT(knob_override) int web_knob_override(float pm) { return kh_haptic_override(&s_kcfg, pm); } /* zone ambre « OVERRIDE » */
 WEB_EXPORT(knob_locked) int web_knob_locked(void) { return s_kcfg.profile == KP_KNOB_LOCKED; }

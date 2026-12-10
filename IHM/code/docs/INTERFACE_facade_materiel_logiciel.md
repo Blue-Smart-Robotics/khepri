@@ -6,7 +6,7 @@ code de ce dépôt. Tout ce qui est décrit ici est **codé et testé sur PC** (
 simulation) ; **rien n'a encore tourné sur une vraie carte**.
 
 Sources de référence : `components/khepri_proto/include/` — `kp_frames.h` (trames), `kh_panel.h`
-(interrupteurs, mode), `kh_fire.h` (incendie), `kh_ring.h` (anneau et voyant de puissance maximale), `kh_haptic.h` (crans), `kh_wire.h`
+(interrupteurs, mode), `kh_fire.h` (incendie), `kh_ring.h` (anneau et voyants de puissance), `kh_haptic.h` (crans), `kh_wire.h`
 (liaison série), `kh_facade.h` (niveaux d'alerte).
 
 ## 1. Qui parle à qui
@@ -35,7 +35,7 @@ Sources de référence : `components/khepri_proto/include/` — `kp_frames.h` (t
 | `0x682` PANEL | maître → écrans | à chaque changement, **au moins 1 Hz** | `kp_panel_t` : contacts bruts des interrupteurs, état de l'incendie, USB, drapeaux, n° de séquence |
 | `0x690` KNOB | STM32 → écrans | 50 Hz | position du bouton en ‰ de la **pleine puissance** (0 à 1000), force, appui, défaut, butée |
 | `0x691` KNOB_CFG | écran rond → STM32 | à chaque changement et 2 Hz | profil des crans : positions « soleil » et « palier », **fin de la zone verte** (`limit_pm`), crans fins, force |
-| `0x692` RING | écran rond → STM32 | 10 Hz | ce que l'anneau doit montrer : les alarmes et le voyant de puissance maximale (`kp_ring_t`, champ `mot` dans les 4 bits forts de l'octet 0 ; `value_pm`, `power_pm` et `base` restent dans la trame mais l'anneau ne s'en sert plus) |
+| `0x692` RING | écran rond → STM32 | 10 Hz | ce que l'anneau doit montrer : les alarmes et les deux voyants de puissance, vert et rouge (`kp_ring_t`, champ `mot` dans les 4 bits forts de l'octet 0 ; `value_pm`, `power_pm` et `base` restent dans la trame mais l'anneau ne s'en sert plus) |
 | `0x6F0` CMD | écrans → maître (via STM32) | à la demande | mot de 32 bits : code dans les 4 bits forts |
 
 Codes de commande : `1` acquittement alarme vibratoire, `2` REPÈRE, `3` enregistrement, `4` battement de
@@ -54,7 +54,7 @@ puissance ; seule la présentation change.
 | **Zone verte** | de 0 à la puissance de référence : **3,5 kW** (2 × 1750 W), soit **≈ 58 %** (`limit_pm` = 583 ‰) | `KHEPRI_THRUST_REF_W` |
 | **Zone ambre « OVERRIDE »** | de 3,5 kW à 6 kW, soit de ≈ 58 % à 100 % | |
 
-- Tout le monde parle la même échelle : jauge ronde, bouton, voyant de puissance maximale et trames `0x690`, `0x691`,
+- Tout le monde parle la même échelle : jauge ronde, bouton, voyants de puissance et trames `0x690`, `0x691`,
   `0x692`, `0x6F0` sont en **‰ de la pleine puissance, 0 à 1000**. `kh_pscale_init(ref_w, max_w)` en C pur
   donne `limit_pm`, `kh_pscale_pm(w)` convertit des watts (borné à 1000 : **jamais plus de 100 %**).
 - `limit_pm` voyage dans `0x691` (octets 6-7) : le STM32 en tire le cran dur du bouton (l'anneau n'a plus de
@@ -65,7 +65,7 @@ puissance ; seule la présentation change.
   rond écrit « OVERRIDE » en ambre au-dessus du nombre dès que la puissance réelle dépasse 3,5 kW (retenue de
   1 %) ; le nombre et la fin de l'arc passent à l'ambre ; la consigne du bouton passe aussi à l'ambre quand
   on y entre. L'écran énergie écrit « OVERRIDE 4 807 W · 80 % » en ambre dans DÉTAILS. Le passage au rouge
-  reste réservé au voyant de puissance maximale (haut de l'anneau, ≥ 99 % de la pleine puissance, voir § 5).
+  reste réservé au voyant « limite atteinte » (LED rouge du haut de l'anneau, ≥ 99 % de la pleine puissance, voir § 5).
 - Changement de trame : `0x691` perd l'octet `flags` (toujours 0) et fait tenir `profile` (4 bits) et le pas
   des crans fins (4 bits, en %) dans l'octet 0 ; l'octet 1 est la force, les octets 2-3 « soleil », 4-5
   « palier », 6-7 `limit_pm`. Le STM32 n'existe pas encore : aucune carte n'est à reflasher pour cela.
@@ -142,9 +142,9 @@ haute de l'instrument, buzzer. La logique est prête (`kh_fire.c`, machine à é
 
 ## 5. Anneau de LED (r20 : 16 SK6812 autour du bouton, piloté par le STM32)
 
-**L'anneau ne sert qu'à deux choses** (décision d'Antoine, 10 déc.) : les **alarmes**, et le **voyant « puissance
-maximale atteinte »**, qui **remplace la LED moteur** (elle n'existe plus). Le reste (puissance, consigne, mode sol,
-mises en garde) est sur les écrans ; l'anneau reste éteint. L'écran rond décide, le STM32 dessine.
+**L'anneau ne sert qu'à deux choses** (décision d'Antoine, 10 déc.) : les **alarmes**, et les **deux voyants de la
+CS-22** (annexe I, § 3), **une seule LED chacun, en haut de l'anneau** : ils **remplacent la LED moteur** (elle
+n'existe plus). Le reste (puissance, consigne, mode sol, mises en garde) est sur les écrans ; l'anneau reste éteint. L'écran rond décide, le STM32 dessine.
 `kh_ring_render(const kp_ring_t*, t_ms, kh_rgb_t[16])` est une fonction pure, appelée à chaque image (≥ 30 Hz) avec la
 dernière trame `0x692` reçue. Par ordre de priorité (`tools/preview/anneau` en donne un aperçu image,
 `docs/apercus/anneau.png`) :
@@ -154,37 +154,60 @@ dernière trame `0x692` reçue. Par ordre de priorité (`tools/preview/anneau` e
 | **Incendie** (alarme, son coupé ou non) | **balayage rouge rapide** sur 360°, deux têtes opposées, un tour en 0,8 s, fond rouge faible |
 | Incendie maîtrisé, mémorisé (profil LATCH) | balayage rouge **lent** sur 360°, une tête, un tour en 3 s : rappel que le système a brûlé |
 | **Alarme vibratoire** (niveau 2) | **balayage rouge** sur 360°, une seule tête, un tour en 1,4 s |
-| **Puissance maximale atteinte** (`mot` = `KP_MOT_MAX`) | **rouge fixe sur le haut de l'anneau seulement** (la moitié haute : LED 4 à 11), le bas reste éteint |
+| **Puissance des performances annoncées atteinte** (`mot` = `KP_MOT_PERF`) | **une LED verte fixe** en haut de l'anneau (LED 7, à gauche de la verticale) |
+| **Limite atteinte, pleine puissance** (`mot` = `KP_MOT_MAX`) | **une LED rouge fixe** en haut (LED 8, à droite de la verticale), **la verte reste allumée** : deux LED côte à côte |
 | Tout le reste (puissance normale ou OVERRIDE, consigne, MAINT, mise en garde) | **éteint** |
 
 - Les balayages tournent dans le sens horaire (LED 0, 1, 2…) ; le feu va plus vite que la vibration et a deux
   têtes, pour qu'on les distingue sans lire l'écran. Le rouge n'est utilisé que pour ces trois cas.
-- Géométrie : LED 0 à 11,25° du bas de l'écran, sens horaire, pas de 22,5°, le haut de l'écran à 180°. Le voyant
-  allume les LED à moins de 90° du haut (`KH_RING_TOP_HALF_DEG`) : 8 LED, symétriques. **À vérifier sur la carte**
-  (`KH_RING_LED0_DEG` dans `kh_ring.h`).
-- Luminosité : plancher de lisibilité pour le feu (70 %), le voyant de puissance maximale (70 %) et la vibration
+- Géométrie : LED 0 à 11,25° du bas de l'écran, sens horaire, pas de 22,5°, le haut de l'écran à 180°, **entre**
+  les LED 7 (168,75°) et 8 (191,25°) : aucune LED n'est pile en haut, les deux voyants s'y placent de part et
+  d'autre (`KH_RING_LED_PERF` = 7 pour le vert, `KH_RING_LED_MAX` = 8 pour le rouge). Vu du pilote : vert à gauche,
+  rouge à droite, dans l'ordre où ils s'allument. **À vérifier sur la carte** (`KH_RING_LED0_DEG` dans `kh_ring.h` ;
+  s'il change, changer aussi les deux numéros : le test `test_ring` le vérifie).
+- Luminosité : plancher de lisibilité pour le feu (70 %), les deux voyants de puissance (70 %) et la vibration
   (60 %) : on doit les voir de jour comme de nuit. Le champ `bright` reprend le réglage de l'écran. Le **VEML7700** est
   sur la carte façade, mais **aucune trame ne transmet encore la lumière ambiante** aux écrans (à définir).
 - Si le STM32 ne reçoit plus `0x692` depuis plus de 2 s : proposition, anneau éteint sauf incendie (le balayage
   rouge doit rester commandable sans l'écran rond : l'état de l'incendie arrive aussi par `0x682`).
 
-### Voyant « puissance maximale » (ex-LED moteur)
+### Voyants de puissance (ex-LED moteur) : CS-22, annexe I, § 3
+
+L'annexe I de la CS-22 (motoplaneurs à moteur de maintien en vol, CS 22.1305, § 3) remplace le compte-tours par
+deux « simples indications » : **(1)** « par exemple un voyant vert » que le moteur donne **la puissance sur laquelle
+reposent les performances annoncées**, **(2)** « par exemple un voyant rouge » que **le régime limite est atteint**
+(sauf s'il ne peut pas être dépassé jusqu'à la VNE). Les deux voyants sont donc là, une LED chacun. Le reste de ce
+paragraphe (huile, culasse) vise les moteurs thermiques. **Pas des voyants, mais pas encore sur les écrans** : la
+condition spéciale électrique SC-22.2014-01 (CS 22.1305, d'après le dossier réglementaire du projet) demande aussi la
+**température moteur** et un **compteur de temps** de fonctionnement du moteur ; l'énergie restante est sur l'écran
+énergie (CS 22.1553).
 
 L'état est calculé par l'écran rond (`kh_motled_update`, avec hystérésis) et envoyé dans le champ `mot` de `0x692` :
 
 | `mot` | Anneau | Quand |
 |---|---|---|
 | `KP_MOT_OFF` | éteint | moteurs arrêtés (puissance < 0,5 % à 1 % de la pleine puissance), mesure absente, **coupure générale** |
-| `KP_MOT_RUN` | **éteint** (aucune lumière : l'écran suffit) | moteur en marche (puissance ≥ 1 %, soit ≈ 60 W) |
-| `KP_MOT_MAX` | **haut de l'anneau en rouge** | puissance maximale atteinte (≥ 99 % de la **pleine** puissance, ≈ 5,9 kW) |
+| `KP_MOT_RUN` | **éteint** (aucune lumière : l'écran suffit) | moteur en marche (puissance ≥ 1 %, soit ≈ 60 W), sous la puissance de référence |
+| `KP_MOT_PERF` (3) | **LED verte** (LED 7) | puissance ≥ puissance de référence (`limit_pm`, **3,5 kW**, puissance continue), jusqu'à la pleine puissance |
+| `KP_MOT_MAX` | **LED rouge** (LED 8) **+ LED verte** | puissance maximale atteinte (≥ 99 % de la **pleine** puissance, ≈ 5,9 kW) |
 
-- Seuils avec hystérésis (`KH_MOTLED_*` dans `kh_ring.h`) : 99 % pour allumer, 96 % pour éteindre, pour que le
-  voyant ne scintille pas autour de la limite (1 % / 0,5 % pour « en marche »). Plus de LED dédiée à placer sur la
-  façade ni de 17ᵉ SK6812 : la carte LED r20 (16 SK6812) suffit.
-- Origine du rouge : l'annexe I de la CS-22 (§ 3) demande un voyant « puissance annoncée atteinte » (vert) et un
-  voyant « régime limite atteint » (rouge). **Ici : seul le rouge « puissance maximale » est conservé** ; le vert « en
-  marche » n'a plus de lumière. D. Colin réserve le rouge aux dangers immédiats avec procédure : décision d'Antoine
-  (9 déc.), on reste en rouge pour l'instant (voir § 9).
+- « Puissance des performances annoncées » = **la puissance de référence, 3,5 kW** (`KHEPRI_THRUST_REF_W`, limite
+  de la zone verte des écrans) : **hypothèse à confirmer avec le manuel de vol** (CS 22.1585(j), altitude maximale
+  tenue). Si les performances sont annoncées à une autre puissance, changer ce réglage : le vert suit.
+- Le vert reste allumé au-dessus de la référence (zone OVERRIDE, ambre sur les écrans) et avec le rouge : les
+  performances annoncées sont a fortiori disponibles. Pour qu'il s'éteigne en OVERRIDE, il suffirait de borner `perf`
+  dans `kh_motled_update`.
+- « Régime limite » = ici **la pleine puissance** (le bouton est plafonné à 100 %). Si la limite qui compte pour le
+  moteur est un régime (SC E-01), le voyant rouge devra suivre ce régime : la trame n'a pas de champ vitesse pour
+  l'instant.
+- Seuils avec hystérésis (`KH_MOTLED_*` dans `kh_ring.h`) : rouge à 99 % pour allumer, 96 % pour éteindre ; vert à
+  la puissance de référence pour allumer, 2 % plus bas pour éteindre ; 1 % / 0,5 % pour « en marche ». Le vert est
+  toujours allumé au plus tard avec le rouge, même si la référence est réglée à la pleine puissance (pas de zone
+  OVERRIDE) ou absente. Plus de LED dédiée à placer sur la façade ni de 17ᵉ SK6812 : la carte LED r20 (16 SK6812) suffit.
+- Pendant une alarme (incendie, vibration) le balayage rouge couvre tout l'anneau : les deux voyants n'y sont plus
+  distinguables ; la puissance reste lisible sur la jauge de l'écran rond.
+- Rouge : D. Colin le réserve aux dangers immédiats avec procédure ; décision d'Antoine (9 déc.), on reste en rouge
+  pour l'instant (voir § 9).
 
 ## 6. Bouton moteur (BLDC en FOC : TMC6300, MT6701, HX711)
 
@@ -214,7 +237,7 @@ L'état est calculé par l'écran rond (`kh_motled_update`, avec hystérésis) e
 2. Envoyer `0x690` (50 Hz) aux écrans ; envoyer la position au maître. (L'écran énergie n'en a pas besoin ;
    le rond le lui relaie de toute façon.)
 3. Relayer le lot KH du maître vers les deux écrans (UART), dont `0x682`.
-4. Recevoir `0x691` / `0x692` de l'écran rond ; dessiner l'anneau (alarmes et voyant de puissance maximale) ; relayer `0x6F0` vers le maître.
+4. Recevoir `0x691` / `0x692` de l'écran rond ; dessiner l'anneau (alarmes et voyants de puissance) ; relayer `0x6F0` vers le maître.
 5. Maintenir la consigne à zéro quand le profil est `LOCKED`.
 
 ## 8. Tests possibles dès maintenant (sans la façade)
@@ -227,7 +250,7 @@ L'état est calculé par l'écran rond (`kh_motled_update`, avec hystérésis) e
 - **Écrans seuls** : `KHEPRI_MODE_BENCH` (par défaut oui) laisse l'écran en MAINT tant que l'interrupteur n'a
   jamais parlé, pour les régler sur table. **À désactiver dans l'instrument définitif.**
 - **PC** : `make -C tests` (tables de vérité des interrupteurs, antirebond, incendie PLAIN/LATCH, trames,
-  anneau et voyant de puissance maximale, crans, liaison série avec octets perdus et corrompus), aperçus `tools/preview` (dont
+  anneau et voyants de puissance, crans, liaison série avec octets perdus et corrompus), aperçus `tools/preview` (dont
   `anneau`, l'image de l'anneau), maquette du site `tools/navigateur`.
 
 ## 9. Décisions à valider (Antoine / Dominique)
@@ -237,16 +260,17 @@ L'état est calculé par l'écran rond (`kh_motled_update`, avec hystérésis) e
 3. Rouge = **danger immédiat avec procédure** ; ambre = mise en garde. Au-delà de 3,5 kW, c'est de l'ambre
    « OVERRIDE » **sur les écrans** (une couleur et un mot, pas une alerte) ; l'alarme vibratoire (niveau 2) est
    rouge, ce qui suppose une procédure du manuel de vol.
-   **Voyant de puissance maximale** (haut de l'anneau) : le rouge suit la demande d'Antoine et l'annexe I de la
-   CS-22, mais c'est le point que D. Colin conteste pour le régime limite : le garder rouge (choix actuel, 9 déc.),
-   le passer en ambre, ou décrire la procédure dans le manuel de vol.
+   **Voyant « limite atteinte »** (LED rouge du haut de l'anneau) : le rouge suit la demande d'Antoine et l'annexe I
+   de la CS-22, mais c'est le point que D. Colin conteste pour le régime limite : le garder rouge (choix actuel,
+   9 déc.), le passer en ambre, ou décrire la procédure dans le manuel de vol.
 4. Bouton **verrouillé** en MAINT ; propulsion inhibée en SOL côté maître.
 5. L'écran énergie ne peut ni couper le son ni remettre à zéro : seulement l'écran rond ou la diode.
 6. Mise à jour des écrans par ESP-NOW **non authentifiée** : à chiffrer avant tout vol.
-7. Anneau réduit aux alarmes et au voyant de puissance maximale (10 déc.) : plus de LED moteur dédiée, plus de vert
-   « en marche », plus de bleu en MAINT, plus d'ambre de mise en garde ni d'arc de puissance sur l'anneau. À
-   confirmer : le moteur en marche et le mode sol n'ont plus de lumière, et la mise en garde ambre (batterie sous
-   15 %, autonomie sous 30 min, liaison perdue…) n'est plus que sur les écrans.
+7. Anneau réduit aux alarmes et aux deux voyants de la CS-22, une LED chacun en haut (10 déc.) : plus de LED moteur
+   dédiée, plus de vert « en marche », plus de bleu en MAINT, plus d'ambre de mise en garde ni d'arc de puissance
+   sur l'anneau. À confirmer : le moteur en marche et le mode sol n'ont plus de lumière, la mise en garde ambre
+   (batterie sous 15 %, autonomie sous 30 min, liaison perdue…) n'est plus que sur les écrans, et la « puissance
+   des performances annoncées » du voyant vert est prise égale à la puissance de référence (3,5 kW).
 8. Reprise après coupure générale ou retour de SOL en VOL : exiger la consigne à zéro avant de relancer les
    moteurs (côté maître).
 9. Valeurs de l'échelle : pleine puissance **6 000 W** (≈ 2 × 2950 W) et limite verte **3 500 W** (2 × 1750 W) sont

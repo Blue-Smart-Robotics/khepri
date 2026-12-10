@@ -162,14 +162,18 @@ static inline void kp_knob_cfg_unpack(const uint8_t d[8], kp_knob_cfg_t *c)
 }
 
 /* Anneau de LED : ce que l'écran rond demande d'afficher (le STM32 dessine, kh_ring).
- * L'anneau ne montre que les alarmes (`fire`, `alert` = 2, sur 360°) et le voyant « puissance maximale »
- * (`mot` = KP_MOT_MAX : rouge fixe sur le haut de l'anneau, il remplace la LED moteur).
+ * L'anneau ne montre que les alarmes (`fire`, `alert` = 2, sur 360°) et les deux voyants de la CS-22 (annexe I, § 3,
+ * CS 22.1305), une seule LED chacun, en haut de l'anneau (ils remplacent la LED moteur) :
+ *   - VERT : « le moteur donne la puissance des performances annoncées » (≥ puissance de référence, 3,5 kW) ;
+ *   - ROUGE : « limite atteinte » (≥ 99 % de la pleine puissance ; le vert est alors allumé aussi).
  * `mot` : état du voyant moteur : KP_MOT_OFF = moteurs arrêtés ou coupure générale, KP_MOT_RUN = moteur en marche
- *   (aucune lumière : l'écran suffit), KP_MOT_MAX = puissance maximale atteinte (≥ 99 % de la pleine puissance).
+ *   (aucune lumière : l'écran suffit), KP_MOT_PERF = puissance des performances annoncées atteinte (vert),
+ *   KP_MOT_MAX = puissance maximale atteinte (rouge, et vert). PERF porte le numéro 3 pour ne pas changer le sens
+ *   de RUN (1) ni de MAX (2) dans les trames déjà émises.
  * `base`, `value_pm` (consigne du bouton) et `power_pm` (puissance réelle, ‰ de la pleine puissance, 0 à 1000) ne
  * sont plus utilisés par kh_ring_render : ils restent dans la trame, pour information et pour ne pas changer le format. */
 enum { KP_RING_OFF = 0, KP_RING_THROTTLE = 1, KP_RING_MAINT = 2 };
-enum { KP_MOT_OFF = 0, KP_MOT_RUN = 1, KP_MOT_MAX = 2 };
+enum { KP_MOT_OFF = 0, KP_MOT_RUN = 1, KP_MOT_MAX = 2, KP_MOT_PERF = 3 };
 typedef struct { uint8_t base; uint8_t alert; uint8_t fire; uint8_t bright; uint16_t value_pm; uint16_t power_pm; uint8_t mot; } kp_ring_t;
 static inline void kp_ring_pack(uint8_t d[8], const kp_ring_t *r)
 {
