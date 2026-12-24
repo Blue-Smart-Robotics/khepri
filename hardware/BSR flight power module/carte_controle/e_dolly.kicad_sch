@@ -13969,7 +13969,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u"
+		(property "Value" "22u 25V"
 			(at 41.91 220.9799 0)
 			(effects
 				(font
@@ -14013,7 +14013,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C159759"
+		(property "LCSC" ""
 			(at 38.1 219.71 0)
 			(effects
 				(font
@@ -14022,7 +14022,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31A226KQHNNNE"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 38.1 219.71 0)
 			(effects
 				(font
@@ -15657,7 +15657,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C45367195"
+		(property "LCSC" ""
 			(at 63.5 226.06 0)
 			(effects
 				(font
@@ -15666,7 +15666,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MP2459GJ-Z-MS"
+		(property "MPN" "MP2565DQ-LF-Z"
 			(at 63.5 226.06 0)
 			(effects
 				(font
@@ -15675,7 +15675,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "MSKSEMI"
+		(property "Manufacturer" "Monolithic Power Systems"
 			(at 63.5 226.06 0)
 			(effects
 				(font
@@ -15824,7 +15824,7 @@
 				)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 50V"
 			(at 161.544 239.776 90)
 			(effects
 				(font
@@ -15994,7 +15994,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1713"
+		(property "LCSC" ""
 			(at 157.48 240.03 90)
 			(effects
 				(font
@@ -16003,7 +16003,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL21A106KOQNNNE"
+		(property "MPN" "GRM21BR61H106KE43L"
 			(at 157.48 240.03 90)
 			(effects
 				(font
@@ -16012,7 +16012,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "Murata"
 			(at 157.48 240.03 90)
 			(effects
 				(font
@@ -23323,7 +23323,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14675"
+		(property "LCSC" ""
 			(at 82.55 179.07 0)
 			(effects
 				(font
@@ -23332,7 +23332,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0603FR-07470KL"
 			(at 82.55 179.07 0)
 			(effects
 				(font
@@ -23341,7 +23341,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "YAGEO"
 			(at 82.55 179.07 0)
 			(effects
 				(font
@@ -25422,7 +25422,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C108078"
+		(property "LCSC" ""
 			(at 195.58 199.39 0)
 			(effects
 				(font
@@ -25431,7 +25431,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0603FR-073K3L"
+		(property "MPN" "RC0402FR-073K3L"
 			(at 195.58 199.39 0)
 			(effects
 				(font
@@ -25440,7 +25440,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "YAGEO"
 			(at 195.58 199.39 0)
 			(effects
 				(font
@@ -27905,7 +27905,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "LED verte"
 			(at 332.232 183.134 0)
 			(effects
 				(font
@@ -27913,7 +27913,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
 			(at 334.01 185.42 0)
 			(effects
 				(font
@@ -27949,7 +27949,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C125110"
+		(property "LCSC" ""
 			(at 334.01 185.42 0)
 			(effects
 				(font
@@ -27958,7 +27958,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "LTST-C235KGKRKT"
+		(property "MPN" "LTST-C190KGKT"
 			(at 334.01 185.42 0)
 			(effects
 				(font
@@ -29338,7 +29338,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "LED verte"
 			(at 334.264 192.532 0)
 			(effects
 				(font
@@ -29346,7 +29346,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
 			(at 334.01 190.5 0)
 			(effects
 				(font
@@ -29382,7 +29382,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C125110"
+		(property "LCSC" ""
 			(at 334.01 190.5 0)
 			(effects
 				(font
@@ -29391,7 +29391,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "LTST-C235KGKRKT"
+		(property "MPN" "LTST-C190KGKT"
 			(at 334.01 190.5 0)
 			(effects
 				(font
@@ -32290,7 +32290,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "DSS34"
+		(property "MPN" "B340B-13-F"
 			(at 50.8 215.9 90)
 			(effects
 				(font
@@ -32299,7 +32299,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C41369490"
+		(property "LCSC" ""
 			(at 50.8 215.9 90)
 			(effects
 				(font
@@ -32308,7 +32308,7 @@
 				(hide yes)
 			)
 		)
-		(property "MANUFACTURER" "DSS34"
+		(property "MANUFACTURER" ""
 			(at 50.8 215.9 0)
 			(effects
 				(font
@@ -32317,7 +32317,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Slkor"
+		(property "Manufacturer" "Diodes Inc."
 			(at 50.8 215.9 0)
 			(effects
 				(font

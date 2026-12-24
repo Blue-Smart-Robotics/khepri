@@ -1,0 +1,28 @@
+﻿Faisceau;Liaison;Fils;Longueur de coupe (mm);Bout A;Bout B;Remarque
+T1;traversee Pt -> capteur HSC (embout x 1,8);1;160;traversée Pt;embout du HSC à x 1,8;tube silicone 1,6 × 3,2 mm
+T2;traversee TE -> cloche TE;1;160;traversée TE;cloche TE;tube silicone 1,6 × 3,2 mm
+T3a;traversee Ps -> raccord en T;1;130;traversée Ps;"té 1/16""";tube silicone 1,6 × 3,2 mm
+T3b;raccord en T -> cloche statique;1;45;"té 1/16""";cloche statique;tube silicone 1,6 × 3,2 mm
+T3c;raccord en T -> capteur HSC (embout x 5,8);1;20;"té 1/16""";embout du HSC à x 5,8;tube silicone 1,6 × 3,2 mm
+W01;J101 facade -> J20 controle;14;220;JST GHR-14V-S + SSHL-002T-P0.2;JST GHR-14V-S + SSHL-002T-P0.2;14 fils de même longueur, gaine tressée 6 mm sur la partie droite
+W02;J107 facade -> J29 controle;6;205;JST GHR-06V-S + SSHL-002T-P0.2;JST GHR-06V-S + SSHL-002T-P0.2;
+W03;J102 facade -> J2 ecran rond (dans l'arbre);6;110;JST PHR-6 + SPH-002T-P0.5S;JST GHR-06V-S + SSHL-002T-P0.2;passe dans l'arbre Ø3 du bouton : sertir les deux bouts, enfiler les fils un par un, mettre le boîtier GH après passage. Fils AWG 28 Ø ≤ 0,85 et AWG 30 Ø ≤ 0,7 (PTFE ou FEP)
+W04a;J106 facade -> fiche Nano-Fit;4;100;soudé sur J106;Molex 201444 (fiche mâle volante 2×3) + 201447;48 V 5 A : AWG 20 souple silicone, gaine sur les soudures
+W04b;prise Nano-Fit -> J10 PMP;4;45;Molex 105308-1206 + 105300 + verrou 105325;soudé sur J10;48 V 5 A : AWG 20
+W05;J30 controle -> J29 BSR Drive;4;100;JST GHR-04V-S + SSHL-002T-P0.2;JST GHR-04V-S + SSHL-002T-P0.2;torsader D+ et D−
+W06;J3 BSR Drive (JST EH 5) -> J31 controle (PH 4);4;110;JST EHR-5 + SEH-001T-P0.6 (contact 1 vide);JST PHR-4 + SPH-002T-P0.5S;torsader CANH et CANL
+W07;J24 controle -> J8 PMP;6;110;JST PHR-6 + SPH-002T-P0.5S;JST PHR-6 + SPH-002T-P0.5S;à brancher sur J8 avant de poser la PMP
+W08;ventilateur 80 x 25 -> J25 controle (XH 4);3;45;fils du ventilateur recoupés;JST XHP-4 + SXH-001T-P0.6 (contact 4 vide);vérifier les couleurs du ventilateur reçu : + rouge, − noir, tachy jaune ou blanc
+W09;J26 controle -> DTM04-6P (chaussettes : 24 V et CAN);6;110;Molex 43025-0600 + 43030-0007;Deutsch DTM04-6P-E005 + 0460-202-20141 + WM-6P;1 = 1 … 6 = 6
+W10;DTM04-08PA (moteur gauche, cle A) -> J4 BSR Drive (M1);6;175;Deutsch DTM04-08PA-E005 + 0460-202-20141 + WM-8P;JST PHR-6 + SPH-002T-P0.5S;"contact 7 : masse de réserve non câblée, contact 8 : libre. Isolant Ø 1,4 à 1,5 mm pour l'étanchéité du joint DTM ; conducteur AWG 24 replié dans le fût AWG 22"
+W11;DTM04-08PB (moteur droit, cle B) -> J8 BSR Drive (M0);6;115;Deutsch DTM04-08PB-E005 + 0460-202-20141 + WM-8P;JST PHR-6 + SPH-002T-P0.5S;comme W10
+W12;stator du moteur -> J104 facade (par H108);3;55;fils du stator;Molex 51021-0300 + 50079-8000;ordre des phases sans importance (repéré par le firmware)
+W13;J108 facade -> J1 anneau de LED (3 fils soudes);3;20;soudé sur J108;soudé sur l'anneau J1;passe par la fente à 67,5° du capot
+W14;haut-parleur 8 ohm -> pastilles J5 ecran rond;2;20;fils du haut-parleur;soudé sur les pastilles de J5;
+W15;cellule 1 -> J22 controle;2;40;fils du circuit de protection de la cellule;JST PHR-2 + SPH-002T-P0.5S;VÉRIFIER LA POLARITÉ au multimètre avant de brancher
+W16;cellule 2 -> J21 controle;2;35;fils du circuit de protection de la cellule;JST PHR-2 + SPH-002T-P0.5S;VÉRIFIER LA POLARITÉ au multimètre avant de brancher
+W17;W.FL de l'ESP32-S3 facade -> antenne 2,4 GHz;1;50;antenne souple 2,4 GHz;W.FL / MHF III;coaxial 1,13 mm, 50 à 60 mm
+W18;bouchon J27 : broches 1 et 2 reliees (sans bouton d'arret exterieur);1;25;JST PHR-2 + SPH-002T-P0.5S;même boîtier;bouchon : à remplacer par le vrai bouton d'arrêt si on en monte un
+W19;embase DC (+) -> JB1 controle, cosses M8 et M4;1;45;cosse à œillet M8, 1,5 mm² (AWG 16), languette pliée à 90°;cosse à œillet M4, 1,5 mm²;"fil silicone AWG 16 rouge ; cosse M8 sous l'écrou mince du goujon +"
+W20;embase DC (-) -> JB2 controle, cosses M8 et M4;1;70;cosse à œillet M8, 1,5 mm² (AWG 16), languette pliée à 90°;cosse à œillet M4, 1,5 mm², relevée de 30°;"fil silicone AWG 16 noir ; passe au-dessus de J14"
+N1;nappe de la dalle ronde (fournie avec la dalle) -> J3 ecran rond, 31 voies au pas de 0,3 mm;31;fournie;"dalle AMOLED 1,75""";J3 écran rond (FH26-31S);nappe fournie avec la dalle, repliée une fois, contacts côté circuit

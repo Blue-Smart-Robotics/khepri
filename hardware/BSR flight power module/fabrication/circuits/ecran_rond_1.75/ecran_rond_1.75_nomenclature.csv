@@ -1,0 +1,39 @@
+﻿Quantité;Repères;Valeur;Spécification;Référence fabricant;Fabricant;Code LCSC;Empreinte;Montage;Face;Remarque
+1;BT1;CR1220;support de pile CR1220 CMS;BAT-HLD-012-SMT;Linx;;BatteryHolder_LINX_BAT-HLD-012-SMT;CMS;dessous;pile CR1220 à ajouter
+4;C1 C7 C25 C40;10uF;10 µF X5R 25 V;GRM21BR61E106KA73L;Murata;;C_0805_2012Metric;CMS;dessous/dessus;
+14;C2 C3 C6 C8 C9 C13 C21 C27 C28 C41 C43 C46 C47 C49;100nF;100 nF X7R 50 V;GRM155R71H104KE14D;Murata;;C_0402_1005Metric;CMS;dessous/dessus;
+3;C4 C5 C19;22uF;22 µF X5R 16 V;GRM21BR61C226ME44L;Murata;;C_0805_2012Metric;CMS;dessous/dessus;
+9;C18 C20 C26 C29 C31 C32 C33 C39 C42;1uF;1 µF X5R 25 V;GRM155R61E105KA12D;Murata;;C_0402_1005Metric;CMS;dessous/dessus;
+6;C30 C34 C35 C36 C44 C45;22pF;22 pF C0G 50 V 5 %;GRM1555C1H220JA01D;Murata;;C_0402_1005Metric;CMS;dessous/dessus;
+2;C37 C38;1uF;1 µF X5R 50 V;CL10A105KB8NNNC;Samsung;;C_0603_1608Metric;CMS;dessous;
+1;C48;2.2uF;2,2 µF X5R 25 V;GRM188R61E225KA12D;Murata;;C_0603_1608Metric;CMS;dessous;
+1;D1;USBLC6-2SC6;protection USB SOT-23-6;USBLC6-2SC6;STMicroelectronics;;SOT-23-6;CMS;dessus;
+1;D2;SMF5.0A;TVS 5 V unidirectionnelle SOD-123FL;SMF5.0A;Littelfuse;;D_SOD-123F;CMS;dessus;
+2;D3 D4;B5819W;Schottky 40 V 1 A SOD-123;B5819W;;;D_SOD-123;CMS;dessus;
+1;D5;BAT54C;double Schottky cathode commune SOT-23;BAT54C-7-F;Diodes Inc.;;SOT-23;CMS;dessous;
+1;FB1;600R@100MHz;ferrite 600 Ω à 100 MHz, 0603, ≥ 500 mA;BLM18PG601SN1D;Murata;;L_0603_1608Metric;CMS;dessous;
+1;J1;USB-C (flash / logs);prise USB-C 16 v;TYPE-C-31-M-12;HRO;;USB_C_Receptacle_HRO_TYPE-C-31-M-12;CMS + picots;dessus;
+1;J2;FACADE J102 : D- D+ 5V GND TX RX;embase JST GH 6 v couchée CMS;SM06B-GHS-TB(LF)(SN);JST;;JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal;CMS;dessus;
+1;J3;"AMOLED 1.75"" CO5300 + CST9217";connecteur de nappe 31 v 0,3 mm;FH26-31S-0.3SHW(05);Hirose;;Hirose_FH26-31S-0.3SHW_2Rows-31Pins-1MP_P0.60mm_Horizontal;CMS;dessous;
+1;J6;microSD;support microSD;DM3AT-SF-PEJM5;Hirose;;microSD_HC_Hirose_DM3AT-SF-PEJM5;CMS;dessous;
+1;J7;GPS externe;embase JST SH 6 v couchée;SM06B-SRSS-TB(LF)(SN);JST;;JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal;CMS;dessus;
+1;L1;4.7uH;4,7 µH 4 x 4 mm, ≥ 1,5 A;NR4018T4R7M;Taiyo Yuden;;L_Taiyo-Yuden_NR-40xx;CMS;dessus;
+2;R1 R2;5.1k;5,1 kΩ 1 %;RC0402FR-075K1L;YAGEO;;R_0402_1005Metric;CMS;dessous/dessus;
+1;R3;100k;100 kΩ 1 %;RC0402FR-07100KL;YAGEO;;R_0402_1005Metric;CMS;dessus;
+8;R5 R6 R13 R17 R18 R19 R20 R21;10k;10 kΩ 1 %;RC0402FR-0710KL;YAGEO;;R_0402_1005Metric;CMS;dessous/dessus;
+2;R7 R8;22R;22 Ω 1 %;RC0402FR-0722RL;YAGEO;;R_0402_1005Metric;CMS;dessus;
+2;R11 R12;2.2k;2,2 kΩ 1 %;RC0402FR-072K2L;YAGEO;;R_0402_1005Metric;CMS;dessous;
+2;R14 R15;150k;150 kΩ 1 %;RC0402FR-07150KL;YAGEO;;R_0402_1005Metric;CMS;dessous;
+1;R16;0R;0 Ω;RC0402JR-070RL;YAGEO;;R_0402_1005Metric;CMS;dessous;
+1;SW1;RESET;poussoir CMS;PTS810 SJM 250 SMTR LFS;C&K;;SW_SPST_PTS810;CMS;dessus;
+1;SW2;BOOT;poussoir CMS;PTS810 SJM 250 SMTR LFS;C&K;;SW_SPST_PTS810;CMS;dessus;
+1;U1;ESP32-S3-WROOM-1-N16R8;module ESP32-S3, antenne intégrée;ESP32-S3-WROOM-1-N16R8;Espressif;;ESP32-S3-WROOM-1;CMS + picots;dessus;
+1;U2;AP63203WU;abaisseur 3,3 V 2 A TSOT-26;AP63203WU-7;Diodes Inc.;;TSOT-23-6;CMS;dessus;
+1;U4;ES8311;codec audio QFN-20;ES8311;Everest;;QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm;CMS;dessous;
+1;U5;NS4150B;ampli audio 3 W SOP-8;NS4150B;Nsiway;;SOIC-8_3.9x4.9mm_P1.27mm;CMS;dessous;
+1;U6;TCA9554PWR;extension 8 E/S TSSOP-16;TCA9554PWR;Texas Instruments;;TSSOP-16_4.4x5mm_P0.65mm;CMS;dessus;
+1;U7;PCF85063ATL;horloge temps réel DFN-10;PCF85063ATL/1,118;NXP;;DFN-10-1EP_2.6x2.6mm_P0.5mm_EP1.3x2.2mm;CMS;dessus;
+1;Y2;32.768kHz;quartz 32,768 kHz 3215, CL 12,5 pF;;;;Crystal_SMD_3215-2Pin_3.2x1.5mm;CMS;dessus;
+
+0;NON MONTÉS
+0;J5;HP 8R 2W, fils soudes;;;;;Molex_PicoBlade_53398-0271_1x02-1MP_P1.25mm_Vertical;;;NON MONTÉ

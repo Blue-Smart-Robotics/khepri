@@ -1,0 +1,59 @@
+﻿Quantité;Repères;Valeur;Spécification;Référence fabricant;Fabricant;Code LCSC;Empreinte;Montage;Face;Remarque
+1;C2;10uF 10V;10 µF X5R 25 V;GRM188R61E106MA73D;Murata;;C_0603_1608Metric;CMS;dessous;
+9;C3 C4 C18 C26 C31 C203 C204 C205 C207;100nF;100 nF X7R 50 V;GRM155R71H104KE14D;Murata;;C_0402_1005Metric;CMS;dessous/dessus;
+3;C5 C30 C209;10uF;10 µF X5R 25 V;GRM188R61E106MA73D;Murata;;C_0603_1608Metric;CMS;dessous;
+3;C11 C206 C208;1uF;1 µF X5R 25 V;GRM155R61E105KA12D;Murata;;C_0402_1005Metric;CMS;dessous/dessus;
+4;C17 C101 C102 C128;22uF;22 µF X5R 16 V;GRM21BR61C226ME44L;Murata;;C_0805_2012Metric;CMS;dessous;
+17;C111 C112 C113 C117 C119 C123 C129 C130 C131 C132 C133 C138 C139 C140 C147 C149 C158;100nF;100 nF X7R 50 V;CL10B104KB8NNNC;Samsung;;C_0603_1608Metric;CMS;dessous/dessus;
+1;C114;4.7uF;4,7 µF X5R 25 V;GRM21BR61E475KA12L;Murata;;C_0805_2012Metric;CMS;dessous;
+1;C116;1uF;1 µF X5R 50 V;CL10A105KB8NNNC;Samsung;;C_0603_1608Metric;CMS;dessous;
+2;C137 C148;10uF;10 µF X5R 25 V;GRM21BR61E106KA73L;Murata;;C_0805_2012Metric;CMS;dessous;
+1;C201;1uF 100V X7S;1 µF X7S 100 V;C2012X7S2A105K125AB;TDK;;C_0805_2012Metric;CMS;dessus;
+1;C202;4.7uF 10V;4,7 µF X5R 16 V;GRM188R61C475KE11D;Murata;;C_0603_1608Metric;CMS;dessus;
+2;C210 C211;18pF C0G;18 pF C0G 50 V 5 %;GRM1555C1H180JA01D;Murata;;C_0402_1005Metric;CMS;dessous;
+1;D103;SMF5.0A;TVS 5 V unidirectionnelle SOD-123FL;SMF5.0A;Littelfuse;;D_SOD-123F;CMS;dessous;
+1;D118;SMF54A;TVS 54 V SOD-123FL;SMF54A;Littelfuse;;D_SOD-123F;CMS;dessous;
+1;D125;vert;LED verte 0603;LTST-C190KGKT;LITEON;;LED_0603_1608Metric;CMS;dessous;
+1;FB115;600R@100MHz;ferrite 600 Ω à 100 MHz, 0603, ≥ 500 mA;BLM18PG601SN1D;Murata;;L_0603_1608Metric;CMS;dessous;
+1;J9;AXE530127D;carte à carte 30 v 0,4 mm;AXE530127D;Panasonic;;Panasonic_A4S_AXE530127_2x15_P0.4mm;CMS;dessus;écran 1,64 pouce
+1;J101;Vers carte de contrôle (J20), GH 14;embase JST GH 14 v verticale CMS;BM14B-GHS-TBT(LF)(SN);JST;;JST_GH_BM14B-GHS-TBT_1x14-1MP_P1.25mm_Vertical;CMS;dessous;
+1;J102;Vers écran 1,75 po (J2), PH 6;embase JST PH 6 v traversante;B6B-PH-K-S(LF)(SN);JST;;JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical;traversant;dessus;
+1;J104;Moteur BLDC;embase PicoBlade 3 v couchée;53261-0371;Molex;;532610371;CMS;dessous;moteur du bouton
+1;J105;GCT USB4725-03-C-KIT;prise USB-C 24 v verticale étanche;USB4725-03-C;GCT;;GCT_USB4725-03-C_24P_Verticale;CMS + picots;dessus;référence kit USB4725-03-C-KIT (écrou et joint)
+1;J107;INVERSEURS vers J29 controle (GH 6);embase JST GH 6 v verticale CMS;BM06B-GHS-TBT(LF)(SN);JST;;JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical;CMS;dessous;
+1;L1;2.2uH 2.6A;2,2 µH 2,5 x 2,0 mm, ≥ 2 A;CKCS252012-2.2uH/M;Cenker;;L_Cenker_CKCS252012;CMS;dessous;équivalent 2520 blindé 2,2 µH accepté
+1;L136;3.3uH;3,3 µH 0805, ≥ 100 mA;;;;L_0805_2012Metric;CMS;dessous;filtre analogique de la jauge
+1;LED1;rouge;LED rouge 0603;LTST-C190KRKT;LITEON;;LED_0603_1608Metric;CMS;dessous;
+1;Q101;MMBT4403;PNP SOT-23;MMBT4403LT1G;onsemi;;SOT-23;CMS;dessous;
+1;R2;100k;100 kΩ 1 %;RC0402FR-07100KL;YAGEO;;R_0402_1005Metric;CMS;dessous;
+3;R3 R10 R12;10k;10 kΩ 1 %;RC0402FR-0710KL;YAGEO;;R_0402_1005Metric;CMS;dessous;
+1;R5;200k 1%;200 kΩ 1 %;RC0402FR-07200KL;YAGEO;;R_0402_1005Metric;CMS;dessous;
+1;R7;44.2k 1%;44,2 kΩ 1 %;RC0402FR-0744K2L;YAGEO;;R_0402_1005Metric;CMS;dessous;
+1;R16;499R;499 Ω 1 %;RC0402FR-07499RL;YAGEO;;R_0402_1005Metric;CMS;dessous;
+3;R39 R40 R41;4.7k;4,7 kΩ 1 %;RC0402FR-074K7L;YAGEO;;R_0402_1005Metric;CMS;dessous;
+4;R120 R121 R122 R134;10k;10 kΩ 1 %;RC0603FR-0710KL;YAGEO;;R_0603_1608Metric;CMS;dessous;
+1;R124;1k;1 kΩ 1 %;RC0603FR-071KL;YAGEO;;R_0603_1608Metric;CMS;dessous;
+2;R126 R127;4.7k;4,7 kΩ 1 %;RC0603FR-074K7L;YAGEO;;R_0603_1608Metric;CMS;dessous;
+1;R135;8.2k;8,2 kΩ 1 %;RC0603FR-078K2L;YAGEO;;R_0603_1608Metric;CMS;dessous;
+2;R141 R142;100;100 Ω 1 %;RC0603FR-07100RL;YAGEO;;R_0603_1608Metric;CMS;dessous;
+4;R143 R144 R145 R146;330 (jauge);330 Ω 1 % 2512 (sert de jauge de flexion);RC2512FK-07330RL;YAGEO;;R_2512_6332Metric;CMS;dessous;résistance ordinaire collée au circuit : voir README, chapitre force
+4;R201 R202 R203 R204;0R (ISOUSB111) / 24R 1% (ADuM3160);0 Ω avec ISOUSB111 (24 Ω 1 % avec ADuM3160);RC0402JR-070RL;YAGEO;;R_0402_1005Metric;CMS;dessous/dessus;valeur liée au choix de U201
+2;R205 R206;22R;22 Ω 1 %;RC0402FR-0722RL;YAGEO;;R_0402_1005Metric;CMS;dessous;
+1;R207;47R;47 Ω 1 %;RC0603FR-0747RL;YAGEO;;R_0603_1608Metric;CMS;dessus;
+1;SW101;ARRET / SOL / VOL  C&K 7211 K12 AV2;inverseur 3 positions stables, levier à verrou, série 7000;7211 K12 AV2 (suffixe contact / étanchéité à choisir);C&K;;CK_7211_K12_AV2_Vertical;traversant;dessus;à souder après essai à blanc dans le capot
+1;SW103;COUPURE PROPULSION  C&K 7101 K12 AV2 (capot rouge);inverseur 2 positions, levier à verrou, série 7000;7101 K12 AV2 (suffixe contact / étanchéité à choisir);C&K;;CK_7101_K12_AV2_Vertical;traversant;dessus;à souder après essai à blanc dans le capot
+1;U1;TLV62569DRLR;abaisseur 2 A SOT-563;TLV62569DRLR;Texas Instruments;;SOT-563;CMS;dessous;
+1;U4;ESP32-S3-MINI-1U-N4R2;module ESP32-S3, antenne externe;ESP32-S3-MINI-1U-N4R2;Espressif;;ESP32-S3-MINI-1U;CMS;dessous;antenne W.FL (faisceau W17)
+1;U101;STM32G431CBU6;microcontrôleur UFQFPN48;STM32G431CBU6;STMicroelectronics;;QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm;CMS;dessous;
+1;U102;TMC6300;pont triphasé 2 A QFN-20;TMC6300-LA-T;ADI / Trinamic;;QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm_ThermalVias_LargerViaHoles;CMS + picots;dessous;
+1;U103;MT6701-CT;codeur magnétique 14 bits SOIC-8;MT6701CT-STD;MagnTek;;SOIC-8_3.9x4.9mm_P1.27mm;CMS;dessus;au dos : aimant du rotor en face
+1;U104;HX711;CAN 24 bits SOP-16;HX711;AVIA;;SOIC-16_3.9x9.9mm_P1.27mm;CMS;dessous;
+1;U105;SN74LV1T34DBV;translateur 3,3 V vers 5 V SOT-23-5;SN74LV1T34DBVR;Texas Instruments;;SOT-23-5;CMS;dessous;
+1;U106;VEML7700;capteur de lumière, vue de dessus;VEML7700-TT;Vishay;;VEML7700-TOP;CMS;dessus;version -TT (vue de dessus), pas -TR
+1;U201;ISOUSB111DWR (ou ADuM3160BRWZ);isolateur USB pleine vitesse SOIC-16W;ISOUSB111DWR;Texas Instruments;;SOIC-16W_7.5x10.3mm_P1.27mm;CMS;dessus;ADuM3160BRWZ possible : R201 à R204 en 24 Ω
+1;U202;TPS7A1633DGNR;régulateur 3,3 V, entrée 60 V;TPS7A1633DGNR;Texas Instruments;;HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm;CMS;dessus;
+1;U203;CH334R;concentrateur USB 2.0 4 ports QSOP-16;CH334R;WCH;;SSOP-16_3.9x4.9mm_P0.635mm;CMS;dessous;
+1;U204;USBLC6-2P6;protection USB SOT-666;USBLC6-2P6;STMicroelectronics;;SOT-666;CMS;dessus;
+1;Y201;12MHz 3225;quartz 12 MHz 3225, CL 12 pF, ±20 ppm;;;;Crystal_SMD_3225-4Pin_3.2x2.5mm;CMS;dessous;
+
+0;NON MONTÉS
