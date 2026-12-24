@@ -19,7 +19,7 @@ for m in S:
 # materiaux des pieces du STEP
 N = sorted({re.sub(r"\[\d+\]", "", l.split(" ")[0]).split(".")[1] for l in open(W+"noms.txt")})
 PA, CU, LA = '"PA12"', '["Copper Cu-ETP", 8900 kg/m3]', '"360 brass"'
-M = [(r"t_le_du", '["Aluminium 5754-H111", 2670 kg/m3]'), (r"dissipateur$", '"6061-T6"'), (r"(barrette|entretoise_de_phase)", CU), (r"(crou_|travers_e)", LA), (r"cosse", '["Tinned copper", 8900 kg/m3]'), (r"f_t_de_cosse", '["Tinned copper, sleeved", 6000 kg/m3]'), (r"(prise_de_phase|prise_du_bus)", '["PBT with copper contact", 2600 kg/m3]'), (r"cloche", '["Rigid resin", 1180 kg/m3]'), (r"bande_diff", '"PETG"'), (r"guide_de_lumi", '["PMMA", 1190 kg/m3]'), (r"stator", '["Copper windings", 6000 kg/m3]'), (r"rotor", '"1018 steel"'), (r"dalle", '["Glass", 2500 kg/m3]'),
+M = [(r"axe_du_capot", None), (r"t_le_du", '["Aluminium 5754-H111", 2670 kg/m3]'), (r"dissipateur$", '"6061-T6"'), (r"(barrette|entretoise_de_phase)", CU), (r"(crou_|travers_e)", LA), (r"cosse", '["Tinned copper", 8900 kg/m3]'), (r"f_t_de_cosse", '["Tinned copper, sleeved", 6000 kg/m3]'), (r"(prise_de_phase|prise_du_bus)", '["PBT with copper contact", 2600 kg/m3]'), (r"cloche", '["Rigid resin", 1180 kg/m3]'), (r"bande_diff", '"PETG"'), (r"guide_de_lumi", '["PMMA", 1190 kg/m3]'), (r"stator", '["Copper windings", 6000 kg/m3]'), (r"rotor", '"1018 steel"'), (r"dalle", '["Glass", 2500 kg/m3]'),
      (r"cellule", '["LiPo cell", 2000 kg/m3]'), (r"circuit_de", '["FR4", 1850 kg/m3]'), (r"mousse", '["Thermal pad", 2800 kg/m3]'), (r"haut_parleur", '["Speaker", 3000 kg/m3]'), (r"antenne", '["Polyimide", 1420 kg/m3]'), (r"(t_pneu|rondelle_iso)", '["PA66", 1140 kg/m3]'), (r"joint", '["Nitrile", 1200 kg/m3]'), (r"connecteur_nano", '["PBT", 1350 kg/m3]'), (r"(vis_|entretoise_m3|rondelles_m4)", None), (r"", PA)]
 def mat(L):
     o = ['"304 stainless"']
@@ -37,9 +37,10 @@ assembly "Instrument de vol KHEPRI r21" {{
   joint j_pieces = fixed(world, pieces.world, same_way: true)
 
   // Le bouton : rotor, fourche et bague tournent autour de l'arbre creux.
+  // Le vrai bouton tourne sans fin ; ses butées sont créées par le moteur. Course de 270° choisie pour la maquette.
   use bouton = assembly("khepri.step", only: [{", ".join(B)}], material: {mat(B)})
   frame axe = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  joint rotation = revolute(axe, bouton.world, same_way: true, limit: -180..180 deg, at: 0 deg)
+  joint rotation = revolute(axe, bouton.world, same_way: true, limit: -270..0 deg, at: 0 deg)
 
   // Capot rouge de la coupure : le couvercle tourne sur son axe, vers la droite.
   use garde = assembly("khepri.step", only: [{G[0]}], material: "PA12")

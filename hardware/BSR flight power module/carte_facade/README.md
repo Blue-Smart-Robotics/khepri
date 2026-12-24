@@ -10,7 +10,7 @@
 > - Prise USB-C `J105` : empreinte définitive GCT USB4725-03-C-KIT, en (145,67 ; 133,4). Faisceau de charge `J106` en 4 fils AWG 20 avec fiche Nano-Fit volante (W04a, W04b).
 > - `SW103` : borne 1 = `SW_PROP_MARCHE`, borne 3 = `SW_PROP_COUPE`.
 > - Liaisons série, vues du STM32 : `CTRL_TX1` = PA3 (réception), `CTRL_RX1` = PA2 (émission) ; `S175_TX` = PB7 (réception), `S175_RX` = PB6 (émission). Les noms des signaux sont ceux de l'autre carte.
-> - Vis du tableau de bord : **M4 × 8**. Aucun cuivre sous les 3 vis du moteur.
+> - Vis du tableau de bord : **M4 × 8**. Aucun cuivre sous les 3 vis du moteur ; leurs trous (`H105` à `H107`) passent de Ø 1,7 à **Ø 1,9 mm** pour que les 3 vis M1,6 tombent en face sans reprise.
 > - Capot, plaque de fond, tôles et fond arrière : ne plus utiliser les anciens exports de `doc/`, prendre ceux de `../fabrication/`.
 
 Carte posée derrière la façade de l'instrument de vol (BSR Flight Power Module). Elle réunit sur un
