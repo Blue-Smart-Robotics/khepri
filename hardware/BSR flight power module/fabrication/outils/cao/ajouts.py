@@ -43,8 +43,10 @@ for i, (z0, z1) in enumerate(((-98.9, -56.4), (-145.6, -103.0))):
 for i, (x, z) in enumerate(((5.33, -154.05), (24.83, -173.05))): ajoute(f"Vis_M3x6_PMP_{i+1}", vis("", 3, 6, 5.7, 1.65, 2, (x, 34.4, z), (0, -1, 0)), INOX)
 # --- mousses thermiques 1,5 mm comprimees entre dissipateur (y -3,0) et boitiers
 for i, (x0, x1, z0, z1, y) in enumerate(((3.2, 13.5, -122.2, -74.6, -1.72), (3.2, 13.3, -200.6, -133.8, -1.72), (24.4, 32.4, -101.6, -87.6, -1.89), (24.4, 32.4, -183.9, -170.0, -1.89))): ajoute(f"Mousse_Thermique_{i+1}", box(x0, -3.0, z0, x1, y, z1), (.45, .62, .78))
-# --- haut-parleur 15 x 11 x 3 colle sur le porte-ecran, membrane vers le circuit
-h = fillet(box(-9.6, -17.0, 21.55, 5.4, -6.0, 24.55), 1.0, lambda b: b[5]-b[2] > 2.5); h = cut(h, slab(-8.2, -15.6, 4.0, -7.4, 2.5, 24.25, 25)); h = fuse(h, slab(-6.4, -14.2, 2.2, -8.8, 2.2, 24.2, 24.5)); ajoute("Haut_Parleur_15x11x3", h, NOIR)
+# --- haut-parleur rond Visaton K 28 WP 8 ohm (O28 x 5,5) dans la bague de la plaque de fond, membrane vers l'arriere
+from pieces import HP
+h = fuse(cyl((HP[0], HP[1], -6.9), (0, 0, -1), 14.0, 5.5)); h = cut(h, cut(cyl((HP[0], HP[1], -11.9), (0, 0, -1), 11.8, 2), cyl((HP[0], HP[1], -11.8), (0, 0, -1), 6.5, 3)))
+ajoute("Haut_Parleur_K28WP", h, NOIR)
 # --- antenne souple 2,4 GHz collee sur la nervure du capot, face au bouton (r 26,08 -> 26,28), et jonc PMMA du capteur de lumiere
 A_ = lambda r, a, z: (r*math.cos(math.radians(a)), r*math.sin(math.radians(a)), z); N_a = np.linspace(65.5, 122.4, 41)
 ajoute("Antenne_2G4_souple", prism([A_(26.28, a, 1.9) for a in N_a]+[A_(26.08, a, 1.9) for a in N_a[::-1]], (0, 0, 7.0)), (.85, .55, .15))

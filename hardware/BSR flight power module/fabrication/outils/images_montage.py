@@ -25,13 +25,14 @@ Barres = g("Vis_BusDC", "Cosse_M4", "Rondelles_JB")+g("Vis_M4x6_ISO7380_Pile", c
 Cell = g("Berceau", "Cellule", "Circuit_PCM", "Vis_M3x6_PMP"); Haut = g("Tole_Demi_Octo_Haut")
 iso, isoR = (-.75, .75, 1), (-.7, .8, -1)
 # 1 : facade eclatee
-rendre("1", "01_facade_eclatee", bouge(g("Plaque_Fond"), (0, 0, -62))+bouge(g("Vis_M2x8"), (0, 0, -84))+bouge(Fa, (0, 0, -30))+g("Antenne")+bouge(g("Guide_Lumiere"), (0, 0, 14))+Capot+bouge(Ecran164, (0, 0, 30))+bouge(Le, (0, 0, 20))+bouge(g("Bande_LED"), (0, 0, 34))+bouge(g("Capot_Rouge", "Axe_Capot"), (0, 0, 40)), (-.9, .45, .75))
-rendre("2", "02_bouton_eclate", gris(Fa)+bouge(g("MountBase"), (0, 0, 22))+bouge(g("Stator"), (0, 0, 46))+bouge(g("Rotor"), (0, 0, 62))+bouge(g("RotorSpacer"), (0, 0, 78))+bouge(g("Bague_Rot"), (0, 0, 98))+bouge(g("Support_Ecran", "Haut_Parleur"), (0, 0, 126))+bouge(Ro+g("Nappe_Dalle_175"), (0, 0, 146))+bouge(g("Vis_M2x4"), (0, 0, 160))+bouge(g("Entretoise_Ecran"), (0, 0, 168))+bouge(g("Dalle_AMOLED"), (0, 0, 180)), (-.9, .45, .75))
-rendre("3", "03_facade_de_dos", [p for p in Avant if N(p) != "Plaque_Fond_Octo"]+F("W12", "W17", "W04a", "W01", "W02")+g("NanoFit"), (.45, .45, -1))
+rendre("1", "01_facade_eclatee", bouge(g("Plaque_Fond"), (0, 0, -62))+bouge(g("Haut_Parleur"), (0, 0, -84))+bouge(g("Vis_M2x8"), (0, 0, -84))+bouge(Fa, (0, 0, -30))+g("Antenne")+bouge(g("Guide_Lumiere"), (0, 0, 14))+Capot+bouge(Ecran164, (0, 0, 30))+bouge(Le, (0, 0, 20)), (-.9, .45, .75))
+rendre("2", "02_bouton_eclate", gris(Fa)+bouge(g("MountBase"), (0, 0, 22))+bouge(g("Stator"), (0, 0, 46))+bouge(g("Rotor"), (0, 0, 62))+bouge(g("Support_Ecran"), (0, 0, 96))+bouge(Ro+g("Nappe_Dalle_175"), (0, 0, 116))+bouge(g("Vis_M2x4"), (0, 0, 130))+bouge(g("Entretoise_Ecran"), (0, 0, 138))+bouge(g("Dalle_AMOLED"), (0, 0, 150)), (-.9, .45, .75))
+MODULE = Ro+g("Nappe_Dalle_175", "Support_Ecran", "Vis_M2x4", "Entretoise_Ecran", "Dalle_AMOLED"); CLIP = MODULE+g("Bague_Rot", "RotorSpacer", "Bande_LED"); GARDE = g("Capot_Rouge", "Axe_Capot"); NUS = [p for p in Avant if not any(p is q for q in CLIP+GARDE)]
+rendre("3", "03_facade_de_dos", [p for p in NUS if N(p) not in ("Plaque_Fond_Octo", "Haut_Parleur_K28WP")]+F("W12", "W14", "W17", "W04a", "W01", "W02")+g("NanoFit"), (.45, .45, -1))
 rendre("4", "04_base_dissipateur", gris(bas)+Diss+Joues+flanc+bouge(Embases, (0, -34, 0))+bouge(VisEmb, (0, -62, 0)), (-.8, -.75, .55))
 rendre("5", "05_drive_et_phases", gris(bas+Diss+Joues+Embases)+Mod+Dr+Phase+F("W05", "W06", "W10", "W11"), (-.6, 1.0, -.35))
 rendre("6", "06_controle_et_ventilateur", gris(bas+Diss+Embases+Dr+Phase)+Co+Vent+g("Montant_Avant", "Vis_M3x10_Montant", "Guide_Nappe", "Vis_F_M3x8", "Cloche", "Entretoise_M3_FF", "Vis_M3x6_Controle", "Vis_M3x6_ISO7380")+F("W05", "W06", "W08", "W10", "W11", "W18"), (-.55, 1.0, .5))
-rendre("7", "07_facade_branchee", gris(bas+Diss+Embases+Dr+Phase)+Co+Vent+g("Montant_Avant", "Guide_Nappe", "Cloche", "Collier")+Avant+F("W01", "W02", "W04a", "W08", "W06")+g("NanoFit"), (-.95, .75, -.35))
+rendre("7", "07_facade_branchee", gris(bas+Diss+Embases+Dr+Phase)+Co+Vent+g("Montant_Avant", "Guide_Nappe", "Cloche", "Collier")+NUS+F("W01", "W02", "W04a", "W08", "W06")+g("NanoFit"), (-.95, .75, -.35))
 rendre("8", "08_ensemble_arriere", Fond+g("Vis_BusDC"), (-.65, .55, 1))
 rendre("9", "09_arriere_en_place", gris(bas+Diss+Embases+Dr+Phase+Vent+Avant)+Co+Fond+Barres+g("Cloche", "Raccord_T")+F("T1", "T2", "T3", "W19", "W20", "W09", "W10", "W11"), (-.45, 1.0, -.55))
 rendre("10", "10_pmp", gris(bas+Diss+Embases+Dr+Phase+Vent+Avant+Co+Fond)+Pm+VisPMP+F("W04b", "W04a", "W07")+g("NanoFit", "Montant_Avant"), (.6, 1.0, -.3))
@@ -45,4 +46,5 @@ def tourne(L, a, c, axe):
     t = np.radians(a); R = np.array([[np.cos(t), 0, np.sin(t)], [0, 1, 0], [-np.sin(t), 0, np.cos(t)]]); return [dict(p, T=np.float32((p["T"].reshape(-1, 3)-c)@R.T+c).reshape(-1, 3, 3)) for p in L]
 Tab = [dict(p, c=(.55, .57, .60)) for p in g("Tableau")]; charn = np.array((cr.P0[0]+cr.AX, 0, cr.P0[2]+cr.AZ)); sans = [p for p in Avant if not N(p).startswith("Capot_Rouge_Couvercle")]
 rendre("15", "15_tableau_de_bord", Tab+Avant+g("Visserie", src=None, cond=None) if False else Tab+Avant+g("Vis_M4x8", cond=lambda p: p["b"][1][2] > 5), (-.35, .30, 1))
+rendre("17", "17_bouton_par_l_avant", Tab+NUS+g("Vis_M4x8", cond=lambda p: p["b"][1][2] > 5)+bouge(g("Bande_LED"), (0, 0, 22))+bouge(g("Bague_Rot", "RotorSpacer"), (0, 0, 44))+bouge(MODULE, (0, 0, 84)), (-.95, .5, .8))
 rendre("16", "16_capot_rouge", Tab+sans+g("Vis_M4x8", cond=lambda p: p["b"][1][2] > 5)+tourne(g("Capot_Rouge_Couvercle"), 88, charn, None), (.25, .35, 1), centre=(34, 28, 20), taille=46)

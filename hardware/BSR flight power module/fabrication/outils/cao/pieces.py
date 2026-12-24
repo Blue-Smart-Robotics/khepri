@@ -47,12 +47,13 @@ def MountBase():
     """socle du moteur : tourne de -60 deg (les 3 trous M1,6 tombent sur ceux du circuit), passage des fils de l'ecran a 30 deg, encoche des fils de l'anneau"""
     b = rot(orig("MountBase"), Z, -60); b = fuse(b, rot(box(3.3, -1.5, 0, 11.7, 1.5, 2.7), Z, -15))      # ancienne rainure bouchee
     b = cut(b, box(-3.5, -4.25, -1, 3.5, 4.25, 1.3), box(-2.6, -3.2, -1, 2.6, 3.2, 1.9))                    # logement du MT6701, dans l'axe de la carte
-    b = cut(b, rot(box(0, -2.4, -1, 16, 2.4, 2.7), Z, 30), cone((0, 0, 2.69), Z, 2.15, 1.5, 0.65))          # rainure 4,8 x 2,7 debouchante, entree chanfreinee
+    b = cut(b, rot(box(0, -2.4, -1, 16, 2.4, 2.7), Z, 30), cone((0, 0, 2.69), Z, 2.35, 1.5, 1.3))          # rainure 4,8 x 2,7 debouchante, entree chanfreinee
     b = cut(b, rot(box(16.6, -2.6, 2.5, 22.5, 2.6, 5.0), Z, 67.5))                                         # fils J108 -> anneau de LED
     return unify(b)
 @piece
 def Support_Ecran_175():
-    """porte-ecran : moyeu tourne de -60 deg avec l'arbre, bossages sur les nouveaux trous H1 / H3, sortie des fils vers J2, place du haut-parleur"""
+    """porte-ecran : moyeu tourne de -60 deg avec l'arbre, bossages sur les trous H1 / H3. r22 : le module ecran se clipse en dernier, par l'avant.
+    Fente a 45 deg du moyeu a la fenetre : le cable W03 (fiche GH 8 deja montee) entre par le cote ; fenetre sous J2 pour le brancher par derriere."""
     o = orig("Support_Ecran_175"); moyeu = rot(common(o, cyl((0, 0, 15), Z, 7.2, 10)), Z, -60)
     s = fuse(moyeu, cut(cyl((0, 0, 20.75), Z, 20.3, 0.8), cyl((0, 0, 20), Z, 6.8, 3)))
     env = fuse(cyl((0, 0, 20.75), Z, 20.3, 0.81), cone((0, 0, 21.55), Z, 20.3, 26.9, 6.6))               # porte-a-faux a 45 deg
@@ -60,9 +61,9 @@ def Support_Ecran_175():
     s = fuse(s, common(cyl((-7.6, 18.4, 20.76), Z, 1.5, 28.10-20.76), env))
     for x, y in ((9.0, 17.9), (7.35, -18.25), (-12.13, -14.15)): s = cut(s, cyl((x, y, 23.2), Z, 0.8, 6)); s = cut(s, cone((x, y, 27.75), Z, 0.8, 1.2, 0.41))
     s = cut(s, box(3, 10, 21.6, 14, 16.25, 30))                                                             # meplat devant les pastilles de J2
-    s = cut(s, rot(box(-0.35, -2.5, 21.95, 9, 2.5, 24), Z, 45))                                                 # sortie des 6 fils au-dessus de l'arbre
-    s = cut(s, box(-9.8, -17.2, 21.55, 5.6, -5.8, 23))                                                      # haut-parleur 15 x 11 x 3 pose a plat
-    for i in range(4): s = cut(s, slab(-8.6+3.6*i, -15.5, -6.9+3.6*i, -7.6, 0.8, 20, 22))                   # ouies derriere le haut-parleur
+    s = cut(s, rot(box(-0.35, -2.5, 21.95, 9, 2.5, 24), Z, 225))                                                # sortie des 8 fils au-dessus de l'arbre, a l'oppose de J2 : ils font une boucle de reserve
+    s = cut(s, cut(box(3.2, 1.4, 19.5, 21, 12.6, 21.75), cyl((0, 0, 19), Z, 6.2, 4)))      # fenetre sous J2, ouverte au bord : la fiche GH 8 (12,2 mm) y entre a plat
+    s = cut(s, rot(box(0, -1.45, 15, 8.5, 1.45, 24), Z, 45))                                                    # fente d'entree du cable, du bord de la fenetre au centre du moyeu
     return unify(s)
 @piece
 def Entretoise_Ecran_175():
@@ -92,6 +93,7 @@ def Capot_Facade_Octo():
     sect = lambda r0, r1, a0, a1, z0, z1: prism([(r1*math.cos(math.radians(a)), r1*math.sin(math.radians(a)), z0) for a in np.linspace(a0, a1, 33)]+[(r0*math.cos(math.radians(a)), r0*math.sin(math.radians(a)), z0) for a in np.linspace(a1, a0, 33)], (0, 0, z1-z0))
     s = fuse(s, sect(26.3, 28.4, 62, 126, 1.6, 9.0)); s = cut(s, cyl((0, 29.8, -.1), Z, 1.6, 4.55))
     return sans_lamelle(unify(ajuste(s)), .3, dit="capot")
+HP = (22.0, 2.0)          # axe du haut-parleur
 @piece
 def Plaque_Fond_Octo():
     s = orig("Plaque_Fond_Octo"); s = cut(s, box(10.4, -29.5, -6, 24.2, -22.5, -3)); s = fuse(s, box(1.5, -39.5, -5.2, 23.8, -38.4, -3.7))
@@ -103,6 +105,9 @@ def Plaque_Fond_Octo():
         else: s = cut(s, box(b[0]-.5, b[1]-.5, -6, b[3]+.5, b[4]+.5, -3))
     # fenetres de passage : fils du moteur sous H108, fiche PicoBlade J104 et ses fils, fiche W.FL de l'antenne
     s = cut(s, slab(-9.6, 5.3, -0.9, 12.9, 1.5, -6, -3), move(rot(slab(1.0, -5.4, 15.5, 5.4, 1.5, -6, -3), Z, 135), 17.7, -17.7, 0), slab(30.6, 13.4, 37.8, 19.6, 1.5, -6, -3))
+    # logement du haut-parleur rond O28 (Visaton K 28 WP), devant le moyeu du ventilateur, membrane vers l'arriere ; trou de passage de ses 2 fils sous H109
+    hx, hy = HP; s = fuse(s, cut(cyl((hx, hy, -5.0), (0, 0, -1), 15.4, 7.2), cyl((hx, hy, -6.9), (0, 0, -1), 14.15, 8), cyl((hx, hy, -5.2), (0, 0, -1), 12.6, 8)))
+    s = cut(s, move(rot(box(10, -1.6, -6.95, 16.5, 1.6, -5.2), Z, 116), hx, hy, 0), cyl((13.4, 20.4, -6), Z, 1.9, 4))
     return sans_lamelle(unify(ajuste(s)), .4, dit="plaque")
 XV = -4.6      # nouvelle position de la vis du bas du cadre (etait 1,66)
 def coin(cx, cy, u0, u1, n0, n1, z0, z1):
@@ -198,8 +203,8 @@ def Joue_Encoche_Arriere():
     x, y = coin2(-1, -1, 0, 47.4); return unify(cut(s, cyl((x, y, -219.0), (1, 1, 0), 1.75, 4.4), cyl((x, y, -219.0), (1, 1, 0), 1.3, 5.3)))
 @piece
 def Tableau_de_bord_ep3():
-    """decoupe du tableau : trou O80 de l'instrument + degagement O56 centre sur le bouton (la bague O54 et la bande O55 depassent a gauche du trou rond)"""
-    return cut(orig("Tableau_de_bord_ep3"), cyl((0, 0, 0), Z, 28.0, 30))
+    """decoupe du tableau : simple trou O80 et 4 trous de vis. Le bouton (bague O54) deborde a gauche : il se monte par l'avant, en dernier"""
+    return orig("Tableau_de_bord_ep3")
 VIS_DTM_H = [(-14.5, -2.6), (6.33, -2.6), (28.33, -2.6), (49.0, -2.6)]; VIS_DTM_B = [(-4.67, -33.6), (6.33, -31.4), (28.33, -31.4), (39.33, -33.6)]
 @piece
 def Fond_Arriere_Octo():

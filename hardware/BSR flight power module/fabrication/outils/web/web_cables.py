@@ -15,12 +15,17 @@ def fil(w, r):
     STAT["echec"] += 1; return s
 CB = pickle.load(open("/tmp/cables.pkl", "rb")); L = []; O = [p for p in pieces(False) if p.get("cable")]
 TI = {r[0]: r[1] for r in csv.reader(open("/home/claude/work/fab/sortie/cables/table_des_faisceaux.csv", encoding="utf-8-sig"), delimiter=";")}
+sys.path.insert(0, "/home/claude/work/cad3"); import harnais; G = {}
 for nm in sorted(CB):
-    q = CB[nm]; cle = nm.split("_")[0]; tb = nm.startswith("T")
-    for w, f in zip(q["W"], q["fils"]): L.append(dict(nom=("Tube " if tb else "Faisceau ")+cle, s=fil(np.asarray(w, float), f[4]/2), c=f[5]))
+    q = CB[nm]; cle = harnais.cle("F_"+nm); tb = nm.startswith("T"); g = G.setdefault(cle, [])
+    for w, f in zip(q["W"], q["fils"]): g.append((fil(np.asarray(w, float), f[4]/2), f[5]))
     for p in O:
-        if p["nom"].startswith(f"F_{nm}_fiche"): L.append(dict(nom=f"Fiches {cle}", s=p["s"], c=p["c"]))
+        if p["nom"].startswith(f"F_{nm}_fiche"): g.append((p["s"], p["c"]))
 for m, n in (("Collier_", "Collier du guide"), ("Nappe_Dalle_175", "Nappe de la dalle ronde")):
     for p in O:
-        if p["nom"].startswith(m): L.append(dict(nom=n, s=p["s"], c=p["c"]))
-print(len(L), dict(STAT)); print(ecrire_plat(L, W+"cables.step"), os.path.getsize(W+"cables.step")//1000, "ko")
+        if p["nom"].startswith(m): G.setdefault(n+p["nom"][-1:] if m == "Collier_" else n, []).append((p["s"], p["c"]))
+# une piece par faisceau : tous les fils et les fiches dans un seul produit, couleur par corps
+app = XCAFApp_Application.GetApplication_s(); doc = TDocStd_Document(X_("XmlXCAF")); app.NewDocument(X_("MDTV-XCAF"), doc); st = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main()); ct = XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
+r = st.NewShape(); TDataStd_Name.Set_s(r, X_("Faisceaux"))
+for k, L_ in G.items(): harnais.ajoute_xcaf(st, ct, ("Tube " if k[0] == "T" and k[1].isdigit() else "Faisceau " if k[0] == "W" else "")+k, L_, r)
+st.UpdateAssemblies(); STEPCAFControl_Writer(); Interface_Static.SetIVal_s("write.surfacecurve.mode", 0); w_ = STEPCAFControl_Writer(); w_.SetNameMode(True); w_.SetColorMode(True); w_.Transfer(doc, STEPControl_AsIs); print(len(G), dict(STAT), w_.Write(W+"cables.step"), os.path.getsize(W+"cables.step")//1000, "ko")

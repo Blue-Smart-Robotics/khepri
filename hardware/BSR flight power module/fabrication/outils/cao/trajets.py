@@ -20,9 +20,14 @@ def rose(z, ang, r, ta):          # fils en eventail au bord de l'arbre creux (r
     return (lambda k, n: v(r*math.cos(math.radians(ang+az[k])), r*math.sin(math.radians(ang+az[k])), z), lambda k: (ta[0]*math.cos(math.radians(ang+az[k])), ta[0]*math.sin(math.radians(ang+az[k])), ta[1]))
 AN = [-144, -72, 0, None, 72, 144]
 def toron(z, ang): return (lambda k, n: v(0, 0, z) if AN[k] is None else v(.74*math.cos(math.radians(ang+AN[k])), .74*math.sin(math.radians(ang+AN[k])), z), v(0, 0, 1))
-S = [sec((18.4, 29.3, 7.9), (.02, -.8, -.8), (1, 0, 0), 6, 1, 1.4), sec((19.4, 23.5, 1.5), (-.1, -1, -.12), (1, 0, 0), 6, 1, .85), sec((15.8*c30, 15.8*s30, 1.3), (-c30, -s30, 0), (s30, -c30, 0), 6, 1, .78), sec((4.4*c30, 4.4*s30, 1.75), (-c30, -s30, .2), (s30, -c30, 0), 6, 1, .74),
-     rose(2.95, 30, 1.45, (-.75, .66)), toron(5.5, 30), toron(19.0, 42), rose(22.75, 45, 1.35, (.72, .69)), sec((5.2*q45, 5.2*q45, 24.0), (q45, q45, .0), (q45, -q45, 0), 6, 1, .8), sec((12.3, 5.0, 24.7), (.06, .8, .5), (1, -.1, 0), 6, 1, 1.15)]
-cable("W03_Facade_Ecran_rond", "J102 facade -> J2 ecran rond (dans l'arbre)", G, a, b, S, lead=(.35, .3))
+AN = [-154, -103, 0, None, 103, 154]            # 8 fils dans l'arbre : 1 au centre, 7 autour (W03 : 6, haut-parleur : 2)
+def toron(z, ang, an=AN): return (lambda k, n: v(0, 0, z) if an[k] is None else v(.83*math.cos(math.radians(ang+an[k])), .83*math.sin(math.radians(ang+an[k])), z), v(0, 0, 1))
+q45 = -1/Q          # sortie a 225 deg, puis boucle de reserve sous la carte ronde jusqu'a J2
+BO = lambda c, t, r=0: sec(c, t, (t[1], -t[0], 0), 3, 2, .8, .8) if not r else sec(c, t, (t[1], -t[0], 0), 6, 1, 1.15)
+S = [sec((18.4, 29.3, 7.9), (.02, -.8, -.8), (1, 0, 0), 6, 1, 1.4), sec((19.4, 23.5, 1.5), (-.1, -1, -.12), (1, 0, 0), 6, 1, .85), sec((15.8*c30, 15.8*s30, .85), (-c30, -s30, 0), (s30, -c30, 0), 6, 1, .74), sec((4.4*c30, 4.4*s30, 1.3), (-c30, -s30, .2), (s30, -c30, 0), 6, 1, .72),
+     rose(2.95, 30, 1.45, (-.75, .66)), toron(5.5, 30), toron(19.0, 30), sec((1.6*q45, 1.6*q45, 23.0), (q45, q45, .5), (q45, -q45, 0), 6, 1, .72), sec((6.0*q45, 6.0*q45, 23.7), (q45, q45, 0), (q45, -q45, 0), 3, 2, .8),
+     BO((-3.6, -10.4, 23.9), (.75, -.66, 0)), BO((4.5, -12.6, 24.1), (1, .1, 0)), BO((11.5, -8.0, 24.3), (.45, .9, 0)), sec((12.4, .5, 24.6), (.05, .95, .3), (1, -.1, 0), 6, 1, 1.1)]
+cable("W03_Facade_Ecran_rond", "J102 facade -> J2 ecran rond, broches 1 a 6 (dans l'arbre)", G, a, b, S, lead=(.35, .3))
 # --- 4. USB-C : pastilles J106 (facade) -> Nano-Fit -> pastilles J10 (PMP)
 p6 = {q[0]: BR["facade"][0](q[1], q[2], 0, "B") for q in J["facade"]["J106"]["pads"]}; p10 = {q[0]: BR["pmp"][0](q[1], q[2], 0, "B") for q in J["pmp"]["J10"]["pads"] if q[0]}
 U4 = [("VBUS_C (48 V, 5 A)", 20, 1.8, ROUGE), ("GND_USB (5 A)", 20, 1.8, NOIRF), ("CC1", 26, 1.0, JAUNE), ("CC2", 26, 1.0, BLEU)]
@@ -76,8 +81,14 @@ cable("W12_Moteur_bouton", "stator du moteur -> J104 facade (par H108)", F(1, [(
 # --- 13. trois fils facade -> anneau de LED
 pa = lambda bb, r, s: [BR[bb][0](q[1], q[2], 0, s) for q in sorted(J[bb][r]["pads"], key=lambda q: q[0]) if q[0] in "123"]
 cable("W13_Anneau_LED", "J108 facade -> J1 anneau de LED (3 fils soudes)", F(1, [("+5V", 26, 1.0, ROUGE), ("LED_D0", 26, 1.0, JAUNE), ("GND", 26, 1.0, NOIRF)]), libre(pa("facade", "J108", "F"), Z_, "facade.J108"), libre(pa("anneau", "J1", "B"), (0, 0, -1), "anneau.J1"), [], lead=(1.5, 1.5))
-# --- 14. haut-parleur -> pastilles J5 de l'ecran rond (soude)
-cable("W14_Haut_parleur", "haut-parleur 8 ohm -> pastilles J5 ecran rond", F(1, [("SPK_P", 28, .8, ROUGE), ("SPK_N", 28, .8, NOIRF)]), libre([(5.5, -10.4, 23.0), (5.5, -12.6, 23.0)], X_, "haut-parleur"), libre([(12.61, -11.43, 28.1), (13.86, -11.43, 28.1)], (0, 0, -1), "rond.J5"), [sec((11.0, -11.6, 24.0), (1, 0, .35), (0, 1, 0), 2, 1, 1.2)], lead=(.5, .5))
+# --- 14. haut-parleur (derriere la facade) -> J2 de l'ecran rond, broches 7 et 8 : trou H109, rainure du socle, arbre
+b = conn("rond", "J2", "GHH", pins=(7, 8)); b.boites = []
+r116 = lambda r, d=0: v(22+r*math.cos(math.radians(116+d)), 2+r*math.sin(math.radians(116+d)), 0); u116 = r116(1)-r116(0)
+a = libre([r116(11, -5)+v(0, 0, -6.05), r116(11, 5)+v(0, 0, -6.05)], u116, "haut-parleur")
+S = [sec((13.7, 20.2, -4.6), (-.25, .35, .9), (1, .4, 0), 2, 1, .9), sec((13.75, 20.75, -1.6), (0, 0, 1), (1, .4, 0), 2, 1, .9), sec((14.2, 20.3, .9), (.5, -.6, .6), (1, .4, 0), 2, 1, .9), sec((15.8, 15.0, 2.0), (.05, -1, 0), (1, 0, 0), 2, 1, .9), sec((15.0*c30, 15.0*s30, 1.9), (-c30, -s30, 0), (s30, -c30, 0), 2, 1, .9), sec((4.6*c30, 4.6*s30, 2.05), (-c30, -s30, .2), (s30, -c30, 0), 2, 1, .74),
+     toron(5.5, 30, [-52, 52]), toron(19.0, 30, [-52, 52]), sec((2.2*q45, 2.2*q45, 23.9), (q45, q45, .1), (q45, -q45, 0), 2, 1, .8), sec((6.0*q45, 6.0*q45, 25.0), (q45, q45, 0), (q45, -q45, 0), 2, 1, .8),
+     sec((-3.6, -10.4, 25.3), (.75, -.66, 0), (-.66, -.75, 0), 2, 1, .8), sec((4.5, -12.6, 25.4), (1, .1, 0), (.1, -1, 0), 2, 1, .8), sec((10.4, -7.0, 25.4), (.3, .95, 0), (.95, -.3, 0), 2, 1, .8), sec((7.6, 1.5, 25.5), (-.1, 1, .2), (1, 0, 0), 2, 1, 1.15)]
+cable("W14_Haut_parleur", "haut-parleur 8 ohm -> J2 ecran rond, broches 7 et 8", [(1, 7, "SPK_P", 30, .7, ORANGE), (2, 8, "SPK_N", 30, .7, GRIS)], a, b, S, lead=(.5, .3))
 # --- 15, 16. cellules de secours : circuits PCM -> J22 (cellule haute) et J21 (cellule basse), PH 2
 a = libre([(-6.1, 36.4, -57.2), (-6.1, 36.4, -58.7)], (-1, 0, 0), "cellule 1"); b = conn("controle", "J22", "PHS")
 auto("W15_Cellule_haute_J22", "cellule 1 -> J22 controle", N_([(1, 1, "BAT_MID (-)", 24, 1.3, NOIRF), (2, 2, "BAT_TOP (+)", 24, 1.3, ROUGE)]), a, b, L0=4.2, L1=3, b1=(0, 0, 1), conv=4)

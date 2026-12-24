@@ -4,8 +4,8 @@ import json, math, shapely.geometry as sg, shapely.ops as so
 R = "/mnt/user-data/outputs/artifacts/0aec29cf-5df3-451a-b291-a4f8395705ed/project/"
 mm = lambda v: 0 if abs(v) < 1e-9 else f"{round(v, 2):g} mm"
 NOMS = [l.split(" ")[0].split(".", 1)[1] for l in open("/home/claude/work/web/noms.txt")]
-# tableau de bord : contour en champignon, percage exact (O80 en x 17,33 et degagement O56 autour du bouton), en deux moities
-trou = sg.Point(17.33, 0).buffer(40, 64).union(sg.Point(0, 0).buffer(28, 64))
+# tableau de bord : contour en champignon, percage exact (simple trou O80 en x 17,33), en deux moities
+trou = sg.Point(17.33, 0).buffer(40, 64)
 haut = [(17.33+118*math.cos(math.radians(a)), -18+100*math.sin(math.radians(a))) for a in range(0, 181, 6)]
 plat = sg.Polygon(haut+[(-92, -78), (-74, -96), (109, -96), (127, -78)]).difference(trou)
 pan = []

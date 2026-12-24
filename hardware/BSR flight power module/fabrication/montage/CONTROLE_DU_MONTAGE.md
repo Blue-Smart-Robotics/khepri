@@ -1,4 +1,4 @@
-# Contrôle du montage, pièce par pièce (r21)
+# Contrôle du montage, pièce par pièce (r22)
 
 Chaque pièce est amenée à sa place le long du trajet indiqué, avec les formes CAO exactes, contre tout ce qui est déjà monté. Pour chaque vis, un cylindre au diamètre de l'outil vérifie qu'on peut la serrer. Les fils sont souples : seules leurs fiches sont testées.
 
@@ -13,16 +13,13 @@ Script : [`../outils/montage/montage_complet.py`](../outils/montage/montage_comp
 | 3 Façade | guide de lumière | 1 | par l'avant | oui |
 | 3 Façade | dalle 1,64" | 1 | par l'avant, nappe déjà sur J9 | oui |
 | 3 Façade | plaque de fond | 1 | par l'arrière | oui |
+| 3 Façade | haut-parleur dans sa bague | 1 | par l'arrière | oui |
 | 3 Façade | 4 vis M2 × 8 | 4 | par l'arrière | oui |
 | 3 Façade | anneau LED | 33 | par l'avant | oui |
-| 3 Façade | bande diffusante | 1 | par l'avant | oui |
 | 3 Façade | rotor | 1 | par l'avant | oui |
-| 3 Façade | fourche | 1 | par l'avant | oui |
-| 3 Façade | bague tournante | 1 | par l'avant, avant la carte ronde | oui |
-| 3 Façade | porte-écran et haut-parleur | 2 | par l'avant | oui |
-| 3 Façade | carte ronde | 133 | par l'avant | oui |
-| 3 Façade | 3 vis M2 × 4 | 3 | par l'avant | oui |
-| 3 Façade | entretoise puis dalle ronde | 2 | par l'avant | oui |
+| 3 Module écran | carte ronde sur son support | 133 | sur table | oui |
+| 3 Module écran | 3 vis M2 × 4 | 3 | par l'avant | oui |
+| 3 Module écran | entretoise puis dalle ronde | 2 | sur table | oui |
 | 4 Base | tôle du bas | 1 | par-dessous (ou dissipateur par-dessus) | oui |
 | 4 Base | 3 vis du flanc | 3 | par la droite | oui |
 | 4 Base | joue avant | 1 | depuis l'encoche, vers l'avant | oui |
@@ -45,7 +42,7 @@ Script : [`../outils/montage/montage_complet.py`](../outils/montage/montage_comp
 | 6 Contrôle | 3 vis M3 × 6 | 3 | par-dessus | oui |
 | 6 Contrôle | ventilateur clipsé dans son cadre | 1 | par l'arrière du cadre, 4 crochets | oui |
 | 6 Contrôle | cadre et ventilateur | 12 | par-dessus | oui |
-| 7 Façade | module façade | 354 | par l'avant | oui |
+| 7 Façade | module façade | 211 | par l'avant | oui |
 | 8 Arrière | 3 boîtiers Deutsch | 3 | par l'extérieur | oui |
 | 8 Arrière | bride basse | 5 | par-dessous | oui |
 | 8 Arrière | bride haute | 5 | par-dessus, avant les prises du bus | oui |
@@ -75,8 +72,13 @@ Script : [`../outils/montage/montage_complet.py`](../outils/montage/montage_comp
 | 11 Cellules | 2 cellules et leurs circuits | 4 | par-dessus | oui |
 | 13 Fermeture | tôle du haut | 1 | par-dessus | oui |
 | 13 Fermeture | 33 vis fraisées M2,5 × 6 | 33 | perpendiculaires à chaque pan | oui |
-| 13 Fermeture | instrument dans le tableau | 1438 | par l'arrière, levier de coupure en bas | oui |
+| 13 Fermeture | instrument dans le tableau | 1295 | par l'arrière, levier de coupure en bas | oui |
 | 13 Fermeture | 4 vis M4 × 8 | 4 | par l'avant | oui |
-| 13 Fermeture | embase du capot rouge | 1 | par l'avant, sous l'écrou de l'inverseur | oui |
-| 13 Fermeture | couvercle rouge, ouverture 0 à 95° | 1 | tourne à droite | oui |
-| 13 Fermeture | axe du capot rouge | 1 | par-dessus | oui |
+| 14 Bouton | bande diffusante | 1 | par l'avant, sur le tableau | oui |
+| 14 Bouton | bague et sa fourche, déjà assemblées | 2 | par l'avant, pressées sur le rotor | oui |
+| 14 Bouton | fiche GH 8 : enfoncée dans J2 | 1 | module tenu devant la bague | oui |
+| 14 Bouton | fiche GH 8 : entrée par la fenêtre du support | 1 | par derrière, en biais ; frôle la coque de la prise USB-C (0,2 mm³ de la boîte simplifiée de la fiche) : à essayer sur le premier exemplaire | oui |
+| 14 Bouton | module écran clipsé | 140 | par l'avant, pousser jusqu'au clic | oui |
+| 15 Capot rouge | embase du capot rouge | 1 | par l'avant, sous l'écrou de l'inverseur | oui |
+| 15 Capot rouge | couvercle rouge, ouverture 0 à 95° | 1 | tourne à droite | oui |
+| 15 Capot rouge | axe du capot rouge | 1 | par-dessus | oui |

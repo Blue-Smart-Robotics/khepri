@@ -79,5 +79,7 @@ from shapely.geometry import LineString
 py = [(21.2, 32.86), (17, 32.84), (12, 32.72), (8.4, 32.35), (5.6, 31.62), (3.9, 30.72), (2.7, 29.95), (1.7, 29.6), (.8, 29.55), (-.7, 29.55)]; c_ = courbe([(v(0, *p), un(v(0, *(np.array(py[min(i+1, len(py)-1)])-np.array(py[max(i-1, 0)]))))) for i, p in enumerate(py)], 1.0, .25)
 g_ = LineString([(p[1], p[2]) for p in c_]).buffer(.1, cap_style=2); ecris("Nappe_Dalle_175", poly([(round(a, 4), round(b, 4)) for a, b in list(g_.exterior.coords)[:-1]], "x", 3.39-4.95, 3.39+4.95), (.80, .50, .12))
 FJ.append(dict(nom="N1_Nappe_dalle_175", desc="nappe de la dalle ronde (fournie avec la dalle) -> J3 ecran rond, 31 voies au pas de 0,3 mm", de="dalle 1,75", vers="rond.J3", fils=[], nappe=True, L=round(float(np.linalg.norm(np.diff(c_, axis=0), axis=1).sum()), 1)))
+hp = next(q for q in FJ if q["nom"].startswith("W14")); FJ.remove(hp); w3 = next(q for q in FJ if q["nom"].startswith("W03"))          # W14 (haut-parleur) partage la fiche GH 8 de W03 : un seul faisceau en Y
+w3["nom"] = "W03_Facade_Ecran_rond"; w3["desc"] = "J102 façade et haut-parleur -> J2 écran rond (dans l'arbre)"; w3["fils"] += [dict(f, de="haut-parleur") for f in hp["fils"]]
 json.dump(L, open(A+"liste.json", "w"), indent=0); json.dump(FJ, open("/home/claude/work/cad3/cables/faisceaux.json", "w"), indent=1, ensure_ascii=False)
 print(len([q for q in L if q.get("cable")]), "solides de faisceau ; surfaces lisses / reglees :", STAT)

@@ -77,7 +77,7 @@
 7. Composants achetés;1;"dalle AMOLED ronde 1,75"", tactile";CO5300 + CST9217;écran du bouton;nappe 31 voies, pas de 0,3 mm
 7. Composants achetés;1;"dalle AMOLED 1,64""";MS-DO0164FMST02;façade;sa nappe se branche sur J9 (AXE530127)
 7. Composants achetés;1;moteur sans balais à arbre creux, avec aimant d'angle;type SmartKnob;bouton;vérifier l'entraxe des 3 trous et la profondeur des taraudages
-7. Composants achetés;1;haut-parleur 15 × 11 × 3 mm, 8 Ω, 2 W;;support de l'écran rond;
+7. Composants achetés;1;haut-parleur rond Ø 28 × 5,5 mm, 8 Ω, 1 W;Visaton K 28 WP - 8 OHM (n° 2909);bague de la plaque de fond, devant le ventilateur;remplace la paire livrée avec l'écran
 7. Composants achetés;1;antenne souple 2,4 GHz, 26 × 7 mm environ, câble de 80 à 100 mm;fiche W.FL / MHF III;nervure du capot;pas de fiche U.FL ordinaire
 7. Composants achetés;1;jonc PMMA transparent Ø 3 mm, 8,6 mm;;capot, au-dessus du bouton;guide de lumière
 7. Composants achetés;2;cellule LiPo 404050 avec circuit de protection;4 × 40 × 50 mm;tiroir au-dessus de la PMP;"polarité à vérifier au multimètre ; à garder hors du montage jusqu'à l'étape 11"
@@ -96,7 +96,8 @@
 8. Connecteurs des faisceaux;1;boîtier ou cosse;Deutsch DTM04-6P-E005;W09;
 8. Connecteurs des faisceaux;1;boîtier ou cosse;JST EHR-5;W06;
 8. Connecteurs des faisceaux;2;boîtier ou cosse;JST GHR-04V-S;W05;
-8. Connecteurs des faisceaux;3;boîtier ou cosse;JST GHR-06V-S;W02, W03;
+8. Connecteurs des faisceaux;2;boîtier ou cosse;JST GHR-06V-S;W02;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;JST GHR-08V-S;W03;
 8. Connecteurs des faisceaux;2;boîtier ou cosse;JST GHR-14V-S;W01;
 8. Connecteurs des faisceaux;3;boîtier ou cosse;JST PHR-2;W15, W16, W18;
 8. Connecteurs des faisceaux;1;boîtier ou cosse;JST PHR-4;W06;
@@ -115,8 +116,9 @@
 8. Connecteurs des faisceaux;6;contact à sertir;43030-0007;W09;prévoir 20 % de plus
 8. Connecteurs des faisceaux;3;contact à sertir;50079-8000;W12;prévoir 20 % de plus
 8. Connecteurs des faisceaux;4;contact à sertir;SEH-001T-P0.6;W06;prévoir 20 % de plus
-8. Connecteurs des faisceaux;40;contact à sertir;SPH-002T-P0.5S;W03, W06, W07, W10, W11, W15, W16, W18;prévoir 20 % de plus
-8. Connecteurs des faisceaux;54;contact à sertir;SSHL-002T-P0.2;W01, W02, W03, W05;prévoir 20 % de plus
+8. Connecteurs des faisceaux;34;contact à sertir;SPH-002T-P0.5S;W06, W07, W10, W11, W15, W16, W18;prévoir 20 % de plus
+8. Connecteurs des faisceaux;8;contact à sertir;"SPH-002T-P0.5S (6 fils) ; 2 fils libres à souder sur le haut-parleur";W03;prévoir 20 % de plus
+8. Connecteurs des faisceaux;56;contact à sertir;SSHL-002T-P0.2;W01, W02, W03, W05;prévoir 20 % de plus
 8. Connecteurs des faisceaux;3;contact à sertir;SXH-001T-P0.6;W08;prévoir 20 % de plus
 8. Connecteurs des faisceaux;1;cale, verrou ou bouchon;WM-6P;W09;
 8. Connecteurs des faisceaux;2;cale, verrou ou bouchon;WM-8P;W10, W11;

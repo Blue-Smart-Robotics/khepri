@@ -1,4 +1,4 @@
-# Notice de montage — instrument de vol KHEPRI (r21)
+# Notice de montage — instrument de vol KHEPRI (r22)
 
 24 décembre 2026. À lire avec les plans du dossier [`fabrication`](../README.md). Toutes les pièces, vis et câbles cités ont été modélisés, et le montage a été rejoué en 3D pièce par pièce, dans l'ordre de cette notice ([résultat](CONTROLE_DU_MONTAGE.md)). **Aucun exemplaire n'a encore été monté.** Le premier est un prototype : essais à blanc, réglages et contrôle par une personne qualifiée avant toute mise sous tension et avant tout usage en vol.
 
@@ -57,24 +57,30 @@ La charge est **interdite par défaut**. Elle ne démarre que si la carte de con
 ![Façade éclatée](images/01_facade_eclatee.jpg)
 
 1. Carte de façade, face avant : souder les 3 fils W13 (20 mm) sur les pastilles J108.
-2. Câble W03 : sertir le bout PH et mettre son boîtier. Enfiler les 6 fils **un par un**, par le dessous du socle, dans l'arbre creux. Le boîtier GH, côté écran, se met après.
-3. Brancher W03 sur J102, face avant. Poser le stator sur le socle, puis le socle sur la carte, les 6 fils à plat dans sa rainure : 3 vis M1,6 × 10 par l'arrière (à raccourcir si elles touchent le fond des taraudages du moteur reçu). Passer les 3 fils du moteur dans le trou H108 et brancher J104.
+2. Câble W03, en Y : sertir le bout PH 6 et mettre son boîtier ; laisser nus les 2 fils orange et gris du haut-parleur. Enfiler les 8 fils **un par un**, par le dessous du socle, dans l'arbre creux. Le boîtier GH 8, côté écran, se met après.
+3. Brancher W03 sur J102, face avant, et passer les 2 fils du haut-parleur dans le trou H109, vers l'arrière. Poser le stator sur le socle, puis le socle sur la carte, les 8 fils à plat dans sa rainure : 3 vis M1,6 × 10 par l'arrière (à raccourcir si elles touchent le fond des taraudages du moteur reçu). Passer les 3 fils du moteur dans le trou H108 et brancher J104.
 4. Essayer les deux inverseurs et la prise USB-C à blanc dans le capot, **puis** les souder.
 5. Poser le capot par l'avant, leviers des inverseurs au milieu. Passer d'abord le câble de l'antenne dans le trou H109, de l'avant vers l'arrière, et sortir les fils W13 par la fente à 67,5°.
 6. Écran 1,64" : par la fenêtre du capot, brancher sa nappe sur J9, puis coller la dalle dans sa feuillure, par l'avant (colle souple ou adhésif fin).
 7. Au dos, souder W04a sur J106 : rouge 1, noir 2, jaune 3, bleu 4. Gaine sur chaque soudure.
 8. Clipser la fiche W.FL de l'antenne sur le module ESP32 et ranger le mou du câble en une boucle à plat sur la carte, là où il n'y a pas de composant.
-9. Fermer avec la plaque de fond : 4 vis M2 × 8.
-10. Souder W13 sur l'anneau, le retourner dans sa gorge, coller la bande diffusante par-dessus.
+9. Sortir les 2 fils du haut-parleur par le trou de la plaque de fond, puis fermer : 4 vis M2 × 8.
+10. Souder ces 2 fils sur le **haut-parleur Ø28** (orange sur +, gris sur −). Le poser dans sa bague, dos contre la plaque et membrane vers l'arrière, avec un filet de colle souple sur le bord.
+11. Souder W13 sur l'anneau de LED et le retourner dans sa gorge. **Ne pas poser la bande diffusante.**
+12. Enfiler le rotor : le bout fendu de l'arbre se resserre au passage. Vérifier que l'aimant d'angle est bien au-dessus du capteur (jeu voisin de 2 mm) et que le rotor tourne librement.
+13. Brancher W01 sur J101 et W02 sur J107.
 
-![Bouton éclaté](images/02_bouton_eclate.jpg)
+Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 qui dépasse de l'arbre.**
 
-11. Enfiler le rotor : le bout fendu de l'arbre se resserre au passage. Presser la fourche, puis la **bague tournante, avant la carte ronde** : ensuite elle ne passe plus. Vérifier que tout tourne sans frotter et que l'aimant d'angle est bien au-dessus du capteur (jeu voisin de 2 mm).
-12. Clipser le porte-écran au bout de l'arbre, sa nervure dans la fente, avec un point de colle.
-13. Souder le haut-parleur sur J5. Mettre dans la carte ronde la **microSD et la pile CR1220** : on n'y accède plus une fois la dalle collée.
-14. Tenir la carte au-dessus de la bague, brancher W03 sur J2, puis la descendre en repliant dessous les 20 mm de mou : 3 vis M2 × 4.
-15. Coller l'entretoise, plier la nappe de la dalle une seule fois, la verrouiller dans J3, coller la dalle.
-16. Brancher W01 sur J101 et W02 sur J107.
+### Module écran et bague, sur table
+
+![Module écran éclaté](images/02_bouton_eclate.jpg)
+
+1. Mettre dans la carte ronde la **microSD et la pile CR1220** : on n'y accède plus une fois la dalle collée.
+2. Visser la carte sur son support : 3 vis M2 × 4.
+3. Coller l'entretoise, plier la nappe de la dalle une seule fois, la verrouiller dans J3, coller la dalle.
+4. Presser la fourche dans la bague tournante : les deux se posent ensuite d'un bloc.
+5. Essayer tout de suite, sur table, la fiche GH 8 dans J2 par la fenêtre du support, puis le clic du support sur l'arbre. La fiche passe au ras de la prise USB-C : l'incliner un peu.
 
 ![Façade de dos](images/03_facade_de_dos.jpg)
 
@@ -167,17 +173,27 @@ La charge est **interdite par défaut**. Elle ne démarre que si la carte de con
 ![Fermé](images/12_ferme.jpg)
 
 1. Tôle du haut : 18 vis fraisées M2,5 × 6. Tôle du bas : les 15 qui restent.
-2. Découper le tableau au [gabarit](../tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf) : trou Ø80 **agrandi à gauche** par un arc de rayon 28 centré sur le bouton, et 4 trous Ø4,3. Dans un simple trou rond de Ø80, l'instrument ne passe pas : le bouton dépasse de 4,8 mm.
-3. Présenter l'instrument par l'arrière, levier de la coupure en bas pour passer : **4 vis M4 × 8** par l'avant, 5 mm en prise dans le capot.
+2. Découper le tableau au [gabarit](../tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf) : **un simple trou de Ø80** et 4 trous Ø4,3.
+3. Présenter l'instrument par l'arrière, sans son bouton, levier de la coupure en bas pour passer : **4 vis M4 × 8** par l'avant, 5 mm en prise dans le capot.
+
+4. **Clipser le bouton par l'avant.**
+
+![Bouton par l'avant](images/17_bouton_par_l_avant.jpg)
+
+   - Bande lumineuse : la centrer sur l'anneau de LED, à cheval sur le tableau, avec 2 points d'adhésif fin.
+   - Bague et fourche : les pousser ensemble sur le rotor, jusqu'en butée. La bague doit tourner sans toucher la bande.
+   - Module écran : le tenir devant la bague, passer la fiche GH 8 par la fenêtre, la brancher sur J2, glisser les fils dans la fente du moyeu.
+   - Aligner la nervure du support avec la fente de l'arbre, ranger les 35 mm de mou en boucle sous la carte, puis **pousser jusqu'au clic**. Aucune colle.
+   - Pour l'enlever : une petite ventouse sur l'écran, tirer droit, débrancher J2.
 
 ![Dans le tableau](images/15_tableau_de_bord.jpg)
 
-4. Capot rouge de la coupure : poser l'embase sur le canon de l'inverseur, son ergot dans le trou de la façade, et la serrer avec l'écrou avant. Présenter le couvercle, enfiler l'axe d'acier Ø1,5 × 11 mm par le haut, une goutte de colle au bout. Il s'ouvre vers la droite et ne se ferme que levier en haut (MARCHE).
+5. Capot rouge de la coupure : poser l'embase sur le canon de l'inverseur, son ergot dans le trou de la façade, et la serrer avec l'écrou avant. Présenter le couvercle, enfiler l'axe d'acier Ø1,5 × 11 mm par le haut, une goutte de colle au bout. Il s'ouvre vers la droite et ne se ferme que levier en haut (MARCHE).
 
 ![Capot rouge ouvert](images/16_capot_rouge.jpg)
 
-5. **Poser un appui à l'arrière.** L'instrument pèse environ 1,6 à 1,8 kg et dépasse de 235 mm derrière le tableau : les 4 vis du capot plastique ne doivent pas porter seules cette charge. Deux taraudages M4 l'attendent dans le flanc droit du dissipateur, à 170 et 212 mm derrière le tableau : 2 vis M4 × 10 à travers la tôle (épaisseur de patte 2 mm au plus). La patte dépend du planeur, elle reste à dessiner.
-6. **Brider les câbles** 35 et 10 mm² à la structure, à moins de 150 mm des prises. Sinon leur poids tire sur les barrettes, et les barrettes sur les bornes soudées.
+6. **Poser un appui à l'arrière.** L'instrument pèse environ 1,6 à 1,8 kg et dépasse de 235 mm derrière le tableau : les 4 vis du capot plastique ne doivent pas porter seules cette charge. Deux taraudages M4 l'attendent dans le flanc droit du dissipateur, à 170 et 212 mm derrière le tableau : 2 vis M4 × 10 à travers la tôle (épaisseur de patte 2 mm au plus). La patte dépend du planeur, elle reste à dessiner.
+7. **Brider les câbles** 35 et 10 mm² à la structure, à moins de 150 mm des prises. Sinon leur poids tire sur les barrettes, et les barrettes sur les bornes soudées.
 
 ![Arrière fermé](images/13_ferme_arriere.jpg)
 
@@ -189,5 +205,5 @@ Rien de ce qui suit n'est dans l'instrument. **Ne pas le brancher à une batteri
 2. **Contacteur avec précharge**, commandé par le BMS.
 3. **Coupure câblée en dur.** Le levier sous capot rouge ne coupe rien lui-même : il envoie un signal, que le logiciel transforme en ordre au BMS. Il faut un organe à portée du pilote qui ouvre la bobine du contacteur sans passer par un logiciel.
 4. **Sur ARRÊT, seule la carte de contrôle s'éteint** : la BSR Drive reste alimentée par le bus. Avant tout essai avec un moteur, activer dans la Drive le chien de garde de chaque axe (`enable_watchdog`, `watchdog_timeout`) : sans message pendant 0,5 s, les moteurs doivent se couper.
-5. **Courant moteur limité à 50 A efficaces par phase** (70 A crête), soit environ 2,4 kW par moteur : c'est le courant annoncé pour les bornes REDCUBE. À 3 kW par moteur il en passerait environ 61. N'augmenter qu'après avoir mesuré l'échauffement des bornes au banc.
+5. **Courant moteur limité à 50 A efficaces par phase** (70 A crête), soit environ 2,4 kW par moteur : les prises SurLok acceptent 70 A, mais les petites bornes M4 soudées sur la BSR Drive (Würth REDCUBE 746600430) ne sont annoncées que pour 50 A. À 3 kW par moteur il en passerait environ 61. N'augmenter qu'après avoir mesuré l'échauffement des bornes au banc.
 6. **Logiciel à écrire et à essayer moteurs déposés** : retour du bouton à zéro exigé avant tout redémarrage ; charge permise seulement si le ventilateur tourne et si les deux CTN sont entre 0 et 45 °C ; coupure des moteurs si le ventilateur s'arrête ou si le dissipateur chauffe trop.

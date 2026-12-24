@@ -31,7 +31,7 @@ def mat(L):
     return "["+", ".join(o)+"]"
 B = [n for n in N if n in ("rotor_du_moteur", "fourche_du_bouton", "bague_tournante")]; assert len(B) == 3; G = ["capot_rouge_couvercle"]; assert G[0] in N
 A = f'''partdown 3
-assembly "Instrument de vol KHEPRI r21" {{
+assembly "Instrument de vol KHEPRI r22" {{
   // Pièces à fabriquer, visserie et achats simples, dans le repère de l'instrument (Y vers le haut, Z vers le pilote).
   use pieces = assembly("khepri.step", without: [{", ".join(B+G)}], material: {mat([n for n in N if n not in B+G])})
   joint j_pieces = fixed(world, pieces.world, same_way: true)
@@ -47,7 +47,7 @@ assembly "Instrument de vol KHEPRI r21" {{
   frame charniere = place(origin: [37.73 mm, 32 mm, 14.2 mm], z: [0, 1, 0], x: [1, 0, 0])
   joint ouverture = revolute(charniere, garde.charniere, same_way: true, limit: 0..95 deg, at: 0 deg)
 
-  // Faisceaux, tubes et fiches : le tracé réel, un solide par fil.
+  // Faisceaux, tubes et fiches : le tracé réel, une seule pièce par faisceau.
   use cables = assembly("cables.step", material: ["Copper wire", 3200 kg/m3])
   joint j_cables = fixed(world, cables.world, same_way: true)
 

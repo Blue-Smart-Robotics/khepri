@@ -13,7 +13,7 @@
 1;D5;BAT54C;double Schottky cathode commune SOT-23;BAT54C-7-F;Diodes Inc.;;SOT-23;CMS;dessous;
 1;FB1;600R@100MHz;ferrite 600 Ω à 100 MHz, 0603, ≥ 500 mA;BLM18PG601SN1D;Murata;;L_0603_1608Metric;CMS;dessous;
 1;J1;USB-C (flash / logs);prise USB-C 16 v;TYPE-C-31-M-12;HRO;;USB_C_Receptacle_HRO_TYPE-C-31-M-12;CMS + picots;dessus;
-1;J2;FACADE J102 : D- D+ 5V GND TX RX;embase JST GH 6 v couchée CMS;SM06B-GHS-TB(LF)(SN);JST;;JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal;CMS;dessus;
+1;J2;FACADE J102 + HP : D- D+ 5V GND TX RX HP+ HP-;embase JST GH 8 v couchée CMS;SM08B-GHS-TB(LF)(SN);JST;;JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal;CMS;dessus;
 1;J3;"AMOLED 1.75"" CO5300 + CST9217";connecteur de nappe 31 v 0,3 mm;FH26-31S-0.3SHW(05);Hirose;;Hirose_FH26-31S-0.3SHW_2Rows-31Pins-1MP_P0.60mm_Horizontal;CMS;dessous;
 1;J6;microSD;support microSD;DM3AT-SF-PEJM5;Hirose;;microSD_HC_Hirose_DM3AT-SF-PEJM5;CMS;dessous;
 1;J7;GPS externe;embase JST SH 6 v couchée;SM06B-SRSS-TB(LF)(SN);JST;;JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal;CMS;dessus;

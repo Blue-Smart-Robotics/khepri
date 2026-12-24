@@ -1,13 +1,13 @@
 # Écran rond 1,75" KHEPRI — carte dérivée de la Waveshare ESP32-S3-Touch-AMOLED-1.75-G
 
-> ## État r21 (24 décembre 2026) — prévaut sur la suite
+> ## État r22 (25 décembre 2026) — prévaut sur la suite
 >
 > **Fichiers à fabriquer : [`../fabrication/`](../fabrication/README.md).** Le texte plus bas est l'historique ; s'il contredit cet encadré, c'est cet encadré qui est juste.
 >
 > - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante, schéma et circuit identiques. Épaisseur **1,0 mm**, finition ENIG (nappe au pas de 0,3 mm).
-> - `J2` : **JST GH 6 broches couchée**, 1 USB_N, 2 USB_P, 3 +5V_IN, 4 GND, 5 IHM_TX, 6 IHM_RX. Le câble W03 est droit, broche à broche, depuis `J102` de la façade.
-> - `J5` : pas de connecteur, 2 pastilles nues au pas de 1,25 mm (empreinte `ecran_rond:Pastilles_HP_1x02_P1.25mm`). Les 2 fils du haut-parleur se soudent dessus.
-> - `L1` : **4,7 µH en boîtier 2520**, Murata DFE252012F-4R7M=P2, en (111,0 ; 103,6). `D2` (protection du 5 V) déplacée en (110,45 ; 90,9). Avec l'ancienne inductance de 4 × 4 mm et l'ancienne place de D2, la fiche du câble W03 ne pouvait pas entrer dans `J2` : elle a maintenant 5 mm libres devant elle, il en faut 3,4.
+> - `J2` : **JST GH 8 broches couchée** (r22), 1 USB_N, 2 USB_P, 3 +5V_IN, 4 GND, 5 IHM_TX, 6 IHM_RX, **7 SPK_P, 8 SPK_N**. Le câble W03 est en Y : broches 1 à 6 vers `J102` de la façade, 7 et 8 vers le haut-parleur unique (Visaton K 28 WP, 8 Ω) placé derrière la façade.
+> - `J5` : supprimé en r22. `TP1` en (116,75 ; 92,25), `TP3` en (116,75 ; 89,4), `C4` reculé de 1,2 mm pour laisser sortir la fiche.
+> - `L1` : **4,7 µH en boîtier 2520**, Murata DFE252012F-4R7M=P2, en (111,0 ; 103,6). `D2` (protection du 5 V) déplacée en (110,45 ; 90,9). Avec l'ancienne inductance de 4 × 4 mm et l'ancienne place de D2, la fiche du câble W03 ne pouvait pas entrer dans `J2` : la place a été revue en r22 pour la fiche à 8 broches, qui sort en biais au ras de la prise USB-C.
 > - Le script `outils/rond_r21b.py` garde la trace de cette retouche. Ne pas le relancer, elle est déjà dans le fichier.
 > - `J7` (GPS) : libre.
 
@@ -79,10 +79,10 @@ JST J2 (+5V_IN) B5819W                                       ├─ perle ferrit
 | Rep. | Type | Brochage |
 |---|---|---|
 | J1 | USB-C 16P (HRO TYPE-C-31-M-12) | USB 2.0 natif ESP32-S3 (GPIO19/20), flash + logs ; CC 5,1 kΩ ; ESD USBLC6-2SC6 ; TVS SMF5.0A |
-| J2 | JST GH 1,25 mm 6 points, couchée (r21) | 1 = USB_N · 2 = USB_P · 3 = +5 V entrée · 4 = GND · 5 = **TX** (GPIO17, sortie ESP32) · 6 = **RX** (GPIO18) — vers `J102` de la carte façade, broche à broche |
+| J2 | JST GH 1,25 mm 8 points, couchée (r22) | 1 = USB_N · 2 = USB_P · 3 = +5 V entrée · 4 = GND · 5 = **TX** (GPIO17, sortie ESP32) · 6 = **RX** (GPIO18) — vers `J102` de la carte façade, broche à broche · 7 = SPK_P · 8 = SPK_N (haut-parleur) |
 | TP5 / TP6 (r16, **retirées en r21**, remplacées par J2 broches 1 et 2) | Pastilles CMS 1,5 × 1,5 mm, face F, à côté de J2 : (112,4 ; 114,1) et (111,6 ; 116,6) | **USB_P / USB_N** (côté prise de R7 / R8, donc derrière l'ESD D1) : paire torsadée soudée, venant de J102.2 / J102.1 de la carte façade (port 2 de son hub USB) |
 | J3 | Hirose FH26-31S-0.3SHW | Nappe de l'écran, brochage relevé sur le schéma Waveshare (pins 2-3, 5-6, 8-9, 19, 24 NC ; 21-23 et 26 = 3,3 V) |
-| J5 | 2 pastilles, fils soudés (r21) | Haut-parleur 8 Ω 2 W |
+| J5 | supprimé en r22 | Haut-parleur 8 Ω 1 W sur J2, broches 7 et 8 |
 | J6 | microSD Hirose DM3AT | SDMMC 1 bit (CMD GPIO1, CLK GPIO2, D0 GPIO3, D3/CS GPIO41) |
 | J7 | JST SH 1,0 mm 6 points (SM06B-SRSS-TB), face F, au bord | GPS externe : 1 = +3V3 · 2 = GND · 3 = SDA · 4 = SCL · 5 = GPS_RST (TCA9554 P7) · 6 = 1PPS (GPIO21) |
 | BT1 | Support CMS CR1220 (Linx BAT-HLD-012-SMT), côté écran | Sauvegarde de la RTC PCF85063 (plusieurs années, ≈ 0,25 µA) |
@@ -90,7 +90,7 @@ JST J2 (+5V_IN) B5819W                                       ├─ perle ferrit
 
 **USB par la façade (r16).** La carte façade a un hub USB derrière sa prise USB-C : son port 2 arrive ici sur J2 (broches 1 et 2 ; TP5 / TP6 avant la r21),
 en parallèle de J1. L'ESP32-S3 se flashe donc depuis la façade, instrument fermé (USB-Serial/JTAG, reset automatique).
-Depuis r21, J2 est un GH 6 et le câble est droit, broche à broche :
+Depuis r22, J2 est un GH 8 et le câble est droit, broche à broche :
 
 | J102 (façade) | Fil | Ici |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Dossier de fabrication — instrument de vol KHEPRI (r21)
+# Dossier de fabrication — instrument de vol KHEPRI (r22)
 
 24 décembre 2026. Tout ce qu'il faut pour commander, imprimer, plier, câbler et monter un exemplaire. **Ce dossier fait foi** : si un README de carte dit autre chose plus bas dans son historique, c'est ici qu'est l'état à fabriquer.
 
@@ -24,7 +24,7 @@
 3. **Fusibles Schurter UMT-H** (F2 du contrôle, F1 de la PMP) : confirmer les codes, et comparer leur pouvoir de coupure de 1 kA au courant de court-circuit de la batterie.
 4. **Codes LCSC** : laissés vides quand ils n'ont pas pu être vérifiés. Le fabricant les retrouve avec la référence. Trois quartz restent à choisir selon leur spécification.
 5. **Écrans et moteur** : vérifier sur les pièces reçues la nappe des deux dalles et l'entraxe des 3 trous du moteur.
-6. **Tableau de bord** : découpe [`Gabarit_tableau_de_bord.dxf`](tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf). Un trou rond de Ø 80 ne suffit pas : la bague du bouton et l'anneau lumineux débordent jusqu'à 4,8 mm à gauche. Le gabarit ajoute un dégagement de Ø 56 centré sur le bouton. Prévoir un appui à l'arrière : l'instrument pèse environ 1,7 kg et dépasse de 235 mm derrière le tableau.
+6. **Tableau de bord** : découpe [`Gabarit_tableau_de_bord.dxf`](tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf). Un simple trou rond de Ø 80 et 4 trous Ø 4,3. L'instrument entre par l'arrière ; la bande lumineuse, la bague et l'écran rond se clipsent ensuite par l'avant. Prévoir un appui à l'arrière : l'instrument pèse environ 1,7 kg et dépasse de 235 mm derrière le tableau.
 7. **Côté planeur** : l'instrument n'a ni fusible principal, ni précharge, ni coupure physique. Lire l'[étape 14 de la notice](montage/NOTICE_DE_MONTAGE.md) avant de concevoir le câblage de la batterie. Le levier sous capot rouge n'envoie qu'un signal.
 8. **Plastique ignifugé** (UL 94 V-0) pour `Fond_Arriere_Octo`, qui porte les bornes de la batterie, et `Berceau_Cellules`. Le demander aussi pour les autres pièces noires si le fournisseur l'a.
 9. **Deux séries de prises de phase**, clé 1 à gauche et clé 2 à droite : ne pas commander six prises identiques.
@@ -41,7 +41,7 @@
 
 ## Ce qui n'a pas été vérifié
 
-- **Puissance de 6 kW, échauffement, courant ondulé des condensateurs** : à mesurer au banc, en montant par paliers. Les bornes de phase sont données pour 50 A efficaces, soit environ 2,4 kW par moteur : rester en dessous tant que leur échauffement n'est pas mesuré.
+- **Puissance de 6 kW, échauffement, courant ondulé des condensateurs** : à mesurer au banc, en montant par paliers. Les prises SurLok sont données pour 70 A, les bornes M4 soudées sur la BSR Drive pour 50 A, soit environ 2,4 kW par moteur : rester en dessous tant que leur échauffement n'est pas mesuré.
 - Compatibilité électromagnétique, vibrations, tenue mécanique, étanchéité.
 - Hauteurs réelles des connecteurs accouplés, à mesurer sur les premières pièces.
 - La PMP et la BSR Drive n'ont pas de schéma KiCad : leur contrôle porte sur la liste de connexions reprise d'Altium.
