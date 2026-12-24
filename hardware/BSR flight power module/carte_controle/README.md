@@ -1,5 +1,19 @@
 # Carte de contrôle — BSR flight power module (KHEPRI)
 
+> ## État r21 (24 décembre 2026) — prévaut sur la suite
+>
+> **Fichiers à fabriquer : [`../fabrication/`](../fabrication/README.md).** Le texte plus bas est l'historique des révisions ; s'il contredit cet encadré, c'est cet encadré qui est juste.
+>
+> - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante, schéma et circuit identiques.
+> - **Bus DC par fils** : W19 (+) sur `JB1` et W20 (−) sur `JB2`, AWG 16, cosses M8 et M4. Les barrettes ne viennent plus toucher cette carte. Le fusible `F2` (12,5 A, 125 V continu) protège l'entrée.
+> - Capteur différentiel HSC tourné, embouts vers l'arrière ; `J26` est une embase Micro-Fit **couchée** (43045-0600), au bord arrière.
+> - `D3` et `D4` : vraies LED 0603. `C10` passe à 50 V : l'ancienne était de 16 V sur un rail de 25 V.
+> - Cellules de secours : **2 LiPo plates 404050** avec circuit de protection, sur `J21` (basse) et `J22` (haute). Les 18650 ne rentraient pas.
+> - `PMP_CHG_EN` (IO12) à l'état **haut interdit la charge**. Malgré son nom, c'est la ligne `CHG_INHIB` de la PMP.
+> - Démarrage sans façade : relier `J29` broche 2 à la broche 1 (ou mettre un cavalier sur `J23`).
+> - Aucun cuivre sous les vis `HD2`, `HD4`, `HD7` ni sous les entretoises `HM1`, `HM2`. Fixation : 3 vis M3 × 6 par le dessus.
+> - Non utilisés : `J14`, `J23`, prise d'antenne de l'ESP32 (laisser son Wi-Fi coupé).
+
 Carte « cerveau » de l'instrument de tableau de bord KHEPRI (motorisation,
 IHM, variomètre, alimentation de secours). Elle est empilée sur la
 **BSR Drive 3.7**, la carte de puissance qui pilote les deux moteurs.
@@ -465,7 +479,7 @@ câble GH 1:1 vers J107 de la carte façade ([`../carte_facade/README.md`](../ca
 3. **Confirmer** :
    - câblage de la broche 4 de la XT60 côté BSR Drive (ESTOP_OK → EN_GATE),
      sinon laisser R121 non monté.
-4. **Fichiers de production** (`production/` contient encore ceux de
+4. **Fichiers de production** (`archives/production_E-dolly/` contient ceux de
    l'ancienne carte, sauf la netlist) : pas générés tant que les 16
    liaisons ne sont pas faites.
 
@@ -572,7 +586,7 @@ ne défait plus rien. Ce qui a été reporté :
 
 Fichiers > Fabrication : Gerbers (F.Cu, In1.Cu, In2.Cu, B.Cu, masques,
 sérigraphies, Edge.Cuts), perçage Excellon (PTH/NPTH séparés), fichier de
-placement, BOM. Les remplacer dans `production/` (qui contient encore ceux
+placement, BOM. Les remplacer dans `archives/production_E-dolly/` (qui contient ceux
 de l'ancienne carte E-dolly).
 
 ### Trous de fixation communs avec la BSR Drive
@@ -594,7 +608,7 @@ fabrication.
 **Ce qui a été vérifié automatiquement**
 - ERC KiCad 9.0.6 : **0 erreur**, 9 avertissements connus (voir plus bas).
 - Chaque pastille du `.kicad_pcb` porte le net de la netlist exportée par
-  kicad-cli (`production/khepri_v11.net`), contrôle par script.
+  kicad-cli (`archives/production_E-dolly/khepri_v11.net`), contrôle par script.
 - Pas de chevauchement de courtyard entre les composants ajoutés.
 
 **Ce qui n'a pas été fait** : 16 liaisons non routées, nettoyage et
@@ -636,9 +650,9 @@ absente, deux conflits de type de broche hérités de l'E-dolly. ERC : 0 erreur,
 | `*.kicad_sch` | feuilles listées au § 1 |
 | `fp-lib-table`, `sym-lib-table` | bibliothèques du projet, chemins `${KIPRJMOD}` |
 | `Bibliotheque_kicad/` | symboles, empreintes et modèles 3D maison ; `khepri_Symboles/khepri.kicad_sym` regroupe les symboles créés pour KHEPRI |
-| `production/khepri_v11.net` | netlist de référence (kicad-cli) |
-| `production/` (reste) | fichiers de l'**ancienne** carte, à régénérer |
-| `bom.csv`, `e_dolly.csv`, `layout.png`, `apercu-3d.png` | anciens, de la carte E-dolly |
+| `archives/production_E-dolly/khepri_v11.net` | netlist de référence (kicad-cli) |
+| `archives/production_E-dolly/` (reste) | fichiers de l'**ancienne** carte, à régénérer |
+| `archives/bom.csv`, `archives/e_dolly.csv`, `layout.png`, `apercu-3d.png` | anciens, de la carte E-dolly |
 
 Modèles 3D (04/11/2026) : U1, U4, U8 et D7 pointent maintenant vers
 `${KIPRJMOD}/Bibliotheque_kicad/edolly_3D/` (modèles constructeur pour U1,

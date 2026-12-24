@@ -22,7 +22,7 @@
 1;J105;GCT USB4725-03-C-KIT;prise USB-C 24 v verticale étanche;USB4725-03-C;GCT;;GCT_USB4725-03-C_24P_Verticale;CMS + picots;dessus;référence kit USB4725-03-C-KIT (écrou et joint)
 1;J107;INVERSEURS vers J29 controle (GH 6);embase JST GH 6 v verticale CMS;BM06B-GHS-TBT(LF)(SN);JST;;JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical;CMS;dessous;
 1;L1;2.2uH 2.6A;2,2 µH 2,5 x 2,0 mm, ≥ 2 A;CKCS252012-2.2uH/M;Cenker;;L_Cenker_CKCS252012;CMS;dessous;équivalent 2520 blindé 2,2 µH accepté
-1;L136;3.3uH;3,3 µH 0805, ≥ 100 mA;;;;L_0805_2012Metric;CMS;dessous;filtre analogique de la jauge
+1;L136;3.3uH;3,3 µH 0805, ≥ 100 mA;MLZ2012N3R3LT000;TDK;;L_0805_2012Metric;CMS;dessous;filtre analogique de la jauge
 1;LED1;rouge;LED rouge 0603;LTST-C190KRKT;LITEON;;LED_0603_1608Metric;CMS;dessous;
 1;Q101;MMBT4403;PNP SOT-23;MMBT4403LT1G;onsemi;;SOT-23;CMS;dessous;
 1;R2;100k;100 kΩ 1 %;RC0402FR-07100KL;YAGEO;;R_0402_1005Metric;CMS;dessous;
@@ -45,7 +45,7 @@
 1;U1;TLV62569DRLR;abaisseur 2 A SOT-563;TLV62569DRLR;Texas Instruments;;SOT-563;CMS;dessous;
 1;U4;ESP32-S3-MINI-1U-N4R2;module ESP32-S3, antenne externe;ESP32-S3-MINI-1U-N4R2;Espressif;;ESP32-S3-MINI-1U;CMS;dessous;antenne W.FL (faisceau W17)
 1;U101;STM32G431CBU6;microcontrôleur UFQFPN48;STM32G431CBU6;STMicroelectronics;;QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm;CMS;dessous;
-1;U102;TMC6300;pont triphasé 2 A QFN-20;TMC6300-LA-T;ADI / Trinamic;;QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm_ThermalVias_LargerViaHoles;CMS + picots;dessous;
+1;U102;TMC6300;pont triphasé 2 A QFN-20;TMC6300-LA-T;ADI / Trinamic;;QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm_ThermalVias_LargerViaHoles;CMS;dessous;
 1;U103;MT6701-CT;codeur magnétique 14 bits SOIC-8;MT6701CT-STD;MagnTek;;SOIC-8_3.9x4.9mm_P1.27mm;CMS;dessus;au dos : aimant du rotor en face
 1;U104;HX711;CAN 24 bits SOP-16;HX711;AVIA;;SOIC-16_3.9x9.9mm_P1.27mm;CMS;dessous;
 1;U105;SN74LV1T34DBV;translateur 3,3 V vers 5 V SOT-23-5;SN74LV1T34DBVR;Texas Instruments;;SOT-23-5;CMS;dessous;

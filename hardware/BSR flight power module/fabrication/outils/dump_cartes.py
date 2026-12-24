@@ -19,7 +19,7 @@ for n, p in P.items():
             if dx > 0: H[(round(dx, 2), round(dy, 2), "NPTH" if q.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH else "PTH")] += 1
         c = cen.GetCenter() if cen else a
         L.append(dict(ref=str(f.GetReference()), val=str(f.GetValue()), fp=str(f.GetFPIDAsString()), x=round(mm(a.x), 4), y=round(mm(a.y), 4), cx=round(mm(c.x), 4), cy=round(mm(c.y), 4), rot=f.GetOrientationDegrees() % 360,
-            side="B" if f.IsFlipped() else "F", dnp=f.IsDNP(), nobom=f.IsExcludedFromBOM(), nopos=f.IsExcludedFromPosFiles(), npad=len(pads), th=any(q.GetDrillSizeX() > 0 and q.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for q in pads),
+            side="B" if f.IsFlipped() else "F", dnp=f.IsDNP(), nobom=f.IsExcludedFromBOM(), nopos=f.IsExcludedFromPosFiles(), npad=len(pads), th=any(q.GetDrillSizeX() > pcbnew.FromMM(0.45) and q.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for q in pads),
             cms=any(q.GetAttribute() == pcbnew.PAD_ATTRIB_SMD for q in pads), F={str(q.GetName()): str(q.GetText()) for q in f.GetFields() if str(q.GetText()).strip() and str(q.GetName()) not in ("Reference", "Value", "Footprint")},
             nets=sorted({str(q.GetNetname()) for q in pads})))
     V = [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]; T = [t for t in b.GetTracks() if t.GetClass() != "PCB_VIA"]

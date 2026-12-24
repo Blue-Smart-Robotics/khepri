@@ -1,5 +1,7 @@
 # USB-C de charge en façade (r13, déplacée en r14, faisceau à 4 fils en r16)
 
+> **État r21 (24 décembre 2026)** : prise GCT USB4725-03-C-KIT définitive, capot et plaque de fond repris. Les pièces à fabriquer et le faisceau (W04a, W04b) sont dans [`../../fabrication/`](../../fabrication/README.md) ; les STEP de ce dossier datent de la r14.
+
 L'USB-C de la PMP (J1, chargeur PD EPR 240 W TPS26750 + BQ25756) n'est plus accessible une fois l'instrument monté.
 Il est remplacé par une **prise USB-C sur la carte façade**, reliée à la PMP par un **faisceau de 6 fils** qui contourne
 le ventilateur. Pièces générées par [`../outils/usbc_r13.py`](../outils/usbc_r13.py) (macros SolidWorks), STEP dans
@@ -39,7 +41,7 @@ R17 / R19 de la PMP non montées.)
 - La protection des lignes CC reste sur la PMP (U2, TPD4S480, tient un court-circuit CC-VBUS en 48 V). Sur la façade :
   le TVS de VBUS (D118, SMF54A à confirmer selon la tenue de la PMP) et, depuis r16, l'ESD U204 sur D+ / D− suivie de
   l'isolateur U201, qui encaisse un court-circuit VBUS-D± à la place des microcontrôleurs.
-- Le connecteur Nano-Fit 2 × 3 (Molex 105307-2206 fiche / 105308-2206 embase, contacts sertis 20-26 AWG) est annoncé
+- Le connecteur Nano-Fit 2 × 3 (r21 : prise **105308-1206** + contacts 105300 + verrou 105325 côté PMP ; fiche mâle volante de la série **201444**, par exemple 201444-2106, + contacts 201447 côté façade) est annoncé
   6,5 A par Heilind pour la version 2 × 3 ; seuls 2 circuits portent du courant. Depuis r16, 4 positions sur 6 servent
   (le 2 × 3 est gardé pour ne pas reprendre la maquette ; un 2 × 2 de la même série irait aussi).
 

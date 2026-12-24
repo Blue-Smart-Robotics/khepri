@@ -12,4 +12,4 @@ Inverseurs SW101 à SW103 (SW101 + SW102 réunis en un 7211 à trois positions e
 | [`step/Capot_Rouge_SW103.step`](step/Capot_Rouge_SW103.step) | axe du canon de SW103, z 0 = face du capot (posé en (29,63 ; 32 ; 12)) | capot de protection rouge rabattable (encombrement) : embase de 1,5 mm serrée par l'écrou avant (AF 7,92), charnière en haut, capot fermé 12,6 × 15 × 24 ; ne se ferme que levier en bas (MARCHE) |
 
 Capot de façade, plaque de fond et faisceau USB-C repris : [`../usb_c/step/`](../usb_c/step/) ; tôles :
-[`../doc/toles/`](../doc/toles/).
+[`../doc/archives/toles/`](../doc/archives/toles/).

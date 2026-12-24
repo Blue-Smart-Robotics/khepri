@@ -1,5 +1,17 @@
 # Carte de charge PMP — version KHEPRI empilable
 
+> ## État r21 (24 décembre 2026) — prévaut sur la suite
+>
+> **Fichiers à fabriquer : [`../fabrication/`](../fabrication/README.md).** Le texte plus bas est l'historique ; s'il contredit cet encadré, c'est cet encadré qui est juste.
+>
+> - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante. Elle n'a pas de schéma KiCad : le contrôle porte sur la liste de connexions reprise d'Altium.
+> - Tension de charge fixée par la carte à **50,5 V** (et non 50,9 V).
+> - Entrée USB-C par `J10`, 4 fils soudés venant de la prise de façade (W04b).
+> - `J8` broche 6 = `CHG_INHIB` : à l'état **haut, la charge est interdite**.
+> - **`U3` (EEPROM du TPS26750) doit être programmée**, sinon rien ne démarre. `J3` n'est pas monté (trop haut), ses trous restent accessibles.
+> - `R22`, `R23`, `R26`, `R27` = 0 Ω, valeur **déduite** : le fichier Altium ne portait qu'un identifiant interne.
+> - Fixation : 2 vis M4 × 6 dans les barrettes DC, 2 vis M3 × 6 à travers le tiroir des cellules. Aucun cuivre sous les entretoises.
+
 Chargeur USB-C EPR 240 W dérivé du design TI **PMP41115** (TPS26750 + BQ25756),
 repris du dépôt `bluesmart-robotics/batterie` (`chargeur_pmp41115/`, Altium) et
 converti en KiCad 9 pour être empilé au-dessus de la carte de contrôle et de la

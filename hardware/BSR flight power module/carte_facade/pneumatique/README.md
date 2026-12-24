@@ -1,5 +1,7 @@
 # Pneumatique de l'instrument KHEPRI (r12)
 
+> **État r21 (24 décembre 2026) — prévaut sur la suite.** Chaque cloche n'a plus qu'**un seul embout**. La ligne statique passe par un **té 1/16"** : une branche vers la cloche statique, une vers le HSC. Le HSC a été tourné : ses 2 embouts regardent l'arrière, Pt à gauche et Ps à droite, vus de l'avant. Pièces à fabriquer et longueurs des 5 tubes : [`../../fabrication/`](../../fabrication/README.md). Les STEP de ce dossier datent de la r12.
+
 Pièces générées par [`../outils/pneumatique_r12.py`](../outils/pneumatique_r12.py) (macros SolidWorks), STEP ici.
 
 | Pièce | Qté | Fabrication | Rôle |

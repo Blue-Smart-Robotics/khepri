@@ -1,5 +1,19 @@
 # BSR Drive — variante instrument KHEPRI (KiCad)
 
+> ## État r21 (24 décembre 2026) — prévaut sur la suite
+>
+> **Fichiers à fabriquer : [`../fabrication/`](../fabrication/README.md).** Le texte plus bas est l'historique ; s'il contredit cet encadré, c'est cet encadré qui est juste.
+>
+> - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante. Pas de schéma KiCad : le contrôle porte sur la liste de connexions reprise d'Altium.
+> - **2,0 mm d'épaisseur, cuivre de 70 µm sur les 4 couches.** Isolements repris à 0,2 mm (0,17 au minimum) pour ce cuivre épais ; 26 vias percés dans les trous des bornes retirés.
+> - Condensateurs de bus `C11` à `C18` : **EEHZC1J560P** (56 µF, 63 V, 10 × 10,2 mm). Ceux d'origine (12,5 × 13,5 mm) auraient touché la carte de contrôle.
+> - Barrettes de phase redessinées : bout M6 de rayon 6 mm. L'ancienne ne laissait que 0,3 mm de cuivre autour du trou.
+> - Barrettes DC : simple C à 2 plis (`Barrette_DC_Plus_r21`, `Barrette_DC_Moins_r21`). La carte de contrôle est alimentée par deux fils à cosses (W19, W20).
+> - `J3` : embase JST EH 5 sur les trous 1 à 5 (bus CAN, W06). `J2` non montée : elle toucherait le dissipateur.
+> - Aucun cuivre sous les têtes de vis ni sous les entretoises : une piste du bus DC passait sous `H9`.
+> - Ordre de montage : celui de la [notice](../fabrication/montage/NOTICE_DE_MONTAGE.md), étapes 5 à 9, remplace ceux donnés plus bas.
+> - **Ne jamais brancher en même temps** `J1` (USB) et le câble de `J29`.
+
 Version **KiCad 9** de la BSR Drive v3.7, modifiée pour l'instrument de vol. La carte de
 référence reste dans le sous-module [`../bsr-drive/`](../bsr-drive/) (Altium,
 `hardware/bsr-drive-v3.7/`), qu'on **ne modifie pas** ici.
@@ -195,7 +209,7 @@ l'écrou peuvent rester sous le capot, hors du disque mais dans le carré.
   8,8).
 - **Tôle du haut** : trou fraisé de la vis avant du dessus déplacé de x 33 à x 38 (vis et insert déplacés dans
   l'assemblage) ; les vis du cadre du ventilateur et du fond restent à x 33. Développés DXF et STEP des deux tôles refaits
-  ([`../carte_facade/doc/toles/`](../carte_facade/doc/toles/)) : ceux du dépôt dataient du 2 décembre, ils rattrapent
+  ([`../carte_facade/doc/archives/toles/`](../carte_facade/doc/archives/toles/)) : ceux du dépôt dataient du 2 décembre, ils rattrapent
   aussi les trois trous des vis du dissipateur déplacés depuis.
 - **Capot rouge** `Capot_Rouge_SW103` (encombrement) : embase serrée sur le canon de SW103 par l'écrou avant, charnière en
   haut, capot fermé de 12,6 × 15 × 24 ; il ne se ferme que levier en bas (MARCHE) et l'y ramène. Son coin haut droit

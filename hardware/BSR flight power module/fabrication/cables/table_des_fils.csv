@@ -85,7 +85,7 @@ W15;1;1;BAT_MID (-);24;noir;28;40
 W15;2;2;BAT_TOP (+);24;rouge;25;40
 W16;1;1;BAT_N (-);24;noir;22;35
 W16;2;2;BAT_MID (+);24;rouge;22;35
-W17;1;1;coax 1,13;;;51;50
+W17;1;1;coax 1,13;;;67;80
 W18;1;2;ESTOP_LOOP;26;gris;12;25
 W19;1;1;BUS + (12,5 A maxi);16;rouge;27;45
 W20;1;1;BUS - (12,5 A maxi);16;noir;51;70

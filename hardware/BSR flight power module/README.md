@@ -4,16 +4,19 @@ Instrument de vol de KHEPRI : un module de 80 mm de diamètre qui réunit la
 commande moteur, le bus CAN et l'interface pilote dans un seul boîtier à
 dissipateur.
 
+> **À fabriquer : [`fabrication/`](fabrication/README.md)** (r21, 24 décembre 2026). Gerbers, nomenclatures, plans de tôlerie et d'usinage, pièces à imprimer, faisceaux et notice de montage. Prototype jamais monté : à faire relire par une personne qualifiée avant de commander.
+
 ## Architecture
 
 - **Façade** — smart knob et écran rond Waveshare ESP32-S3-Touch-AMOLED 1,75".
   Le code des écrans pilote vit dans [`../../IHM/`](../../IHM/) à la racine de
   ce dépôt, et se met à jour en OTA depuis là.
 - **`carte_facade/`** — carte 80 × 80 mm derrière la façade : smart knob
-  (STM32G431, TMC6300, MT6701, jauges HX711, 8 LED SK6812) et écran AMOLED
+  (STM32G431, TMC6300, MT6701, jauges HX711) et écran AMOLED
   1,64" (ESP32-S3) sur un seul PCB 4 couches. Relie en étoile la carte de
   contrôle (J101) et l'écran rond 1,75" (J102).
 - **`ecran_rond_1.75/`** — carte de l'écran rond, sous le bouton.
+- **`carte_led_anneau/`** — anneau de 16 LED autour du bouton.
 - **`bsr-drive/`** — contrôleur moteur BSR Drive v3.7, en sous-module vers le
   dépôt [bluesmart-robotics/Bsr-drive](https://github.com/bluesmart-robotics/Bsr-drive).
   Y vivent le firmware (fork ODrive), les GUI et la conception de la carte
@@ -26,13 +29,11 @@ dissipateur.
   inertielle ICM-42688-P, multiplexeur I²C TCA9548A, deux abaisseurs MP2565 et
   TPS54560. Projet KiCad 9 avec sa nomenclature, ses gerbers et sa
   bibliothèque.
-- **`carte_pmp/`** — carte de charge USB-C EPR 240 W (PMP41115), copie KiCad
-  empilable du dépôt `batterie`, au-dessus de la carte de contrôle : XT60 dans
-  l'axe de celle de la BSR Drive, trous M3 communs, liaison I²C par JST PH 6.
-  Modèles 3D des trois cartes dans [`../models 3d/`](../models%203d/).
-- **Alimentation de secours** — une ou deux cellules 18650 LiFePO4, pour
-  continuer à afficher les erreurs et à journaliser si la batterie du planeur
-  défaille.
+- **`carte_pmp/`** — carte de charge USB-C EPR 240 W (PMP41115), dérivée du dépôt `batterie`, posée
+  au-dessus de la carte de contrôle, sur 2 entretoises et sur les barrettes du bus DC. Charge à 50,5 V,
+  liaison I²C avec la carte de contrôle par JST PH 6.
+- **Alimentation de secours** — 2 cellules LiPo plates 404050, pour continuer à afficher les erreurs et à
+  journaliser si la batterie du planeur défaille.
 - **Ventilation pilotée** et surveillance des températures.
 
 ## Deux modes de rattachement, à connaître

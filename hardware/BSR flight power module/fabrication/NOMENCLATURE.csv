@@ -1,0 +1,115 @@
+﻿Famille;Quantité;Désignation;Référence ou matière;Où;Remarque
+1. Cartes assemblées;1;carte de façade;carte_facade;circuits/carte_facade/;
+1. Cartes assemblées;1;carte de contrôle;carte_controle;circuits/carte_controle/;
+1. Cartes assemblées;1;carte de charge USB-C (PMP);carte_pmp;circuits/carte_pmp/;
+1. Cartes assemblées;1;carte variateur BSR Drive, version instrument;bsr_drive_instrument;circuits/bsr_drive_instrument/;
+1. Cartes assemblées;1;"carte de l'écran rond 1,75""";ecran_rond_1.75;circuits/ecran_rond_1.75/;
+1. Cartes assemblées;1;carte anneau 16 LED;carte_led_anneau;circuits/carte_led_anneau/;
+2. Tôlerie et cuivre;1;tôle demi-octogone du haut, alu 5754 H111, 1 mm;Tole_Demi_Octo_Haut;tolerie_et_cuivre/;
+2. Tôlerie et cuivre;1;tôle demi-octogone du bas, alu 5754 H111, 1 mm;Tole_Demi_Octo_Bas;tolerie_et_cuivre/;
+2. Tôlerie et cuivre;1;barrette DC +, cuivre Cu-ETP 3 mm, 2 plis, 1 trou M4;Barrette_DC_Plus_r21;tolerie_et_cuivre/;à isoler avant montage
+2. Tôlerie et cuivre;1;barrette DC −, cuivre Cu-ETP 3 mm, 2 plis, 1 trou M4;Barrette_DC_Moins_r21;tolerie_et_cuivre/;à isoler avant montage
+2. Tôlerie et cuivre;4;barrette de phase longue, cuivre Cu-ETP 2 mm;Barrette_Phase_longue;tolerie_et_cuivre/;2 se montent retournées
+2. Tôlerie et cuivre;2;barrette de phase courte, cuivre Cu-ETP 2 mm;Barrette_Phase_courte;tolerie_et_cuivre/;
+2. Tôlerie et cuivre;6;entretoise de phase, cuivre;Entretoise_Phase_Cu;tolerie_et_cuivre/;
+3. Usinage;1;dissipateur aluminium;Dissipateur_Instrument;usinage/;
+3. Usinage;3;traversée de cloison double embout, laiton;Traversee_Pneumatique;usinage/;
+4. Impression 3D;1;MountBase;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"socle du moteur ; 3 vis Moteur M1,6"
+4. Impression 3D;1;RotorSpacer_TDB;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;fourche entre rotor et bague
+4. Impression 3D;1;Support_Ecran_175;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;3 avant-trous Ø1,6 pour vis M2×4 autoformeuses
+4. Impression 3D;1;Entretoise_Ecran_175;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;à coller (adhésif double face 0,1 mm)
+4. Impression 3D;1;Bague_Rotative_175_TDB;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;bague tournante, face visible : couche ≤ 0,12 mm
+4. Impression 3D;1;Bande_LED;PETG ou résine translucide;impression_3d/;diffuseur : PETG ou résine translucide
+4. Impression 3D;1;Capot_Rouge_SW103;PA12 teinté ou ASA rouge;impression_3d/;rouge, capot de la coupure
+4. Impression 3D;1;Capot_Facade_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"10 inserts M2,5 + 4 inserts M2 ; taraudage M4 des 4 vis de tableau à reprendre"
+4. Impression 3D;1;Plaque_Fond_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;serrée par 4 vis M2×8
+4. Impression 3D;1;Cadre_Ventilateur;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"10 inserts M2,5 ; grille d'aspiration venue de matière"
+4. Impression 3D;1;Fond_Arriere_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;10 inserts M2,5, 8 inserts M4, 3 passages M4 des traversées
+4. Impression 3D;1;Montant_Avant;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;tient l'avant de la carte de contrôle
+4. Impression 3D;1;Berceau_Cellules;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;tiroir des 2 cellules
+4. Impression 3D;1;Bride_DTM_haute;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;4 inserts M3
+4. Impression 3D;1;Bride_DTM_basse;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;4 inserts M3
+4. Impression 3D;1;Guide_Nappe_Gauche;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;1 vis fraisée M3×8
+4. Impression 3D;1;Joue_Encoche_Avant;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;4 languettes serrées entre les ailettes : retoucher à la lime si besoin
+4. Impression 3D;1;Joue_Encoche_Arriere;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;1 insert M2,5
+4. Impression 3D;1;Cloche_MS5611_TE;résine SLA rigide;impression_3d/;étanche : résine (SLA) seulement, pas de FDM
+4. Impression 3D;1;Cloche_MS5611_Statique;résine SLA rigide;impression_3d/;étanche : résine (SLA) seulement, pas de FDM
+5. Visserie et inserts;3;vis M1,6 × 10 à tête cylindrique;ISO 4762 ou ISO 7045;moteur sous la carte de façade;longueur à vérifier sur le moteur reçu
+5. Visserie et inserts;3;vis M2 × 4 autoformeuse pour plastique;;carte ronde sur son support;
+5. Visserie et inserts;4;vis M2 × 8 à tête bombée;ISO 7380;plaque de fond de la façade;
+5. Visserie et inserts;37;vis fraisée M2,5 × 6;ISO 10642;tôles;31 dans les inserts, 6 dans le dissipateur
+5. Visserie et inserts;7;vis M3 × 6 à tête bombée;ISO 7380;carte de contrôle (3), entretoises F-F (2), PMP et tiroir (2);
+5. Visserie et inserts;19;vis M3 × 8 à tête bombée;ISO 7380;prises de phase (12), BSR Drive (7);
+5. Visserie et inserts;10;vis M3 × 10 à tête bombée;ISO 7380;brides Deutsch (8), montant avant (2);
+5. Visserie et inserts;1;vis fraisée M3 × 8;ISO 10642;guide de nappe;
+5. Visserie et inserts;16;vis M4 × 6 à tête bombée;ISO 7380, acier 10.9;phases (6), bus DC (6), JB1 et JB2 (2), PMP (2);
+5. Visserie et inserts;12;vis M4 × 8 à tête bombée;ISO 7380;prises du bus (8), tableau de bord (4);"tableau de 3 mm ; plus épais : allonger d'autant"
+5. Visserie et inserts;31;insert laiton M2,5, longueur 4 mm, Ø ext. 3,6;à chaud;capot (10), cadre (10), fond (10), joue arrière (1);
+5. Visserie et inserts;4;insert laiton M2, longueur 3 mm, Ø ext. 3,2;à chaud;capot;
+5. Visserie et inserts;8;insert laiton M3, longueur 5 mm, Ø ext. 4,2;à chaud;brides Deutsch;
+5. Visserie et inserts;8;insert laiton M4, longueur 5 mm, Ø ext. 5,6;à chaud;fond arrière;
+5. Visserie et inserts;3;entretoise M3 mâle-femelle, 14 mm, six pans 5,5;Würth 971140321;BSR Drive vers carte de contrôle;
+5. Visserie et inserts;2;entretoise M3 femelle-femelle, 15 mm, six pans 5,5;Würth 970150321;carte de contrôle vers PMP;
+5. Visserie et inserts;10;rondelle isolante M3, 7 × 1 mm;polyamide ou PEEK;entre la BSR Drive et le dissipateur;
+5. Visserie et inserts;4;rondelle plate M4;ISO 7089;JB1 et JB2;
+5. Visserie et inserts;2;rondelle ressort M4;DIN 127;JB1 et JB2;
+5. Visserie et inserts;6;écrou M6 mince, laiton;DIN 439;goujons de phase;
+5. Visserie et inserts;2;écrou M8 mince, laiton;DIN 439;goujons du bus;
+5. Visserie et inserts;3;écrou M4 mince, laiton;DIN 439;traversées pneumatiques;
+5. Visserie et inserts;3;joint plat Ø 4,2 × Ø 7,4 × 0,8 mm;nitrile ou fibre;traversées pneumatiques;
+6. Connecteurs de puissance (Amphenol SurLok);2;prise de phase rouge, 3,6 mm;SLPHIRMTPSR…;sous le dissipateur;suffixe exact au catalogue
+6. Connecteurs de puissance (Amphenol SurLok);2;prise de phase noire, 3,6 mm;SLPHIRMTPSB…;sous le dissipateur;suffixe exact au catalogue
+6. Connecteurs de puissance (Amphenol SurLok);2;prise de phase orange, 3,6 mm;SLPHIRMTPSO…;sous le dissipateur;suffixe exact au catalogue
+6. Connecteurs de puissance (Amphenol SurLok);1;prise de bus rouge (+), 8 mm;SLPIRBTPSR0;fond arrière;
+6. Connecteurs de puissance (Amphenol SurLok);1;prise de bus noire (−), 8 mm;SLPIRBTPSB1;fond arrière;
+6. Connecteurs de puissance (Amphenol SurLok);6;fiche de phase coudée, câble 10 mm²;SLPHPM10BSR / BSB / BSO;côté avion;2 de chaque couleur
+6. Connecteurs de puissance (Amphenol SurLok);2;fiche de bus coudée, câble 35 mm²;SLPPB35BSR / BSB;côté avion;1 rouge, 1 noire
+7. Composants achetés;1;ventilateur 80 × 25 mm, 24 V, 3 fils;NMB 3110KL (série 24 V, tachymètre);cadre du ventilateur;l'air va de l'avant vers le dissipateur
+7. Composants achetés;1;"dalle AMOLED ronde 1,75"", tactile";CO5300 + CST9217;écran du bouton;nappe 31 voies, pas de 0,3 mm
+7. Composants achetés;1;"dalle AMOLED 1,64""";MS-DO0164FMST02;façade;sa nappe se branche sur J9 (AXE530127)
+7. Composants achetés;1;moteur sans balais à arbre creux, avec aimant d'angle;type SmartKnob;bouton;vérifier l'entraxe des 3 trous et la profondeur des taraudages
+7. Composants achetés;1;haut-parleur 15 × 11 × 3 mm, 8 Ω, 2 W;;support de l'écran rond;
+7. Composants achetés;1;antenne souple 2,4 GHz, 26 × 7 mm environ, câble de 80 à 100 mm;fiche W.FL / MHF III;nervure du capot;pas de fiche U.FL ordinaire
+7. Composants achetés;1;jonc PMMA transparent Ø 3 mm, 8,6 mm;;capot, au-dessus du bouton;guide de lumière
+7. Composants achetés;2;cellule LiPo 404050 avec circuit de protection;4 × 40 × 50 mm;tiroir au-dessus de la PMP;polarité à vérifier au multimètre
+7. Composants achetés;2;CTN 10 kΩ B 3435 à fils isolés;;TH1 et TH2, collées sur les cellules;
+7. Composants achetés;4;mousse thermique 1,5 mm : 10 × 48, 10 × 67 et 2 fois 8 × 14 mm;conductivité ≥ 5 W/m·K;entre transistors et dissipateur;
+7. Composants achetés;1;pile CR1220;;carte de l'écran rond;horloge
+7. Composants achetés;1;carte microSD;;carte de l'écran rond;
+7. Composants achetés;0,6 m;tube silicone 1,6 × 3,2 mm;;prises de pression;5 morceaux, voir cables/
+7. Composants achetés;1;"té cannelé 1/16""";;prise statique;
+7. Composants achetés;2;collier 2,5 mm;;guide de nappe;
+7. Composants achetés;1;film Kapton ou Nomex adhésif;;sous la tôle du haut, sous la PMP, barrettes;
+7. Composants achetés;1;mastic polyuréthane;;cloches des MS5611;pas de silicone acétique
+7. Composants achetés;1;ruban adhésif double face 0,1 mm;;dalles et cellules;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;Deutsch DTM04-08PA-E005;W10;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;Deutsch DTM04-08PB-E005;W11;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;Deutsch DTM04-6P-E005;W09;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;JST EHR-5;W06;
+8. Connecteurs des faisceaux;2;boîtier ou cosse;JST GHR-04V-S;W05;
+8. Connecteurs des faisceaux;3;boîtier ou cosse;JST GHR-06V-S;W02, W03;
+8. Connecteurs des faisceaux;2;boîtier ou cosse;JST GHR-14V-S;W01;
+8. Connecteurs des faisceaux;3;boîtier ou cosse;JST PHR-2;W15, W16, W18;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;JST PHR-4;W06;
+8. Connecteurs des faisceaux;5;boîtier ou cosse;JST PHR-6;W03, W07, W10, W11;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;JST XHP-4;W08;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;Molex 105308-1206;W04b;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;Molex 201444 (fiche mâle volante 2×3);W04a;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;Molex 43025-0600;W09;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;Molex 51021-0300;W12;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;cosse à œillet M4, 1,5 mm²;W19;
+8. Connecteurs des faisceaux;1;boîtier ou cosse;cosse à œillet M4, 1,5 mm², relevée de 30°;W20;
+8. Connecteurs des faisceaux;2;boîtier ou cosse;cosse à œillet M8, 1,5 mm² (AWG 16), languette pliée à 90°;W19, W20;
+8. Connecteurs des faisceaux;18;contact à sertir;0460-202-20141;W09, W10, W11;prévoir 20 % de plus
+8. Connecteurs des faisceaux;4;contact à sertir;105300;W04b;prévoir 20 % de plus
+8. Connecteurs des faisceaux;4;contact à sertir;201447;W04a;prévoir 20 % de plus
+8. Connecteurs des faisceaux;6;contact à sertir;43030-0007;W09;prévoir 20 % de plus
+8. Connecteurs des faisceaux;3;contact à sertir;50079-8000;W12;prévoir 20 % de plus
+8. Connecteurs des faisceaux;4;contact à sertir;SEH-001T-P0.6;W06;prévoir 20 % de plus
+8. Connecteurs des faisceaux;40;contact à sertir;SPH-002T-P0.5S;W03, W06, W07, W10, W11, W15, W16, W18;prévoir 20 % de plus
+8. Connecteurs des faisceaux;54;contact à sertir;SSHL-002T-P0.2;W01, W02, W03, W05;prévoir 20 % de plus
+8. Connecteurs des faisceaux;3;contact à sertir;SXH-001T-P0.6;W08;prévoir 20 % de plus
+8. Connecteurs des faisceaux;1;cale, verrou ou bouchon;WM-6P;W09;
+8. Connecteurs des faisceaux;2;cale, verrou ou bouchon;WM-8P;W10, W11;
+8. Connecteurs des faisceaux;4;cale, verrou ou bouchon;bouchon de cavité vide Deutsch taille 20 (0413-204-2005, à vérifier au catalogue);W10, W11;
+8. Connecteurs des faisceaux;1;cale, verrou ou bouchon;verrou 105325;W04b;

@@ -1,5 +1,18 @@
 # Carte façade KHEPRI — smart knob + écran 1,64" sur un seul PCB octogonal
 
+> ## État r21 (24 décembre 2026) — prévaut sur la suite
+>
+> **Fichiers à fabriquer : [`../fabrication/`](../fabrication/README.md).** Le texte plus bas est l'historique des révisions ; s'il contredit cet encadré, c'est cet encadré qui est juste.
+>
+> - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante, schéma et circuit identiques.
+> - **VEML7700 (`U106`) déplacé** en (138,87 ; 66,6). L'ancien emplacement était caché derrière le tableau de bord. Un jonc PMMA Ø 3 dans le capot lui amène la lumière, au-dessus du bouton.
+> - **Antenne 2,4 GHz déplacée devant la carte**, collée sur une nervure du capot ; son câble passe par le trou `H109` (Ø 3,5, en (146 ; 80)). Derrière la carte, le boîtier en aluminium l'aurait blindée.
+> - Prise USB-C `J105` : empreinte définitive GCT USB4725-03-C-KIT, en (145,67 ; 133,4). Faisceau de charge `J106` en 4 fils AWG 20 avec fiche Nano-Fit volante (W04a, W04b).
+> - `SW103` : borne 1 = `SW_PROP_MARCHE`, borne 3 = `SW_PROP_COUPE`.
+> - Liaisons série, vues du STM32 : `CTRL_TX1` = PA3 (réception), `CTRL_RX1` = PA2 (émission) ; `S175_TX` = PB7 (réception), `S175_RX` = PB6 (émission). Les noms des signaux sont ceux de l'autre carte.
+> - Vis du tableau de bord : **M4 × 8**. Aucun cuivre sous les 3 vis du moteur.
+> - Capot, plaque de fond, tôles et fond arrière : ne plus utiliser les anciens exports de `doc/`, prendre ceux de `../fabrication/`.
+
 Carte posée derrière la façade de l'instrument de vol (BSR Flight Power Module). Elle réunit sur un
 seul circuit :
 
@@ -91,7 +104,7 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   Les tôles diffèrent seulement par ces 3 derniers trous : à y −8,75, ils ne se correspondent pas par
   la rotation. Il y a donc deux pièces, `Tole_Demi_Octo_Haut` et `Tole_Demi_Octo_Bas`, avec chacune son
   développé (flan de 145,7 × 219 mm, plié à 45°, rayon intérieur 1 mm), en DXF et STEP dans
-  [`doc/toles/`](doc/toles/). Les coins de la carte, du capot et de la plaque sont arrondis à 1 mm pour
+  [`doc/archives/toles/`](doc/archives/toles/) (anciennes, voir `../fabrication/`). Les coins de la carte, du capot et de la plaque sont arrondis à 1 mm pour
   suivre les pliages ;
 - **dissipateur** : profilé 80 × 38,5 mm (semelle 11 mm, ailettes 1,4 mm) acheté en barre de 200 mm,
   ailettes vers le bas, de z −20 à −177 mm (20 mm laissés derrière la plaque de fond pour le faisceau).
@@ -131,7 +144,7 @@ le PC « Gen 4 », copie de la V3 « tableau de bord ») :
   jusqu'à r 38). Le ventilateur s'y **clipse** par 4 crochets souples venus de matière (bras 1,6 × 8 mm,
   26 mm de long) logés dans le jour entre ses coins recoupés et les tôles. Leurs becs (0,7 mm)
   accrochent la cuvette de 0,6 mm de sa bride d'entrée. Le fond et le ventilateur forment un
-  sous-ensemble qu'on glisse dans les tôles. STEP : [`doc/fond/`](doc/fond/). Script d'assemblage :
+  sous-ensemble qu'on glisse dans les tôles. STEP : [`doc/archives/fond/`](doc/archives/fond/) (ancien, voir `../fabrication/`). Script d'assemblage :
   [`outils/v4_fond.py`](outils/v4_fond.py) ;
 - **pile BSR** (STEP de [`../../models 3d/`](../../models%203d/), script
   [`outils/pile_place.py`](outils/pile_place.py)) : la BSR Drive est posée côté MOSFET sur les 10
@@ -282,8 +295,8 @@ Face arrière en (145,25 ; 134,5), broche 1 en x 153,375 (0,25 mm à droite de l
 |---|---|---|
 | 1, 2, 3 | VCC | 5 V IHM |
 | 4, 11, 12 | GND | |
-| 5 | CTRL_TX1 | STM32 USART2 TX (PA2) |
-| 6 | CTRL_RX1 | STM32 USART2 RX (PA3), aussi UART du bootloader |
+| 5 | CTRL_TX1 | émission de la carte de contrôle (IO18) → STM32 USART2 RX (PA3) |
+| 6 | CTRL_RX1 | STM32 USART2 TX (PA2) → réception de la carte de contrôle (IO34), aussi UART du bootloader |
 | 7 | RXD | UART0 de l'ESP32, en direct depuis la carte de contrôle |
 | 8 | TXD | UART0 de l'ESP32 |
 | 9 | STM_NRST | Reset du STM32 piloté par la carte de contrôle |
@@ -333,7 +346,7 @@ bas, SOL au milieu, VOL en haut**. Empreinte `facade:CK_7211_K12_AV2_Vertical` (
 | Réf. | Fonction | KiCad | Assemblage | Bornes |
 |---|---|---|---|---|
 | SW101 | ARRÊT / SOL / VOL (7211) | (162,95 ; 130,4) | (30,28 ; −30,4) | 1 —, 2 SW_COM, 3 SW_MARCHE ; 4 SW_SOL, 5 SW_COM, 6 SW_VOL |
-| SW103 | COUPURE PROPULSION, **capot rouge** (7101) | (162,3 ; 68), **180° depuis r17** | (29,63 ; 32) | 1 SW_PROP_COUPE, 2 SW_COM, 3 SW_PROP_MARCHE |
+| SW103 | COUPURE PROPULSION, **capot rouge** (7101) | (162,3 ; 68), **180° depuis r17** | (29,63 ; 32) | 1 SW_PROP_MARCHE, 2 SW_COM, 3 SW_PROP_COUPE |
 
 Pôle 1 : MARCHE au milieu et en haut (l'instrument est alimenté en SOL et en VOL), ARRÊT en bas. Pôle 2 : VOL en haut,
 SOL au milieu (et en bas, instrument éteint). Les nets sont ceux d'avant (SW_MARCHE, SW_VOL, SW_SOL) : J107, la carte de
@@ -482,12 +495,12 @@ Faisceau :
 
 | J102 (façade) | Signal | Carte ronde |
 |---|---|---|
-| 1 | S175_USB_DN (D−, port 2 du hub U203) | TP6 (USB_N), torsadé avec le fil 2 |
-| 2 | S175_USB_DP (D+) | TP5 (USB_P) |
-| 3 | VCC (5 V) | J2.1 (+5V_IN) |
-| 4 | GND | J2.2 |
-| 5 | S175_TX (STM32 USART1 TX, PB6) | J2.4 (IHM_RX, GPIO18) |
-| 6 | S175_RX (STM32 USART1 RX, PB7) | J2.3 (IHM_TX, GPIO17) |
+| 1 | S175_USB_DN (D−, port 2 du hub U203) | J2.1 (USB_N), torsadé avec le fil 2 |
+| 2 | S175_USB_DP (D+) | J2.2 (USB_P) |
+| 3 | VCC (5 V) | J2.3 (+5V_IN) |
+| 4 | GND | J2.4 |
+| 5 | S175_TX (STM32 USART1 RX, PB7) | J2.5 (IHM_TX, GPIO17) |
+| 6 | S175_RX (STM32 USART1 TX, PB6) | J2.6 (IHM_RX, GPIO18) |
 
 Le STM32 sert de **relais** : la carte de contrôle lui parle en USART2, il renvoie vers l'écran
 1,75" (USART1) et vers l'ESP32 de l'écran 1,64" (USART3).
@@ -619,8 +632,8 @@ contrôle et Drive, [`../bsr_drive_instrument/outils/sw_usb_r16.py`](../bsr_driv
 
 | Broches | Fonction |
 |---|---|
-| PA2 / PA3 | USART2 vers la carte de contrôle (CTRL_TX1 / CTRL_RX1) |
-| PB6 / PB7 | USART1 vers l'écran 1,75" (S175_TX / S175_RX) |
+| PA2 / PA3 | USART2 vers la carte de contrôle : PA2 émet sur CTRL_RX1, PA3 reçoit CTRL_TX1 |
+| PB6 / PB7 | USART1 vers l'écran 1,75" : PB6 émet sur S175_RX, PB7 reçoit S175_TX |
 | PB10 / PB11 | USART3 vers l'ESP32-S3 (IO2 / IO1) |
 | PA4 / PA5 / PA6 | MT6701 en SSI (CSN / CLK / DO) |
 | PA8 / PA9 / PA10 | TIM1 CH1 à CH3 → TMC6300 UH / VH / WH |

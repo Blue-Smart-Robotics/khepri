@@ -36,7 +36,7 @@ C = {
  ("0805", "4.7u"): ("4,7 µF X5R 25 V", "GRM21BR61E475KA12L", "Murata"), ("0805", "10u"): ("10 µF X5R 25 V", "GRM21BR61E106KA73L", "Murata"),
  ("0805", "22u"): ("22 µF X5R 16 V", "GRM21BR61C226ME44L", "Murata"), ("0805", "1u100"): ("1 µF X7S 100 V", "C2012X7S2A105K125AB", "TDK"),
  ("1206", "10u"): ("10 µF X5R 50 V", "CL31A106KBHNNNE", "Samsung"), ("1210", "2.2u"): ("2,2 µF X7R 100 V", "GRM32ER72A225KA35L", "Murata"),
- ("1210", "22u"): ("22 µF X5R ou X7R 50 V, 1210", "", ""),
+ ("1210", "22u"): ("22 µF X5R 35 V, 1210", "GRM32ER6YA226KE11L", "Murata"),
 }
 def condensateur(val, t):
     v = val.replace("µ", "u").replace("uF", "u").replace("nF", "n").replace("pF", "p"); m = re.match(r"([\d.]+)([unp])", v)
@@ -55,7 +55,7 @@ V = [
  (r"^vert$", "LED verte 0603", "LTST-C190KGKT", "LITEON", ""), (r"^rouge$", "LED rouge 0603", "LTST-C190KRKT", "LITEON", ""),
  (r"^600R@100MHz", "ferrite 600 Ω à 100 MHz, 0603, ≥ 500 mA", "BLM18PG601SN1D", "Murata", ""), (r"^BLM18PG601", "ferrite 600 Ω 0603", "BLM18PG601SN1D", "Murata", ""),
  (r"^2\.2uH 2\.6A", "2,2 µH 2,5 x 2,0 mm, ≥ 2 A", "CKCS252012-2.2uH/M", "Cenker", "équivalent 2520 blindé 2,2 µH accepté"),
- (r"^3\.3uH$", "3,3 µH 0805, ≥ 100 mA", "", "", "filtre analogique de la jauge"),
+ (r"^3\.3uH$", "3,3 µH 0805, ≥ 100 mA", "MLZ2012N3R3LT000", "TDK", "filtre analogique de la jauge"),
  (r"^MMBT4403", "PNP SOT-23", "MMBT4403LT1G", "onsemi", ""), (r"^330 \(jauge\)", "330 Ω 1 % 2512 (sert de jauge de flexion)", "RC2512FK-07330RL", "YAGEO", "résistance ordinaire collée au circuit : voir README, chapitre force"),
  (r"^0R \(ISOUSB111\)", "0 Ω avec ISOUSB111 (24 Ω 1 % avec ADuM3160)", "RC0402JR-070RL", "YAGEO", "valeur liée au choix de U201"),
  (r"^TLV62569DRLR", "abaisseur 2 A SOT-563", "TLV62569DRLR", "Texas Instruments", ""), (r"^ESP32-S3-MINI-1U-N4R2", "module ESP32-S3, antenne externe", "ESP32-S3-MINI-1U-N4R2", "Espressif", "antenne W.FL (faisceau W17)"),

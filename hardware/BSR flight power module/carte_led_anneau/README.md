@@ -1,5 +1,7 @@
 # Carte anneau LED (r20)
 
+> **État r21 (24 décembre 2026)** : carte inchangée, revérifiée (0 erreur, 0 liaison manquante). Fichiers à fabriquer : [`../fabrication/circuits/`](../fabrication/circuits/LISEZMOI.md). Épaisseur 1,0 mm.
+
 Carte annulaire de **16 LED SK6812 latérales** qui remplace, à partir de la r20, les 8 LED montées sur la [carte façade](../carte_facade/README.md).
 Elle se loge dans la gorge de la plaque du capot (étude : [`ETUDE_carte_led_dediee.md`](../carte_facade/anneau_led/ETUDE_carte_led_dediee.md), concept B) et
 se raccorde à la carte façade par **3 fils** : 5 V, `LED_D0`, masse.

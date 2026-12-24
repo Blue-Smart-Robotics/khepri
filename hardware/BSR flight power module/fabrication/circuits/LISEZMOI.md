@@ -1,0 +1,35 @@
+# Circuits imprimés — paramètres de commande (r21)
+
+Pour chaque carte : `_gerbers.zip` (gerbers et perçages), `_nomenclature.csv` (complète, séparateur `;`), `_jlcpcb_bom.csv` et `_jlcpcb_placement.csv` (format JLCPCB), `_implantation_dessus.pdf` et `_implantation_dessous.pdf`.
+
+| Carte | Dimensions (mm) | Couches | Épaisseur | Cuivre | Piste / isolement mini | Trou / pastille mini des vias |
+|---|---|---|---|---|---|---|
+| `carte_facade` | 79,7 × 79,7 | 4 | 1,6 mm | 35 µm | 0,15 / 0,125 | 0,25 / 0,45 |
+| `carte_controle` | 79,65 × 150,05 | 4 | 1,6 mm | 35 µm | 0,125 / 0,125 | 0,25 / 0,5 |
+| `carte_pmp` | 49,9 × 150,1 | 4 | 1,6 mm | 35 µm | 0,15 / 0,10 | 0,2 / 0,4 |
+| `bsr_drive_instrument` | 156,55 × 50,05 | 4 | **2,0 mm** | **70 µm sur les 4 couches** | 0,2 / 0,17 | 0,25 / 0,5 |
+| `ecran_rond_1.75` | Ø 46,1 | 4 | **1,0 mm** | 35 µm | 0,15 / 0,125 | 0,2 / 0,45 |
+| `carte_led_anneau` | Ø 42,85 (anneau) | 2 | **1,0 mm** | 35 µm | 0,2 / 0,2 | 0,3 / 0,6 |
+
+Finition **ENIG** (or chimique) sur toutes, à cause des pas fins de 0,3 et 0,4 mm. Vernis épargne au choix, vias recouverts de vernis. FR-4 de Tg ≥ 150 °C pour la PMP et la BSR Drive.
+
+L'épaisseur compte : les entretoises, les rainures et les prises sont calées dessus. Ne pas accepter une autre valeur.
+
+## Assemblage
+
+- **PMP** : tous les composants sont dessous. Rien ne se soude dessus.
+- **Anneau LED** : tous les composants sont dessus, `J1` = 3 fils à souder.
+- **BSR Drive** : les pièces de puissance côté dissipateur, les condensateurs et connecteurs de l'autre côté. Les 12 bornes REDCUBE demandent un profil de refusion long, ou une station à plaque chauffante.
+- **À souder à la main, à la fin** : façade `SW101`, `SW103`, `J105`, `J102`, `J108` (3 fils), `J106` (4 fils) ; contrôle `J14`, `J25`, `J26`, `JP1`, `TH1`, `TH2` ; Drive `J3`, `J4`, `J8` ; PMP `J10` (4 fils) ; écran rond `J5` (2 fils).
+- Souder les inverseurs et la prise USB-C de la façade **après essai à blanc dans le capot** (notice, étape 3).
+- BSR Drive `J3` : embase JST EH 5 sur les trous 1 à 5.
+- **Non montés, volontairement** : Drive `J2`, `J14`, `J19`, `J23` ; PMP `C65`, `C66`, `C67`, `J3`, `J5`, `J6`, `R3`, `R4`, `R5`, `R41`, `R42`, `R53`, `R111`, `U8` ; contrôle `R121`.
+- PMP : la mémoire `U3` doit être **programmée** avec le fichier du TPS26750 (outil TI), sinon la charge ne démarre pas. `J3` n'étant pas monté, la programmer avant de la souder, ou en touchant ses trous.
+- PMP : `R22`, `R23`, `R26`, `R27` valent 0 Ω. Cette valeur est **déduite** : le fichier d'origine ne portait qu'un identifiant interne.
+- Isolateur USB de la façade : `ISOUSB111` avec `R201` à `R204` en 0 Ω. Avec un `ADuM3160`, les monter en 24 Ω 1 %.
+
+## Vérifier à réception
+
+1. Épaisseur au pied à coulisse, cuivre de 70 µm annoncé sur la Drive.
+2. Ohmmètre entre chaque alimentation et la masse, avant toute mise sous tension.
+3. Essais carte par carte : [notice, étape 2](../montage/NOTICE_DE_MONTAGE.md).

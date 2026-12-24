@@ -1,0 +1,14 @@
+// epais scene.bin sortie.bin pas : epaisseur locale (rayon vers l'interieur) sur des points repartis tous les 'pas' mm. sortie : i32 piece, f32 x y z, nx ny nz, e
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <algorithm>
+#include <thread>
+using namespace std;typedef double f;struct V{f x,y,z;V operator-(V b)const{return{x-b.x,y-b.y,z-b.z};}V operator+(V b)const{return{x+b.x,y+b.y,z+b.z};}V operator*(f s)const{return{x*s,y*s,z*s};}f dot(V b)const{return x*b.x+y*b.y+z*b.z;}V cross(V b)const{return{y*b.z-z*b.y,z*b.x-x*b.z,x*b.y-y*b.x};}};
+struct T{V a,b,c;};struct Nd{V lo,hi;int l,r,s,e;};
+struct Bvh{vector<T> t;vector<Nd> N;int build(int s,int e){Nd d;d.lo={1e9,1e9,1e9};d.hi={-1e9,-1e9,-1e9};for(int i=s;i<e;i++)for(V p:{t[i].a,t[i].b,t[i].c}){d.lo.x=min(d.lo.x,p.x);d.lo.y=min(d.lo.y,p.y);d.lo.z=min(d.lo.z,p.z);d.hi.x=max(d.hi.x,p.x);d.hi.y=max(d.hi.y,p.y);d.hi.z=max(d.hi.z,p.z);}d.s=s;d.e=e;d.l=d.r=-1;int id=N.size();N.push_back(d);if(e-s>4){V w=d.hi-d.lo;int ax=w.x>w.y?(w.x>w.z?0:2):(w.y>w.z?1:2);int m=(s+e)/2;auto k=[&](const T&t){return ax==0?t.a.x+t.b.x+t.c.x:ax==1?t.a.y+t.b.y+t.c.y:t.a.z+t.b.z+t.c.z;};nth_element(t.begin()+s,t.begin()+m,t.begin()+e,[&](const T&a,const T&b){return k(a)<k(b);});int l=build(s,m),r=build(m,e);N[id].l=l;N[id].r=r;}return id;}
+  f ray(V o,V d){f best=1e9;V iv{1/(fabs(d.x)<1e-12?1e-12:d.x),1/(fabs(d.y)<1e-12?1e-12:d.y),1/(fabs(d.z)<1e-12?1e-12:d.z)};int st[64],k=0;st[k++]=0;while(k){const Nd&n=N[st[--k]];f a=(n.lo.x-o.x)*iv.x,b=(n.hi.x-o.x)*iv.x,t0=min(a,b),t1=max(a,b);a=(n.lo.y-o.y)*iv.y;b=(n.hi.y-o.y)*iv.y;t0=max(t0,min(a,b));t1=min(t1,max(a,b));a=(n.lo.z-o.z)*iv.z;b=(n.hi.z-o.z)*iv.z;t0=max(t0,min(a,b));t1=min(t1,max(a,b));if(t1<max(t0,0.)||t0>best)continue;if(n.l<0){for(int i=n.s;i<n.e;i++){V e1=t[i].b-t[i].a,e2=t[i].c-t[i].a,p=d.cross(e2);f det=e1.dot(p);if(fabs(det)<1e-14)continue;V s=o-t[i].a;f u=s.dot(p)/det;if(u<-1e-9||u>1+1e-9)continue;V q=s.cross(e1);f v=d.dot(q)/det;if(v<-1e-9||u+v>1+1e-9)continue;f h=e2.dot(q)/det;if(h>1e-6&&h<best)best=h;}}else{st[k++]=n.l;st[k++]=n.r;}}return best;}};
+int main(int c,char**v){FILE*F=fopen(v[1],"rb"),*G=fopen(v[2],"wb");f pas=atof(v[3]);int n;if(fread(&n,4,1,F)!=1)return 1;for(int i=0;i<n;i++){int g,m;if(fread(&g,4,1,F)!=1||fread(&m,4,1,F)!=1)return 1;vector<float> b(9*(size_t)m);if(fread(b.data(),36,m,F)!=(size_t)m)return 1;Bvh B;for(int k=0;k<m;k++){float*q=&b[9*k];B.t.push_back({{q[0],q[1],q[2]},{q[3],q[4],q[5]},{q[6],q[7],q[8]}});}vector<T> t0=B.t;B.build(0,m);
+    for(auto&t:t0){V e1=t.b-t.a,e2=t.c-t.a,nn=e1.cross(e2);f a=sqrt(nn.dot(nn));if(a<1e-9)continue;nn=nn*(1/a);int k=max(1,(int)ceil(max(sqrt(e1.dot(e1)),sqrt(e2.dot(e2)))/pas));k=min(k,60);for(int x=0;x<k;x++)for(int y=0;y<k-x;y++){f u=(x+1./3)/k,w=(y+1./3)/k;V p=t.a+e1*u+e2*w;f h=B.ray(p-nn*1e-4,nn*-1.);float o[7]={(float)p.x,(float)p.y,(float)p.z,(float)nn.x,(float)nn.y,(float)nn.z,(float)h};fwrite(&i,4,1,G);fwrite(o,4,7,G);}}}
+  return 0;}
