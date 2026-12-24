@@ -1,0 +1,150 @@
+# -*- coding: utf-8 -*-
+"""web_build.py : onglet « Build it » de la maquette 3D (fabrication et montage, tirés de la notice)"""
+import json, re, sys
+R = "/mnt/user-data/outputs/artifacts/0aec29cf-5df3-451a-b291-a4f8395705ed/project/"
+NOMS = [m.group(1) for m in re.finditer(r"^main\.asm#(\S+) \(", open("/home/claude/work/web/places.txt").read(), re.M)]
+VUS = set()
+def P(*mots):
+    """tous les corps dont le nom est un des mots (suffixes _12 et [3] compris)"""
+    o = []
+    for m in mots:
+        k = [n for n in NOMS if re.match(r"(pieces\.|bouton\.|garde\.|cables\.)?"+m+r"(_\d+)?(\[\d+\])?$", n)]; assert k, m
+        for n in k:
+            b = re.sub(r"\[\d+\]$", "", n)
+            if b not in o: o.append(b)
+    return o
+def C(c): return [c]
+PL = {m.group(1): tuple(float(v) for v in m.group(2).split(",")) for m in re.finditer(r"^main\.asm#(\S+) \(.*?\): .*? z \[(.*?)\]", open("/home/claude/work/web/places.txt").read(), re.M)}
+def vis(nom, on, outil=("screw", "hex_key"), dirs=None):
+    """une entree par sens de vissage (axe +z de chaque vis = cote de la tete)"""
+    k = [n for n in NOMS if re.match(r"pieces\."+nom+r"\[\d+\]$", n)]; assert k, nom; g = {}
+    for n in k: g.setdefault(PL[n], []).append(n)
+    ax = {(0, 1, 0): "+y", (0, -1, 0): "-y", (1, 0, 0): "+x", (-1, 0, 0): "-x", (0, 0, 1): "+z", (0, 0, -1): "-z"}; VUS.add("pieces."+nom); o = []
+    for z, l in g.items():
+        d = {"add": l if len(l) > 1 else l[0], "on": on, "from": ax.get(tuple(int(v) if v == int(v) else v for v in z), list(z)), "by": outil[0], "with": outil[1]}
+        if len(l) == len(k): d["add"] = "pieces."+nom
+        o.append(d)
+    return o
+def W(*f):
+    o = []
+    for x in f:
+        k = [n for n in NOMS if re.match(rf"cables\.(faisceau|fiches|tube)_{x}(_\d+)?$", n)]; assert k, x; o += k
+    return o
+def mv(a, on, frm=None, by=None, outil=None, colle=False, glisse=None):
+    a = a if isinstance(a, list) else [a]; VUS.update(a); d = {"add": a if len(a) > 1 else a[0], "on": on}
+    if frm: d["from"] = frm
+    if by: d["by"] = by
+    if outil: d["with"] = outil
+    if colle: d["glue"] = True
+    if glisse: d["slide"] = [0 if not v else f"{v} mm" for v in glisse]
+    return d
+X = "pieces."; SOCLE, CAPOT, FOND, TB, TH, DIS = X+"socle_du_moteur", X+"capot_de_fa_ade", X+"fond_arri_re", X+"t_le_du_bas", X+"t_le_du_haut", X+"dissipateur"
+FAC, CTL, PMP, DRV, RND, LED = "carte_facade", "carte_controle", "carte_pmp", "bsr_drive", "ecran_rond", "carte_led_anneau"
+BUS = {"plus": [], "moins": []}
+for m in re.finditer(r"^main\.asm#pieces\.vis_m4x6_du_bus\[(\d+)\] .*?origin \[([-\d.]+),", open("/home/claude/work/web/places.txt").read(), re.M): BUS["plus" if float(m.group(2)) < 17 else "moins"].append(int(m.group(1)))
+E = []
+def et(titre, note, *moves, **k): E.append({"title": titre, "note": note, **({"moves": list(moves)} if moves else {}), **k})
+def comp(c): return [n for n in C(c) if not n.endswith("_pcb")]
+V = ("screw", "screwdriver"); H = ("screw", "hex_key"); K = ("screw", "wrench")
+
+# ---------------------------------------------------------------- 1. module façade
+et("Passer W03 et visser le moteur", "Souder d'abord les 3 fils W13 sur J108.\nEnfiler les 6 fils de W03 un par un dans l'arbre creux, par le dessous du socle. Brancher J102.\nPoser le stator sur le socle, puis le socle sur la carte : 3 vis M1,6 × 10 par l'arrière.\nPasser les 3 fils du moteur dans H108, brancher J104.",
+   mv(W("w13"), FAC, "+z"), mv(W("w03"), FAC, "+z"), mv(SOCLE, FAC, "+z"), mv(P("stator_du_moteur"), SOCLE, "+z"), mv(P("vis_m1_6x10_du_moteur"), SOCLE, "-z", *V), mv(W("w12"), FAC, "-z"))
+VUS.add(FAC)
+et("Poser le capot de façade", "Avant : coller l'antenne sur la nervure ronde, face vers le bouton.\nLeviers au milieu. Passer le câble de l'antenne dans H109 et W13 par la fente à 67,5°.\nEssayer les inverseurs et la prise USB-C à blanc dans le capot, puis les souder.",
+   mv(P("antenne_2_4_ghz"), FAC, "+z"), mv(CAPOT, FAC, "+z"), mv(W("w17"), FAC, "-z"))
+et("Monter l'écran 1,64″", "Par la fenêtre du capot, brancher sa nappe sur J9.\nColler la dalle dans sa feuillure, par l'avant.\nColler le jonc acrylique de 8,6 mm au-dessus du bouton, à fleur : il éclaire le capteur de luminosité.", mv(["dalle_164", "nappe_dalle_164"], CAPOT, "+z", colle=True), mv(P("guide_de_lumi_re"), CAPOT, "+z", colle=True))
+et("Souder W04a et fermer la façade", "W04a sur J106 : rouge en 1, noir en 2, jaune en 3, bleu en 4. Une gaine sur chaque soudure.\nRanger le mou du câble d'antenne à plat, sans composant dessous.\n4 vis M2 × 8, sans forcer.", mv(W("w04a"), FAC, "-z"), mv(P("plaque_de_fond"), FAC, "-z"), *vis("vis_m2x8_de_la_plaque_de_fond", X+"plaque_de_fond", V))
+et("Poser l'anneau lumineux", "Souder W13 sur l'anneau.\nLe retourner dans sa gorge.\nColler la bande diffusante par-dessus.", mv(LED, CAPOT, "+z"), mv(P("bande_diffusante"), CAPOT, "+z", colle=True))
+et("Enfiler rotor, fourche et bague", "Le bout fendu de l'arbre se resserre au passage du rotor.\nPresser la fourche, puis la bague tournante.\nLa bague se pose maintenant : elle ne passe plus par-dessus la carte ronde.\nTout doit tourner sans frotter, l'aimant à 2 mm environ du capteur.",
+   mv(P("rotor_du_moteur"), SOCLE, "+z"), mv(P("fourche_du_bouton"), "bouton.rotor_du_moteur", "+z", "press", "hand"), mv(P("bague_tournante"), "bouton.fourche_du_bouton", "+z", "press", "hand"))
+et("Monter la carte ronde", "Clipser le porte-écran au bout de l'arbre, un point de colle.\nMettre la microSD et la pile CR1220 : on n'y accède plus ensuite.\nSouder le haut-parleur sur J5, brancher W03 sur J2, puis descendre la carte.\n3 vis M2 × 4 pour plastique.",
+   mv(P("support_de_l_cran_rond"), SOCLE, "+z", "snap", "hand"), mv(P("haut_parleur"), X+"support_de_l_cran_rond", "+z"), mv(W("w14"), X+"haut_parleur", "+z"), mv(RND, X+"support_de_l_cran_rond", "+z"), mv(P("vis_m2x4_de_l_cran_rond"), RND, "+z", *V))
+et("Coller la dalle ronde", "Coller l'entretoise.\nPlier la nappe une seule fois et la verrouiller dans J3.\nColler la dalle. Vérifier que la bague tourne toujours librement.",
+   mv(P("entretoise_de_l_cran"), RND, "+z", colle=True), mv(P("nappe_de_la_dalle_ronde"), RND, "+z"), mv(P("dalle_ronde_1_75"), X+"entretoise_de_l_cran", "+z", colle=True))
+# ---------------------------------------------------------------- 2. base
+et("Poser le dissipateur dans la tôle", "Tôle du bas.\n3 vis fraisées M2,5 × 6 dans le flanc droit, frein filet bleu.", mv(TB, DIS, "-y"), *vis("vis_m2_5x6_du_dissipateur", TB, V)); VUS.add(DIS)
+et("Boucher l'encoche du dissipateur", "Joue avant : la presser vers l'avant, ses 4 languettes entrent entre les ailettes.\nJoue arrière : par l'arrière, 1 vis M2,5 × 6 à travers le pan coupé de la tôle.\nElles se posent après la tôle, pas avant.", mv(P("joue_avant"), DIS, "-y", "press", "hand", glisse=[0, 0, -30]), mv(P("joue_arri_re"), DIS, "-z"), mv(P("vis_m2_5x6_de_la_joue"), X+"joue_arri_re", [-.70711, -.70711, 0], *V))
+et("Monter les 6 prises de phase", "Par-dessous, 12 vis M3 × 8 à 0,8 N·m.\nOrdre depuis l'avant : rouge, noir, orange, puis rouge, noir, orange.", mv(P("prise_de_phase_rouge", "prise_de_phase_noire", "prise_de_phase_orange"), DIS, "-y"), *vis("vis_m3x8_des_prises_de_phase", X+"prise_de_phase_rouge", H))
+# ---------------------------------------------------------------- 3. Drive
+et("Poser mousses et rondelles", "4 mousses thermiques sur le plateau du dissipateur.\n10 rondelles isolantes sur les bossages.\nSans elles, la carte toucherait l'aluminium.", mv(P("mousse_thermique"), DIS, "+y"), mv(P("rondelle_isolante"), DIS, "+y"))
+et("Brancher la BSR Drive", "Ces 4 faisceaux ne sont plus accessibles une fois la carte posée.\nW10 sur J4, W11 sur J8, W05 sur J29, W06 sur J3 (trous 2 à 5).\nNe jamais brancher J1 en même temps que J29.", mv(W("w10", "w11", "w05", "w06"), DRV, "+y"))
+VUS.add(DRV)
+et("Visser la BSR Drive", "Composants chauds vers le bas.\n7 vis M3 × 8 et 3 entretoises de 14 mm en H2, H4 et H7.\nContrôler à l'ohmmètre : aucune continuité entre l'aluminium et les bornes.", mv(DRV, DIS, "+y"), *vis("vis_m3x8_de_la_bsr_drive", DRV, H), *vis("entretoise_m3x14", DRV, K))
+et("Relier les phases", "Sur chaque goujon M6 : entretoise cuivre, barrette, écrou M6 à 2,5 N·m.\nCôté carte : vis M4 × 6 à 1 N·m.\nLes barrettes longues des prises orange se montent retournées.",
+   mv(P("entretoise_de_phase"), X+"prise_de_phase_rouge", "+y"), mv(P("barrette_de_phase"), X+"entretoise_de_phase[0]", "+y"), *vis("crou_m6", X+"barrette_de_phase", K), *vis("vis_m4x6_des_phases", X+"barrette_de_phase", H))
+# ---------------------------------------------------------------- 4. contrôle et ventilateur
+et("Visser le montant et le guide", "Sur la face avant du dissipateur.\nMontant : 2 vis M3 × 10.\nGuide de nappe : 1 vis fraisée M3 × 8.", mv(P("montant_avant"), DIS, "+z"), mv(P("vis_m3x10_du_montant"), X+"montant_avant", "+z", *H), mv(P("guide_de_nappe"), DIS, "+z"), mv(P("vis_m3x8_du_guide"), X+"guide_de_nappe", "+z", *H))
+et("Équiper la carte de contrôle", "L'essayer d'abord seule : 48 V limités à 0,1 A, broches 1 et 2 de J29 reliées.\nVisser les 2 entretoises de 15 mm, 2 vis M3 × 6 par-dessous.\nColler les deux cloches sur les MS5611 au mastic polyuréthane, 24 h.\nBouchon W18 sur J27 : sans lui, le 24 V des chaussettes reste coupé.",
+   *vis("entretoise_m3x15", CTL, K), *vis("vis_m3x6_des_entretoises", CTL, H), mv(P("cloche_statique", "cloche_te"), CTL, "+y", colle=True), mv(W("w18"), CTL, "+y"))
+VUS.add(CTL)
+et("Poser la carte de contrôle", "Brancher W05 sur J30 et W06 sur J31.\nPoser la carte 5 mm en arrière, puis l'avancer : son bord entre dans la rainure du montant.\n3 vis M3 × 6 en HD2, HD4 et HD7.", mv(CTL, X+"entretoise_m3x14[0]", "+y", glisse=[0, 0, -5]), mv(P("vis_m3x6_de_la_carte_de_contr_le"), CTL, "+y", *H))
+et("Installer le ventilateur", "Le clipser dans son cadre par l'arrière : 4 crochets.\nL'air va de l'avant vers le dissipateur : suivre la flèche du boîtier.\nDescendre l'ensemble dans la tôle, brancher W08 sur J25.", mv("ventilateur", X+"cadre_du_ventilateur", "-z", "snap", "hand"), mv(P("cadre_du_ventilateur"), TB, "+y"), mv(W("w08"), CTL, "+y"))
+# ---------------------------------------------------------------- 5. façade en place
+et("Mettre la façade en place", "La glisser à l'avant de la tôle du bas.\nW01 et W02 descendent dans l'angle, puis remontent par le guide : 2 colliers de 2,5 mm.\nBrancher W01 sur J20 et W02 sur J29 maintenant : la carte de charge les couvrira.", mv(FAC, TB, "+z"), mv(W("w01", "w02"), CTL, "+y"), mv(P("collier_du_guide"), X+"guide_de_nappe", "+z"))
+# ---------------------------------------------------------------- 6. ensemble arrière
+et("Fixer les 3 prises Deutsch", "Par l'extérieur : au milieu les chaussettes, à gauche le moteur gauche, à droite le moteur droit (vu de l'avant).\nPoser les 2 brides, 8 vis M3 × 10 depuis l'intérieur.\nAvant les prises du bus : ensuite la bride haute ne passe plus.", mv(["deutsch_6p", "deutsch_08pa", "deutsch_08pb"], FOND, "-z"), mv(P("bride_deutsch_basse"), FOND, "-y"), mv(P("bride_deutsch_haute"), FOND, "+y"), mv(P("vis_m3x10_des_brides"), FOND, "+z", *H))
+VUS.add(FOND)
+et("Fixer les prises de pression", "3 traversées avec leur joint, écrou M4 à l'intérieur.\nHaut du fond, vu de l'avant : Pt, TE, Ps en partant de la gauche.", mv(P("joint_de_travers_e"), FOND, "-z"), mv(P("travers_e_pneumatique"), FOND, "-z"), *vis("crou_m4", FOND, K))
+et("Visser les prises du bus", "Rouge à gauche vu de l'avant.\n8 vis M4 × 8 dans les inserts du fond.", mv(P("prise_du_bus_plus", "prise_du_bus_moins"), FOND, "-z"), *vis("vis_m4x8_des_prises_du_bus", X+"prise_du_bus_plus", H))
+et("Monter les barrettes du bus", "Barrettes déjà isolées à la gaine ou au Kapton.\nMettre d'abord 3 vis M4 × 6 dans la semelle basse de chacune : ensuite elles n'entrent plus.\nSur chaque goujon : barrette, cosse M8 de W19 (rouge) ou W20 (noir), écrou M8 à 5 N·m.\nDouille de 13 courte, maintenant : après, l'écrou n'est plus accessible.",
+   mv([X+f"vis_m4x6_du_bus[{i}]" for i in BUS["plus"]], X+"barrette_dc_plus", "+z", glisse=[0, 7, 0]), mv([X+f"vis_m4x6_du_bus[{i}]" for i in BUS["moins"]], X+"barrette_dc_moins", "+z", glisse=[0, 7, 0]), mv(P("barrette_dc_plus"), X+"prise_du_bus_plus", "+z"), mv(P("barrette_dc_moins"), X+"prise_du_bus_moins", "+z"), mv(P("cosse", "f_t_de_cosse_plus", "f_t_de_cosse_moins")+W("w19", "w20"), X+"barrette_dc_plus", "+z"), mv(P("crou_m8"), X+"prise_du_bus_plus", "+z", *K))
+et("Glisser l'ensemble arrière", "Brancher W09 sur J26.\nLe présenter 3 à 4 mm plus haut : les pointes des 6 vis passent au-dessus des bornes. Puis le descendre.\nÀ 3 cm de la fin, pousser les contacts de W09, W10 et W11 dans leurs boîtiers, poser les cales.", mv(W("w09"), CTL, "+y"), mv(FOND, TB, "-z", glisse=[0, 3.5, 0]))
+et("Serrer le bus, brancher le contrôle", "6 vis M4 × 6 à 1 N·m, clé à boule par les trous de la semelle haute. Les deux près des goujons se prennent en biais.\nW19 (rouge) sur JB1, W20 (noir) sur JB2 : 2 rondelles plates et 1 rondelle ressort sous chaque vis M4 × 6.\nVérifier la polarité à l'ohmmètre avant toute mise sous tension.", mv(P("rondelles_m4"), CTL, "+y"), *vis("vis_m4x6_de_jb1_et_jb2", CTL, H))
+et("Brancher les tubes de pression", "Tube silicone 1,6 × 3,2 mm.\nPt sur l'embout gauche du capteur HSC, TE sur la cloche TE.\nPs sur le té, puis cloche statique et embout droit du HSC.", mv(P("t_pneumatique")+W("t1", "t2", "t3a", "t3b", "t3c"), CTL, "+y"))
+# ---------------------------------------------------------------- 7. charge et secours
+et("Préparer la carte de charge", "Programmer d'abord l'EEPROM U3 avec l'outil TI du TPS26750.\nL'essayer seule : 5 V, 20 V, puis 48 V en USB-C. Sortie attendue : 50,5 V.\nBrancher W07 sur J8, dessous. Souder W04b sur J10.", mv(W("w07"), PMP, "-y"), mv(W("w04b")+P("connecteur_nano_fit"), PMP, "+z"))
+VUS.add(PMP)
+et("Poser la carte de charge", "Brancher W07 sur J24. Film Kapton entre la carte et la barrette +.\nPrésenter la carte en biais, l'arrière relevé de 12 mm, l'avant dans la rainure du montant, puis la rabattre.\n2 vis M4 × 6 dans les barrettes.\nAccoupler le connecteur Nano-Fit et le coller à la tôle avec une mousse.", mv(PMP, X+"entretoise_m3x15[0]", "+y"), *vis("vis_m4x6_de_la_pmp", PMP, H))
+et("Installer les cellules de secours", "Tiroir : le clipser, puis 2 vis M3 × 6 à travers la carte de charge.\nColler les 2 cellules avec un adhésif fin. Ne pas les percer, ne pas les souder.\nVérifier la polarité au multimètre, puis W16 (cellule basse) sur J21 et W15 (cellule haute) sur J22.",
+   mv(P("tiroir_des_cellules"), PMP, "+y", "snap", "hand"), mv(P("vis_m3x6_du_tiroir"), X+"tiroir_des_cellules", "+y", *H), mv(P("cellule_lipo", "circuit_de_protection"), X+"tiroir_des_cellules", "+y", colle=True), mv(W("w15", "w16"), CTL, "+y"))
+# ---------------------------------------------------------------- 8. contrôles et fermeture
+et("Contrôler avant de fermer", "Tôle contre bus + et bus − : plus de 1 MΩ.\nAucun court-circuit entre + et −, ni entre deux phases.\nPrises de pression étanches à la poire, sans dépasser 5 kPa.\nPuis 48 V limités à 0,3 A, moteurs débranchés, inverseur sur SOL.", show=[CTL, DRV])
+et("Fermer l'instrument", "Coller d'abord un film isolant sous la tôle du haut, au-dessus des cellules.\n18 vis fraisées M2,5 × 6 en haut, 15 en bas.\n0,3 N·m au plus dans les inserts.", mv(TH, TB, "+y"), *vis("vis_m2_5x6_de_la_t_le_du_haut", TH, V), *vis("vis_m2_5x6_de_la_t_le_du_bas", TB, V))
+et("Fixer au tableau de bord", "Découpe au gabarit : trou de Ø 80 agrandi à gauche autour du bouton, 4 trous de Ø 4,3. Un simple trou rond ne suffit pas.\nPrésenter l'instrument par l'arrière, levier de coupure en bas : 4 vis M4 × 8.\nPrévoir un appui à l'arrière : ces 4 vis ne doivent pas porter seules 1,6 kg.", mv(P("vis_m4x8_du_tableau_de_bord"), CAPOT, "+z", *H))
+et("Monter le capot rouge", "Embase sur le canon de l'inverseur de coupure, ergot dans son trou, sous l'écrou avant.\nCouvercle, puis axe d'acier de Ø 1,5 mm par le haut, une goutte de colle.\nIl ne doit se fermer que levier en haut (MARCHE).", mv(P("capot_rouge_embase"), FAC, "+z"), mv(P("capot_rouge_couvercle"), X+"capot_rouge_embase", "+z"), mv(P("axe_du_capot_rouge"), X+"capot_rouge_embase", "+y"))
+
+oubli = sorted({re.sub(r"\[\d+\]$", "", n) for n in NOMS}-{re.sub(r"\[\d+\]$", "", n) for n in VUS}); oubli = [n for n in oubli if n.split(".")[0] not in VUS]; assert not oubli, oubli
+# ---------------------------------------------------------------- fabrication
+SLS = {"by": ["print"], "process": "SLS"}; SLA = {"by": ["print"], "process": "SLA"}; M0 = "main.asm#"
+def cle(n): return M0+(n if n in NOMS else n+"[0]")
+PA = ["socle_du_moteur", "support_de_l_cran_rond", "entretoise_de_l_cran", "capot_de_fa_ade", "plaque_de_fond", "fond_arri_re", "cadre_du_ventilateur", "montant_avant", "guide_de_nappe", "joue_avant", "joue_arri_re", "tiroir_des_cellules", "bride_deutsch_haute", "bride_deutsch_basse", "capot_rouge_embase"]
+made = {X+n: SLS for n in PA}; made.update({"garde.capot_rouge_couvercle": SLS, "bouton.fourche_du_bouton": SLS, "bouton.bague_tournante": SLS, X+"cloche_statique": SLA, X+"cloche_te": SLA, X+"bande_diffusante": SLA})
+made.update({n: {"by": ["laser", "bend"], "as": "Tôlerie aluminium"} for n in (TB, TH)}); made.update({n: {"by": ["laser", "bend"], "as": "Cuivre plié"} for n in (X+"barrette_dc_plus", X+"barrette_dc_moins")})
+made.update({n: {"by": ["laser"], "as": "Cuivre plat"} for n in P("barrette_de_phase")}); made.update({n: "machine" for n in (DIS, X+"entretoise_de_phase", X+"travers_e_pneumatique")})
+for n in NOMS:
+    b = re.sub(r"\[\d+\]$", "", n)
+    if b.split(".")[0] in ("pieces", "bouton", "garde") and b not in made: made[b] = "none"
+made = {cle(n): v for n, v in made.items()}; made["cables"] = "none"
+def pc(*n): return [cle(X+k) if not k.startswith("bouton") else cle(k) for k in n]
+MK = [{"parts": pc("t_le_du_haut", "t_le_du_bas"), "mark": False, "steps": [{"title": "Commander les 2 tôles", "note": "Aluminium 5754 H111 de 1 mm, découpe laser puis 4 plis à 45°.\nDéveloppés DXF et plan coté : fabrication/tolerie_et_cuivre.\nFraisurer les trous des vis M2,5 côté extérieur.", "do": [{"tool": "laser_cutter"}, {"tool": "press_brake"}]}]},
+      {"parts": pc("barrette_dc_plus", "barrette_dc_moins"), "mark": False, "steps": [{"title": "Commander les barrettes du bus", "note": "Cuivre Cu-ETP de 3 mm, découpe puis 2 plis à 90°.\nTarauder M4 le trou de Ø 3,3.\nIsoler à la gaine ou au Kapton, sauf aux points de contact.", "do": [{"tool": "laser_cutter"}, {"tool": "press_brake"}]}]},
+      {"parts": [cle(n) for n in P("barrette_de_phase")], "mark": False, "steps": [{"title": "Commander les 6 barrettes de phase", "note": "Cuivre Cu-ETP de 2 mm : 4 longues et 2 courtes, sans pli.\nÉbavurer les deux faces : elles doivent porter à plat.", "do": {"tool": "laser_cutter"}}]},
+      {"parts": pc("dissipateur"), "mark": False, "steps": [{"title": "Usiner le dissipateur", "note": "Aluminium 6061, d'après le STEP et le plan de fabrication/usinage.\nLe plateau doit être plan : il refroidit les transistors.", "do": {"tool": "cnc_mill"}}]},
+      {"parts": pc("entretoise_de_phase", "travers_e_pneumatique"), "mark": False, "steps": [{"title": "Tourner entretoises et traversées", "note": "6 entretoises en cuivre et 3 traversées à double embout en laiton.\nPlans dans fabrication/usinage et fabrication/tolerie_et_cuivre.", "do": {"tool": "cnc_lathe"}}]}]
+AV = [{"title": "Commander les pièces", "note": "6 cartes : gerbers, placement et nomenclature dans fabrication/circuits.\n21 pièces imprimées en PA12, 3 exceptions : les 2 cloches et la bande lumineuse en résine.\nCommander d'abord une prise SurLok de chaque sorte et la mesurer avant de lancer le cuivre."},
+      {"title": "Fabriquer les 20 faisceaux", "note": "Longueurs de coupe, contacts et broches : fabrication/cables, deux tableaux.\nSertir avec la pince du fabricant, puis tirer sur chaque fil.\nNe pas encore mettre les boîtiers Deutsch de W09, W10 et W11."},
+      {"title": "Poser les inserts laiton", "note": "Fer à 240–260 °C pour le PA12, insert droit et à fleur.\nCapot : 10 M2,5 et 4 M2. Cadre : 10 M2,5. Fond : 10 M2,5 et 8 M4.\nBrides Deutsch : 4 M3 chacune. Joue arrière : 1 M2,5.\nTarauder M4 les 4 trous de façade du capot."},
+      {"title": "Débrancher la batterie", "note": "Le bus monte à 50,5 V et peut souder un outil.\nRetirer bagues et montre.\nAttendre moins de 5 V entre les deux barrettes avant de toucher."}]
+# ---------------------------------------------------------------- achats : la nomenclature, sans ce que le modele liste deja
+import csv; N = list(csv.reader(open("/home/claude/work/fab/sortie/NOMENCLATURE.csv", encoding="utf-8-sig"), delimiter=";"))[1:]; B = []
+def aj(nom, note="", n=None):
+    d = {"name": nom[:1].upper()+nom[1:]}
+    if note: d["note"] = note
+    if n: d["count"] = n
+    B.append(d)
+for fam, q, des, ref, ou, rem in N:
+    k = fam[0]
+    if k in "1234" or des.startswith(("ventilateur", "dalle AMOLED 1,64")) or ref.startswith("Deutsch DTM04"): continue
+    if k == "8":
+        if des == "boîtier ou cosse": aj(ref, ou, int(q))
+        elif des == "contact à sertir": aj("Contact "+ref, f"{ou}. Prévoir 20 % de plus", int(q))
+        else: aj(ref, ou, int(q))
+        continue
+    note = ". ".join(t[:1].upper()+t[1:] for t in ((ref if k in "67" else ""), ou, rem) if t); n = int(q) if q.isdigit() else None
+    aj(des if n else f"{des}, {q}", note, n)
+B += [{"name": "Gaine thermorétractable", "note": "Barrettes et soudures"}, {"name": "Frein filet bleu", "note": "Dans le métal seulement, jamais sur le plastique"}, {"name": "Appui arrière au tableau de bord", "note": "À prévoir sur la cellule : il n'est pas dessiné ici"}]
+T = {"title": "Build it", "about": "Fabriquer les pièces et monter l'instrument", "show": "build", "format": "4.0", "inputs": [], "buy": B,
+     "tools": ["Alimentation de laboratoire limitée en courant", "Multimètre", "Clé six pans 2,5 mm à boule", "Douille de 13 courte", "Tournevis dynamométrique 0,1 à 5 N·m", "Fer à souder 80 W et pose-inserts", "Pince Deutsch à matricer, contacts taille 20", "Pinces à sertir JST et Molex", "Bracelet antistatique"],
+     "before": AV, "making": MK, "made": made, "steps": E, "flexible": [n for n in NOMS if n.startswith("cables.")]+["nappe_dalle_164"]+P("mousse_thermique")+[PMP, CAPOT, X+"capot_rouge_embase"]+P("cosse", "f_t_de_cosse_plus", "f_t_de_cosse_moins")}
+json.dump(T, open(R+"build_it.tab.txt", "w"), ensure_ascii=False, indent=1); print(len(E), "étapes", len(B), "achats", len(json.dumps(T, ensure_ascii=False))//1000, "ko")

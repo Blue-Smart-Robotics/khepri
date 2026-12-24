@@ -186,6 +186,10 @@ def Joue_Encoche_Arriere():
     m = 1.12; p = poly_encoche(m); p = [(-23.67+m, -12.2), p[1], p[2], (1.2, -41+m), (1.2, -12.2)]; s = prism([(x, y, -212.05) for x, y in p], (0, 0, -2.0))
     a, b, c, d = (coin2(-1, -1, u, n) for u, n in ((-7.2, 47.38), (7.2, 47.38), (7.2, 40.9), (-7.2, 40.9))); s = fuse(s, prism([(x, y, -213.9) for x, y in (a, b, c, d)], (0, 0, -9.2)))
     x, y = coin2(-1, -1, 0, 47.4); return unify(cut(s, cyl((x, y, -219.0), (1, 1, 0), 1.75, 4.4), cyl((x, y, -219.0), (1, 1, 0), 1.3, 5.3)))
+@piece
+def Tableau_de_bord_ep3():
+    """decoupe du tableau : trou O80 de l'instrument + degagement O56 centre sur le bouton (la bague O54 et la bande O55 depassent a gauche du trou rond)"""
+    return cut(orig("Tableau_de_bord_ep3"), cyl((0, 0, 0), Z, 28.0, 30))
 VIS_DTM_H = [(-14.5, -2.6), (6.33, -2.6), (28.33, -2.6), (49.0, -2.6)]; VIS_DTM_B = [(-4.67, -33.6), (6.33, -31.4), (28.33, -31.4), (39.33, -33.6)]
 @piece
 def Fond_Arriere_Octo():

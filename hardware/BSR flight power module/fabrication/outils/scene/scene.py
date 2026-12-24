@@ -10,7 +10,7 @@ CARTES = {  # nom : (fichier, matrice 3x4 depuis le repere du STEP KiCad (x, -y,
  "ecran_rond": ("ecran_rond_1.75", [[1, 0, 0, -100.0], [0, -1, 0, -100.0], [0, 0, -1, 28.95]]),
  "carte_led_anneau": ("carte_led_anneau", [[1, 0, 0, -132.67], [0, 1, 0, 100.0], [0, 0, 1, 11.0]]),
 }
-RETIRES = {"Carte_facade_octo_r19b", "carte_controle_r16", "carte_pmp_r10b", "bsr_drive_instrument_r16", "Faisceau_USB_C", "Cable_GH4_USB_Drive", "Carte_LED_anneau"}
+RETIRES = {"Capot_Rouge_SW103", "Carte_facade_octo_r19b", "carte_controle_r16", "carte_pmp_r10b", "bsr_drive_instrument_r16", "Faisceau_USB_C", "Cable_GH4_USB_Drive", "Carte_LED_anneau"}
 def nm(p): return p[1] if isinstance(p, (list, tuple)) else p
 def charge(pre):
     M = json.load(open(pre+".json")); D = np.load(pre+"_mesh.npz"); V, F, vo, fo = D["V"], D["F"], D["vo"], D["fo"]

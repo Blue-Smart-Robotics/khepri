@@ -6,7 +6,7 @@ T3b;raccord en T -> cloche statique;1;45;"té 1/16""";cloche statique;tube silic
 T3c;raccord en T -> capteur HSC (embout x 5,8);1;20;"té 1/16""";embout du HSC à x 5,8;tube silicone 1,6 × 3,2 mm
 W01;J101 facade -> J20 controle;14;220;JST GHR-14V-S + SSHL-002T-P0.2;JST GHR-14V-S + SSHL-002T-P0.2;14 fils de même longueur, gaine tressée 6 mm sur la partie droite
 W02;J107 facade -> J29 controle;6;205;JST GHR-06V-S + SSHL-002T-P0.2;JST GHR-06V-S + SSHL-002T-P0.2;
-W03;J102 facade -> J2 ecran rond (dans l'arbre);6;110;JST PHR-6 + SPH-002T-P0.5S;JST GHR-06V-S + SSHL-002T-P0.2;passe dans l'arbre Ø3 du bouton : sertir les deux bouts, enfiler les fils un par un, mettre le boîtier GH après passage. Fils AWG 28 Ø ≤ 0,85 et AWG 30 Ø ≤ 0,7 (PTFE ou FEP)
+W03;J102 facade -> J2 ecran rond (dans l'arbre);6;120;JST PHR-6 + SPH-002T-P0.5S;JST GHR-06V-S + SSHL-002T-P0.2;passe dans l'arbre Ø3 du bouton, à enfiler avant de visser le socle : fils un par un, boîtier GH après passage. Garder 20 mm de mou côté écran pour brancher J2. Fils AWG 28 Ø ≤ 0,85 et AWG 30 Ø ≤ 0,7 (PTFE ou FEP)
 W04a;J106 facade -> fiche Nano-Fit;4;100;soudé sur J106;Molex 201444 (fiche mâle volante 2×3) + 201447;48 V 5 A : AWG 20 souple silicone, gaine sur les soudures
 W04b;prise Nano-Fit -> J10 PMP;4;45;Molex 105308-1206 + 105300 + verrou 105325;soudé sur J10;48 V 5 A : AWG 20
 W05;J30 controle -> J29 BSR Drive;4;100;JST GHR-04V-S + SSHL-002T-P0.2;JST GHR-04V-S + SSHL-002T-P0.2;torsader D+ et D−

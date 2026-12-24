@@ -6,7 +6,7 @@ D = os.path.abspath(sys.argv[1]); css = """
 body{font:11pt/1.42 "Liberation Sans",Arial,sans-serif;color:#1b1f24;margin:0}
 h1{font-size:21pt;line-height:1.2;margin:0 0 8pt}h2{font-size:14.5pt;margin:16pt 0 6pt;padding-top:7pt;border-top:1.5pt solid #1b1f24;break-after:avoid}
 p{margin:0 0 7pt}ul,ol{margin:0 0 8pt;padding-left:19pt}li{margin:0 0 4pt}li>p{margin:0 0 4pt}
-table{border-collapse:collapse;width:100%;margin:4pt 0 10pt;font-size:10pt;break-inside:avoid}th{background:#e9ecef;text-align:left}th,td{border:.6pt solid #b5bcc4;padding:4pt 6pt;vertical-align:top}
+table{border-collapse:collapse;width:99.5%;margin:4pt 0 10pt;font-size:10pt;break-inside:avoid}th{background:#e9ecef;text-align:left}th,td{border:.6pt solid #b5bcc4;padding:4pt 6pt;vertical-align:top}
 figure{margin:6pt 0 10pt;text-align:center;break-inside:avoid}figure img{max-width:100%;max-height:92mm}figcaption{font-size:9.5pt;color:#555;margin-top:2pt}
 a{color:#1b1f24;text-decoration:none}code{font-family:"Liberation Mono",monospace;font-size:9.5pt}
 """

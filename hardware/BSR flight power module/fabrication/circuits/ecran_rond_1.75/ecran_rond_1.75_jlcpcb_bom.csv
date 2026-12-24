@@ -17,7 +17,7 @@ embase JST GH 6 v couchée CMS,J2,JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizonta
 "connecteur de nappe 31 v 0,3 mm",J3,Hirose_FH26-31S-0.3SHW_2Rows-31Pins-1MP_P0.60mm_Horizontal,,FH26-31S-0.3SHW(05)
 support microSD,J6,microSD_HC_Hirose_DM3AT-SF-PEJM5,,DM3AT-SF-PEJM5
 embase JST SH 6 v couchée,J7,JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal,,SM06B-SRSS-TB(LF)(SN)
-"4,7 µH 4 x 4 mm, ≥ 1,5 A",L1,L_Taiyo-Yuden_NR-40xx,,NR4018T4R7M
+"4,7 µH 2,5 x 2,0 mm, saturation ≥ 1,5 A",L1,L_1008_2520Metric,,DFE252012F-4R7M=P2
 "5,1 kΩ 1 %","R1,R2",R_0402_1005Metric,,RC0402FR-075K1L
 100 kΩ 1 %,R3,R_0402_1005Metric,,RC0402FR-07100KL
 10 kΩ 1 %,"R5,R6,R13,R17,R18,R19,R20,R21",R_0402_1005Metric,,RC0402FR-0710KL

@@ -26,6 +26,7 @@ def cote(a, p, q, d, txt=None, fs=8):
     p, q = np.array(p, float), np.array(q, float); hor = abs(q[0]-p[0]) >= abs(q[1]-p[1])
     P, Q = (np.array([p[0], d]), np.array([q[0], d])) if hor else (np.array([d, p[1]]), np.array([d, q[1]])); a.plot(*np.array([p, P]).T, color="#1f5fbf", lw=.4); a.plot(*np.array([q, Q]).T, color="#1f5fbf", lw=.4); a.annotate("", P, Q, arrowprops=dict(arrowstyle="<->", color="#1f5fbf", lw=.7, shrinkA=0, shrinkB=0))
     v = abs(q[0]-p[0]) if hor else abs(q[1]-p[1]); M = (P+Q)/2; a.text(M[0], M[1], txt or f"{v:.2f}".rstrip("0").rstrip(".").replace(".", ","), fontsize=fs, color="#1f5fbf", ha="center", va="center", rotation=0 if hor else 90, bbox=dict(fc="white", ec="none", pad=.6))
+TAB = (-32.208, 23.720)      # intersection des deux cercles de la decoupe du tableau
 def tableau(fig, x, y, L, cols, dy=.0185, fs=8.2, titre=None):
     if titre: fig.text(x, y, titre, fontsize=10, weight="bold", va="top"); y -= .024
     for i, r in enumerate(L):
@@ -80,11 +81,21 @@ def principal():
             cote(a, (0, 0), (W, 0), -2.4); cote(a, (0, 0), (0, Ht), -2.4); a.set_aspect("equal"); a.axis("off"); a.set_xlim(-5, 25); a.set_ylim(-5, 25); a.set_title(f"{nom}  × {q}\n{txt}", fontsize=10); RESUME[nom] = (round(W, 2), round(Ht, 2), 0, len(H))
         a = fig.add_axes([.72, .40, .24, .38]); a.set_aspect("equal"); a.axis("off"); a.add_patch(plt.Circle((0, 0), 4.5, fill=False, ec="k", lw=1.2)); a.add_patch(plt.Circle((0, 0), 3.2, fill=False, ec="k", lw=1.2)); cote(a, (-4.5, 0), (4.5, 0), -7, "Ø9"); a.text(0, 0, "Ø6,4", ha="center", va="center", fontsize=9, color="#b02020"); a.add_patch(plt.Rectangle((-4.5, 7), 9, 6.9, fill=False, ec="k", lw=1.2)); cote(a, (4.5, 7), (4.5, 13.9), 7.5, "6,90 ±0,03"); a.set_xlim(-8, 11); a.set_ylim(-9, 16); a.set_title("Entretoise_Phase_Cu  × 6\nrond cuivre Ø9, percé Ø6,4, faces parallèles", fontsize=10)
         notes(fig, .06, .24, ["Matière : cuivre Cu-ETP. Ébavurer, casser les angles 0,2 mm, étamer ou argenter les portées.", "Entretoises : les six doivent avoir la même hauteur à 0,03 mm près, sinon la barrette force sur la borne REDCUBE.", "Bout M6 en R6 (r21) : l'ancienne barrette, large de 7 mm partout, ne gardait que 0,3 mm de cuivre autour du trou Ø6,4.", "Isoler le chant et le dessus des barrettes de phase (vernis ou Kapton) : 58 V à 3 mm des vis du dissipateur."]); pdf.savefig(fig); plt.close(fig)
+        fig = page("Découpe du tableau de bord", "tableau de 3 mm, vu du pilote : le bouton est à gauche"); a = fig.add_axes([.04, .20, .55, .68]); a.set_aspect("equal"); a.axis("off"); al = np.radians(143.63); t1 = np.linspace(-al, al, 200); t2 = np.radians(np.linspace(122.1, 237.9, 80))
+        a.plot(np.r_[40*np.cos(t1), -17.33+28*np.cos(t2)], np.r_[40*np.sin(t1), 28*np.sin(t2)], "k", lw=1.6); a.add_patch(plt.Circle((0, 0), 40, fill=False, ec="#999", lw=.6, ls="--")); a.add_patch(plt.Circle((-17.33, 0), 28, fill=False, ec="#999", lw=.6, ls="--"))
+        for x in (-31.47, 31.47):
+            for y in (-31.47, 31.47): a.add_patch(plt.Circle((x, y), 2.15, fill=False, ec="k", lw=1.2)); a.plot(x, y, "+", color="#b02020")
+        a.plot([0, -17.33], [0, 0], "+", color="#b02020", ms=12); cote(a, (-17.33, 0), (0, 0), 6, "17,33"); cote(a, (-31.47, -31.47), (31.47, -31.47), -45); cote(a, (31.47, -31.47), (31.47, 31.47), 47); cote(a, (-45.33, 0), (40, 0), -54, "85,33")
+        a.text(12, 26, "Ø80", fontsize=13, ha="center"); a.text(-31, -8, "R28", fontsize=13, ha="center"); a.text(31.47, 35.5, "4 × Ø4,3", fontsize=11, ha="center", color="#b02020"); a.set_xlim(-62, 62); a.set_ylim(-64, 48)
+        notes(fig, .62, .82, ["Trou rond Ø80 (instrument de 80 mm),", "agrandi à gauche par un arc de rayon 28", "centré sur le bouton.", "", "Sans ce dégagement, l'instrument ne passe", "pas : la bague (Ø54), la bande lumineuse", "(Ø55) et l'écran rond (Ø49) dépassent du", "trou rond de 1,8 à 4,8 mm à gauche.", "", "La bande lumineuse recouvre ensuite le", "dégagement : il reste un jeu de 0,5 mm.", "", "Fixation : 4 vis M4 × 8 par l'avant."]); pdf.savefig(fig); plt.close(fig)
     for n in ("Entretoise_Phase_Cu",): step(lire(n)[0], f"{T_}/{n}.step")
-    d = ezdxf.new("R2010"); d.units = 4; m = d.modelspace(); d.layers.add("DECOUPE", color=7); d.layers.add("NOTES", color=8); m.add_circle((0, 0), 40.0, dxfattribs={"layer": "DECOUPE"})      # gabarit du tableau de bord : instrument standard 80 mm
+    d = ezdxf.new("R2010"); d.units = 4; m = d.modelspace(); d.layers.add("DECOUPE", color=7); d.layers.add("NOTES", color=8)
+    # decoupe du tableau : trou O80 de l'instrument + degagement O56 autour du bouton (centre a 17,33 a gauche), sans quoi la bague et l'ecran rond ne passent pas
+    XT, YT = TAB; m.add_lwpolyline([(XT, -YT, .7239), (40.0, 0, .7239), (XT, YT, .5532)], format="xyb", close=True, dxfattribs={"layer": "DECOUPE"})
     for x in (-31.47, 31.47):
         for y in (-31.47, 31.47): m.add_circle((x, y), 2.15, dxfattribs={"layer": "DECOUPE"})
-    m.add_text("Tableau de bord ep. 3 mm : trou D80, 4 trous D4,3 sur D89", height=3, dxfattribs={"layer": "NOTES"}).set_placement((-45, -52)); d.saveas(f"{T_}/Gabarit_tableau_de_bord_D80.dxf")
+    for k, t in enumerate(("Tableau de bord ep. 3 mm, vu du pilote (bouton a gauche)", "trou D80 + degagement D56 centre a 17,33 a gauche, 4 trous D4,3 sur D89")): m.add_text(t, height=3, dxfattribs={"layer": "NOTES"}).set_placement((-55, -52-5*k))
+    d.saveas(f"{T_}/Gabarit_tableau_de_bord.dxf")
     # ------------------------------------------------------------ dissipateur
     s, _ = lire("Dissipateur_Instrument"); step(s, f"{U_}/Dissipateur_Instrument.step"); b = bbox(s); X0, Z0, Y0 = -22.52, -53.0, -40.0     # origine : coin avant gauche, bas des ailettes
     with PdfPages(f"{U_}/PLANS_usinage.pdf") as pdf:

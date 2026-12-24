@@ -6,7 +6,9 @@
 >
 > - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante, schéma et circuit identiques. Épaisseur **1,0 mm**, finition ENIG (nappe au pas de 0,3 mm).
 > - `J2` : **JST GH 6 broches couchée**, 1 USB_N, 2 USB_P, 3 +5V_IN, 4 GND, 5 IHM_TX, 6 IHM_RX. Le câble W03 est droit, broche à broche, depuis `J102` de la façade.
-> - `J5` : pas de connecteur, les 2 fils du haut-parleur se soudent dessus.
+> - `J5` : pas de connecteur, 2 pastilles nues au pas de 1,25 mm (empreinte `ecran_rond:Pastilles_HP_1x02_P1.25mm`). Les 2 fils du haut-parleur se soudent dessus.
+> - `L1` : **4,7 µH en boîtier 2520**, Murata DFE252012F-4R7M=P2, en (111,0 ; 103,6). `D2` (protection du 5 V) déplacée en (110,45 ; 90,9). Avec l'ancienne inductance de 4 × 4 mm et l'ancienne place de D2, la fiche du câble W03 ne pouvait pas entrer dans `J2` : elle a maintenant 5 mm libres devant elle, il en faut 3,4.
+> - Le script `outils/rond_r21b.py` garde la trace de cette retouche. Ne pas le relancer, elle est déjà dans le fichier.
 > - `J7` (GPS) : libre.
 
 Reproduction en KiCad 9 de la carte Waveshare **ESP32-S3-Touch-AMOLED-1.75(-G)** (écran AMOLED rond

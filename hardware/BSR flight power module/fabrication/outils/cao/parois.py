@@ -2,7 +2,7 @@
 import sys; sys.path[:0] = ["/home/claude/work/scene", "/home/claude/work/cad3"]
 import scene2, scene, numpy as np, subprocess
 from scipy.spatial import cKDTree
-IMP = ["MountBase", "Support_Ecran_175", "Entretoise_Ecran_175", "RotorSpacer_TDB", "Bague_Rotative_175_TDB", "Capot_Facade_Octo", "Plaque_Fond_Octo", "Cadre_Ventilateur", "Fond_Arriere_Octo", "Montant_Avant", "Berceau_Cellules", "Bride_DTM_haute", "Bride_DTM_basse", "Cloche_MS5611_Statique", "Cloche_MS5611_TE", "Guide_Nappe_Gauche", "Capot_Rouge_SW103", "Bande_LED", "Joue_Encoche_Avant", "Joue_Encoche_Arriere", "Traversee_Pneumatique"]
+IMP = ["MountBase", "Support_Ecran_175", "Entretoise_Ecran_175", "RotorSpacer_TDB", "Bague_Rotative_175_TDB", "Capot_Facade_Octo", "Plaque_Fond_Octo", "Cadre_Ventilateur", "Fond_Arriere_Octo", "Montant_Avant", "Berceau_Cellules", "Bride_DTM_haute", "Bride_DTM_basse", "Cloche_MS5611_Statique", "Cloche_MS5611_TE", "Guide_Nappe_Gauche", "Capot_Rouge_Embase", "Capot_Rouge_Couvercle", "Bande_LED", "Joue_Encoche_Avant", "Joue_Encoche_Arriere", "Traversee_Pneumatique"]
 S = float(sys.argv[1]) if len(sys.argv) > 1 else 0.8; sel = sys.argv[2:] or IMP; P = []; vu = set()
 for p in scene2.parts(True, False):
     b = p["nom"].split("/")[-1]

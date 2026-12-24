@@ -1,6 +1,8 @@
 # Notice de montage — instrument de vol KHEPRI (r21)
 
-24 décembre 2026. À lire avec les plans du dossier [`fabrication`](../README.md). Toutes les pièces, vis et câbles cités ont été modélisés et contrôlés ensemble en 3D ; **aucun exemplaire n'a encore été monté**. Le premier est un prototype : essais à blanc, réglages et contrôle par une personne qualifiée avant toute mise sous tension et avant tout usage en vol.
+24 décembre 2026. À lire avec les plans du dossier [`fabrication`](../README.md). Toutes les pièces, vis et câbles cités ont été modélisés, et le montage a été rejoué en 3D pièce par pièce, dans l'ordre de cette notice ([résultat](CONTROLE_DU_MONTAGE.md)). **Aucun exemplaire n'a encore été monté.** Le premier est un prototype : essais à blanc, réglages et contrôle par une personne qualifiée avant toute mise sous tension et avant tout usage en vol.
+
+**Suivre l'ordre des étapes.** Plusieurs pièces ne passent plus si on en pose une autre avant : elles sont signalées par « avant ».
 
 ## Règles à respecter
 
@@ -25,7 +27,7 @@ Outils particuliers : clé six pans 2,5 mm **à boule** (vis du bus), **douille 
 
 ## 1. Préparer les pièces
 
-1. Poser les inserts au fer (PA12 : 240 à 260 °C) : capot 10 × M2,5 et 4 × M2, cadre du ventilateur 10 × M2,5, fond 10 × M2,5 et 8 × M4, brides Deutsch 4 × M3 chacune, joue arrière 1 × M2,5.
+1. Poser les inserts au fer (PA12 : 240 à 260 °C) : capot 10 × M2,5 et 4 × M2, cadre du ventilateur 10 × M2,5, fond 10 × M2,5 et 8 × M4, brides Deutsch 4 × M3 chacune, joue arrière 1 × M2,5. Tarauder M4 les 4 trous de fixation du capot.
 2. Vérifier à blanc que le capot, le cadre et le fond glissent dans les tôles : 0,12 mm de jeu par côté est prévu. Poncer si besoin.
 3. Tarauder M4 le trou Ø3,3 de chaque barrette DC, puis isoler les barrettes.
 4. Coller les deux cloches sur les MS5611 au mastic polyuréthane, sans boucher l'orifice du capteur. Laisser prendre 24 h.
@@ -53,22 +55,25 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 
 ![Façade éclatée](images/01_facade_eclatee.jpg)
 
-1. Souder les 3 fils W13 (20 mm) sur les pastilles J108 de la façade.
-2. Poser le stator sur le socle, puis le socle sur la face avant de la carte : 3 vis M1,6 × 10 par l'arrière (à raccourcir si elles touchent le fond des taraudages du moteur reçu). Passer les 3 fils du moteur dans le trou H108 et brancher J104.
-3. Brancher la nappe de l'écran 1,64" sur J9 en posant la carte dans le capot. Sortir les fils W13 par la fente à 67,5°. Passer d'abord le câble de l'antenne dans le trou H109, de l'avant vers l'arrière.
-4. Essayer les deux inverseurs à blanc dans le capot, **puis** les souder. Même chose pour la prise USB-C.
-5. Souder W04a sur J106 : rouge 1, noir 2, jaune 3, bleu 4. Gaine sur chaque soudure.
-6. Clipser la fiche W.FL de l'antenne sur le module ESP32 et ranger le mou du câble en une boucle à plat sur la carte, là où il n'y a pas de composant.
-7. Fermer avec la plaque de fond : 4 vis M2 × 8.
-8. Souder W13 sur l'anneau, le retourner dans sa gorge, coller la bande diffusante par-dessus.
+1. Carte de façade, face avant : souder les 3 fils W13 (20 mm) sur les pastilles J108.
+2. Câble W03 : sertir le bout PH et mettre son boîtier. Enfiler les 6 fils **un par un**, par le dessous du socle, dans l'arbre creux. Le boîtier GH, côté écran, se met après.
+3. Brancher W03 sur J102, face avant. Poser le stator sur le socle, puis le socle sur la carte, les 6 fils à plat dans sa rainure : 3 vis M1,6 × 10 par l'arrière (à raccourcir si elles touchent le fond des taraudages du moteur reçu). Passer les 3 fils du moteur dans le trou H108 et brancher J104.
+4. Essayer les deux inverseurs et la prise USB-C à blanc dans le capot, **puis** les souder.
+5. Poser le capot par l'avant, leviers des inverseurs au milieu. Passer d'abord le câble de l'antenne dans le trou H109, de l'avant vers l'arrière, et sortir les fils W13 par la fente à 67,5°.
+6. Écran 1,64" : par la fenêtre du capot, brancher sa nappe sur J9, puis coller la dalle dans sa feuillure, par l'avant (colle souple ou adhésif fin).
+7. Au dos, souder W04a sur J106 : rouge 1, noir 2, jaune 3, bleu 4. Gaine sur chaque soudure.
+8. Clipser la fiche W.FL de l'antenne sur le module ESP32 et ranger le mou du câble en une boucle à plat sur la carte, là où il n'y a pas de composant.
+9. Fermer avec la plaque de fond : 4 vis M2 × 8.
+10. Souder W13 sur l'anneau, le retourner dans sa gorge, coller la bande diffusante par-dessus.
 
 ![Bouton éclaté](images/02_bouton_eclate.jpg)
 
-9. Câble W03 : sertir les deux bouts, mettre le boîtier PH côté façade (J102), enfiler les 6 fils **un par un** dans l'arbre creux, puis mettre le boîtier GH.
-10. Enfiler le rotor et sa fourche. Vérifier qu'il tourne sans frotter et que son aimant d'angle est bien au-dessus du capteur (jeu voisin de 2 mm).
-11. Fixer le porte-écran sur l'arbre (méplat), souder le haut-parleur sur J5, brancher W03 sur J2, visser la carte ronde : 3 vis M2 × 4.
-12. Coller l'entretoise, plier la nappe de la dalle une seule fois, la verrouiller dans J3, coller la dalle, enfiler la bague tournante.
-13. Brancher W01 sur J101 et W02 sur J107.
+11. Enfiler le rotor : le bout fendu de l'arbre se resserre au passage. Presser la fourche, puis la **bague tournante, avant la carte ronde** : ensuite elle ne passe plus. Vérifier que tout tourne sans frotter et que l'aimant d'angle est bien au-dessus du capteur (jeu voisin de 2 mm).
+12. Clipser le porte-écran au bout de l'arbre, sa nervure dans la fente, avec un point de colle.
+13. Souder le haut-parleur sur J5. Mettre dans la carte ronde la **microSD et la pile CR1220** : on n'y accède plus une fois la dalle collée.
+14. Tenir la carte au-dessus de la bague, brancher W03 sur J2, puis la descendre en repliant dessous les 20 mm de mou : 3 vis M2 × 4.
+15. Coller l'entretoise, plier la nappe de la dalle une seule fois, la verrouiller dans J3, coller la dalle.
+16. Brancher W01 sur J101 et W02 sur J107.
 
 ![Façade de dos](images/03_facade_de_dos.jpg)
 
@@ -76,9 +81,9 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 
 ![Base](images/04_base_dissipateur.jpg)
 
-1. Presser la joue avant : ses 4 languettes entrent entre les ailettes, du côté de l'encoche.
-2. Poser le dissipateur dans la tôle du bas : 3 vis fraisées M2,5 × 6 dans le flanc droit.
-3. Visser la joue arrière : 1 vis M2,5 × 6.
+1. Poser le dissipateur dans la tôle du bas : 3 vis fraisées M2,5 × 6 dans le flanc droit.
+2. Presser la joue avant dans l'encoche, en poussant **vers l'avant** : ses 4 languettes entrent entre les ailettes. Elle se pose après la tôle, pas avant.
+3. Poser la joue arrière par l'arrière : 1 vis fraisée M2,5 × 6 à travers le pan coupé de la tôle.
 4. Par-dessous, monter les 6 prises SurLok : 12 vis M3 × 8. Ordre depuis l'avant : rouge, noir, orange, puis rouge, noir, orange.
 
 ## 5. BSR Drive et barrettes de phase
@@ -96,10 +101,10 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 ![Contrôle et ventilateur](images/06_controle_et_ventilateur.jpg)
 
 1. Visser le montant avant (2 vis M3 × 10) et le guide de nappe (1 vis fraisée M3 × 8) sur la face avant du dissipateur.
-2. Brancher W05 sur J30 et W06 sur J31, puis descendre la carte sur les 3 entretoises en engageant son bord avant dans la rainure du montant.
+2. Brancher W05 sur J30 et W06 sur J31, descendre la carte 5 mm en arrière de sa place, puis l'avancer : son bord avant entre dans la rainure du montant.
 3. La serrer avec 3 vis M3 × 6 en HD2, HD4 et HD7.
 4. Mettre le bouchon W18 sur J27. Sans lui, la sortie 24 V des chaussettes reste coupée.
-5. Descendre le ventilateur dans son cadre, puis l'ensemble dans la tôle : l'air va **de l'avant vers le dissipateur**. Brancher W08 sur J25.
+5. Clipser le ventilateur dans son cadre par l'arrière (4 crochets), puis descendre l'ensemble dans la tôle : l'air va **de l'avant vers le dissipateur**. Brancher W08 sur J25.
 
 ## 7. Façade en place
 
@@ -113,20 +118,21 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 
 ![Ensemble arrière](images/08_ensemble_arriere.jpg)
 
-1. Visser les 2 prises SurLok du bus : 8 vis M4 × 8. Rouge à gauche vu de l'avant.
-2. Pour chaque pôle : barrette sur le goujon M8, cosse M8 de W19 (rouge) ou W20 (noir), écrou M8 mince. Serrer **à la douille de 13 par l'avant** : ce n'est plus possible une fois l'ensemble en place. Si le goujon dépasse l'écrou de plus de 5 mm, le recouper.
-3. Monter les 3 traversées pneumatiques avec leur joint (haut du fond : Pt, TE, Ps en partant de la gauche, vu de l'avant).
-4. Fixer les 3 boîtiers Deutsch avec les 2 brides : 8 vis M3 × 10 **par l'intérieur**. Au milieu DTM04-6P, à gauche DTM04-08PA (moteur gauche), à droite DTM04-08PB (moteur droit).
+1. Poser les 3 boîtiers Deutsch par l'extérieur, puis les 2 brides : 8 vis M3 × 10 **par l'intérieur**. Au milieu DTM04-6P, à gauche DTM04-08PA (moteur gauche), à droite DTM04-08PB (moteur droit), vu de l'avant. À faire **avant les prises du bus** : ensuite la bride haute ne passe plus.
+2. Monter les 3 traversées pneumatiques avec leur joint (haut du fond : Pt, TE, Ps en partant de la gauche, vu de l'avant).
+3. Visser les 2 prises SurLok du bus par l'extérieur : 8 vis M4 × 8. Rouge à gauche vu de l'avant.
+4. Mettre **3 vis M4 × 6 dans la semelle basse de chaque barrette avant de la poser** : une fois la barrette sur son goujon, quatre d'entre elles n'entrent plus. Elles tiennent par leur tête.
+5. Pour chaque pôle : barrette sur le goujon M8, cosse M8 de W19 (rouge) ou W20 (noir), écrou M8 mince. Serrer **à la douille de 13 par l'avant** : ce n'est plus possible une fois l'ensemble en place. Si le goujon dépasse l'écrou de plus de 5 mm, le recouper.
 
 ## 9. Pose de l'ensemble arrière
 
 ![Arrière en place](images/09_arriere_en_place.jpg)
 
 1. Brancher W09 sur J26.
-2. Glisser l'ensemble par l'arrière : la semelle basse des barrettes passe entre la Drive et la carte de contrôle, la semelle haute au-dessus. Rien ne doit forcer.
+2. Présenter l'ensemble par l'arrière, **3 à 4 mm plus haut que sa place** : les pointes des 6 vis passent au-dessus des bornes. La semelle basse des barrettes passe entre la Drive et la carte de contrôle, la semelle haute au-dessus. Rien ne doit forcer.
 3. À 3 cm de la position finale, pousser les contacts de W09, W10 et W11 dans leurs boîtiers Deutsch jusqu'au clic, puis poser les cales WM.
-4. Terminer la course. Poser les 6 vis M4 × 6 du bus à la pince, les serrer à la clé à boule par les trous de la semelle haute. Les deux vis à côté des goujons M8 se prennent en biais (20°), par l'extérieur.
-5. Cosses M4 : W19 sur JB1 (+), W20 sur JB2 (−), avec 2 rondelles plates et 1 rondelle ressort sous chaque vis M4 × 6. **Vérifier la polarité à l'ohmmètre.**
+4. Terminer la course, puis descendre : les 6 vis tombent dans leurs bornes. Les serrer à la clé à boule par les trous de la semelle haute. Les deux vis à côté des goujons M8 se prennent en biais (20°), par l'extérieur.
+5. Cosses M4 : W19 sur JB1 (+), W20 sur JB2 (−), glissées à la pince dans l'axe de leur fil, avec 2 rondelles plates et 1 rondelle ressort sous chaque vis M4 × 6. **Vérifier la polarité à l'ohmmètre.**
 6. Tubes silicone 1,6 × 3,2 mm : Pt sur l'embout gauche du HSC (T1) ; TE sur la cloche TE (T2) ; Ps sur le té (T3a), puis cloche statique (T3b) et embout droit du HSC (T3c).
 
 ## 10. Carte de charge PMP
@@ -134,7 +140,7 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 ![PMP](images/10_pmp.jpg)
 
 1. Brancher W07 sur J8 (sous la PMP) **avant** de la poser, puis sur J24 de la carte de contrôle.
-2. Poser la PMP dans la rainure du montant, sur les 2 entretoises et les 2 barrettes : 2 vis M4 × 6 dans les barrettes. Les 2 trous des entretoises restent libres : ils servent à l'étape 11. Film Kapton entre la PMP et la barrette +.
+2. Présenter la PMP en biais, l'arrière relevé d'environ 12 mm, engager son bord avant dans la rainure du montant, puis la rabattre sur les 2 entretoises et les 2 barrettes : 2 vis M4 × 6 dans les barrettes. Les 2 trous des entretoises restent libres : ils servent à l'étape 11. Film Kapton entre la PMP et la barrette +.
 3. Accoupler les deux moitiés du connecteur Nano-Fit et le coller à la tôle avec une mousse adhésive.
 
 ## 11. Cellules de secours
@@ -159,9 +165,16 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 
 ![Fermé](images/12_ferme.jpg)
 
-1. Tôle du haut : 18 vis fraisées M2,5 × 6. Tôle du bas : finir les 18 siennes.
-2. Présenter l'instrument par l'arrière du tableau (trou Ø80, 4 trous Ø4,3) : **4 vis M4 × 8**, 5 mm en prise dans le capot.
-3. Visser le capot rouge de la coupure une fois l'instrument en place.
-4. **Prévoir un appui à l'arrière.** L'instrument pèse environ 1,6 à 1,8 kg et dépasse de 235 mm derrière le tableau : les 4 vis du capot plastique ne doivent pas porter seules cette charge.
+1. Tôle du haut : 18 vis fraisées M2,5 × 6. Tôle du bas : les 15 qui restent.
+2. Découper le tableau au [gabarit](../tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf) : trou Ø80 **agrandi à gauche** par un arc de rayon 28 centré sur le bouton, et 4 trous Ø4,3. Dans un simple trou rond de Ø80, l'instrument ne passe pas : le bouton dépasse de 4,8 mm.
+3. Présenter l'instrument par l'arrière, levier de la coupure en bas pour passer : **4 vis M4 × 8** par l'avant, 5 mm en prise dans le capot.
+
+![Dans le tableau](images/15_tableau_de_bord.jpg)
+
+4. Capot rouge de la coupure : poser l'embase sur le canon de l'inverseur, son ergot dans le trou de la façade, et la serrer avec l'écrou avant. Présenter le couvercle, enfiler l'axe d'acier Ø1,5 × 11 mm par le haut, une goutte de colle au bout. Il s'ouvre vers la droite et ne se ferme que levier en haut (MARCHE).
+
+![Capot rouge ouvert](images/16_capot_rouge.jpg)
+
+5. **Prévoir un appui à l'arrière.** L'instrument pèse environ 1,6 à 1,8 kg et dépasse de 235 mm derrière le tableau : les 4 vis du capot plastique ne doivent pas porter seules cette charge.
 
 ![Arrière fermé](images/13_ferme_arriere.jpg)

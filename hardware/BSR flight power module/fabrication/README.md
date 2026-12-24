@@ -11,9 +11,10 @@
 | [`circuits/`](circuits/LISEZMOI.md) | fabricant de circuits (JLCPCB, PCBWay, Eurocircuits…) | 6 cartes : un `.zip` de gerbers, une nomenclature et un fichier de placement par carte. Épaisseurs et cuivres dans le LISEZMOI |
 | [`tolerie_et_cuivre/`](tolerie_et_cuivre) | tôlier (découpe laser et pliage) | 2 tôles alu 5754 de 1 mm ; 2 barrettes DC en cuivre de 3 mm, 6 barrettes de phase en cuivre de 2 mm, 6 entretoises cuivre. Développés DXF, STEP et plan coté |
 | [`usinage/`](usinage) | usineur | 1 dissipateur aluminium, 3 traversées pneumatiques en laiton |
-| [`impression_3d/`](impression_3d/LISEZMOI.md) | service d'impression, ou votre imprimante | 20 pièces, STL et STEP |
+| [`impression_3d/`](impression_3d/LISEZMOI.md) | service d'impression, ou votre imprimante | 21 pièces, STL et STEP |
 | [`cables/`](cables/LISEZMOI.md) | câbleur, ou vous | 21 faisceaux : longueurs, contacts, table fil à fil, tracé 3D |
-| [`montage/`](montage/NOTICE_DE_MONTAGE.pdf) | la personne qui monte | notice illustrée, 13 étapes |
+| [`montage/`](montage/NOTICE_DE_MONTAGE.pdf) | la personne qui monte | notice illustrée, dans l'ordre vérifié en 3D. Le détail du contrôle est dans [`CONTROLE_DU_MONTAGE.md`](montage/CONTROLE_DU_MONTAGE.md) |
+| [`maquette/`](maquette) | vous, l'usineur, la CAO | assemblage complet en STEP, zippé (80 Mo une fois ouvert) |
 | [`NOMENCLATURE.csv`](NOMENCLATURE.csv) | achats | toutes les pièces hors composants soudés |
 
 ## À régler avant de commander
@@ -23,16 +24,16 @@
 3. **Fusible Schurter 12,5 A** (F2 de la carte de contrôle) : relever le code exact au catalogue.
 4. **Codes LCSC** : laissés vides quand ils n'ont pas pu être vérifiés. Le fabricant les retrouve avec la référence. Trois quartz restent à choisir selon leur spécification.
 5. **Écrans et moteur** : vérifier sur les pièces reçues la nappe des deux dalles et l'entraxe des 3 trous du moteur.
-6. **Tableau de bord** : découpe [`Gabarit_tableau_de_bord_D80.dxf`](tolerie_et_cuivre/Gabarit_tableau_de_bord_D80.dxf). Prévoir un appui à l'arrière.
+6. **Tableau de bord** : découpe [`Gabarit_tableau_de_bord.dxf`](tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf). Un trou rond de Ø 80 ne suffit pas : la bague du bouton et l'anneau lumineux débordent jusqu'à 4,8 mm à gauche. Le gabarit ajoute un dégagement de Ø 56 centré sur le bouton. Prévoir un appui à l'arrière : l'instrument pèse environ 1,7 kg et dépasse de 235 mm derrière le tableau.
 
 ## Ce qui a été vérifié
 
 - 6 cartes : 0 erreur de règles, 0 liaison manquante ; schéma et circuit identiques sur les 4 cartes qui ont un schéma KiCad.
 - Gerbers relus par un second logiciel : contours, couches et perçages cohérents.
 - Taille et tension de chaque composant comparées à son empreinte et à son rail.
-- 1 549 volumes 3D testés deux à deux : aucune collision, hors filetages et pièces serrées voulues.
+- 1 548 volumes 3D testés deux à deux : aucune collision, hors filetages et pièces serrées voulues.
 - Tous les fils et tubes tracés un par un, sans traverser de pièce, avec leur rayon de courbure.
-- Accès des outils, et trajet d'introduction de l'ensemble arrière.
+- Montage rejoué pièce par pièce dans l'ordre de la notice : trajet de chaque pièce, enfichage des 20 fiches, accès des tournevis et des clés, passage de l'instrument dans le tableau de bord. Aucun blocage.
 
 ## Ce qui n'a pas été vérifié
 

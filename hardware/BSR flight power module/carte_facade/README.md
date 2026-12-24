@@ -442,9 +442,12 @@ carte de contrôle :
     **coupure physique de l'alimentation, hors logiciel** (c'est le point de la coupure propulsion ci-dessus : aujourd'hui par
     trame CAN) ; en parler à l'EASA pour compléter la CS. **Décision d'Antoine (9 déc.) : on garde la trame CAN, un contacteur physique
     existera de toute façon ailleurs dans le circuit de puissance.** Aucune modification de carte faite pour l'instant.
-- **Capot rouge** de SW103 (encombrement `Capot_Rouge_SW103`, SolidWorks) : embase serrée sur le canon par l'écrou avant,
-  charnière en haut ; il ne se ferme que levier en bas (MARCHE) et y ramène le levier en se fermant. Son coin haut droit
-  dépasse le disque de 79,6 d'environ 3 mm : il se monte (écrou avant) une fois l'instrument dans le tableau.
+- **Capot rouge** de SW103 (**r21 : vraie pièce articulée**, l'ancien `Capot_Rouge_SW103` n'était qu'un volume plein) :
+  `Capot_Rouge_Embase`, serrée sur le canon par l'écrou avant, avec un ergot dans le trou de détrompage du capot de façade ;
+  `Capot_Rouge_Couvercle`, qui tourne sur un axe d'acier de Ø 1,5 × 11 mm. Charnière **à droite** : en bas, le couvercle
+  ouvert buterait sur la bague du bouton. Il s'ouvre de 0 à 95° et ne se ferme que levier en haut (MARCHE). Fichiers dans
+  [`../fabrication/impression_3d/`](../fabrication/impression_3d/LISEZMOI.md), pose dans la
+  [notice de montage](../fabrication/montage/NOTICE_DE_MONTAGE.md).
 - (r14) Le bout du levier de SW102 en bas dépassait le disque d'environ 2 mm en projection ; le 7211 de r19, centré
   en x 30,28, est plus à l'intérieur du disque.
 - Pour faire la place : vis de tôle du dessus déplacée de x 33 à x 38 (capot, tôle du haut), **J101 décalé de 5 mm vers

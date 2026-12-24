@@ -6,7 +6,7 @@ GH = lambda n: f"JST GHR-{n:02d}V-S + SSHL-002T-P0.2"; PH = lambda n: f"JST PHR-
 # nom : (longueur de coupe, bout A, bout B, remarque)
 D = {
  "W01_Facade_Controle_GH14": (220, GH(14), GH(14), "14 fils de même longueur, gaine tressée 6 mm sur la partie droite"), "W02_Facade_Controle_GH6": (205, GH(6), GH(6), ""),
- "W03_Facade_Ecran_rond": (110, PH(6), GH(6), "passe dans l'arbre Ø3 du bouton : sertir les deux bouts, enfiler les fils un par un, mettre le boîtier GH après passage. Fils AWG 28 Ø ≤ 0,85 et AWG 30 Ø ≤ 0,7 (PTFE ou FEP)"),
+ "W03_Facade_Ecran_rond": (120, PH(6), GH(6), "passe dans l'arbre Ø3 du bouton, à enfiler avant de visser le socle : fils un par un, boîtier GH après passage. Garder 20 mm de mou côté écran pour brancher J2. Fils AWG 28 Ø ≤ 0,85 et AWG 30 Ø ≤ 0,7 (PTFE ou FEP)"),
  "W04a_USB_Facade_NanoFit": (100, "soudé sur J106", "Molex 201444 (fiche mâle volante 2×3) + 201447", "48 V 5 A : AWG 20 souple silicone, gaine sur les soudures"), "W04b_USB_NanoFit_PMP": (45, "Molex 105308-1206 + 105300 + verrou 105325", "soudé sur J10", "48 V 5 A : AWG 20"),
  "W05_Controle_Drive_USB": (100, GH(4), GH(4), "torsader D+ et D−"), "W06_CAN_Drive_Controle": (110, "JST EHR-5 + SEH-001T-P0.6 (contact 1 vide)", PH(4), "torsader CANH et CANL"),
  "W07_Controle_PMP_PH6": (110, PH(6), PH(6), "à brancher sur J8 avant de poser la PMP"), "W08_Ventilateur_Controle": (45, "fils du ventilateur recoupés", "JST XHP-4 + SXH-001T-P0.6 (contact 4 vide)", "vérifier les couleurs du ventilateur reçu : + rouge, − noir, tachy jaune ou blanc"),
@@ -40,5 +40,5 @@ def step_couleur(L, f):
     d = TDocStd_Document(TCollection_ExtendedString("XmlOcaf")); st = XCAFDoc_DocumentTool.ShapeTool_s(d.Main()); ct = XCAFDoc_DocumentTool.ColorTool_s(d.Main())
     for q in L:
         s = TopoDS_Shape(); BRepTools.Read_s(s, "/home/claude/work/cad3/ajouts/"+q["fichier"], BRep_Builder()); l = st.AddShape(s, False); TDataStd_Name.Set_s(l, TCollection_ExtendedString(q["nom"])); ct.SetColor(l, Quantity_Color(*[float(v) for v in q["c"]], Quantity_TOC_RGB), XCAFDoc_ColorType.XCAFDoc_ColorSurf)
-    w = STEPCAFControl_Writer(); w.SetColorMode(True); w.SetNameMode(True); w.Transfer(d, STEPControl_AsIs); print(f, w.Write(f) == IFSelect_RetDone, len(L))
+    STEPCAFControl_Writer(); __import__("OCP.Interface", fromlist=["x"]).Interface_Static.SetIVal_s("write.surfacecurve.mode", 0); w = STEPCAFControl_Writer(); w.SetColorMode(True); w.SetNameMode(True); w.Transfer(d, STEPControl_AsIs); print(f, w.Write(f) == IFSelect_RetDone, len(L))
 A = json.load(open("/home/claude/work/cad3/ajouts/liste.json", encoding="utf-8")); step_couleur([q for q in A if q.get("cable")], OUT+"/KHEPRI_cablage_3D.step")

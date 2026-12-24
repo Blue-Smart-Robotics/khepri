@@ -13,12 +13,15 @@ def loft(w, r, pas, regle):
     w = reech(w, pas); t = np.gradient(w, axis=0); t[0] = w[1]-w[0]; t[-1] = w[-1]-w[-2]; t /= np.linalg.norm(t, axis=1)[:, None]; u = np.cross(t[0], (.31, .52, .79)); l = BRepOffsetAPI_ThruSections(True, regle, 1e-3)
     for i in range(len(w)): u = u-u.dot(t[i])*t[i]; u /= np.linalg.norm(u); l.AddWire(BRepBuilderAPI_MakeWire(BRepBuilderAPI_MakeEdge(gp_Circ(gp_Ax2(gp_Pnt(*T3(w[i])), gp_Dir(*T3(t[i])), gp_Dir(*T3(u))), float(r))).Edge()).Wire())
     l.CheckCompatibility(False); l.Build(); return l.Shape()
+def ecart_trace(s, w, r):
+    """plus grand ecart entre la surface et le rayon du fil, mesure depuis la ligne moyenne (une surface lisse peut deborder entre deux cercles)"""
+    from scipy.spatial import cKDTree; d = cKDTree(reech(w, .12)).query(mesh(s, .04, .25).reshape(-1, 3))[0]; return float(max(d.max()-r, 0))
 def tube_brep(w, r):
     """fil : surface lisse passant par des cercles tous les 2 a 3 mm ; volume controle, sinon troncons regles de 1 mm"""
     vt = math.pi*r*r*float(np.linalg.norm(np.diff(w, axis=0), axis=1).sum())
     for pas, regle in ((2.4, False), (2.0, False), (2.9, False), (1.6, False), (3.4, False), (1.0, True), (.7, True)):
         s = loft(w, r, pas, regle)
-        if len(solids(s)) == 1 and abs(volume(s)/vt-1) < (.05 if regle else .025) and valide(s): STAT[regle] = STAT.get(regle, 0)+1; return s
+        if len(solids(s)) == 1 and abs(volume(s)/vt-1) < (.05 if regle else .025) and valide(s) and ecart_trace(s, w, r) < (.18 if regle else .10): STAT[regle] = STAT.get(regle, 0)+1; return s
     print("!! fil non conforme", volume(s)/vt); return s
 def tube_mesh(w, r, n=10, pas=.9):
     w = reech(w, pas); t = np.gradient(w, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; u = np.cross(t[0], (0.31, .52, .79)); u /= np.linalg.norm(u); R = []

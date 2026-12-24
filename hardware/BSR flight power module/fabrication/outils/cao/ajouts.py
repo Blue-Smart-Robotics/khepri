@@ -12,11 +12,14 @@ m = fuse(m, poly([(-5.2, -49), (-5.2, -46.2), (-12.2, -46.2), (-12.2, -49)], "x"
 for s in (-1, 1): x = 11.2 if s < 0 else 16.5; m = fuse(m, prism([(x, -5.3, -52.9), (x+s*6, -5.3, -52.9), (x, 2.0, -52.9)], (0, 0, 3.0)))      # goussets
 m = fuse(m, box(11.2, 13.2, -60.9, 16.5, 19.0, -52.5)); m = cut(m, box(11.0, 15.25, -61.5, 16.7, 17.05, -58.0))                            # machoire carte de controle
 m = fuse(m, box(-8.0, 29.9, -49.4, 22.0, 35.2, -43.2)); m = cut(m, box(-8.5, 31.85, -50, 22.5, 33.66, -46.05))                              # machoire PMP
+m = cut(m, prism([(-8.5, 33.60, -50.0), (-8.5, 34.10, -50.0), (-8.5, 33.60, -46.05)], (31.0, 0, 0)))                                          # levre haute en depouille (6 deg) : la PMP se presente en biais puis se rabat
 m = fuse(m, prism([(11.2, 29.9, -43.2), (2.0, 29.9, -43.2), (11.2, 22.0, -43.2)], (0, 0, -5.0)))                                             # jambe de force
 m = fuse(m, box(11.2, 22.0, -53, 16.5, 30.0, -43.2)); m = cut(m, box(-9, 29.9, -54, 23, 36, -49.4))
 for x in (4.0, 23.7): m = cut(m, cyl((x, -8.75, -53.5), Z, 1.7, 6))
 m = fillet(m, 1.2, lambda b: abs(b[3]-b[0]) < 1e-3 and abs(b[4]-b[1]) < 1e-3 and b[5]-b[2] < 7.5 and b[1] < -12 and (b[0] < 1 or b[0] > 27))
 ajoute("Montant_Avant", unify(m), NOIR)
+import capot_rouge as cr
+for nom, f, coul in (("Capot_Rouge_Embase", cr.embase, (.70, .06, .06)), ("Capot_Rouge_Couvercle", cr.couvercle, (.78, .07, .07)), ("Axe_Capot_Rouge_1_5x11", cr.axe, INOX)): ajoute(nom, cr.monde(f()), coul)
 def vis(n, d, l, dk, k, s, p, dirv):
     """vis ISO 7380 : p = dessous de tete, dirv = sens de la tige"""
     a = np.array(p, float); u = np.array(dirv, float); t = cyl(a, u, d/2, l); h = common(cyl(a, -u, dk/2, k), sphere(a+u*(dk*dk/8/k-k/2), dk*dk/8/k+k/2)); h = cut(h, cyl(a-u*(k*0.35), -u, s/2, k)); return fuse(t, h)

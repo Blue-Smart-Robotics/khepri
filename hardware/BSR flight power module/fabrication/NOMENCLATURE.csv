@@ -20,7 +20,8 @@
 4. Impression 3D;1;Entretoise_Ecran_175;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;à coller (adhésif double face 0,1 mm)
 4. Impression 3D;1;Bague_Rotative_175_TDB;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;bague tournante, face visible : couche ≤ 0,12 mm
 4. Impression 3D;1;Bande_LED;PETG ou résine translucide;impression_3d/;diffuseur : PETG ou résine translucide
-4. Impression 3D;1;Capot_Rouge_SW103;PA12 teinté ou ASA rouge;impression_3d/;rouge, capot de la coupure
+4. Impression 3D;1;Capot_Rouge_Embase;PA12 teinté ou ASA rouge;impression_3d/;"serrée par l'écrou avant de l'inverseur ; ergot Ø2,2 dans le trou de détrompage du capot"
+4. Impression 3D;1;Capot_Rouge_Couvercle;PA12 teinté ou ASA rouge;impression_3d/;"charnière à droite, axe acier Ø1,5 × 11 mm ; ne ferme que levier en haut (MARCHE)"
 4. Impression 3D;1;Capot_Facade_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"10 inserts M2,5 + 4 inserts M2 ; taraudage M4 des 4 vis de tableau à reprendre"
 4. Impression 3D;1;Plaque_Fond_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;serrée par 4 vis M2×8
 4. Impression 3D;1;Cadre_Ventilateur;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"10 inserts M2,5 ; grille d'aspiration venue de matière"
@@ -64,6 +65,7 @@
 6. Connecteurs de puissance (Amphenol SurLok);1;prise de bus noire (−), 8 mm;SLPIRBTPSB1;fond arrière;
 6. Connecteurs de puissance (Amphenol SurLok);6;fiche de phase coudée, câble 10 mm²;SLPHPM10BSR / BSB / BSO;côté avion;2 de chaque couleur
 6. Connecteurs de puissance (Amphenol SurLok);2;fiche de bus coudée, câble 35 mm²;SLPPB35BSR / BSB;côté avion;1 rouge, 1 noire
+7. Composants achetés;1;axe acier inox Ø 1,5 × 11 mm;corde à piano ou goupille;charnière du capot rouge;une goutte de colle en haut
 7. Composants achetés;1;ventilateur 80 × 25 mm, 24 V, 3 fils;NMB 3110KL (série 24 V, tachymètre);cadre du ventilateur;l'air va de l'avant vers le dissipateur
 7. Composants achetés;1;"dalle AMOLED ronde 1,75"", tactile";CO5300 + CST9217;écran du bouton;nappe 31 voies, pas de 0,3 mm
 7. Composants achetés;1;"dalle AMOLED 1,64""";MS-DO0164FMST02;façade;sa nappe se branche sur J9 (AXE530127)

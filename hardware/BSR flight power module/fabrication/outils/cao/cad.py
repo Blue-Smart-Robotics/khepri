@@ -132,7 +132,7 @@ def write_step(items, path):
     for n, s, c in items:
         l = st.AddShape(s, False); TDataStd_Name.Set_s(l, TCollection_ExtendedString(n))
         if c: ct.SetColor(l, Quantity_Color(*[float(v) for v in c], Quantity_TOC_sRGB), XCAFDoc_ColorSurf)
-    Interface_Static.SetCVal_s("write.step.schema", "AP214IS"); w = STEPCAFControl_Writer(); w.SetNameMode(True); w.SetColorMode(True); 
+    STEPCAFControl_Writer(); Interface_Static.SetCVal_s("write.step.schema", "AP214IS"); Interface_Static.SetIVal_s("write.surfacecurve.mode", 0); w = STEPCAFControl_Writer(); w.SetNameMode(True); w.SetColorMode(True); 
     with silence(): w.Transfer(doc, STEPControl_AsIs); r = w.Write(path)
     return str(r).endswith('RetDone')
 def read_step(path):

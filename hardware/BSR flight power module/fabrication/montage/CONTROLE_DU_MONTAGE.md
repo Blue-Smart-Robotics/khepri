@@ -1,0 +1,82 @@
+# Contrôle du montage, pièce par pièce (r21)
+
+Chaque pièce est amenée à sa place le long du trajet indiqué, avec les formes CAO exactes, contre tout ce qui est déjà monté. Pour chaque vis, un cylindre au diamètre de l'outil vérifie qu'on peut la serrer. Les fils sont souples : seules leurs fiches sont testées.
+
+Script : [`../outils/montage/montage_complet.py`](../outils/montage/montage_complet.py). **C'est un calcul, pas un essai :** aucun exemplaire n'a encore été monté.
+
+| Étape de la notice | Pièce | Corps | Trajet essayé | Passe |
+|---|---|---|---|---|
+| 3 Façade | socle du moteur | 1 | par l'avant | oui |
+| 3 Façade | stator | 1 | par l'avant | oui |
+| 3 Façade | 3 vis M1,6 × 10 | 3 | par l'arrière | oui |
+| 3 Façade | capot de façade, antenne collée | 16 | par l'avant, leviers au milieu | oui |
+| 3 Façade | guide de lumière | 1 | par l'avant | oui |
+| 3 Façade | dalle 1,64" | 1 | par l'avant, nappe déjà sur J9 | oui |
+| 3 Façade | plaque de fond | 1 | par l'arrière | oui |
+| 3 Façade | 4 vis M2 × 8 | 4 | par l'arrière | oui |
+| 3 Façade | anneau LED | 33 | par l'avant | oui |
+| 3 Façade | bande diffusante | 1 | par l'avant | oui |
+| 3 Façade | rotor | 1 | par l'avant | oui |
+| 3 Façade | fourche | 1 | par l'avant | oui |
+| 3 Façade | bague tournante | 1 | par l'avant, avant la carte ronde | oui |
+| 3 Façade | porte-écran et haut-parleur | 2 | par l'avant | oui |
+| 3 Façade | carte ronde | 133 | par l'avant | oui |
+| 3 Façade | 3 vis M2 × 4 | 3 | par l'avant | oui |
+| 3 Façade | entretoise puis dalle ronde | 2 | par l'avant | oui |
+| 4 Base | tôle du bas | 1 | par-dessous (ou dissipateur par-dessus) | oui |
+| 4 Base | 3 vis du flanc | 3 | par la droite | oui |
+| 4 Base | joue avant | 1 | depuis l'encoche, vers l'avant | oui |
+| 4 Base | joue arrière | 2 | par l'arrière | oui |
+| 4 Base | vis de la joue | 1 | par le pan coupé | oui |
+| 4 Base | 6 prises de phase | 6 | par-dessous | oui |
+| 4 Base | 12 vis M3 × 8 | 12 | par-dessous | oui |
+| 5 Drive | mousses, rondelles isolantes | 14 | par-dessus | oui |
+| 5 Drive | BSR Drive avec ses 4 fiches | 270 | par-dessus | oui |
+| 5 Drive | 7 vis M3 × 8 | 7 | par-dessus | oui |
+| 5 Drive | 3 entretoises de 14 mm | 3 | par-dessus | oui |
+| 5 Drive | 6 entretoises cuivre et 6 barrettes | 12 | par-dessus | oui |
+| 5 Drive | 6 écrous M6 | 6 | par-dessus | oui |
+| 5 Drive | 6 vis M4 × 6 | 6 | par-dessus | oui |
+| 6 Contrôle | montant avant | 1 | par l'avant | oui |
+| 6 Contrôle | 2 vis M3 × 10 | 2 | par l'avant | oui |
+| 6 Contrôle | guide de nappe | 1 | par l'avant | oui |
+| 6 Contrôle | vis fraisée M3 × 8 | 1 | par l'avant | oui |
+| 6 Contrôle | carte de contrôle équipée | 276 | 5 mm en arrière, descendre, avancer | oui |
+| 6 Contrôle | 3 vis M3 × 6 | 3 | par-dessus | oui |
+| 6 Contrôle | ventilateur clipsé dans son cadre | 1 | par l'arrière du cadre, 4 crochets | oui |
+| 6 Contrôle | cadre et ventilateur | 12 | par-dessus | oui |
+| 7 Façade | module façade | 354 | par l'avant | oui |
+| 8 Arrière | 3 boîtiers Deutsch | 3 | par l'extérieur | oui |
+| 8 Arrière | bride basse | 5 | par-dessous | oui |
+| 8 Arrière | bride haute | 5 | par-dessus, avant les prises du bus | oui |
+| 8 Arrière | 8 vis M3 × 10 | 8 | par l'intérieur | oui |
+| 8 Arrière | 3 traversées et joints | 6 | par l'extérieur | oui |
+| 8 Arrière | 3 écrous M4 | 3 | par l'intérieur | oui |
+| 8 Arrière | 2 prises du bus | 2 | par l'extérieur | oui |
+| 8 Arrière | 8 vis M4 × 8 | 8 | par l'extérieur | oui |
+| 8 Arrière | 2 barrettes DC, 6 vis M4 × 6 déjà dedans | 8 | par l'intérieur | oui |
+| 8 Arrière | cosses M8 | 4 | par l'intérieur | oui |
+| 8 Arrière | 2 écrous M8 | 2 | douille de 13 courte | oui |
+| 9 Pose arrière | ensemble arrière dans la tôle | 73 | 3,5 mm plus haut, glisser, descendre | oui |
+| 9 Pose arrière | clé à boule sur la vis x 37, z -212 | 1 | clé inclinée de 20° | oui |
+| 9 Pose arrière | clé à boule sur la vis x 26, z -212 | 1 | clé inclinée de 0° | oui |
+| 9 Pose arrière | clé à boule sur la vis x 32, z -204 | 1 | clé inclinée de 0° | oui |
+| 9 Pose arrière | clé à boule sur la vis x 9, z -212 | 1 | clé inclinée de 0° | oui |
+| 9 Pose arrière | clé à boule sur la vis x -3, z -212 | 1 | clé inclinée de 20° | oui |
+| 9 Pose arrière | clé à boule sur la vis x 3, z -204 | 1 | clé inclinée de 0° | oui |
+| 9 Pose arrière | rondelles de JB1 et JB2 | 2 | à la pince, sous la semelle haute | oui |
+| 9 Pose arrière | cosse M4 + | 2 | à la pince, glissée dans l'axe de son fil | oui |
+| 9 Pose arrière | cosse M4 − | 2 | à la pince, glissée dans l'axe de son fil | oui |
+| 9 Pose arrière | 2 vis M4 × 6 (JB1, JB2) | 2 | par-dessus | oui |
+| 10 PMP | carte de charge | 311 | en biais (4,5°), avant dans la rainure, rabattre | oui |
+| 10 PMP | 2 vis M4 × 6 | 2 | par-dessus | oui |
+| 11 Cellules | tiroir | 1 | clipsé par-dessus | oui |
+| 11 Cellules | 2 vis M3 × 6 | 2 | par-dessus | oui |
+| 11 Cellules | 2 cellules et leurs circuits | 4 | par-dessus | oui |
+| 13 Fermeture | tôle du haut | 1 | par-dessus | oui |
+| 13 Fermeture | 33 vis fraisées M2,5 × 6 | 33 | perpendiculaires à chaque pan | oui |
+| 13 Fermeture | instrument dans le tableau | 1438 | par l'arrière, levier de coupure en bas | oui |
+| 13 Fermeture | 4 vis M4 × 8 | 4 | par l'avant | oui |
+| 13 Fermeture | embase du capot rouge | 1 | par l'avant, sous l'écrou de l'inverseur | oui |
+| 13 Fermeture | couvercle rouge, ouverture 0 à 95° | 1 | tourne à droite | oui |
+| 13 Fermeture | axe du capot rouge | 1 | par-dessus | oui |

@@ -211,7 +211,7 @@ l'écrou peuvent rester sous le capot, hors du disque mais dans le carré.
   l'assemblage) ; les vis du cadre du ventilateur et du fond restent à x 33. Développés DXF et STEP des deux tôles refaits
   ([`../carte_facade/doc/archives/toles/`](../carte_facade/doc/archives/toles/)) : ceux du dépôt dataient du 2 décembre, ils rattrapent
   aussi les trois trous des vis du dissipateur déplacés depuis.
-- **Capot rouge** `Capot_Rouge_SW103` (encombrement) : embase serrée sur le canon de SW103 par l'écrou avant, charnière en
+- **Capot rouge** `Capot_Rouge_SW103` (encombrement ; **remplacé en r21** par une embase, un couvercle et un axe, charnière à droite, voir [`../fabrication/`](../fabrication/README.md)) : embase serrée sur le canon de SW103 par l'écrou avant, charnière en
   haut, capot fermé de 12,6 × 15 × 24 ; il ne se ferme que levier en bas (MARCHE) et l'y ramène. Son coin haut droit
   dépasse d'environ 3 mm le disque de 79,6 : il se monte une fois l'instrument dans le tableau. Pièce à dessiner pour de
   bon (impression) ou à acheter (capot pour canon 1/4-40).
