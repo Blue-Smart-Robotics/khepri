@@ -44,7 +44,7 @@ Schottky 30 V SOD-323,D10,D_SOD-323,,BAT54WS-7-F
 protection CAN SOT-23,D11,SOT-23,,"PESD2CAN,215"
 TVS 28 V SMB,D12,D_SMB,,SMBJ28A
 "fusible réarmable 1,5 A 1812, ≥ 33 V",F1,Fuse_1812_4532Metric,,1812L150/33
-"fusible CMS 12,5 A, 125 V continu, 16 x 5,35 mm",F2,Fuse_Schurter_UMT-H_16.2x5.35mm,,"UMT-H 12,5 A (code 3403.… à relever au catalogue)"
+"fusible CMS 12,5 A, 125 V continu, 16 x 5,35 mm",F2,Fuse_Schurter_UMT-H_16.2x5.35mm,,"3403.0285.xx (UMT-H 12,5 A, code à confirmer)"
 Conn_01x06 / M1,J14,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,B6B-PH-K-S(LF)(SN)
 embase JST GH 14 v verticale CMS,J20,JST_GH_BM14B-GHS-TBT_1x14-1MP_P1.25mm_Vertical,,BM14B-GHS-TBT(LF)(SN)
 embase JST PH 2 v verticale CMS,J21,JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical,,B2B-PH-SM4-TB(LF)(SN)

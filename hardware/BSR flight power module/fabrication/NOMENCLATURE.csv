@@ -25,9 +25,9 @@
 4. Impression 3D;1;Capot_Facade_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"10 inserts M2,5 + 4 inserts M2 ; taraudage M4 des 4 vis de tableau à reprendre"
 4. Impression 3D;1;Plaque_Fond_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;serrée par 4 vis M2×8
 4. Impression 3D;1;Cadre_Ventilateur;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"10 inserts M2,5 ; grille d'aspiration venue de matière"
-4. Impression 3D;1;Fond_Arriere_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;10 inserts M2,5, 8 inserts M4, 3 passages M4 des traversées
+4. Impression 3D;1;Fond_Arriere_Octo;PA12 ignifugé, UL 94 V-0 (SLS ou MJF);impression_3d/;10 inserts M2,5, 8 inserts M4, 3 passages M4 des traversées
 4. Impression 3D;1;Montant_Avant;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;tient l'avant de la carte de contrôle
-4. Impression 3D;1;Berceau_Cellules;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;tiroir des 2 cellules
+4. Impression 3D;1;Berceau_Cellules;PA12 ignifugé, UL 94 V-0 (SLS ou MJF);impression_3d/;tiroir des 2 cellules
 4. Impression 3D;1;Bride_DTM_haute;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;4 inserts M3
 4. Impression 3D;1;Bride_DTM_basse;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;4 inserts M3
 4. Impression 3D;1;Guide_Nappe_Gauche;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;1 vis fraisée M3×8
@@ -58,13 +58,20 @@
 5. Visserie et inserts;2;écrou M8 mince, laiton;DIN 439;goujons du bus;
 5. Visserie et inserts;3;écrou M4 mince, laiton;DIN 439;traversées pneumatiques;
 5. Visserie et inserts;3;joint plat Ø 4,2 × Ø 7,4 × 0,8 mm;nitrile ou fibre;traversées pneumatiques;
-6. Connecteurs de puissance (Amphenol SurLok);2;prise de phase rouge, 3,6 mm;SLPHIRMTPSR…;sous le dissipateur;suffixe exact au catalogue
-6. Connecteurs de puissance (Amphenol SurLok);2;prise de phase noire, 3,6 mm;SLPHIRMTPSB…;sous le dissipateur;suffixe exact au catalogue
-6. Connecteurs de puissance (Amphenol SurLok);2;prise de phase orange, 3,6 mm;SLPHIRMTPSO…;sous le dissipateur;suffixe exact au catalogue
+6. Connecteurs de puissance (Amphenol SurLok);1;prise de phase rouge, 3,6 mm, clé 1 (20°);SLPHIRMTPSR1;rangée avant : moteur GAUCHE;le dernier chiffre est la clé : ne pas commander 6 prises identiques
+6. Connecteurs de puissance (Amphenol SurLok);1;prise de phase noire, 3,6 mm, clé 1 (20°);SLPHIRMTPSB1;rangée avant : moteur GAUCHE;le dernier chiffre est la clé : ne pas commander 6 prises identiques
+6. Connecteurs de puissance (Amphenol SurLok);1;prise de phase orange, 3,6 mm, clé 1 (20°);SLPHIRMTPSO1;rangée avant : moteur GAUCHE;le dernier chiffre est la clé : ne pas commander 6 prises identiques
+6. Connecteurs de puissance (Amphenol SurLok);3;fiches de phase coudées, câble 10 mm², clé 1 (20°);SLPHPM10BSR1 / BSB1 / BSO1;côté avion, moteur GAUCHE;1 rouge, 1 noire, 1 orange
+6. Connecteurs de puissance (Amphenol SurLok);1;prise de phase rouge, 3,6 mm, clé 2 (30°);SLPHIRMTPSR2;rangée arrière : moteur DROIT;le dernier chiffre est la clé : ne pas commander 6 prises identiques
+6. Connecteurs de puissance (Amphenol SurLok);1;prise de phase noire, 3,6 mm, clé 2 (30°);SLPHIRMTPSB2;rangée arrière : moteur DROIT;le dernier chiffre est la clé : ne pas commander 6 prises identiques
+6. Connecteurs de puissance (Amphenol SurLok);1;prise de phase orange, 3,6 mm, clé 2 (30°);SLPHIRMTPSO2;rangée arrière : moteur DROIT;le dernier chiffre est la clé : ne pas commander 6 prises identiques
+6. Connecteurs de puissance (Amphenol SurLok);3;fiches de phase coudées, câble 10 mm², clé 2 (30°);SLPHPM10BSR2 / BSB2 / BSO2;côté avion, moteur DROIT;1 rouge, 1 noire, 1 orange
 6. Connecteurs de puissance (Amphenol SurLok);1;prise de bus rouge (+), 8 mm;SLPIRBTPSR0;fond arrière;
 6. Connecteurs de puissance (Amphenol SurLok);1;prise de bus noire (−), 8 mm;SLPIRBTPSB1;fond arrière;
-6. Connecteurs de puissance (Amphenol SurLok);6;fiche de phase coudée, câble 10 mm²;SLPHPM10BSR / BSB / BSO;côté avion;2 de chaque couleur
-6. Connecteurs de puissance (Amphenol SurLok);2;fiche de bus coudée, câble 35 mm²;SLPPB35BSR / BSB;côté avion;1 rouge, 1 noire
+6. Connecteurs de puissance (Amphenol SurLok);2;fiches de bus coudées, câble 35 mm²;SLPPB35BSR0 / SLPPB35BSB1;côté avion;1 rouge, 1 noire
+6. Connecteurs de puissance (Amphenol SurLok);1;fusible continu d'environ 200 A, 58 V au moins, avec son porte-fusible;hors instrument;côté planeur, au plus près de la batterie;OBLIGATOIRE : l'instrument n'a pas de fusible principal
+6. Connecteurs de puissance (Amphenol SurLok);1;contacteur de batterie avec précharge;hors instrument;côté planeur;"OBLIGATOIRE ; sa bobine doit pouvoir être coupée par un organe câblé en dur, à portée du pilote"
+6. Connecteurs de puissance (Amphenol SurLok);2;vis M4 × 10 et rondelles;ISO 7380;appui arrière, flanc droit du dissipateur;la patte d'appui dépend du planeur : à dessiner
 7. Composants achetés;1;axe acier inox Ø 1,5 × 11 mm;corde à piano ou goupille;charnière du capot rouge;une goutte de colle en haut
 7. Composants achetés;1;ventilateur 80 × 25 mm, 24 V, 3 fils;NMB 3110KL (série 24 V, tachymètre);cadre du ventilateur;l'air va de l'avant vers le dissipateur
 7. Composants achetés;1;"dalle AMOLED ronde 1,75"", tactile";CO5300 + CST9217;écran du bouton;nappe 31 voies, pas de 0,3 mm
@@ -73,8 +80,8 @@
 7. Composants achetés;1;haut-parleur 15 × 11 × 3 mm, 8 Ω, 2 W;;support de l'écran rond;
 7. Composants achetés;1;antenne souple 2,4 GHz, 26 × 7 mm environ, câble de 80 à 100 mm;fiche W.FL / MHF III;nervure du capot;pas de fiche U.FL ordinaire
 7. Composants achetés;1;jonc PMMA transparent Ø 3 mm, 8,6 mm;;capot, au-dessus du bouton;guide de lumière
-7. Composants achetés;2;cellule LiPo 404050 avec circuit de protection;4 × 40 × 50 mm;tiroir au-dessus de la PMP;polarité à vérifier au multimètre
-7. Composants achetés;2;CTN 10 kΩ B 3435 à fils isolés;;TH1 et TH2, collées sur les cellules;
+7. Composants achetés;2;cellule LiPo 404050 avec circuit de protection;4 × 40 × 50 mm;tiroir au-dessus de la PMP;"polarité à vérifier au multimètre ; à garder hors du montage jusqu'à l'étape 11"
+7. Composants achetés;2;CTN 10 kΩ B 3435 à fils isolés;;TH1 et TH2 : à souder seules, à coller sur les cellules à l'étape 11;
 7. Composants achetés;4;mousse thermique 1,5 mm : 10 × 48, 10 × 67 et 2 fois 8 × 14 mm;conductivité ≥ 5 W/m·K;entre transistors et dissipateur;
 7. Composants achetés;1;pile CR1220;;carte de l'écran rond;horloge
 7. Composants achetés;1;carte microSD;;carte de l'écran rond;

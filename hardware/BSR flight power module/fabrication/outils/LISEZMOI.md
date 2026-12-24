@@ -7,7 +7,7 @@ Ils ont produit les fichiers r21. Les chemins sont ceux de l'espace de travail d
 | racine | `dump_cartes.py` → `nomenclature.py`, `circuits.py` (gerbers, placement, implantation) ; `metal.py` (tôles, cuivre, usinage) ; `impressions.py` ; `cables_doc.py` ; `images_montage.py` ; `notice_pdf.py` ; `nomenclature_globale.py` ; `portees.py` (cuivre sous les vis) ; `verifref.py` (référence contre empreinte et rail) |
 | `cao/` | pièces de l'instrument : `pieces.py` (pièces corrigées), `ajouts.py` (pièces et vis ajoutées), `trajets.py`, `cables.py`, `faisceaux.py` (câbles) |
 | `scene/` | assemblage 3D, interférences (`verif.py`, `interf.cpp`), jeux (`jeu.cpp`), accès des outils (`acces.py`), introduction de l'ensemble arrière (`glisse.py`) |
-| `montage/` | montage rejoué pièce par pièce : `montage_complet.py` (ordre complet, accès des outils), `fiches.py` (enfichage), `trajet.py` (balayage exact), `etat.py` |
+| `montage/` | montage rejoué pièce par pièce : `montage_complet.py` (ordre complet, accès des outils), `fiches.py` (enfichage), `trajet.py` (balayage exact), `etat.py`, `isol.py` (distance entre pièces nues de potentiels différents) |
 | `web/` | maquette 3D interactive : `web_step.py`, `web_cables.py`, `web_stl.py`, `web_projet.py`, `web_build.py` (étapes de montage), `web_try.py` (démonstration) |
 | `fils/` | recherche de chemin et relaxation des fils (C++) |
 | `routeur/` | routeur des cartes (`kroute.cpp`) et sa préparation |

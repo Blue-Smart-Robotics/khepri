@@ -7,7 +7,8 @@
 ## Règles à respecter
 
 - **Bus continu : 42 à 50,5 V, courant de défaut très élevé.** Travailler batterie débranchée, bagues et montre retirées. Attendre la décharge des condensateurs (tension sous 5 V entre les deux barrettes) avant de toucher.
-- **Barrettes isolées** (gaine thermorétractable ou Kapton) avant le montage final, sauf aux points de contact.
+- **Protection en amont obligatoire.** L'instrument n'a pas de fusible principal. Il faut, au plus près de la batterie du planeur, un fusible continu d'environ 200 A prévu pour au moins 58 V, puis un contacteur avec précharge. Ne jamais brancher ni débrancher les prises SurLok sous tension : elles ne sont pas anti-étincelle, et les condensateurs de l'instrument appellent un très fort courant.
+- **Barrettes isolées** (gaine thermorétractable, ou deux couches de Kapton) avant le montage final, sauf aux points de contact. L'air seul fait 2 mm entre barrettes : assez pour 48 V au sec, pas pour une limaille ou une goutte d'eau.
 - **Cellules lithium** : vérifier la polarité au multimètre avant chaque branchement. Ne jamais les souder ni les percer.
 - **Ne jamais brancher en même temps** la prise USB J1 de la BSR Drive et le câble de J29 : ce sont les mêmes lignes.
 - Cartes manipulées avec bracelet antistatique. Capteurs de pression (HSC, MS5611) : ne pas laver, ne pas souffler dedans.
@@ -31,7 +32,7 @@ Outils particuliers : clé six pans 2,5 mm **à boule** (vis du bus), **douille 
 2. Vérifier à blanc que le capot, le cadre et le fond glissent dans les tôles : 0,12 mm de jeu par côté est prévu. Poncer si besoin.
 3. Tarauder M4 le trou Ø3,3 de chaque barrette DC, puis isoler les barrettes.
 4. Coller les deux cloches sur les MS5611 au mastic polyuréthane, sans boucher l'orifice du capteur. Laisser prendre 24 h.
-5. Coller les deux CTN (10 kΩ, B 3435) chacune sur sa cellule et les souder en TH1 et TH2.
+5. Souder les deux CTN (10 kΩ, B 3435, fils isolés) en TH1 et TH2, **sans les cellules**. Les cellules restent rangées à part jusqu'à l'étape 11.
 6. Capot : couper un jonc PMMA (acrylique) de Ø3 à **8,6 mm**, dépolir le bout intérieur, le coller dans le trou au-dessus du bouton, à fleur de la face avant. C'est lui qui amène la lumière au capteur de luminosité.
 7. Capot : coller l'antenne souple 2,4 GHz sur la nervure ronde, face tournée vers le bouton, sortie du câble côté trou H109. Dans le boîtier en aluminium, derrière la carte, elle ne capterait presque rien.
 8. Sur la carte de contrôle, visser par-dessous les 2 entretoises F-F de 15 mm (HM1, HM2) : 2 vis M3 × 6. Elles porteront la PMP.
@@ -46,10 +47,10 @@ Alimentation de laboratoire limitée en courant. Si la limite est atteinte, coup
 | Contrôle, secours | 2 × 4 V sur J21 et J22 (2 × 0,1 A), sans bus | la carte démarre quand la façade est sur SOL ou VOL |
 | Façade | 5 V, 0,5 A sur J101 (1-3 = +, 4 = −) | 3,3 V sur les deux branches ; programmation par J3 et J103 |
 | Écran rond | USB (J1) | 3,3 V ; programmation par J1 |
-| PMP | **EEPROM U3 programmée** (outil TI du TPS26750), puis source USB-C 5 V, 20 V, enfin 48 V | sortie de charge fixée à **50,5 V** |
+| PMP | **EEPROM U3 programmée** (outil TI du TPS26750). Mettre 3,3 V sur J8 broche 6 (− sur broche 1), puis source USB-C 5 V, 20 V, enfin 48 V | sortie de charge fixée à **50,5 V** ; **0 V dès qu'on retire le 3,3 V** |
 | BSR Drive | 48 V, 0,3 A sur les bornes DC, moteurs débranchés | +5 V, 3,3 V ; programmation par J1 (USB) |
 
-La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à l'état haut.
+La charge est **interdite par défaut**. Elle ne démarre que si la carte de contrôle met `PMP_CHG_EN` (IO12) à l'état haut. Instrument éteint, câble débranché ou programme planté : pas de charge.
 
 ## 3. Module façade
 
@@ -84,7 +85,7 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 1. Poser le dissipateur dans la tôle du bas : 3 vis fraisées M2,5 × 6 dans le flanc droit.
 2. Presser la joue avant dans l'encoche, en poussant **vers l'avant** : ses 4 languettes entrent entre les ailettes. Elle se pose après la tôle, pas avant.
 3. Poser la joue arrière par l'arrière : 1 vis fraisée M2,5 × 6 à travers le pan coupé de la tôle.
-4. Par-dessous, monter les 6 prises SurLok : 12 vis M3 × 8. Ordre depuis l'avant : rouge, noir, orange, puis rouge, noir, orange.
+4. Par-dessous, monter les 6 prises SurLok : 12 vis M3 × 8. Ordre depuis l'avant : rouge **1**, noir **1**, orange **1** (moteur gauche), puis rouge **2**, noir **2**, orange **2** (moteur droit). Le chiffre est la clé de détrompage : avec deux séries identiques, on pourrait inverser les moteurs. Étiqueter les prises GAUCHE et DROIT.
 
 ## 5. BSR Drive et barrettes de phase
 
@@ -131,7 +132,7 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 1. Brancher W09 sur J26.
 2. Présenter l'ensemble par l'arrière, **3 à 4 mm plus haut que sa place** : les pointes des 6 vis passent au-dessus des bornes. La semelle basse des barrettes passe entre la Drive et la carte de contrôle, la semelle haute au-dessus. Rien ne doit forcer.
 3. À 3 cm de la position finale, pousser les contacts de W09, W10 et W11 dans leurs boîtiers Deutsch jusqu'au clic, puis poser les cales WM.
-4. Terminer la course, puis descendre : les 6 vis tombent dans leurs bornes. Les serrer à la clé à boule par les trous de la semelle haute. Les deux vis à côté des goujons M8 se prennent en biais (20°), par l'extérieur.
+4. Terminer la course, puis descendre : les 6 vis tombent dans leurs bornes. **Vérifier à la lampe qu'il reste 2 mm** entre la barrette + et la barrette de phase orange arrière, et que la gaine n'est ni pincée ni coupée. Les serrer à la clé à boule par les trous de la semelle haute. Les deux vis à côté des goujons M8 se prennent en biais (20°), par l'extérieur.
 5. Cosses M4 : W19 sur JB1 (+), W20 sur JB2 (−), glissées à la pince dans l'axe de leur fil, avec 2 rondelles plates et 1 rondelle ressort sous chaque vis M4 × 6. **Vérifier la polarité à l'ohmmètre.**
 6. Tubes silicone 1,6 × 3,2 mm : Pt sur l'embout gauche du HSC (T1) ; TE sur la cloche TE (T2) ; Ps sur le té (T3a), puis cloche statique (T3b) et embout droit du HSC (T3c).
 
@@ -147,19 +148,19 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 
 ![Cellules](images/11_cellules.jpg)
 
-1. Clipser le tiroir sur la PMP et le fixer avec 2 vis M3 × 6, qui traversent la PMP et se prennent dans les entretoises. Coller les 2 cellules 404050 avec un adhésif fin.
+1. Clipser le tiroir sur la PMP et le fixer avec 2 vis M3 × 6, qui traversent la PMP et se prennent dans les entretoises. Coller les 2 cellules 404050 avec un adhésif fin, puis une CTN sur chaque cellule (ruban Kapton) : **TH1 sur la cellule arrière**, qui est au-dessus de l'inductance de la PMP et chauffe le plus, TH2 sur la cellule avant.
 2. Vérifier les polarités, puis brancher W16 (cellule basse) sur J21 et W15 (cellule haute) sur J22.
 3. Coller un film isolant (Kapton ou Nomex) sous la tôle du haut, au-dessus des cellules.
 
 ## 12. Contrôles avant fermeture
 
-- Isolement tôle / bus + et tôle / bus − : plus de 1 MΩ.
+- Isolement à l'ohmmètre, plus de 1 MΩ : tôle / bus +, tôle / bus −, tôle / chaque phase.
 - Pas de court-circuit entre + et − du bus, ni entre deux phases.
 - Continuité de chaque contact Deutsch jusqu'à la carte ([table des fils](../cables/table_des_fils.csv)).
 - Étanchéité de Pt, TE et Ps à la poire, sans dépasser 5 kPa.
 - Ventilateur libre, aucun fil dans les pales.
 - Mise sous tension à 48 V limitée à 0,3 A, moteurs débranchés, inverseur sur SOL : écrans, bouton, anneau, ventilateur, mesures de pression.
-- Charge par la prise de façade : 50,5 V au bus, puis courant au wattmètre.
+- Charge par la prise de façade : 50,5 V au bus, puis courant au wattmètre. **Contrôler qu'elle s'arrête** quand on met l'inverseur sur ARRÊT.
 
 ## 13. Fermeture et pose dans le tableau
 
@@ -175,6 +176,18 @@ La ligne `PMP_CHG_EN` (IO12 de la carte de contrôle) **interdit** la charge à 
 
 ![Capot rouge ouvert](images/16_capot_rouge.jpg)
 
-5. **Prévoir un appui à l'arrière.** L'instrument pèse environ 1,6 à 1,8 kg et dépasse de 235 mm derrière le tableau : les 4 vis du capot plastique ne doivent pas porter seules cette charge.
+5. **Poser un appui à l'arrière.** L'instrument pèse environ 1,6 à 1,8 kg et dépasse de 235 mm derrière le tableau : les 4 vis du capot plastique ne doivent pas porter seules cette charge. Deux taraudages M4 l'attendent dans le flanc droit du dissipateur, à 170 et 212 mm derrière le tableau : 2 vis M4 × 10 à travers la tôle (épaisseur de patte 2 mm au plus). La patte dépend du planeur, elle reste à dessiner.
+6. **Brider les câbles** 35 et 10 mm² à la structure, à moins de 150 mm des prises. Sinon leur poids tire sur les barrettes, et les barrettes sur les bornes soudées.
 
 ![Arrière fermé](images/13_ferme_arriere.jpg)
+
+## 14. Avant de raccorder au planeur
+
+Rien de ce qui suit n'est dans l'instrument. **Ne pas le brancher à une batterie tant que ce n'est pas fait.**
+
+1. **Fusible principal** : environ 200 A, continu, 58 V au moins, au plus près de la batterie.
+2. **Contacteur avec précharge**, commandé par le BMS.
+3. **Coupure câblée en dur.** Le levier sous capot rouge ne coupe rien lui-même : il envoie un signal, que le logiciel transforme en ordre au BMS. Il faut un organe à portée du pilote qui ouvre la bobine du contacteur sans passer par un logiciel.
+4. **Sur ARRÊT, seule la carte de contrôle s'éteint** : la BSR Drive reste alimentée par le bus. Avant tout essai avec un moteur, activer dans la Drive le chien de garde de chaque axe (`enable_watchdog`, `watchdog_timeout`) : sans message pendant 0,5 s, les moteurs doivent se couper.
+5. **Courant moteur limité à 50 A efficaces par phase** (70 A crête), soit environ 2,4 kW par moteur : c'est le courant annoncé pour les bornes REDCUBE. À 3 kW par moteur il en passerait environ 61. N'augmenter qu'après avoir mesuré l'échauffement des bornes au banc.
+6. **Logiciel à écrire et à essayer moteurs déposés** : retour du bouton à zéro exigé avant tout redémarrage ; charge permise seulement si le ventilateur tourne et si les deux CTN sont entre 0 et 45 °C ; coupure des moteurs si le ventilateur s'arrête ou si le dissipateur chauffe trop.

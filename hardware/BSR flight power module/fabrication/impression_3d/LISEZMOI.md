@@ -2,7 +2,7 @@
 
 21 pièces, un exemplaire de chaque. Les fichiers [`STL/`](STL) sont déjà posés dans le bon sens, en millimètres ; les [`STEP/`](STEP) sont dans le repère de l'assemblage. Volume total : 114 cm³.
 
-**Le plus simple** : commander en PA12 (MJF ou SLS), noir. Ce procédé n'a pas besoin de supports et tient la chaleur du dissipateur. En FDM, prendre de l'ASA, à défaut du PETG : couche de 0,2 mm, 4 parois, remplissage 40 %. Pas de PLA, il ramollit derrière un tableau de bord au soleil.
+**Le plus simple** : commander en PA12 (MJF ou SLS), noir, **ignifugé UL 94 V-0** si le fournisseur l'a. Deux pièces l'exigent : `Fond_Arriere_Octo`, qui porte les bornes de la batterie, et `Berceau_Cellules`. Ce procédé n'a pas besoin de supports et tient la chaleur du dissipateur. En FDM, prendre de l'ASA, à défaut du PETG : couche de 0,2 mm, 4 parois, remplissage 40 %. Pas de PLA, il ramollit derrière un tableau de bord au soleil.
 
 Trois exceptions :
 
@@ -12,14 +12,14 @@ Trois exceptions :
 
 | Pièce | Matière | Encombrement (mm) | Volume (cm³) | Supports | À savoir |
 |---|---|---|---|---|---|
-| `Fond_Arriere_Octo` | PA12 MJF noir (conseillé) ou ASA / PETG | 79,8 × 79,8 × 6,1 | 25,29 | non (ponts courts) | 10 inserts M2,5, 8 inserts M4, 3 passages M4 des traversées |
+| `Fond_Arriere_Octo` | **PA12 ignifugé, UL 94 V-0** | 79,8 × 79,8 × 6,1 | 25,29 | non (ponts courts) | 10 inserts M2,5, 8 inserts M4, 3 passages M4 des traversées |
 | `Capot_Facade_Octo` | PA12 MJF noir (conseillé) ou ASA / PETG | 79,8 × 79,8 × 12,0 | 17,62 | oui, dans les poches | 10 inserts M2,5 et 4 inserts M2 ; avant-trous Ø3,5 des 4 vis de tableau à tarauder M4 ; percer à Ø3,1 le guide de lumière si besoin |
 | `Bride_DTM_haute` | PA12 MJF noir (conseillé) ou ASA / PETG | 71,8 × 19,4 × 12,5 | 9,94 | non | 4 inserts M3 |
 | `Bague_Rotative_175_TDB` | PA12 MJF noir (conseillé) ou ASA / PETG | 54,0 × 54,0 × 20,5 | 9,85 | non | bague tournante, face visible : couche ≤ 0,12 mm |
 | `Bride_DTM_basse` | PA12 MJF noir (conseillé) ou ASA / PETG | 71,8 × 19,5 × 12,5 | 9,68 | non | 4 inserts M3 |
 | `Cadre_Ventilateur` | PA12 MJF noir (conseillé) ou ASA / PETG | 79,8 × 79,8 × 34,2 | 7,47 | oui | 10 inserts M2,5 ; grille d'aspiration venue de matière |
 | `Plaque_Fond_Octo` | PA12 MJF noir (conseillé) ou ASA / PETG | 79,8 × 79,8 × 3,6 | 7,2 | non | serrée par 4 vis M2×8 |
-| `Berceau_Cellules` | PA12 MJF noir (conseillé) ou ASA / PETG | 123,8 × 7,7 × 56,5 | 6,15 | oui, légers | tiroir des 2 cellules |
+| `Berceau_Cellules` | **PA12 ignifugé, UL 94 V-0** | 123,8 × 7,7 × 56,5 | 6,15 | oui, légers | tiroir des 2 cellules |
 | `MountBase` | PA12 MJF noir (conseillé) ou ASA / PETG | 43,0 × 43,0 × 22,0 | 4,8 | oui, sous la couronne | socle du moteur ; 3 vis Moteur M1,6 |
 | `Montant_Avant` | PA12 MJF noir (conseillé) ou ASA / PETG | 35,1 × 17,7 × 47,4 | 3,47 | oui | tient l'avant de la carte de contrôle |
 | `RotorSpacer_TDB` | PA12 MJF noir (conseillé) ou ASA / PETG | 41,0 × 43,0 × 5,8 | 2,02 | non | fourche entre rotor et bague |

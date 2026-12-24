@@ -128,7 +128,9 @@ def Dissipateur_Instrument():
     """dissipateur : poche agrandie sous D1 et C78 de la Drive, 2 taraudages M3 en face avant pour le montant"""
     s = orig("Dissipateur_Instrument"); s = cut(s, box(16.9, -5.0, -187.0, 34.3, -2.0, -184.4))
     for x, y in ((4.0, -8.75), (23.7, -8.75), (-17.0, -8.75)): s = cut(s, cyl((x, y, -53.0), (0, 0, -1), 1.25, 9.0))
-    return cut(s, box(-24, -41, -215, -22.52, 0, -50), box(57.18, -41, -215, 59, 0, -50))      # largeur 79,7 mm entre toles
+    s = cut(s, box(-24, -41, -215, -22.52, 0, -50), box(57.18, -41, -215, 59, 0, -50))      # largeur 79,7 mm entre toles
+    for z in Z_APPUI: s = cut(s, cyl((57.3, -8.75, z), (-1, 0, 0), 1.65, 9.1))                 # appui arriere : 2 taraudages M4 dans le flanc droit
+    return s
 def cannele(x, y, z0, L=5.6):
     """embout cannele pour tube 1,6 x 3,2 mm, axe -z a partir de z0 : ame D1,9, deux crans D2,3, bout chanfreine ; percage D0,8 : paroi 0,55 mm"""
     M = (0, 0, -1); b = cyl((x, y, z0), M, .95, L)
@@ -147,7 +149,11 @@ def Cloche_MS5611_TE(): return cloche("Cloche_MS5611_TE")
 @piece
 def Tole_Demi_Octo_Haut():
     """tole du haut : la derniere ouie arriere gauche debouchait dans l'echancrure (languette de 3 mm impossible a plier) : bouchee"""
-    s = orig("Tole_Demi_Octo_Haut"); return unify(fuse(s, box(-23.67, -13.6, -225.4, -22.67, -9.9, -211.9)))
+    s = fuse(orig("Tole_Demi_Octo_Haut"), box(-23.67, -13.6, -225.4, -22.67, -9.9, -211.9), box(-6.0, 40.0, -225.4, 29.0, 41.0, -211.9))      # les 6 ouies arriere du dessus donnaient sur le 48 V nu : bouchees
+    for x in (-3.5, 2.5, 8.5, 14.5, 20.5, 26.5): s = cut(s, box(x-2.2, 39.5, -12.9, x+2.2, 41.5, -5.6))                                # entree d'air : 4,4 x 7,3 au lieu de 3 x 6
+    for y in (-12, -6, 0, 6, 12): s = cut(s, box(-24, y-2.2, -12.9, -22.4, y+2.2, -5.6))
+    for y in (-6, 0, 6, 12): s = cut(s, box(-24, y-2.0, -225.0, -22.4, y+2.0, -212.0))                                                 # sortie : 4 x 13 au lieu de 3 x 13
+    return unify(s)
 ZE0, ZE1 = -62.9, -211.0        # l'encoche des phases, pliee dans la meme tole : fentes de degagement de 1 mm aux deux bouts
 def encoche(z0, z1):
     """paroi, tablette et leurs deux plis (rayon interieur 1 mm, tole de 1 mm), de z0 a z1"""
@@ -159,7 +165,11 @@ def Tole_Demi_Octo_Bas():
     s = orig("Tole_Demi_Octo_Bas"); s = fuse(s, cyl((1.66, -41, -11), (0, 1, 0), 2.7, 1.0)); s = cut(s, cone((XV, -41, -11), (0, 1, 0), 2.5, 1.5, 1.0))
     trous = [cyl((x, -14, z), (0, 1, 0), r, 2) for x, z, r in TROUS_ENCOCHE()]
     s = cut(s, box(-24, -41.5, -212.0, 1.43, -12.4, -61.9)); s = fuse(s, cut(encoche(ZE1, ZE0), *trous)); x, y = coin2(-1, -1, 0.0, 48.51); s = cut(s, cone((x, y, -219.0), (1, 1, 0), 2.51, 1.5, 1.01), cyl((x, y, -219.0), (1, 1, 0), 1.5, 3))
+    for x in (8.5, 14.5, 20.5, 26.5, 32.5, 38.5): s = cut(s, box(x-2.2, -41.5, -12.9, x+2.2, -39.5, -5.6), box(x-2.0, -41.5, -225.0, x+2.0, -39.5, -212.0))
+    for y in (-12, -6, 0, 6, 12): s = cut(s, box(57.0, y-2.2, -12.9, 58.7, y+2.2, -5.6), box(57.0, y-2.0, -225.0, 58.7, y+2.0, -212.0))
+    for z in Z_APPUI: s = cut(s, cyl((56.5, -8.75, z), X_, 2.25, 3))                                                                      # appui arriere : 2 vis M4 dans le flanc droit du dissipateur
     return unify(s)
+Z_APPUI = (-160.9, -203.0); X_ = (1, 0, 0)
 def coin2(cx, cy, u, n): return (XC+cx*(n-u)/Q, cy*(n+u)/Q)
 def TROUS_ENCOCHE():
     """axes des trous de la tablette (embases SurLok 3,6 mm) releves sur la piece d'origine"""
@@ -211,21 +221,21 @@ def barrette_phase(z4, z6):
     for e in (BRepBuilderAPI_MakeEdge(G(a1), G(b1)), BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(G(b1), G(b+6.0*u), G(b2)).Value()), BRepBuilderAPI_MakeEdge(G(b2), G(a2)), BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(G(a2), G(a-3.5*u), G(a1)).Value())): w.Add(e.Edge())
     s = BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(w.Wire(), True).Face(), gp_Vec(0, 2.0, 0)).Shape()
     s = cut(s, cyl((-2.14, 3, z4), (0, 1, 0), 2.15, 5), cyl((-12.67, 3, z6), (0, 1, 0), 3.2, 5))
-    if abs(z6-z4) > 1: s = cut(s, cyl((-2.14, 3, z4+math.copysign(10.0, z6-z4)), (0, 1, 0), 3.6, 5))      # degagement de l'entretoise six pans H7 (barrette O1) ; les 4 longues restent identiques
+    if abs(z6-z4) > 1: s = cut(s, cyl((-2.14, 3, z4+math.copysign(10.0, z6-z4)), (0, 1, 0), 5.25, 5))      # degagement de l'entretoise six pans H7 (barrette O1) : 2 mm d'air ; les 4 longues restent identiques
     return s
 for nom_, z4_, z6_ in (("SR1", -87.0, -74.0), ("SB1", -96.5, -96.5), ("SO1", -106.0, -119.0), ("SR2", -165.5, -152.5), ("SB2", -175.0, -175.0), ("SO2", -184.5, -197.5)):
     PIECES["Barrette_Phase_SLPHIRMTP"+nom_] = (lambda a, b: lambda: barrette_phase(a, b))(z4_, z6_)
 # barrettes du bus DC r21 : simple C a deux plis. La languette en Z vers la carte de controle est supprimee (elle empechait de serrer l'ecrou M8) : JB1 et JB2 sont alimentees par deux fils AWG 14 a cosses (W19, W20)
-def barrette_dc(x0, x1, zg, zd, xs, xm, bas, taraud, encoche=None):
+def barrette_dc(x0, x1, zg, zd, xs, xm, bas, taraud, coins=()):
     """x0..x1 : largeur ; zg / zd : bout avant de la semelle haute a gauche / a droite de xs ; xm : axe du goujon M8 ; bas : 3 vis M4 (x, z) ; taraud : M4 de la vis PMP"""
     X = (1, 0, 0); L = x1-x0; q = lambda yc, zc, sy: cut(common(cyl((x0, yc, zc), X, 5.0, L), box(x0, min(yc, yc+sy*5), zc-5, x1, max(yc, yc+sy*5), zc)), cyl((x0-1, yc, zc), X, 2.0, L+2))
     s = fuse(box(x0, 4.4, -217.1, x1, 7.4, -200.0), box(x0, 9.4, -222.1, x1, 27.0, -219.1), box(x0, 29.0, -217.1, x1, 32.0, max(zg, zd)), q(9.4, -217.1, -1), q(27.0, -217.1, 1))
     s = cut(s, box(x0-1, 28, zg, xs, 33, 0) if zg < zd else box(xs, 28, zd, x1+1, 33, 0))
-    if encoche: s = cut(s, box(encoche[0], 3, encoche[1], x1+1, 8, -199))
+    for c in coins: s = cut(s, prism([(x, 3, z) for x, z in c], (0, 5, 0)))           # coins retires de la semelle basse : 2 mm au moins vers tout autre potentiel
     for x, z in bas: s = cut(s, cyl((x, 3, z), (0, 1, 0), 2.25, 6), cyl((x, 28, z), (0, 1, 0), 2.5, 6))
     return unify(cut(s, cyl((taraud[0], 28, taraud[1]), (0, 1, 0), 1.65, 6), cyl((xm, 17.0, -224), (0, 0, 1), 4.25, 6)))
-PIECES["Barrette_DC_Plus_r21"] = lambda: barrette_dc(-7.17, 13.33, -177.3, -179.9, 2.83, 0.83, [(-2.67, -212.5), (8.83, -212.5), (3.08, -204.5)], (-2.17, -181.55))
-PIECES["Barrette_DC_Moins_r21"] = lambda: barrette_dc(19.83, 41.83, -185.3, -198.55, 28.83, 33.83, [(25.83, -212.5), (37.33, -212.5), (31.58, -204.5)], (24.33, -189.55), (36.18, -202.25))
+PIECES["Barrette_DC_Plus_r21"] = lambda: barrette_dc(-7.17, 13.33, -177.3, -179.9, 2.83, 0.83, [(-2.67, -212.5), (8.83, -212.5), (3.08, -204.5)], (-2.17, -181.55), [[(-8, -207.5), (-7.17, -207.5), (-1.17, -200.0), (-1.17, -199), (-8, -199)], [(4.4, -199), (4.4, -200.0), (6.9, -201.4), (14, -202.9), (14, -199)]])
+PIECES["Barrette_DC_Moins_r21"] = lambda: barrette_dc(19.83, 41.83, -185.3, -198.55, 28.83, 33.83, [(25.83, -212.5), (37.33, -212.5), (31.58, -204.5)], (24.33, -189.55), [[(33.2, -199), (33.2, -200.0), (35.6, -204.6), (43, -204.6), (43, -199)]])
 if __name__ == "__main__":
     import scene_boites
     for n in (sys.argv[1:] or PIECES):

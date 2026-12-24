@@ -7,7 +7,7 @@
 > - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante. Elle n'a pas de schéma KiCad : le contrôle porte sur la liste de connexions reprise d'Altium.
 > - Tension de charge fixée par la carte à **50,5 V** (et non 50,9 V).
 > - Entrée USB-C par `J10`, 4 fils soudés venant de la prise de façade (W04b).
-> - `J8` broche 6 = `CHG_INHIB` : à l'état **haut, la charge est interdite**.
+> - `J8` broche 6 = `PMP_CHG_EN` : à l'état **haut, la charge est permise**. En bas, en l'air ou carte de contrôle éteinte, elle est **interdite**. `Q12` est passé en série dans la commande de `U9`, entre `R1` et `Q2` : aucun composant ajouté. Avant le 24 décembre au soir c'était l'inverse, la charge partait toute seule. Essai de la carte seule : mettre 3,3 V sur `J8.6`.
 > - **`U3` (EEPROM du TPS26750) doit être programmée**, sinon rien ne démarre. `J3` n'est pas monté (trop haut), ses trous restent accessibles.
 > - `R22`, `R23`, `R26`, `R27` = 0 Ω, valeur **déduite** : le fichier Altium ne portait qu'un identifiant interne.
 > - Fixation : 2 vis M4 × 6 dans les barrettes DC, 2 vis M3 × 6 à travers le tiroir des cellules. Aucun cuivre sous les entretoises.
@@ -45,7 +45,7 @@ BSR Drive. **Le dépôt `batterie` n'est pas modifié** (E-dolly garde sa versio
    | 3 | SDA canal 0 | `I2Ct_SDA` (I²C cible du TPS26750, comme J6) |
    | 4 | SCL canal 0 | `I2Ct_SCL` |
    | 5 | INT_PWR | `~{I2Ct_IRQ}` (drain ouvert) |
-   | 6 | CHG_EN | `CHG_EN` — **non relié** : choisir la broche (EN du BQ25756, ILIM_HIZ ou GPIO du TPS26750) |
+   | 6 | PMP_CHG_EN | haut = charge permise, bas = charge interdite (r21, `Q12` vers la commande de `U9`) |
 
 6. **Trous M3** H11 à H15 aux positions des trous de la BSR Drive qui tombent
    hors du bloc PMP : (124,53 ; 66,30), (124,53 ; 104,80), (124,53 ; 147,30),

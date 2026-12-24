@@ -5,11 +5,12 @@
 > **Fichiers à fabriquer : [`../fabrication/`](../fabrication/README.md).** Le texte plus bas est l'historique des révisions ; s'il contredit cet encadré, c'est cet encadré qui est juste.
 >
 > - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante, schéma et circuit identiques.
-> - **Bus DC par fils** : W19 (+) sur `JB1` et W20 (−) sur `JB2`, AWG 16, cosses M8 et M4. Les barrettes ne viennent plus toucher cette carte. Le fusible `F2` (12,5 A, 125 V continu) protège l'entrée.
+> - **Bus DC par fils** : W19 (+) sur `JB1` et W20 (−) sur `JB2`, AWG 16, cosses M8 et M4. Les barrettes ne viennent plus toucher cette carte. Le fusible `F2` (Schurter UMT-H 12,5 A, 3403.0285 à confirmer, 125 V continu, pouvoir de coupure 1 kA) protège l'entrée.
 > - Capteur différentiel HSC tourné, embouts vers l'arrière ; `J26` est une embase Micro-Fit **couchée** (43045-0600), au bord arrière.
 > - `D3` et `D4` : vraies LED 0603. `C10` passe à 50 V : l'ancienne était de 16 V sur un rail de 25 V.
 > - Cellules de secours : **2 LiPo plates 404050** avec circuit de protection, sur `J21` (basse) et `J22` (haute). Les 18650 ne rentraient pas.
-> - `PMP_CHG_EN` (IO12) à l'état **haut interdit la charge**. Malgré son nom, c'est la ligne `CHG_INHIB` de la PMP.
+> - `PMP_CHG_EN` (IO12) à l'état **haut autorise la charge**. À l'état bas, ce qui est le cas carte éteinte, au démarrage ou câble débranché, la charge est **interdite** (la PMP a été recâblée pour cela le 24 décembre au soir). Le programme ne doit la permettre que si le ventilateur tourne et si `TH1` et `TH2` sont entre 0 et 45 °C.
+> - **Le levier `SW103` (capot rouge) ne coupe rien lui-même** : il arrive sur l'extenseur `U42`, et c'est le programme qui envoie l'ordre par CAN. Une coupure câblée en dur, à portée du pilote, reste à prévoir sur le contacteur de la batterie.
 > - Démarrage sans façade : relier `J29` broche 2 à la broche 1 (ou mettre un cavalier sur `J23`).
 > - Aucun cuivre sous les vis `HD2`, `HD4`, `HD7` ni sous les entretoises `HM1`, `HM2`. Fixation : 3 vis M3 × 6 par le dessus.
 > - Non utilisés : `J14`, `J23`, prise d'antenne de l'ESP32 (laisser son Wi-Fi coupé).

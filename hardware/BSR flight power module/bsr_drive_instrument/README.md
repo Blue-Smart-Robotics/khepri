@@ -8,7 +8,9 @@
 > - **2,0 mm d'épaisseur, cuivre de 70 µm sur les 4 couches.** Isolements repris à 0,2 mm (0,17 au minimum) pour ce cuivre épais ; 26 vias percés dans les trous des bornes retirés.
 > - Condensateurs de bus `C11` à `C18` : **EEHZC1J560P** (56 µF, 63 V, 10 × 10,2 mm). Ceux d'origine (12,5 × 13,5 mm) auraient touché la carte de contrôle.
 > - Barrettes de phase redessinées : bout M6 de rayon 6 mm. L'ancienne ne laissait que 0,3 mm de cuivre autour du trou.
-> - Barrettes DC : simple C à 2 plis (`Barrette_DC_Plus_r21`, `Barrette_DC_Moins_r21`). La carte de contrôle est alimentée par deux fils à cosses (W19, W20).
+> - **Bornes de phase : 50 A efficaces** (REDCUBE 746600430). À 3 kW par moteur il en passerait environ 61 : limiter le courant moteur à 50 A efficaces (70 A crête, environ 2,4 kW par moteur) tant que l'échauffement des bornes n'est pas mesuré.
+> - **Chien de garde obligatoire** (`enable_watchdog`, `watchdog_timeout` de chaque axe) : sur ARRÊT, la carte de contrôle s'éteint mais la Drive reste alimentée par le bus. Sans chien de garde, elle peut continuer à faire tourner les moteurs.
+> - Barrettes DC : simple C à 2 plis (`Barrette_DC_Plus_r21`, `Barrette_DC_Moins_r21`), coins coupés pour garder **2 mm d'air** vers les phases, les entretoises et le condensateur `C13`. Le premier dessin passait à 0,01 mm de la barrette orange arrière. La carte de contrôle est alimentée par deux fils à cosses (W19, W20).
 > - `J3` : embase JST EH 5 sur les trous 1 à 5 (bus CAN, W06). `J2` non montée : elle toucherait le dissipateur.
 > - Aucun cuivre sous les têtes de vis ni sous les entretoises : une piste du bus DC passait sous `H9`.
 > - Ordre de montage : celui de la [notice](../fabrication/montage/NOTICE_DE_MONTAGE.md), étapes 5 à 9, remplace ceux donnés plus bas.

@@ -102,11 +102,12 @@ def principal():
         fig = page("Dissipateur", "profilé aluminium 6060/6063 80 × 38,5 mm (semelle 11 mm, ailettes 1,4 mm), barre de 200 mm — quantité 1")
         H = percages(s, 4); a = fig.add_axes([.03, .46, .56, .44]); V, C = vue(s, (0, 1, 0), (0, 0, -1))
         for l in V: a.plot(l[:, 0]+Z0, l[:, 1]*1.0-X0*-1 if False else -(l[:, 1])-X0, "k", lw=.8)
-        R = {"A": [], "B": [], "C": [], "D": []}
+        R = {"A": [], "B": [], "C": [], "D": [], "E": []}
         for d, D_, B, t0, t1 in H:
             if D_[1] == 1 and d == 3.0: R["A"].append((Z0-B[2], B[0]-X0))
             elif D_[1] == 1 and t0 < -12: R["B"].append((Z0-B[2], B[0]-X0))
             elif D_[2] == 1: R["C"].append((B[0]-X0, B[1]-Y0))
+            elif D_[0] == 1 and d > 3.0: R["E"].append((Z0-B[2], B[1]-Y0))
             elif D_[0] == 1: R["D"].append((Z0-B[2], "gauche" if t0 < 0 else "droit"))
         for i, (z, x) in enumerate(sorted(R["A"])): a.text(z+4, x+3, f"A{i+1}", fontsize=7, color="#b02020")
         for i, (z, x) in enumerate(sorted(R["B"])): a.add_patch(plt.Circle((z, x), 1.5, fill=False, ec="#1f5fbf", lw=.7, ls="--")); a.text(z+1.8, x-1, f"B{i+1}", fontsize=7, color="#1f5fbf")
@@ -122,6 +123,7 @@ def principal():
         y = tableau(fig, .63, y-.008, [("Rep.", "taraudage", "de l'avant", "du flanc G")]+[(f"B{i+1}", "M3 par le dessous, prof. 6,5", f2(z), f2(x)) for i, (z, x) in enumerate(sorted(R["B"]))], (0, .035, .235, .285), dy=.0165, fs=7.6, titre="B — 12 taraudages des embases SurLok (depuis la semelle)")
         y = tableau(fig, .63, y-.008, [("Rep.", "taraudage", "du flanc G", "du bas")]+[(f"C{i+1}", "M3, prof. 7 mini, avant-trou Ø2,5 prof. 9", f2(x), f2(y_)) for i, (x, y_) in enumerate(sorted(R["C"]))], (0, .035, .235, .285), dy=.0165, fs=7.6, titre="C — 3 taraudages de la face avant")
         y = tableau(fig, .63, y-.008, [("Rep.", "taraudage", "de l'avant", "flanc")]+[(f"D{i+1}", "M2,5, prof. 6, avant-trou Ø2,05, à 31,25 du bas", f2(z), c) for i, (z, c) in enumerate(sorted(R["D"], key=lambda q: (q[1], q[0])))], (0, .035, .235, .285), dy=.0165, fs=7.6, titre="D — 6 taraudages des flancs (tôles)")
+        y = tableau(fig, .63, y-.008, [("Rep.", "taraudage", "de l'avant", "du bas")]+[(f"E{i+1}", "M4, prof. 8, avant-trou Ø3,3 prof. 9, flanc droit", f2(z), f2(h)) for i, (z, h) in enumerate(sorted(R["E"]))], (0, .035, .235, .285), dy=.0165, fs=7.6, titre="E — 2 taraudages d'appui arrière")
         notes(fig, .63, y-.006, ["Partir du profilé de 200 mm : longueur 157, largeur ramenée à 79,7 (−0,1/0) à parts égales.", "Dessus fraisé : semelle à 35 mm du bas, plateau des MOSFET à 37 mm (Ra 1,6, planéité 0,05),", "bossages à 38,5 mm : les 10 dans le même plan à 0,05 mm. Poches et dégagements : STEP.", "Encoche des embases côté gauche et bas des ailettes à 45° : STEP.", "Anodisation incolore, plateau MOSFET et bossages épargnés. Le STEP fait foi."], fs=8, dy=.0165); pdf.savefig(fig); plt.close(fig)
         # traversee pneumatique
         s, _ = lire("Traversee_Pneumatique"); step(s, f"{U_}/Traversee_Pneumatique.step"); b = bbox(s); fig = page("Traversée pneumatique", "laiton CuZn39Pb3 (CW614N) décolleté — quantité 3 — ne pas imprimer en FDM : la paroi de l'embout intérieur fait 0,5 mm")

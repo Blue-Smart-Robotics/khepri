@@ -21,23 +21,27 @@
 
 1. **Prises SurLok** : commander d'abord une prise de phase et une prise de bus, puis mesurer l'embase et la longueur du goujon. Ces cotes viennent du catalogue. Les barrettes et les trous des tôles en dépendent.
 2. **Inverseurs C&K 7211 et 7101** : choisir le suffixe de contact et d'étanchéité. Contacts dorés conseillés, le courant est très faible.
-3. **Fusible Schurter 12,5 A** (F2 de la carte de contrôle) : relever le code exact au catalogue.
+3. **Fusibles Schurter UMT-H** (F2 du contrôle, F1 de la PMP) : confirmer les codes, et comparer leur pouvoir de coupure de 1 kA au courant de court-circuit de la batterie.
 4. **Codes LCSC** : laissés vides quand ils n'ont pas pu être vérifiés. Le fabricant les retrouve avec la référence. Trois quartz restent à choisir selon leur spécification.
 5. **Écrans et moteur** : vérifier sur les pièces reçues la nappe des deux dalles et l'entraxe des 3 trous du moteur.
 6. **Tableau de bord** : découpe [`Gabarit_tableau_de_bord.dxf`](tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf). Un trou rond de Ø 80 ne suffit pas : la bague du bouton et l'anneau lumineux débordent jusqu'à 4,8 mm à gauche. Le gabarit ajoute un dégagement de Ø 56 centré sur le bouton. Prévoir un appui à l'arrière : l'instrument pèse environ 1,7 kg et dépasse de 235 mm derrière le tableau.
+7. **Côté planeur** : l'instrument n'a ni fusible principal, ni précharge, ni coupure physique. Lire l'[étape 14 de la notice](montage/NOTICE_DE_MONTAGE.md) avant de concevoir le câblage de la batterie. Le levier sous capot rouge n'envoie qu'un signal.
+8. **Plastique ignifugé** (UL 94 V-0) pour `Fond_Arriere_Octo`, qui porte les bornes de la batterie, et `Berceau_Cellules`. Le demander aussi pour les autres pièces noires si le fournisseur l'a.
+9. **Deux séries de prises de phase**, clé 1 à gauche et clé 2 à droite : ne pas commander six prises identiques.
 
 ## Ce qui a été vérifié
 
 - 6 cartes : 0 erreur de règles, 0 liaison manquante ; schéma et circuit identiques sur les 4 cartes qui ont un schéma KiCad.
 - Gerbers relus par un second logiciel : contours, couches et perçages cohérents.
 - Taille et tension de chaque composant comparées à son empreinte et à son rail.
+- Distance entre toutes les pièces nues de potentiels différents (barrettes, écrous, vis, châssis) : 1,9 mm au moins.
 - 1 548 volumes 3D testés deux à deux : aucune collision, hors filetages et pièces serrées voulues.
 - Tous les fils et tubes tracés un par un, sans traverser de pièce, avec leur rayon de courbure.
 - Montage rejoué pièce par pièce dans l'ordre de la notice : trajet de chaque pièce, enfichage des 20 fiches, accès des tournevis et des clés, passage de l'instrument dans le tableau de bord. Aucun blocage.
 
 ## Ce qui n'a pas été vérifié
 
-- **Puissance de 6 kW, échauffement, courant ondulé des condensateurs** : à mesurer au banc, en montant par paliers.
+- **Puissance de 6 kW, échauffement, courant ondulé des condensateurs** : à mesurer au banc, en montant par paliers. Les bornes de phase sont données pour 50 A efficaces, soit environ 2,4 kW par moteur : rester en dessous tant que leur échauffement n'est pas mesuré.
 - Compatibilité électromagnétique, vibrations, tenue mécanique, étanchéité.
 - Hauteurs réelles des connecteurs accouplés, à mesurer sur les premières pièces.
 - La PMP et la BSR Drive n'ont pas de schéma KiCad : leur contrôle porte sur la liste de connexions reprise d'Altium.

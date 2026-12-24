@@ -44,7 +44,7 @@
 1;D11;PESD2CAN;protection CAN SOT-23;PESD2CAN,215;Nexperia;;SOT-23;CMS;dessus;
 1;D12;SMBJ28A;TVS 28 V SMB;SMBJ28A;Littelfuse;;D_SMB;CMS;dessus;
 1;F1;PTC 1.5A 1812;fusible réarmable 1,5 A 1812, ≥ 33 V;1812L150/33;Littelfuse;;Fuse_1812_4532Metric;CMS;dessus;tension ≥ 33 V obligatoire (branche 24 V)
-1;F2;12.5 A 125 Vdc (Schurter UMT-H);fusible CMS 12,5 A, 125 V continu, 16 x 5,35 mm;UMT-H 12,5 A (code 3403.… à relever au catalogue);Schurter;;Fuse_Schurter_UMT-H_16.2x5.35mm;CMS;dessus;ne pas remplacer par un fusible 63 V
+1;F2;12.5 A 125 Vdc (Schurter UMT-H);fusible CMS 12,5 A, 125 V continu, 16 x 5,35 mm;3403.0285.xx (UMT-H 12,5 A, code à confirmer);Schurter;;Fuse_Schurter_UMT-H_16.2x5.35mm;CMS;dessus;"code de conditionnement .xx à choisir ; pouvoir de coupure 1 kA : le comparer au courant de court-circuit de la batterie"
 1;J14;Conn_01x06 / M1;Conn_01x06 / M1;B6B-PH-K-S(LF)(SN);JST;C131342;JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical;traversant;dessus;
 1;J20;JST GH 14 IHM (USB r16);embase JST GH 14 v verticale CMS;BM14B-GHS-TBT(LF)(SN);JST;;JST_GH_BM14B-GHS-TBT_1x14-1MP_P1.25mm_Vertical;CMS;dessus;
 1;J21;Cellule gauche (basse);embase JST PH 2 v verticale CMS;B2B-PH-SM4-TB(LF)(SN);JST;;JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical;CMS;dessus;
