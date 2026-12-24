@@ -1,0 +1,70 @@
+(footprint "REDCUBE_746600430_SMD"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "5df015f7-fa10-4458-aea1-91cedb264717")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "REDCUBE_746600430_SMD"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "dd2c66a8-7952-4f56-993f-482be76a51ed")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9f86efca-97d2-472a-9875-23e9802c789e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "907b83a3-0308-4a54-b9f7-065ed8b3bf1a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 8 8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3ab59969-29ae-4536-af75-45cc074a3082")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/Bibliotheque_kicad/edolly_3D/REDCUBE_746600430_SMD_encombrement.step"
+		(offset
+			(xyz 0 -0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

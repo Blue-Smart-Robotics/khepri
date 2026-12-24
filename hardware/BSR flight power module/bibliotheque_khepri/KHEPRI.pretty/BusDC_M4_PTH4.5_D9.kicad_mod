@@ -1,0 +1,61 @@
+(footprint "BusDC_M4_PTH4.5_D9"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "0da0813b-aed5-4054-8bf9-f275f2c637de")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "BusDC_M4_PTH4.5_D9"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "db716b9c-5fc8-46ca-8198-f65caa2ad1e5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "32c9b95c-2d13-461a-aaa8-ac2642040f15")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "95ef5bc1-fab6-469e-ac7e-d9e4b01eb0cd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 9 9)
+		(drill 4.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f3462720-0d6b-477a-ac00-bd04847c2f4f")
+	)
+	(embedded_fonts no)
+)

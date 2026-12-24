@@ -10,7 +10,7 @@
 		(rev "v1")
 		(company "Blue Smart Robotics")
 	)
-	(lib_symbols
+	(lib_symbols (symbol "Transistor_FET:2N7002" (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "Q" (at 5.08 1.905 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "2N7002" (at 5.08 0 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 5.08 -1.905 0) (effects (font (size 1.27 1.27) (italic yes)) (justify left) (hide yes))) (property "Datasheet" "https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF" (at 5.08 -3.81 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_keywords" "N-Channel Switching MOSFET" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "2N7002_0_1" (polyline (pts (xy 0.254 1.905) (xy 0.254 -1.905)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.254 0) (xy -2.54 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.762 2.286) (xy 0.762 1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.762 0.508) (xy 0.762 -0.508)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.762 -1.27) (xy 0.762 -2.286)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)) (stroke (width 0) (type default)) (fill (type outline))) (circle (center 1.651 0) (radius 2.794) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 2.54 2.54) (xy 2.54 1.778)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 2.54 1.778) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline))) (circle (center 2.54 -1.778) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 2.921 0.381) (xy 3.683 0.381)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "2N7002_1_1" (pin input line (at -5.08 0 0) (length 2.54) (name "G" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 2.54 5.08 270) (length 2.54) (name "D" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at 2.54 -5.08 90) (length 2.54) (name "S" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
 		(symbol "khepri:+VSYS"
 			(power)
 			(pin_numbers
@@ -13038,7 +13038,7 @@
 				)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 50V"
 			(at 177.292 188.976 90)
 			(effects
 				(font
@@ -13348,7 +13348,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100n 100V"
 			(at 71.374 163.576 90)
 			(effects
 				(font
@@ -14931,7 +14931,7 @@
 				)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 50V"
 			(at 188.722 188.976 90)
 			(effects
 				(font
@@ -18014,7 +18014,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2u"
+		(property "Value" "2.2u 100V"
 			(at 37.084 164.846 90)
 			(effects
 				(font
@@ -19186,7 +19186,7 @@
 				)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 50V"
 			(at 167.132 188.976 90)
 			(effects
 				(font
@@ -23153,7 +23153,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "470k 1%"
 			(at 89.916 180.086 90)
 			(effects
 				(font
@@ -24298,7 +24298,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100u"
+		(property "Value" "100u 63V"
 			(at 78.74 165.4809 0)
 			(effects
 				(font
@@ -26733,7 +26733,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100n 50V"
 			(at 157.734 188.976 90)
 			(effects
 				(font
@@ -27284,7 +27284,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2u"
+		(property "Value" "2.2u 100V"
 			(at 48.514 164.846 90)
 			(effects
 				(font
@@ -29028,7 +29028,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2u"
+		(property "Value" "2.2u 100V"
 			(at 59.944 164.846 90)
 			(effects
 				(font
@@ -33362,6 +33362,35 @@
 (wire (pts (xy 215.9 137.16) (xy 210.82 137.16)) (stroke (width 0) (type default)) (uuid "7c1431fd-13d7-4c09-8e30-1e4b4f3f738d"))
 (label "J14_VBUS" (at 210.82 137.16 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a08ef6d7-6e69-45b7-84c1-bfb7f7f0c1cd"))
 (sheet (at 215.9 111.76) (size 40.64 30.48) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "c91240f5-2a43-4641-ad3d-a31c005563e6") (property "Sheetname" "USB façade (r16) : hub, CP2102N, Drive" (at 215.9 111.05000000000001 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Sheetfile" "usb_hub.kicad_sch" (at 215.9 142.83 0) (effects (font (size 1.27 1.27)) (justify left top))) (pin "CP_DP" bidirectional (at 215.9 114.3 180) (uuid "797783b8-0d15-42f6-9fc8-a179355baf72") (effects (font (size 1.27 1.27)) (justify left))) (pin "CP_DN" bidirectional (at 215.9 116.84 180) (uuid "6b4215a2-c549-4e47-90c7-82a379c82a21") (effects (font (size 1.27 1.27)) (justify left))) (pin "CP_VBUS" bidirectional (at 215.9 119.38 180) (uuid "c8a8db00-a9f0-4446-814b-e26fa7488978") (effects (font (size 1.27 1.27)) (justify left))) (pin "ESP_EN" bidirectional (at 215.9 121.92 180) (uuid "d3f67876-f1ba-417e-89b6-b940658cffee") (effects (font (size 1.27 1.27)) (justify left))) (pin "ESP_IO0" bidirectional (at 215.9 124.46 180) (uuid "b453d85c-0538-4291-afff-e5ba41c6af58") (effects (font (size 1.27 1.27)) (justify left))) (pin "CP_DTR" bidirectional (at 215.9 127.0 180) (uuid "5d61f2d6-725d-40d6-a153-73eb53646b62") (effects (font (size 1.27 1.27)) (justify left))) (pin "CP_RTS" bidirectional (at 215.9 129.54 180) (uuid "4d9907fd-ecc6-4b67-ba7a-33baa0ac0062") (effects (font (size 1.27 1.27)) (justify left))) (pin "J14_DP" bidirectional (at 215.9 132.08 180) (uuid "0bff4ed9-fa4d-48cb-a9d1-eb266f9d9e3d") (effects (font (size 1.27 1.27)) (justify left))) (pin "J14_DN" bidirectional (at 215.9 134.62 180) (uuid "97926fa8-010a-4a8c-9f89-4c82572ed0c8") (effects (font (size 1.27 1.27)) (justify left))) (pin "J14_VBUS" bidirectional (at 215.9 137.16 180) (uuid "532f396a-1e67-44b0-a976-3f1055958f68") (effects (font (size 1.27 1.27)) (justify left))) (instances (project "e_dolly" (path "/24f972fb-293c-4f12-be82-724e412ef80b" (page "9")))))
+(wire (pts (xy 20.32 77.47) (xy 20.32 74.93)) (stroke (width 0) (type default)) (uuid "bea078f6-d395-4ad4-9605-14ac18d60ff5"))
+(symbol (lib_id "power:+36V") (at 20.32 74.93 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1e6b090a-d113-4fd5-9e1e-51470724e492") (property "Reference" "#PWRH001" (at 20.32 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+36V" (at 20.32 71.12 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 20.32 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 20.32 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 20.32 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ccd66c01-e8eb-434c-a292-458c12e17596")) (instances (project "e_dolly" (path "/24f972fb-293c-4f12-be82-724e412ef80b" (reference "#PWRH001") (unit 1)))))
+(wire (pts (xy 20.32 85.09) (xy 20.32 87.63)) (stroke (width 0) (type default)) (uuid "533af1d6-872b-42d0-8770-7cbc4c84de89"))
+(global_label "OFF_G" (shape input) (at 20.32 87.63 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e737a66c-0f84-4e7e-ad95-c5d5fdfa40f5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 20.32 87.63 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Device:R") (at 20.32 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "685b6cef-d620-4fad-a2ad-52f0af5e7cad") (property "Reference" "R131" (at 21.59 76.2 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "330k" (at 21.59 78.74000000000001 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 20.32 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 20.32 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Rappel de grille de Q21 depuis le bus" (at 20.32 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "be5f18c3-d88f-484e-a84b-65cc747663c1")) (pin "2" (uuid "e350016e-72cb-443e-a1f0-027b171214a5")) (instances (project "e_dolly" (path "/24f972fb-293c-4f12-be82-724e412ef80b" (reference "R131") (unit 1)))))
+(wire (pts (xy 20.32 100.33) (xy 20.32 97.79)) (stroke (width 0) (type default)) (uuid "d713f14b-8890-43c9-bce4-9752d1cb25d4"))
+(global_label "GND" (shape input) (at 20.32 97.79 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ad575c28-e5f5-4ba3-81c8-418074e6ed44") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 20.32 97.79 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 20.32 107.95) (xy 20.32 110.49)) (stroke (width 0) (type default)) (uuid "dbb496b7-94c3-4861-a516-1042fd39715f"))
+(global_label "OFF_G" (shape input) (at 20.32 110.49 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "defe02db-66a0-4e53-8494-1890822b5ddb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 20.32 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Device:R") (at 20.32 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2e3caa35-6b45-4f1a-9997-eeca6fed5028") (property "Reference" "R132" (at 21.59 99.06 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100k" (at 21.59 101.60000000000001 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 20.32 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 20.32 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Pont de grille de Q21 (12 V max sous 51 V)" (at 20.32 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "efe74550-49e9-453b-9ac4-45ced1cb33f3")) (pin "2" (uuid "95b2e038-d79b-44b5-bae3-dd23261c84a7")) (instances (project "e_dolly" (path "/24f972fb-293c-4f12-be82-724e412ef80b" (reference "R132") (unit 1)))))
+(wire (pts (xy 36.83 81.28) (xy 34.29 81.28)) (stroke (width 0) (type default)) (uuid "e405936d-9277-4f9b-ac2a-b517ee882d0e"))
+(global_label "SW_SEC" (shape input) (at 34.29 81.28 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cfe99062-7862-4955-8b5c-942496f51bdf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 34.29 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 44.45 81.28) (xy 46.99 81.28)) (stroke (width 0) (type default)) (uuid "bd9adc3e-b6a0-484e-8432-eecc1f823b12"))
+(global_label "OFF_G" (shape input) (at 46.99 81.28 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b24b54e-37df-407f-a38d-9dc426fecbc2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 46.99 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Device:D_Schottky") (at 40.64 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f7ef8988-f23d-4b1d-a6eb-4266ec650a2b") (property "Reference" "D10" (at 45.720000000000006 80.01 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "BAT54WS" (at 45.720000000000006 82.55000000000001 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Diode_SMD:D_SOD-323" (at 40.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 40.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Inverseur ferme (SW_SEC a la masse) : Q21 bloque, U2 en marche" (at 40.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ad5b1449-3f91-4ee9-abfd-1bafc020ae35")) (pin "2" (uuid "f0b5ceee-ab6f-47f6-b165-5e65e76b0643")) (instances (project "e_dolly" (path "/24f972fb-293c-4f12-be82-724e412ef80b" (reference "D10") (unit 1)))))
+(wire (pts (xy 40.64 104.14) (xy 38.1 104.14)) (stroke (width 0) (type default)) (uuid "ec84eb1d-4cb5-49b0-83e5-f1fd1768100d"))
+(global_label "OFF_G" (shape input) (at 38.1 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "788bbf09-157d-42ec-a6df-1ccb8263a2bf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 38.1 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 48.26 99.06) (xy 48.26 96.52)) (stroke (width 0) (type default)) (uuid "651d0d14-ac29-4baa-8c82-ede3ff953039"))
+(global_label "U2_EN" (shape input) (at 48.26 96.52 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0f22c17c-bcb0-4eb4-9456-00f6485baf3c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 48.26 96.52 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 48.26 109.22) (xy 48.26 111.76)) (stroke (width 0) (type default)) (uuid "9cdbc85b-0f66-4fd9-ae62-f9d7fab79966"))
+(symbol (lib_id "power:GND") (at 48.26 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a37391b9-a106-4174-ab85-9362f75b83da") (property "Reference" "#PWRH002" (at 48.26 111.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 48.26 114.30000000000001 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 48.26 111.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 48.26 111.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 48.26 111.76 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4a0ce6ea-54d0-47ae-a80c-bcda9c28e7e0")) (instances (project "e_dolly" (path "/24f972fb-293c-4f12-be82-724e412ef80b" (reference "#PWRH002") (unit 1)))))
+(symbol (lib_id "Transistor_FET:2N7002") (at 45.72 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1e07c127-27cc-4a65-a497-61755f31b96a") (property "Reference" "Q21" (at 49.53 97.79 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "2N7002" (at 49.53 100.33000000000001 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 45.72 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 45.72 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Coupe U2 (bus -> 24 V) quand l'inverseur MARCHE est ouvert" (at 45.72 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "3bab8608-1c99-4c32-8790-113006d58ea9")) (pin "3" (uuid "00b30b84-1798-4b04-aced-2f44a5cdc233")) (pin "2" (uuid "e1c4543d-8a7f-493c-808d-4f8ca44254d0")) (instances (project "e_dolly" (path "/24f972fb-293c-4f12-be82-724e412ef80b" (reference "Q21") (unit 1)))))
+(wire (pts (xy 63.5 100.33) (xy 63.5 97.79)) (stroke (width 0) (type default)) (uuid "9bcf3b1b-3570-4aa6-b481-d51c1b28d804"))
+(global_label "GND" (shape input) (at 63.5 97.79 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ae7c42cb-5b7a-45aa-ad66-524a95123dfe") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 63.5 97.79 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(wire (pts (xy 63.5 107.95) (xy 63.5 110.49)) (stroke (width 0) (type default)) (uuid "918b5650-2e64-4d21-8953-fdc12a0c6770"))
+(global_label "U2_EN" (shape input) (at 63.5 110.49 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c059ab25-729d-4931-8931-1d81d3cc5e45") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 63.5 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Device:R") (at 63.5 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1a044994-1a41-4878-a3d0-09a2f8e2898d") (property "Reference" "R130" (at 64.77 99.06 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "18k 1%" (at 64.77 101.60000000000001 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 63.5 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 63.5 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Seuil de U2 : marche a 32 V, arret a 30,4 V" (at 63.5 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "3b9d6e3d-9527-4884-bb5b-488b8423280b")) (pin "2" (uuid "d777f250-81d8-43c0-9a8c-0de33e568c0a")) (instances (project "e_dolly" (path "/24f972fb-293c-4f12-be82-724e412ef80b" (reference "R130") (unit 1)))))
+(text "MARCHE / ARRET DU 24 V (r18)" (exclude_from_sim no) (at 12.7 66.04 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)) (uuid "ca7643a2-ea26-403c-a3d1-ad3c23665d49"))
+(global_label "U2_EN" (shape input) (at 88.9 179.07 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "83497ca8-219a-42f8-90a9-2d1cbb3eb451") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 88.9 179.07 0) (effects (font (size 1.27 1.27)) (hide yes))))
 	(sheet_instances
 		(path "/"
 			(page "1")
