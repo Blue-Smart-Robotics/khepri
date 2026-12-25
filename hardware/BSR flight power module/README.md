@@ -4,7 +4,7 @@ Instrument de vol de KHEPRI : un module de 80 mm de diamètre qui réunit la
 commande moteur, le bus CAN et l'interface pilote dans un seul boîtier à
 dissipateur.
 
-> **À fabriquer : [`fabrication/`](fabrication/README.md)** (r22, 25 décembre 2026). Gerbers, nomenclatures, plans de tôlerie et d'usinage, pièces à imprimer, faisceaux et notice de montage. Prototype jamais monté : à faire relire par une personne qualifiée avant de commander.
+> **À fabriquer : [`fabrication/`](fabrication/README.md)** (r23, 25 décembre 2026). Gerbers, nomenclatures, plans de tôlerie et d'usinage, pièces à imprimer, faisceaux et notice de montage. Prototype jamais monté : à faire relire par une personne qualifiée avant de commander.
 
 ## Architecture
 

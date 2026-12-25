@@ -38,7 +38,7 @@ for bd, o in D.items():
         s, m, fa, l, q = ligne(bd, f); q = REM[bd].get(f["ref"], q)
         if f["dnp"] or f["nobom"]: NM.append((f["ref"], f["val"], fp, q if q.startswith("NON") else "NON MONTÉ")); continue
         if s == "??": print("A COMPLETER", bd, f["ref"], f["val"], fp)
-        G.setdefault((f["val"], fp, s, m, fa, l, q, "CMS" if f["cms"] and not f["th"] else "traversant" if f["th"] and not f["cms"] else "CMS + picots"), []).append((f["ref"], f["side"]))
+        G.setdefault((f["val"], fp, s, m, fa, l, q, "CMS" if f["val"] == "7466005R" or f["cms"] and not f["th"] else "traversant" if f["th"] and not f["cms"] else "CMS + picots"), []).append((f["ref"], f["side"]))
         x, y = (f["cx"], f["cy"]) if fp.startswith("L_7.1x6.6mm") else (f["x"], f["y"]); pos.append((f["ref"], f["val"], fp, x, -y, round(f["rot"], 2), "top" if f["side"] == "F" else "bottom", f["cms"]))
     with open(f"{d}/{bd}_nomenclature.csv", "w", newline="", encoding="utf-8-sig") as h:
         w = csv.writer(h, delimiter=";"); w.writerow(["Quantité", "Repères", "Valeur", "Spécification", "Référence fabricant", "Fabricant", "Code LCSC", "Empreinte", "Montage", "Face", "Remarque"])

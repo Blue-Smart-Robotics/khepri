@@ -9,9 +9,10 @@
 2. Tôlerie et cuivre;1;tôle demi-octogone du bas, alu 5754 H111, 1 mm;Tole_Demi_Octo_Bas;tolerie_et_cuivre/;
 2. Tôlerie et cuivre;1;barrette DC +, cuivre Cu-ETP 3 mm, 2 plis, 1 trou M4;Barrette_DC_Plus_r21;tolerie_et_cuivre/;à isoler avant montage
 2. Tôlerie et cuivre;1;barrette DC −, cuivre Cu-ETP 3 mm, 2 plis, 1 trou M4;Barrette_DC_Moins_r21;tolerie_et_cuivre/;à isoler avant montage
-2. Tôlerie et cuivre;4;barrette de phase longue, cuivre Cu-ETP 2 mm;Barrette_Phase_longue;tolerie_et_cuivre/;2 se montent retournées
-2. Tôlerie et cuivre;2;barrette de phase courte, cuivre Cu-ETP 2 mm;Barrette_Phase_courte;tolerie_et_cuivre/;
-2. Tôlerie et cuivre;6;entretoise de phase, cuivre;Entretoise_Phase_Cu;tolerie_et_cuivre/;
+2. Tôlerie et cuivre;2;barrette de phase, prises rouges, cuivre Cu-ETP 2 mm;Barrette_Phase_rouge;tolerie_et_cuivre/;
+2. Tôlerie et cuivre;2;barrette de phase, prises noires, cuivre Cu-ETP 2 mm;Barrette_Phase_noire;tolerie_et_cuivre/;
+2. Tôlerie et cuivre;2;barrette de phase, prises orange, cuivre Cu-ETP 2 mm;Barrette_Phase_orange;tolerie_et_cuivre/;
+2. Tôlerie et cuivre;6;entretoise de phase à épaulement, cuivre, 8,9 mm;Entretoise_Phase_Cu;tolerie_et_cuivre/;
 3. Usinage;1;dissipateur aluminium;Dissipateur_Instrument;usinage/;
 3. Usinage;3;traversée de cloison double embout, laiton;Traversee_Pneumatique;usinage/;
 4. Impression 3D;1;MountBase;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"socle du moteur ; 3 vis Moteur M1,6"
@@ -43,7 +44,7 @@
 5. Visserie et inserts;19;vis M3 × 8 à tête bombée;ISO 7380;prises de phase (12), BSR Drive (7);
 5. Visserie et inserts;10;vis M3 × 10 à tête bombée;ISO 7380;brides Deutsch (8), montant avant (2);
 5. Visserie et inserts;1;vis fraisée M3 × 8;ISO 10642;guide de nappe;
-5. Visserie et inserts;16;vis M4 × 6 à tête bombée;ISO 7380, acier 10.9;phases (6), bus DC (6), JB1 et JB2 (2), PMP (2);
+5. Visserie et inserts;10;vis M4 × 6 à tête bombée;ISO 7380, acier 10.9;bus DC (6), JB1 et JB2 (2), PMP (2);
 5. Visserie et inserts;12;vis M4 × 8 à tête bombée;ISO 7380;prises du bus (8), tableau de bord (4);"tableau de 3 mm ; plus épais : allonger d'autant"
 5. Visserie et inserts;31;insert laiton M2,5, longueur 4 mm, Ø ext. 3,6;à chaud;capot (10), cadre (10), fond (10), joue arrière (1);
 5. Visserie et inserts;4;insert laiton M2, longueur 3 mm, Ø ext. 3,2;à chaud;capot;
@@ -54,7 +55,9 @@
 5. Visserie et inserts;10;rondelle isolante M3, 7 × 1 mm;polyamide ou PEEK;entre la BSR Drive et le dissipateur;
 5. Visserie et inserts;4;rondelle plate M4;ISO 7089;JB1 et JB2;
 5. Visserie et inserts;2;rondelle ressort M4;DIN 127;JB1 et JB2;
-5. Visserie et inserts;6;écrou M6 mince, laiton;DIN 439;goujons de phase;
+5. Visserie et inserts;6;vis M5 × 8 à tête basse;DIN 7984, acier 8.8 zingué;bornes de phase;2 N·m, 2,2 au maximum
+5. Visserie et inserts;6;rondelle M5 étroite, Ø 9;DIN 433;bornes de phase;pas de rondelle plus large
+5. Visserie et inserts;6;écrou M6 à collet, laiton, sur plan;Ecrou_M6_collet (tolerie_et_cuivre/);goujons de phase;pièce tournée
 5. Visserie et inserts;2;écrou M8 mince, laiton;DIN 439;goujons du bus;
 5. Visserie et inserts;3;écrou M4 mince, laiton;DIN 439;traversées pneumatiques;
 5. Visserie et inserts;3;joint plat Ø 4,2 × Ø 7,4 × 0,8 mm;nitrile ou fibre;traversées pneumatiques;

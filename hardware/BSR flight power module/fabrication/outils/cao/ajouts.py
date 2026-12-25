@@ -41,6 +41,16 @@ ajoute("Berceau_Cellules", unify(b), NOIR)
 for i, (z0, z1) in enumerate(((-98.9, -56.4), (-145.6, -103.0))):
     c = fillet(box(-7.6, 34.5, z0, 42.3, 38.5, z1-3.0), 1.2, lambda b: abs(b[5]-b[2]) > 5 and b[3]-b[0] < 0.01); ajoute(f"Cellule_LiPo_404050_{i+1}", c, (.75, .77, .80)); ajoute(f"Circuit_PCM_{i+1}", box(-6, 35.4, z1-2.9, 40.6, 37.6, z1), (.1, .35, .15))
 for i, (x, z) in enumerate(((5.33, -154.05), (24.83, -173.05))): ajoute(f"Vis_M3x6_PMP_{i+1}", vis("", 3, 6, 5.7, 1.65, 2, (x, 34.4, z), (0, -1, 0)), INOX)
+# --- phases r23 : borne M5, vis basse DIN 7984 M5 x 8 + rondelle etroite, entretoise a epaulement, ecrou M6 a collet
+from pieces import BORNES, XT, YB
+Y_ = (0, 1, 0); CU = (.78, .42, .20); LAIT = (.83, .68, .30)
+def six(af, p, h): r = af/3**.5; return prism([(p[0]+r*math.cos(math.radians(60*i)), p[1], p[2]+r*math.sin(math.radians(60*i))) for i in range(6)], (0, h, 0))
+for n_, (z4, z6) in BORNES.items():
+    ajoute("REDCUBE_7466005R_"+n_, cut(fuse(cyl((XT, 1.4, z4), Y_, 4.5, 5.0), cyl((XT, .4, z4), Y_, 3.0, 1.0)), cyl((XT, 0, z4), Y_, 2.1, 8)), LAIT)
+    ajoute("Entretoise_Phase_Cu_r23_"+n_, cut(fuse(cyl((-12.67, -2.5, z6), Y_, 4.5, 5.0), cyl((-12.67, 2.4, z6), Y_, 5.5, 4.0)), cyl((-12.67, -3, z6), Y_, 3.2, 11)), CU)
+    ajoute("Rondelle_M5_etroite_DIN433_"+n_, cut(cyl((XT, YB+2, z4), Y_, 4.5, 1.0), cyl((XT, YB+1, z4), Y_, 2.65, 3)), INOX)
+    ajoute("Vis_Phase_M5x8_DIN7984_"+n_, cut(fuse(cyl((XT, YB+3, z4), Y_, 4.25, 3.5), cyl((XT, YB-5, z4), Y_, 2.5, 8.05)), six(3.0, (XT, YB+4.5, z4), 3)), INOX)
+    ajoute("Ecrou_M6_collet_laiton_"+n_, cut(fuse(six(10.0, (-12.67, YB+2, z6), 3.2), cyl((-12.67, YB+.2, z6), Y_, 4.0, 1.9)), cyl((-12.67, YB-1, z6), Y_, 3.02, 9)), LAIT)
 # --- mousses thermiques 1,5 mm comprimees entre dissipateur (y -3,0) et boitiers
 for i, (x0, x1, z0, z1, y) in enumerate(((3.2, 13.5, -122.2, -74.6, -1.72), (3.2, 13.3, -200.6, -133.8, -1.72), (24.4, 32.4, -101.6, -87.6, -1.89), (24.4, 32.4, -183.9, -170.0, -1.89))): ajoute(f"Mousse_Thermique_{i+1}", box(x0, -3.0, z0, x1, y, z1), (.45, .62, .78))
 # --- haut-parleur rond Visaton K 28 WP 8 ohm (O28 x 5,5) dans la bague de la plaque de fond, membrane vers l'arriere

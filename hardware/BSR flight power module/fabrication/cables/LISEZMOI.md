@@ -1,4 +1,4 @@
-# Faisceaux et tubes (r22)
+# Faisceaux et tubes (r23)
 
 - [`table_des_faisceaux.csv`](table_des_faisceaux.csv) : 20 faisceaux électriques, la nappe de l'écran rond et 5 tubes. Longueur de coupe, connecteur et contact de chaque bout.
 - [`table_des_fils.csv`](table_des_fils.csv) : chaque fil, de quelle broche à quelle broche, signal, section et couleur.

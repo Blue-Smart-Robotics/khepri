@@ -6,9 +6,9 @@ import ezdxf, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from shapely.geometry import Polygon, Point
 from shapely.ops import unary_union
-from OCP.STEPControl import STEPControl_Writer, STEPControl_AsIs
+from OCP.STEPControl import STEPControl_Writer, STEPControl_AsIs; from OCP.TopoDS import TopoDS_Shape; from OCP.BRepTools import BRepTools; from OCP.BRep import BRep_Builder
 OUT = sys.argv[1]; T_, U_ = OUT+"/tolerie_et_cuivre", OUT+"/usinage"; [os.makedirs(d, exist_ok=True) for d in (T_, U_)]
-REV = "KHEPRI, instrument de vol — r21 — 24 décembre 2026"
+REV = "KHEPRI, instrument de vol — r23 — 25 décembre 2026"
 def step(s, f): w = STEPControl_Writer(); w.Transfer(s, STEPControl_AsIs); w.Write(f)
 def dxf(f, ext, inter, cercles, fraises=(), plis=(), note=""):
     d = ezdxf.new("R2010"); d.units = 4; m = d.modelspace()
@@ -71,16 +71,18 @@ def principal():
     with PdfPages(f"{T_}/PLANS_tolerie_et_cuivre.pdf") as pdf:
         for a in (("Tole_Demi_Octo_Haut", lambda n, c, A: n[1]*A, 1.0, "aluminium 5754-H111", "Demi-tôle du haut", P_T), ("Tole_Demi_Octo_Bas", lambda n, c, A: -n[1]*A, 1.0, "aluminium 5754-H111", "Demi-tôle du bas", P_T), ("Barrette_DC_Plus_r21", lambda n, c, A: A, 3.0, "cuivre Cu-ETP", "Barrette du bus DC, pôle +", P_B), ("Barrette_DC_Moins_r21", lambda n, c, A: A, 3.0, "cuivre Cu-ETP", "Barrette du bus DC, pôle −", P_B)):
             fig = piece_pliee(*a); pdf.savefig(fig); plt.close(fig)
-        # barrettes de phase : plates
-        G = {n: deplie(lire(n)[0], lambda n_, c, A: n_[1]*A, 2.0, verbeux=False) for n in ("Barrette_Phase_SLPHIRMTPSR1", "Barrette_Phase_SLPHIRMTPSB1")}
+        # barrettes de phase : plates, trois formes (une par couleur de prise)
+        F3 = (("Barrette_Phase_SLPHIRMTPSR1", "Barrette_Phase_rouge", "prises rouges (R1, R2)"), ("Barrette_Phase_SLPHIRMTPSB1", "Barrette_Phase_noire", "prises noires (B1, B2)"), ("Barrette_Phase_SLPHIRMTPSO1", "Barrette_Phase_orange", "prises orange (O1, O2)"))
         fig = page("Barrettes de phase", "cuivre Cu-ETP, épaisseur 2 mm — pièces plates, découpe laser fibre, jet d'eau ou fraisage")
-        for i, (src, nom, q, txt) in enumerate((("Barrette_Phase_SLPHIRMTPSR1", "Barrette_Phase_longue", 4, "4 pièces : 2 montées telles quelles (R1, R2), 2 retournées (O1, O2)"), ("Barrette_Phase_SLPHIRMTPSB1", "Barrette_Phase_courte", 2, "2 pièces (B1, B2)"))):
-            P = G[src]["contour"]; P = max(P.geoms, key=lambda g: g.area) if hasattr(P, "geoms") else P; x0, y0, x1, y1 = P.bounds; E = [(x-x0, y-y0) for x, y in P.simplify(.004).exterior.coords]; H = [((h[1][0]-x0, h[1][1]-y0), h[2]) for h in G[src]["trous"]]; step(lire(src)[0], f"{T_}/{nom}.step"); dxf(f"{T_}/{nom}.dxf", E, [], H, note=f"{nom} cuivre 2 mm x{q}")
-            a = fig.add_axes([.06+.33*i, .30, .28, .55]); a.plot(*np.array(E).T, "k", lw=1.2); W, Ht = x1-x0, y1-y0
-            for c, r in H: a.add_patch(plt.Circle(c, r, fill=False, ec="k", lw=1)); a.plot(*c, "+", color="#b02020"); a.text(c[0], c[1]+r+.7, f"Ø{f2(2*r)}\n({f2(c[0])} ; {f2(c[1])})", fontsize=8, ha="center", color="#b02020")
-            cote(a, (0, 0), (W, 0), -2.4); cote(a, (0, 0), (0, Ht), -2.4); a.set_aspect("equal"); a.axis("off"); a.set_xlim(-5, 25); a.set_ylim(-5, 25); a.set_title(f"{nom}  × {q}\n{txt}", fontsize=10); RESUME[nom] = (round(W, 2), round(Ht, 2), 0, len(H))
-        a = fig.add_axes([.72, .40, .24, .38]); a.set_aspect("equal"); a.axis("off"); a.add_patch(plt.Circle((0, 0), 4.5, fill=False, ec="k", lw=1.2)); a.add_patch(plt.Circle((0, 0), 3.2, fill=False, ec="k", lw=1.2)); cote(a, (-4.5, 0), (4.5, 0), -7, "Ø9"); a.text(0, 0, "Ø6,4", ha="center", va="center", fontsize=9, color="#b02020"); a.add_patch(plt.Rectangle((-4.5, 7), 9, 6.9, fill=False, ec="k", lw=1.2)); cote(a, (4.5, 7), (4.5, 13.9), 7.5, "6,90 ±0,03"); a.set_xlim(-8, 11); a.set_ylim(-9, 16); a.set_title("Entretoise_Phase_Cu  × 6\nrond cuivre Ø9, percé Ø6,4, faces parallèles", fontsize=10)
-        notes(fig, .06, .24, ["Matière : cuivre Cu-ETP. Ébavurer, casser les angles 0,2 mm, étamer ou argenter les portées.", "Entretoises : les six doivent avoir la même hauteur à 0,03 mm près, sinon la barrette force sur la borne REDCUBE.", "Bout M6 en R6 (r21) : l'ancienne barrette, large de 7 mm partout, ne gardait que 0,3 mm de cuivre autour du trou Ø6,4.", "Isoler le chant et le dessus des barrettes de phase (vernis ou Kapton) : 58 V à 3 mm des vis du dissipateur."]); pdf.savefig(fig); plt.close(fig)
+        for i, (src, nom, txt) in enumerate(F3):
+            g = deplie(lire(src)[0], lambda n_, c, A: n_[1]*A, 2.0, verbeux=False); P = g["contour"]; P = max(P.geoms, key=lambda q: q.area) if hasattr(P, "geoms") else P; x0, y0, x1, y1 = P.bounds; E = [(x-x0, y-y0) for x, y in P.simplify(.004).exterior.coords]; H = [((h[1][0]-x0, h[1][1]-y0), h[2]) for h in g["trous"]]; step(lire(src)[0], f"{T_}/{nom}.step"); dxf(f"{T_}/{nom}.dxf", E, [], H, note=f"{nom} cuivre 2 mm x2")
+            a = fig.add_axes([.03+.325*i, .47, .29, .40]); a.plot(*np.array(E).T, "k", lw=1.2); W, Ht = x1-x0, y1-y0
+            for c, r in H: a.add_patch(plt.Circle(c, r, fill=False, ec="k", lw=1)); a.plot(*c, "+", color="#b02020"); a.text(c[0], c[1]+r+.4, f"Ø{f2(2*r)} ({f2(c[0])} ; {f2(c[1])})", fontsize=7, ha="center", color="#b02020")
+            cote(a, (0, 0), (W, 0), -2.4); cote(a, (0, 0), (0, Ht), -2.4); a.set_aspect("equal"); a.axis("off"); a.set_xlim(-5, 27); a.set_ylim(-5, 27); a.set_title(f"{nom}  × 2\n{txt}", fontsize=10); RESUME[nom] = (round(W, 2), round(Ht, 2), 0, len(H))
+        R_ = lambda a, x, y, w, h, **k: a.add_patch(plt.Rectangle((x, y), w, h, fill=False, ec="k", lw=1.2, **k)); L_ = lambda a, *q: a.plot([q[0], q[2]], [q[1], q[3]], color=".45", lw=.7, ls="--")
+        a = fig.add_axes([.04, .07, .27, .33]); R_(a, -4.5, 0, 9, 4.9); R_(a, -5.5, 4.9, 11, 4); [L_(a, x, 0, x, 8.9) for x in (-3.2, 3.2)]; cote(a, (-4.5, 0), (4.5, 0), -2, "Ø9"); cote(a, (-5.5, 8.9), (5.5, 8.9), 10.9, "Ø11"); cote(a, (5.5, 0), (5.5, 8.9), 8.5, "8,90 ±0,03"); cote(a, (-5.5, 0), (-5.5, 4.9), -8, "4,9"); a.text(0, 3.4, "Ø6,4", fontsize=8, ha="center", color="#b02020"); a.set_xlim(-13, 15); a.set_ylim(-5, 14); a.set_aspect("equal"); a.axis("off"); a.set_title("Entretoise_Phase_Cu  × 6\ncuivre, tournée, faces parallèles", fontsize=10)
+        a = fig.add_axes([.32, .07, .27, .33]); R_(a, -5.77, 1.8, 11.54, 3.2); R_(a, -4, 0, 8, 1.8); [L_(a, x, 0, x, 5) for x in (-3, -2.5, 2.5, 3)]; cote(a, (-4, 0), (4, 0), -2, "Ø8 (0 / −0,1)"); cote(a, (-5.77, 5), (5.77, 5), 7, "six pans de 10"); cote(a, (5.77, 0), (5.77, 1.8), 8.8, "1,8"); cote(a, (-5.77, 1.8), (-5.77, 5), -8.3, "3,2"); a.text(0, 3.1, "M6", fontsize=8, ha="center", color="#b02020"); a.set_xlim(-14, 14); a.set_ylim(-5, 11); a.set_aspect("equal"); a.axis("off"); a.set_title("Ecrou_M6_collet  × 6\nlaiton, le collet entre dans la barrette", fontsize=10)
+        notes(fig, .62, .37, ["Cuivre Cu-ETP. Ébavurer, casser les angles 0,2 mm,", "étamer ou argenter les portées.", "Les six entretoises : même hauteur à 0,03 mm près,", "sinon la barrette force sur la borne soudée.", "Écrou à collet : le goujon M6 ne dépasse la barrette", "que de 0,6 mm. Le collet va chercher 2,5 mm de filet.", "Mesurer d'abord le goujon d'une vraie prise SurLok.", "Isoler chant et dessus des barrettes (vernis ou Kapton) :", "1,5 mm d'air entre deux phases, sous 58 V."]); pdf.savefig(fig); plt.close(fig)
         fig = page("Découpe du tableau de bord", "tableau de 3 mm, vu du pilote : le bouton est à gauche"); a = fig.add_axes([.04, .20, .55, .68]); a.set_aspect("equal"); a.axis("off"); t1 = np.linspace(0, 2*np.pi, 300)
         a.plot(40*np.cos(t1), 40*np.sin(t1), "k", lw=1.6); a.add_patch(plt.Circle((-17.33, 0), 27.5, fill=False, ec="#999", lw=.8, ls="--"))
         for x in (-31.47, 31.47):
@@ -88,7 +90,8 @@ def principal():
         a.plot([0, -17.33], [0, 0], "+", color="#b02020", ms=12); cote(a, (-17.33, 0), (0, 0), 6, "17,33"); cote(a, (-31.47, -31.47), (31.47, -31.47), -45); cote(a, (31.47, -31.47), (31.47, 31.47), 47); cote(a, (-40, 0), (40, 0), -54, "Ø80")
         a.text(12, 26, "Ø80", fontsize=13, ha="center"); a.text(-17.33, -12, "bouton (repère)", fontsize=9, ha="center", color="#777"); a.text(31.47, 35.5, "4 × Ø4,3", fontsize=11, ha="center", color="#b02020"); a.set_xlim(-62, 62); a.set_ylim(-64, 48)
         notes(fig, .62, .82, ["Trou rond standard Ø80 et 4 trous Ø4,3.", "Aucune autre découpe.", "", "L'instrument entre par l'arrière, sans son", "bouton. La bande lumineuse (Ø55), la bague", "(Ø54) et l'écran rond se posent ensuite par", "l'avant : ils débordent sur le tableau de", "4,8 mm à gauche du trou.", "", "Fixation : 4 vis M4 × 8 par l'avant."]); pdf.savefig(fig); plt.close(fig)
-    for n in ("Entretoise_Phase_Cu",): step(lire(n)[0], f"{T_}/{n}.step")
+    for n, f_ in (("Entretoise_Phase_Cu", "Entretoise_Phase_Cu_r23_B1"), ("Ecrou_M6_collet", "Ecrou_M6_collet_laiton_B1")):
+        q = TopoDS_Shape(); BRepTools.Read_s(q, f"/home/claude/work/cad3/ajouts/{f_}.brep", BRep_Builder()); step(q, f"{T_}/{n}.step")
     d = ezdxf.new("R2010"); d.units = 4; m = d.modelspace(); d.layers.add("DECOUPE", color=7); d.layers.add("NOTES", color=8)
     # decoupe du tableau : trou O80 seul ; le bouton se clipse par l'avant, apres la pose
     m.add_circle((0, 0), 40.0, dxfattribs={"layer": "DECOUPE"}); m.add_circle((-17.33, 0), 27.5, dxfattribs={"layer": "NOTES"})

@@ -1,14 +1,16 @@
 # BSR Drive — variante instrument KHEPRI (KiCad)
 
-> ## État r21 (24 décembre 2026) — prévaut sur la suite
+> ## État r23 (25 décembre 2026) — prévaut sur la suite
 >
 > **Fichiers à fabriquer : [`../fabrication/`](../fabrication/README.md).** Le texte plus bas est l'historique ; s'il contredit cet encadré, c'est cet encadré qui est juste.
 >
 > - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante. Pas de schéma KiCad : le contrôle porte sur la liste de connexions reprise d'Altium.
 > - **2,0 mm d'épaisseur, cuivre de 70 µm sur les 4 couches.** Isolements repris à 0,2 mm (0,17 au minimum) pour ce cuivre épais ; 26 vias percés dans les trous des bornes retirés.
 > - Condensateurs de bus `C11` à `C18` : **EEHZC1J560P** (56 µF, 63 V, 10 × 10,2 mm). Ceux d'origine (12,5 × 13,5 mm) auraient touché la carte de contrôle.
-> - Barrettes de phase redessinées : bout M6 de rayon 6 mm. L'ancienne ne laissait que 0,3 mm de cuivre autour du trou.
-> - **Bornes de phase : 50 A efficaces** (REDCUBE 746600430). À 3 kW par moteur il en passerait environ 61 : limiter le courant moteur à 50 A efficaces (70 A crête, environ 2,4 kW par moteur) tant que l'échauffement des bornes n'est pas mesuré.
+> - Barrettes de phase redessinées en r23 : trois formes (rouge, noire, orange), 2 mm plus haut, sur entretoises à épaulement de 8,9 mm, avec un écrou M6 à collet. 1,5 mm d'air au moins entre deux phases.
+> - **Bornes de phase (r23) : Würth REDCUBE 7466005R, M5, 70 A** (Ø 9, hauteur 5, 2,2 N·m au maximum), pas porté de 9,5 à **10,8 mm** : `J18` (102,2), `J17` (113,0), `J16` (123,8), `J13` (180,7), `J12` (191,5), `J11` (202,3), toutes à y = 124,6. Empreinte `KHEPRI:REDCUBE_7466005R_M5_D9`. Trou **métallisé** de 6,2 mm fini, alors que Würth recommande un trou non métallisé : la phase arrive par la face Top, il faut ce passage. À confirmer avec l'assembleur (remontée de soudure).
+> - `J14` et `J19` (borniers d'origine, déjà non montés) retirés, `C94` descendu de 1,4 mm. Bus DC inchangé : 3 bornes M4 par pôle.
+> - À 3 kW par moteur il passe environ 61 A efficaces pour 70 A annoncés : premiers essais à 50 A, puis monter par paliers en mesurant l'échauffement.
 > - **Chien de garde obligatoire** (`enable_watchdog`, `watchdog_timeout` de chaque axe) : sur ARRÊT, la carte de contrôle s'éteint mais la Drive reste alimentée par le bus. Sans chien de garde, elle peut continuer à faire tourner les moteurs.
 > - Barrettes DC : simple C à 2 plis (`Barrette_DC_Plus_r21`, `Barrette_DC_Moins_r21`), coins coupés pour garder **2 mm d'air** vers les phases, les entretoises et le condensateur `C13`. Le premier dessin passait à 0,01 mm de la barrette orange arrière. La carte de contrôle est alimentée par deux fils à cosses (W19, W20).
 > - `J3` : embase JST EH 5 sur les trous 1 à 5 (bus CAN, W06). `J2` non montée : elle toucherait le dissipateur.

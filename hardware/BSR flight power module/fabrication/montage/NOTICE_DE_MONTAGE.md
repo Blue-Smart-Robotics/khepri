@@ -1,4 +1,4 @@
-# Notice de montage — instrument de vol KHEPRI (r22)
+# Notice de montage — instrument de vol KHEPRI (r23)
 
 24 décembre 2026. À lire avec les plans du dossier [`fabrication`](../README.md). Toutes les pièces, vis et câbles cités ont été modélisés, et le montage a été rejoué en 3D pièce par pièce, dans l'ordre de cette notice ([résultat](CONTROLE_DU_MONTAGE.md)). **Aucun exemplaire n'a encore été monté.** Le premier est un prototype : essais à blanc, réglages et contrôle par une personne qualifiée avant toute mise sous tension et avant tout usage en vol.
 
@@ -20,8 +20,9 @@ Couples indicatifs, à confirmer avec les fiches des composants :
 |---|---|---|
 | M2 et M2,5 | inserts, plastique | 0,15 à 0,3 N·m |
 | M3 | aluminium | 0,8 N·m |
-| M4 | bornes REDCUBE | 1 N·m |
-| Écrou M6 laiton mince | phases | 2,5 N·m |
+| M4 | bornes REDCUBE du bus | 1 N·m |
+| M5 | bornes REDCUBE des phases | 2 N·m (2,2 au maximum) |
+| Écrou M6 à collet, laiton | phases | 2,5 N·m |
 | Écrou M8 laiton mince | bus DC | 5 N·m |
 
 Outils particuliers : clé six pans 2,5 mm **à boule** (vis du bus), **douille de 13 courte** (écrous M8), fer 80 W, pose-inserts, pince Deutsch à matricer (contacts taille 20), pinces JST et Molex.
@@ -101,7 +102,7 @@ Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 q
 2. **Avant de poser la carte**, préparer les faisceaux W10, W11, W05 et W06 : ils ne sont plus accessibles ensuite. W10 va sur J4 (moteur gauche), W11 sur J8 (moteur droit), W05 sur J29, W06 sur J3 (trous 2 à 5). Les contacts Deutsch de W10 et W11 sont sertis mais pas encore dans leurs boîtiers.
 3. Poser la Drive, composants chauds vers le bas : 7 vis M3 × 8, et 3 entretoises M3 de 14 mm en H2, H4 et H7. Sur H7, présenter un plat de l'entretoise face à la barrette.
 4. Contrôler à l'ohmmètre : aucune continuité entre le dissipateur et les bornes.
-5. Sur chaque goujon M6 : entretoise cuivre, barrette, écrou M6. Vis M4 × 6 côté borne. Les barrettes longues des phases orange se montent retournées.
+5. Sur chaque goujon M6 : entretoise cuivre, le bout de Ø11 vers le haut, puis la barrette de la couleur de la prise. Visser l'écrou à collet à la main, collet dans le trou de la barrette. Poser la vis M5 × 8 et sa rondelle Ø9 côté borne, à la main. Serrer l'écrou à 2,5 N·m, puis la vis à 2 N·m. Vérifier qu'il reste au moins 1,5 mm entre deux barrettes voisines.
 
 ## 6. Carte de contrôle, ventilateur
 
@@ -205,5 +206,5 @@ Rien de ce qui suit n'est dans l'instrument. **Ne pas le brancher à une batteri
 2. **Contacteur avec précharge**, commandé par le BMS.
 3. **Coupure câblée en dur.** Le levier sous capot rouge ne coupe rien lui-même : il envoie un signal, que le logiciel transforme en ordre au BMS. Il faut un organe à portée du pilote qui ouvre la bobine du contacteur sans passer par un logiciel.
 4. **Sur ARRÊT, seule la carte de contrôle s'éteint** : la BSR Drive reste alimentée par le bus. Avant tout essai avec un moteur, activer dans la Drive le chien de garde de chaque axe (`enable_watchdog`, `watchdog_timeout`) : sans message pendant 0,5 s, les moteurs doivent se couper.
-5. **Courant moteur limité à 50 A efficaces par phase** (70 A crête), soit environ 2,4 kW par moteur : les prises SurLok acceptent 70 A, mais les petites bornes M4 soudées sur la BSR Drive (Würth REDCUBE 746600430) ne sont annoncées que pour 50 A. À 3 kW par moteur il en passerait environ 61. N'augmenter qu'après avoir mesuré l'échauffement des bornes au banc.
+5. **Courant moteur limité à 50 A efficaces par phase** (70 A crête), soit environ 2,4 kW par moteur, **pour les premiers essais**. Les prises SurLok et les bornes M5 (Würth 7466005R) sont annoncées pour 70 A ; à 3 kW par moteur il en passe environ 61. Monter par paliers en mesurant l'échauffement des bornes, des barrettes et du circuit.
 6. **Logiciel à écrire et à essayer moteurs déposés** : retour du bouton à zéro exigé avant tout redémarrage ; charge permise seulement si le ventilateur tourne et si les deux CTN sont entre 0 et 45 °C ; coupure des moteurs si le ventilateur s'arrête ou si le dissipateur chauffe trop.

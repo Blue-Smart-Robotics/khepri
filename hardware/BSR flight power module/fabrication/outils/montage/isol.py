@@ -13,10 +13,10 @@ def pot(p):
     if "REDCUBE" in n and "SMD_enc" in n: return "DC+" if m[0]<17 else "DC-"
     if "Vis_M4x6_ISO7380_Pile" in n: return "DC+" if m[0]<17 else "DC-"
     if "Vis_BusDC" in n: return "DC+" if m[0]<17 else "DC-"
-    if re.search(r"Barrette_Phase|Entretoise_Phase|Ecrou_M6|REDCUBE_746600430$",n) or ("Vis" in n and "hase" in n):
+    if re.search(r"Barrette_Phase|Entretoise_Phase|Ecrou_M6|REDCUBE_7466005R_|Rondelle_M5",n) or ("Vis" in n and "hase" in n):
         z=m[2]; k=("R1",-74),("B1",-96.5),("O1",-119),("R2",-152.5),("B2",-175),("O2",-197.5)
         if "Barrette" in n: return "PH_"+n[-2:]
-        if "REDCUBE" in n or "Vis" in n: k=("R1",-87),("B1",-96.5),("O1",-106),("R2",-165.5),("B2",-175),("O2",-184.5)
+        if n[-3:] in ("_R1","_B1","_O1","_R2","_B2","_O2"): return "PH_"+n[-2:]
         return "PH_"+min(k,key=lambda q:abs(q[1]-z))[0]
     if re.match(r"(Dissipateur|Tole_)",c) or re.match(r"Entretoise_M3",c) or re.match(r"Vis_M[23]",c) or "Visserie" in n: return "CHASSIS"
     if p["src"].startswith(("carte_","bsr","ecran","drive")) or "/" in n: 

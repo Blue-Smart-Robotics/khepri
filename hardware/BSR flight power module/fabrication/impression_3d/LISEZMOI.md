@@ -1,4 +1,4 @@
-# Pièces imprimées (r22)
+# Pièces imprimées (r23)
 
 21 pièces, un exemplaire de chaque. Les fichiers [`STL/`](STL) sont déjà posés dans le bon sens, en millimètres ; les [`STEP/`](STEP) sont dans le repère de l'assemblage. Volume total : 114 cm³.
 

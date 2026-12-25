@@ -25,6 +25,7 @@ for k, (f, titre) in CJ.items():
     g = g.difference(unary_union(H)) if H else g; g = Polygon([(x, -y) for x, y in g.exterior.coords], [[(x, -y) for x, y in h.coords] for h in g.interiors]).simplify(.01); m = trimesh.creation.extrude_polygon(g, EP[k]); X = np.array(scene.CARTES[k][1], float); z = .0 if k in ("carte_facade",) else 0
     v = np.asarray(m.vertices)@X[:, :3].T+X[:, 3]; sauve(k+"_pcb", f"Circuit {titre}", (.05, .20, .12), [v[np.asarray(m.faces)]], "FR4", carte=k); C = collections.defaultdict(list); t0 = 0
     for p in P:
+        if k == "bsr_drive" and p["nom"].split("/")[-1].startswith("REDCUBE_7466"): C["metal"].append(allege(p["T"], 260)); continue          # bornes soudees
         if p["src"] != k or "PCB" in p["nom"].split("/")[-1].upper(): continue
         d = np.sort(np.ptp(p["T"].reshape(-1, 3), axis=0)); c = classe(p["nom"].split("/")[-1]) if d[2] > .95 else None
         if c is None: continue

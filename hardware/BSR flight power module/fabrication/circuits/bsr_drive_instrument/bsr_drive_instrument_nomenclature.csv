@@ -27,7 +27,7 @@
 1;J1;UJ20-C-H-G-SMT-4-P16-TR;;UJ20-C-H-G-SMT-4-P16-TR;Same Sky;;SAMESKY_UJ20-C-H-G-SMT-4-P16-TR;CMS + picots;dessous;
 1;J3;JST EH 5 (B5B-EH-A) sur les trous 1 a 5;JST EH 5 (B5B-EH-A) sur les trous 1 a 5;B5B-EH-A(LF)(SN);JST;;HDR1X20;traversant;dessous;"embase 5 points sur les trous 1 à 5 ; trous 6 à 20 libres"
 2;J4 J8;B6B-PH-K-S;B6B-PH-K-S;B6B-PH-K-S(LF)(SN);JST;;CONN_B6B-PH-K-S_JST;traversant;dessous;
-6;J11 J12 J13 J16 J17 J18;746600430;;746600430;Würth Elektronik;;REDCUBE_WP-SMBU_M4_D7;traversant;dessous;
+6;J11 J12 J13 J16 J17 J18;7466005R;;7466005R;Würth Elektronik;;REDCUBE_7466005R_M5_D9;CMS;dessous;
 1;J29;USB vers carte de controle (GH 4);USB vers carte de controle (GH 4);BM04B-GHS-TBT(LF)(SN)(N);JST;;JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical;CMS;dessous;
 6;JDC1 JDC2 JDC3 JDC4 JDC5 JDC6;746600430;;746600430;Würth Elektronik;;REDCUBE_WP-SMBU_M4_D7_SMT;CMS + picots;dessous;
 1;L1;MCZ1210AH900L2TA0G;;MCZ1210AH900L2TA0G;TDK;;MCZ1210AH_L2_TDK;CMS;dessous;
@@ -62,6 +62,4 @@
 
 0;NON MONTÉS
 0;J2;SWD 1x6 - NON MONTE (touche le dissipateur);;;;;HDR1X6;;;NON MONTÉ : toucherait le dissipateur (souder 5 fils ou pointer pour programmer)
-0;J14;1704936;;;;;1704936;;;NON MONTÉ
-0;J19;1704936;;;;;1704936;;;NON MONTÉ
 0;J23;1868076;;;;;1868076;;;NON MONTÉ

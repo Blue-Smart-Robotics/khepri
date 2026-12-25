@@ -31,7 +31,7 @@ def visserie(O):
         elif b.startswith("Vis_M3x6_Controle"): n = "Vis M3x6 de la carte de contrôle"
         elif b.startswith("Vis_M3x6_PMP"): n = "Vis M3x6 du tiroir"
         elif b.startswith("Vis_M3x6"): n = "Vis M3x6 des entretoises"
-        elif b.startswith("Vis_Phase"): n = "Vis M4x6 des phases"
+        elif b.startswith("Vis_Phase"): n = "Vis M5x8 des phases"
         elif b.startswith("Vis_BusDC"): n = "Vis M4x6 du bus"
         elif b.startswith("Vis_M4x6_ISO7380_Pile"): n = "Vis M4x6 de la PMP" if m[1] > 28 else "Vis M4x6 de JB1 et JB2"
         elif b.startswith("Vis_M4x8"): n = "Vis M4x8 du tableau de bord" if m[2] > 0 else "Vis M4x8 des prises du bus"
@@ -40,7 +40,8 @@ def visserie(O):
         elif b.startswith("Vis_M1_6"): n = "Vis M1,6x10 du moteur"
         elif b.startswith("Entretoise_M3_MF"): n = "Entretoise M3x14"
         elif b.startswith("Entretoise_M3_FF"): n = "Entretoise M3x15"
-        elif b.startswith("Ecrou_M6"): n, c = "Écrou M6", LAITON
+        elif b.startswith("Ecrou_M6"): n, c = "Écrou M6 à collet", LAITON
+        elif b.startswith("Rondelle_M5"): n = "Rondelle M5"
         elif b.startswith("Ecrou_M8"): n, c = "Écrou M8", LAITON; p = dict(p, s=cut(p["s"], cyl((m[0], m[1], bb[2]-1), (0, 0, 1), 4.05, bb[5]-bb[2]+2)))      # percage O8,1 : le filet n'est pas dessine
         elif b.startswith("Ecrou_M4"): n, c = "Écrou M4", LAITON
         elif b.startswith("Rondelle_Isolante"): n, c = "Rondelle isolante", (.90, .90, .86)

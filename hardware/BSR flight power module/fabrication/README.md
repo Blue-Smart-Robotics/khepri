@@ -1,4 +1,4 @@
-# Dossier de fabrication — instrument de vol KHEPRI (r22)
+# Dossier de fabrication — instrument de vol KHEPRI (r23)
 
 24 décembre 2026. Tout ce qu'il faut pour commander, imprimer, plier, câbler et monter un exemplaire. **Ce dossier fait foi** : si un README de carte dit autre chose plus bas dans son historique, c'est ici qu'est l'état à fabriquer.
 
@@ -9,7 +9,7 @@
 | Dossier | À qui | Quoi demander |
 |---|---|---|
 | [`circuits/`](circuits/LISEZMOI.md) | fabricant de circuits (JLCPCB, PCBWay, Eurocircuits…) | 6 cartes : un `.zip` de gerbers, une nomenclature et un fichier de placement par carte. Épaisseurs et cuivres dans le LISEZMOI |
-| [`tolerie_et_cuivre/`](tolerie_et_cuivre) | tôlier (découpe laser et pliage) | 2 tôles alu 5754 de 1 mm ; 2 barrettes DC en cuivre de 3 mm, 6 barrettes de phase en cuivre de 2 mm, 6 entretoises cuivre. Développés DXF, STEP et plan coté |
+| [`tolerie_et_cuivre/`](tolerie_et_cuivre) | tôlier (découpe laser et pliage) | 2 tôles alu 5754 de 1 mm ; 2 barrettes DC en cuivre de 3 mm, 6 barrettes de phase en cuivre de 2 mm (3 formes), 6 entretoises cuivre et 6 écrous à collet (tournés). Développés DXF, STEP et plan coté |
 | [`usinage/`](usinage) | usineur | 1 dissipateur aluminium, 3 traversées pneumatiques en laiton |
 | [`impression_3d/`](impression_3d/LISEZMOI.md) | service d'impression, ou votre imprimante | 21 pièces, STL et STEP |
 | [`cables/`](cables/LISEZMOI.md) | câbleur, ou vous | 21 faisceaux : longueurs, contacts, table fil à fil, tracé 3D |
@@ -41,7 +41,7 @@
 
 ## Ce qui n'a pas été vérifié
 
-- **Puissance de 6 kW, échauffement, courant ondulé des condensateurs** : à mesurer au banc, en montant par paliers. Les prises SurLok sont données pour 70 A, les bornes M4 soudées sur la BSR Drive pour 50 A, soit environ 2,4 kW par moteur : rester en dessous tant que leur échauffement n'est pas mesuré.
+- **Puissance de 6 kW, échauffement, courant ondulé des condensateurs** : à mesurer au banc, en montant par paliers. Les prises SurLok sont données pour 70 A, les bornes M5 soudées sur la BSR Drive aussi (r23). À 3 kW par moteur il passe environ 61 A : la marge est faible, mesurer l'échauffement avant de tenir cette puissance.
 - Compatibilité électromagnétique, vibrations, tenue mécanique, étanchéité.
 - Hauteurs réelles des connecteurs accouplés, à mesurer sur les premières pièces.
 - La PMP et la BSR Drive n'ont pas de schéma KiCad : leur contrôle porte sur la liste de connexions reprise d'Altium.

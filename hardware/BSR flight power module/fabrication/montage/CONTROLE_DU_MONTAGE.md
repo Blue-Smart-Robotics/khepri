@@ -1,4 +1,4 @@
-# Contrôle du montage, pièce par pièce (r22)
+# Contrôle du montage, pièce par pièce (r23)
 
 Chaque pièce est amenée à sa place le long du trajet indiqué, avec les formes CAO exactes, contre tout ce qui est déjà monté. Pour chaque vis, un cylindre au diamètre de l'outil vérifie qu'on peut la serrer. Les fils sont souples : seules leurs fiches sont testées.
 
@@ -32,8 +32,9 @@ Script : [`../outils/montage/montage_complet.py`](../outils/montage/montage_comp
 | 5 Drive | 7 vis M3 × 8 | 7 | par-dessus | oui |
 | 5 Drive | 3 entretoises de 14 mm | 3 | par-dessus | oui |
 | 5 Drive | 6 entretoises cuivre et 6 barrettes | 12 | par-dessus | oui |
-| 5 Drive | 6 écrous M6 | 6 | par-dessus | oui |
-| 5 Drive | 6 vis M4 × 6 | 6 | par-dessus | oui |
+| 5 Drive | 6 écrous M6 à collet | 6 | par-dessus | oui |
+| 5 Drive | 6 rondelles M5 | 6 | par-dessus | oui |
+| 5 Drive | 6 vis M5 × 8 | 6 | par-dessus | oui |
 | 6 Contrôle | montant avant | 1 | par l'avant | oui |
 | 6 Contrôle | 2 vis M3 × 10 | 2 | par l'avant | oui |
 | 6 Contrôle | guide de nappe | 1 | par l'avant | oui |
@@ -72,7 +73,7 @@ Script : [`../outils/montage/montage_complet.py`](../outils/montage/montage_comp
 | 11 Cellules | 2 cellules et leurs circuits | 4 | par-dessus | oui |
 | 13 Fermeture | tôle du haut | 1 | par-dessus | oui |
 | 13 Fermeture | 33 vis fraisées M2,5 × 6 | 33 | perpendiculaires à chaque pan | oui |
-| 13 Fermeture | instrument dans le tableau | 1295 | par l'arrière, levier de coupure en bas | oui |
+| 13 Fermeture | instrument dans le tableau | 1301 | par l'arrière, levier de coupure en bas | oui |
 | 13 Fermeture | 4 vis M4 × 8 | 4 | par l'avant | oui |
 | 14 Bouton | bande diffusante | 1 | par l'avant, sur le tableau | oui |
 | 14 Bouton | bague et sa fourche, déjà assemblées | 2 | par l'avant, pressées sur le rotor | oui |

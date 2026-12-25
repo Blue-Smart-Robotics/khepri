@@ -212,24 +212,20 @@ def Fond_Arriere_Octo():
     s = orig("Fond_Arriere_Octo")
     for x, y in VIS_DTM_H+VIS_DTM_B: s = cut(s, cyl((x, y, -235), Z, 1.7, 8))
     return ajuste(s)
-# barrettes de phase r21 : bout M6 elargi a R6 (l'ancien, large de 7 mm, ne laissait que 0,3 mm de cuivre autour du trou O6,4)
+# barrettes de phase r23 : bornes M5 70 A (Wurth 7466005R, h 5) au pas de 10,8 ; plates, 2 mm plus haut qu'en r21, sur entretoises a epaulement ; ecrou M6 a collet dans le trou O8,2
+XT, YB = -2.241, 6.4          # axe des bornes, dessous des barrettes
+BORNES = {"R1": (-84.949, -74.0), "B1": (-95.749, -96.5), "O1": (-106.549, -119.0), "R2": (-163.449, -152.5), "B2": (-174.249, -175.0), "O2": (-185.049, -197.5)}
 def barrette_phase(z4, z6):
-    from shapely.geometry import Point; from shapely.ops import unary_union
-    h = unary_union([Point(-2.14, z4).buffer(3.5, 64), Point(-12.67, z6).buffer(6.0, 64)]).convex_hull
-    def coque():
-        """enveloppe exacte : deux arcs et deux segments tangents"""
-        a, b, ra, rb = np.array([-2.14, z4]), np.array([-12.67, z6]), 3.5, 6.0; d = b-a; L = np.hypot(*d); u = d/L; w = np.array([-u[1], u[0]]); c = (ra-rb)/L; k = math.sqrt(1-c*c); P = []
-        for sg in (1, -1): n = u*c+w*k*sg; P.append((a+ra*n, b+rb*n))
-        return a, b, u, P
-    a, b, u, P = coque(); from OCP.GC import GC_MakeArcOfCircle; from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeWire, BRepBuilderAPI_MakeFace; from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism; from OCP.gp import gp_Pnt, gp_Vec
-    G = lambda q: gp_Pnt(float(q[0]), 4.4, float(q[1])); w = BRepBuilderAPI_MakeWire(); (a1, b1), (a2, b2) = P
-    for e in (BRepBuilderAPI_MakeEdge(G(a1), G(b1)), BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(G(b1), G(b+6.0*u), G(b2)).Value()), BRepBuilderAPI_MakeEdge(G(b2), G(a2)), BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(G(a2), G(a-3.5*u), G(a1)).Value())): w.Add(e.Edge())
-    s = BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(w.Wire(), True).Face(), gp_Vec(0, 2.0, 0)).Shape()
-    s = cut(s, cyl((-2.14, 3, z4), (0, 1, 0), 2.15, 5), cyl((-12.67, 3, z6), (0, 1, 0), 3.2, 5))
-    if abs(z6-z4) > 1: s = cut(s, cyl((-2.14, 3, z4+math.copysign(10.0, z6-z4)), (0, 1, 0), 5.25, 5))      # degagement de l'entretoise six pans H7 (barrette O1) : 2 mm d'air ; les 4 longues restent identiques
+    from OCP.GC import GC_MakeArcOfCircle; from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeWire, BRepBuilderAPI_MakeFace; from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism; from OCP.gp import gp_Pnt, gp_Vec
+    ra, rb = 4.5, 6.0; a, b = np.array([XT, z4]), np.array([-12.67, z6]); d = b-a; L = np.hypot(*d); u = d/L; w = np.array([-u[1], u[0]]); c = (ra-rb)/L; k = math.sqrt(1-c*c); (a1, b1), (a2, b2) = [(a+ra*(u*c+w*k*sg), b+rb*(u*c+w*k*sg)) for sg in (1, -1)]
+    G = lambda q: gp_Pnt(float(q[0]), YB, float(q[1])); m = BRepBuilderAPI_MakeWire()
+    for e in (BRepBuilderAPI_MakeEdge(G(a1), G(b1)), BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(G(b1), G(b+rb*u), G(b2)).Value()), BRepBuilderAPI_MakeEdge(G(b2), G(a2)), BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(G(a2), G(a-ra*u), G(a1)).Value())): m.Add(e.Edge())
+    s = BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(m.Wire(), True).Face(), gp_Vec(0, 2.0, 0)).Shape()
+    s = cut(s, cyl((XT, YB-1, z4), (0, 1, 0), 2.65, 5), cyl((-12.67, YB-1, z6), (0, 1, 0), 4.1, 5))
+    if z6 < z4-5: s = cut(s, cyl((-2.14, YB-1, z4-9.45), (0, 1, 0), 5.5, 5))      # 2 mm d'air autour de l'entretoise six pans H7 ; O1 et O2 restent identiques
     return s
-for nom_, z4_, z6_ in (("SR1", -87.0, -74.0), ("SB1", -96.5, -96.5), ("SO1", -106.0, -119.0), ("SR2", -165.5, -152.5), ("SB2", -175.0, -175.0), ("SO2", -184.5, -197.5)):
-    PIECES["Barrette_Phase_SLPHIRMTP"+nom_] = (lambda a, b: lambda: barrette_phase(a, b))(z4_, z6_)
+for nom_, (z4_, z6_) in BORNES.items():
+    PIECES["Barrette_Phase_SLPHIRMTPS"+nom_] = (lambda a, b: lambda: barrette_phase(a, b))(z4_, z6_)
 # barrettes du bus DC r21 : simple C a deux plis. La languette en Z vers la carte de controle est supprimee (elle empechait de serrer l'ecrou M8) : JB1 et JB2 sont alimentees par deux fils AWG 14 a cosses (W19, W20)
 def barrette_dc(x0, x1, zg, zd, xs, xm, bas, taraud, coins=()):
     """x0..x1 : largeur ; zg / zd : bout avant de la semelle haute a gauche / a droite de xs ; xm : axe du goujon M8 ; bas : 3 vis M4 (x, z) ; taraud : M4 de la vis PMP"""

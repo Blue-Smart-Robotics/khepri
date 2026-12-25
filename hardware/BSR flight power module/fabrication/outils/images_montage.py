@@ -17,7 +17,7 @@ Ecran164 = g("MS-DO0164", "Nappe_Dalle_164"); Bouton = g("MountBase", "Stator")
 F = lambda *n: [p for p in P if N(p).startswith(tuple("F_"+q for q in n))]
 bas = g("Tole_Demi_Octo_Bas"); Embases = g("SLPHIRM"); VisEmb = g("Vis_M3x8_ISO7380"); Joues = g("Joue_", "Insert_M2_5_Joue", "Vis_F_M2_5x6_Joue"); Diss = g("Dissipateur_Instrument"); VF = g("Vis_F_M2_5x6")
 flanc = [p for p in VF if -200 < p["b"][0][2] < -60 and p["b"][1][1] < 0]
-Mod = g("Mousse_Thermique", "Rondelle_Isolante", "Vis_Drive_M3x8", "Entretoise_M3_MF"); Phase = g("Entretoise_Phase", "Barrette_Phase", "Ecrou_M6", "Vis_Phase")
+Mod = g("Mousse_Thermique", "Rondelle_Isolante", "Vis_Drive_M3x8", "Entretoise_M3_MF"); Phase = g("Entretoise_Phase", "Barrette_Phase", "Ecrou_M6", "Vis_Phase", "Rondelle_M5")
 Vent = g("Ventilateur", "Cadre_Ventilateur")+g("Insert_M2_5_L4", cond=lambda p: -40 < p["b"][0][2] < 0)
 Avant = Capot+Ecran164+Bouton+g("Rotor", "Support_Ecran", "Entretoise_Ecran", "Dalle_AMOLED", "RotorSpacer", "Bague_Rot", "Bande_LED", "Plaque_Fond", "Vis_M2x8", "Capot_Rouge", "Axe_Capot", "Vis_M2x4", "Haut_Parleur", "Antenne", "Guide_Lumiere", "Nappe_Dalle_175")+Fa+Ro+Le
 Fond = g("Fond_Arriere", "SLPIRB", "Barrette_DC", "Ecrou_M8", "Cosse_M8", "Traversee", "Ecrou_M4_Mince", "Joint_Traversee", "DTM", "Bride_DTM", "Insert_M3", "Vis_M3x10_h", "Vis_M3x10_b")+g("Vis_M4x8", cond=lambda p: p["b"][1][2] < -200)+g("Insert_M4")+g("Insert_M2_5_L4", cond=lambda p: p["b"][1][2] < -200)
