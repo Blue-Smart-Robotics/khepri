@@ -1,0 +1,47 @@
+partdown 3
+assembly "Instrument de vol KHEPRI r26" {
+  // Pièces à fabriquer, visserie et achats simples, dans le repère de l'instrument (Y vers le haut, Z vers le pilote).
+  use pieces = assembly("khepri.step", without: [bague_tournante, fourche_du_bouton, rotor_du_moteur, capot_rouge_couvercle], material: ["304 stainless", antenne_2_4_ghz: ["Polyimide", 1420 kg/m3], bande_diffusante: "PETG", barrette_dc_moins: ["Copper Cu-ETP", 8900 kg/m3], barrette_dc_plus: ["Copper Cu-ETP", 8900 kg/m3], barrette_de_phase: ["Copper Cu-ETP", 8900 kg/m3], barrette_de_phase_13: ["Copper Cu-ETP", 8900 kg/m3], barrette_de_phase_14: ["Copper Cu-ETP", 8900 kg/m3], barrette_de_phase_15: ["Copper Cu-ETP", 8900 kg/m3], barrette_de_phase_16: ["Copper Cu-ETP", 8900 kg/m3], barrette_de_phase_17: ["Copper Cu-ETP", 8900 kg/m3], bride_deutsch_basse: "PA12", bride_deutsch_haute: "PA12", cadre_du_ventilateur: "PA12", capot_de_fa_ade: "PA12", capot_rouge_embase: "PA12", cellule_lipo: ["LiPo cell", 2000 kg/m3], cellule_lipo_78: ["LiPo cell", 2000 kg/m3], circuit_de_protection: ["FR4", 1850 kg/m3], circuit_de_protection_79: ["FR4", 1850 kg/m3], cloche_statique: ["Rigid resin", 1180 kg/m3], cloche_te: ["Rigid resin", 1180 kg/m3], connecteur_nano_fit: ["PBT", 1350 kg/m3], cosse: ["Tinned copper", 8900 kg/m3], cosse_125: ["Tinned copper", 8900 kg/m3], cosse_129: ["Tinned copper", 8900 kg/m3], cosse_131: ["Tinned copper", 8900 kg/m3], crou_m4: "360 brass", crou_m6_collet: "360 brass", crou_m6_collet_87: "360 brass", crou_m6_collet_90: "360 brass", crou_m6_collet_93: "360 brass", crou_m6_collet_96: "360 brass", crou_m6_collet_99: "360 brass", crou_m8: "360 brass", crou_m8_128: "360 brass", dalle_ronde_1_75: ["Glass", 2500 kg/m3], dissipateur: "6061-T6", entretoise_de_l_cran: "PA12", entretoise_de_phase: ["Copper Cu-ETP", 8900 kg/m3], entretoise_de_phase_29: ["Copper Cu-ETP", 8900 kg/m3], entretoise_de_phase_30: ["Copper Cu-ETP", 8900 kg/m3], entretoise_de_phase_31: ["Copper Cu-ETP", 8900 kg/m3], entretoise_de_phase_32: ["Copper Cu-ETP", 8900 kg/m3], entretoise_de_phase_33: ["Copper Cu-ETP", 8900 kg/m3], f_t_de_cosse_moins: ["Tinned copper, sleeved", 6000 kg/m3], f_t_de_cosse_moins_132: ["Tinned copper, sleeved", 6000 kg/m3], f_t_de_cosse_plus: ["Tinned copper, sleeved", 6000 kg/m3], f_t_de_cosse_plus_126: ["Tinned copper, sleeved", 6000 kg/m3], fond_arri_re: "PA12", guide_de_lumi_re: ["PMMA", 1190 kg/m3], guide_de_nappe: "PA12", haut_parleur: ["Speaker", 3000 kg/m3], joint_de_travers_e: ["Nitrile", 1200 kg/m3], montant_avant: "PA12", mousse_thermique: ["Thermal pad", 2800 kg/m3], mousse_thermique_101: ["Thermal pad", 2800 kg/m3], mousse_thermique_102: ["Thermal pad", 2800 kg/m3], mousse_thermique_103: ["Thermal pad", 2800 kg/m3], plaque_de_fond: "PA12", prise_de_phase_noire: ["PBT with copper contact", 2600 kg/m3], prise_de_phase_noire_64: ["PBT with copper contact", 2600 kg/m3], prise_de_phase_orange: ["PBT with copper contact", 2600 kg/m3], prise_de_phase_orange_65: ["PBT with copper contact", 2600 kg/m3], prise_de_phase_rouge: ["PBT with copper contact", 2600 kg/m3], prise_de_phase_rouge_62: ["PBT with copper contact", 2600 kg/m3], prise_du_bus_moins: ["PBT with copper contact", 2600 kg/m3], prise_du_bus_plus: ["PBT with copper contact", 2600 kg/m3], rondelle_isolante: ["PA66", 1140 kg/m3], rondelle_m5: "PA12", rondelle_m5_85: "PA12", rondelle_m5_88: "PA12", rondelle_m5_91: "PA12", rondelle_m5_94: "PA12", rondelle_m5_97: "PA12", socle_du_moteur: "PA12", stator_du_moteur: ["Copper windings", 6000 kg/m3], support_de_l_cran_rond: "PA12", t_le_du_bas: ["Aluminium 5754-H111", 2670 kg/m3], t_le_du_haut: ["Aluminium 5754-H111", 2670 kg/m3], t_pneumatique: ["PA66", 1140 kg/m3], tiroir_des_cellules: "PA12", travers_e_pneumatique: "360 brass"])
+  joint j_pieces = fixed(world, pieces.world, same_way: true)
+
+  // Le bouton : rotor, fourche et bague tournent autour de l'arbre creux.
+  // Le vrai bouton tourne sans fin ; ses butées sont créées par le moteur. Course de 270° choisie pour la maquette.
+  use bouton = assembly("khepri.step", only: [bague_tournante, fourche_du_bouton, rotor_du_moteur], material: ["304 stainless", bague_tournante: "PA12", fourche_du_bouton: "PA12", rotor_du_moteur: "1018 steel"])
+  frame axe = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint rotation = revolute(axe, bouton.world, same_way: true, limit: -270..0 deg, at: 0 deg)
+
+  // Capot rouge de la coupure : le couvercle tourne sur son axe, vers la droite.
+  use garde = assembly("khepri.step", only: [capot_rouge_couvercle], material: "PA12")
+  frame charniere = place(origin: [37.73 mm, 32 mm, 14.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint ouverture = revolute(charniere, garde.charniere, same_way: true, limit: 0..95 deg, at: 0 deg)
+
+  // Faisceaux, tubes et fiches : le tracé réel, une seule pièce par faisceau.
+  use cables = assembly("cables.step", material: ["Copper wire", 3200 kg/m3])
+  joint j_cables = fixed(world, cables.world, same_way: true)
+
+  // Cartes et composants achetés, en maillages allégés.
+  use carte_facade = assembly("carte_facade.asm")
+  joint j_carte_facade = fixed(world, carte_facade.world, same_way: true)
+  use carte_controle = assembly("carte_controle.asm")
+  joint j_carte_controle = fixed(world, carte_controle.world, same_way: true)
+  use carte_pmp = assembly("carte_pmp.asm")
+  joint j_carte_pmp = fixed(world, carte_pmp.world, same_way: true)
+  use bsr_drive = assembly("bsr_drive.asm")
+  joint j_bsr_drive = fixed(world, bsr_drive.world, same_way: true)
+  use ecran_rond = assembly("ecran_rond.asm")
+  joint j_ecran_rond = fixed(world, ecran_rond.world, same_way: true)
+  use carte_led_anneau = assembly("carte_led_anneau.asm")
+  joint j_carte_led_anneau = fixed(world, carte_led_anneau.world, same_way: true)
+  use ventilateur = part("ventilateur.part")
+  joint j_ventilateur = fixed(world, ventilateur.repere, same_way: true)
+  use deutsch_08pa = part("deutsch_08pa.part")
+  joint j_deutsch_08pa = fixed(world, deutsch_08pa.repere, same_way: true)
+  use deutsch_08pb = part("deutsch_08pb.part")
+  joint j_deutsch_08pb = fixed(world, deutsch_08pb.repere, same_way: true)
+  use deutsch_6p = part("deutsch_6p.part")
+  joint j_deutsch_6p = fixed(world, deutsch_6p.repere, same_way: true)
+  use dalle_164 = part("dalle_164.part")
+  joint j_dalle_164 = fixed(world, dalle_164.repere, same_way: true)
+  use nappe_dalle_164 = part("nappe_dalle_164.part")
+  joint j_nappe_dalle_164 = fixed(world, nappe_dalle_164.repere, same_way: true)
+}

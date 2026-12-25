@@ -1,0 +1,15 @@
+partdown 3
+assembly "Carte de façade" {
+  use pcb = part("carte_facade_pcb.part")
+  joint j_pcb = fixed(world, pcb.repere, same_way: true)
+  use gris = part("carte_facade_gris.part")
+  joint j_gris = fixed(world, gris.repere, same_way: true)
+  use ceramique = part("carte_facade_ceramique.part")
+  joint j_ceramique = fixed(world, ceramique.repere, same_way: true)
+  use noir = part("carte_facade_noir.part")
+  joint j_noir = fixed(world, noir.repere, same_way: true)
+  use metal = part("carte_facade_metal.part")
+  joint j_metal = fixed(world, metal.repere, same_way: true)
+  use ivoire = part("carte_facade_ivoire.part")
+  joint j_ivoire = fixed(world, ivoire.repere, same_way: true)
+}

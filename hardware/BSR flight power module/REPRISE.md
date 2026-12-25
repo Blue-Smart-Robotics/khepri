@@ -1,0 +1,51 @@
+# Reprendre l'instrument de vol KHEPRI
+
+État au 25 décembre 2026, révision **r26**. Cette page suffit pour repartir sans l'historique des conversations. L'instrument n'a jamais été fabriqué ni mis sous tension : tout ce qui suit est vérifié par calcul seulement.
+
+## Où est quoi
+
+| Sujet | Endroit |
+|---|---|
+| Les 6 cartes (KiCad 9) | `carte_facade/`, `carte_controle/` (`e_dolly`), `carte_pmp/`, `bsr_drive_instrument/`, `ecran_rond_1.75/`, `carte_led_anneau/` ; empreintes et modèles communs dans `bibliotheque_khepri/` |
+| Fichiers à commander | [`fabrication/`](fabrication/README.md) : gerbers, tôlerie, usinage, impression, câbles, notice |
+| Animation d'assemblage et 3D | [`fabrication/maquette/`](fabrication/maquette/LISEZMOI.md) |
+| Scripts | [`fabrication/outils/`](fabrication/outils/LISEZMOI.md) |
+| Espace de travail complet | `fabrication/outils/atelier/atelier_r26.tar.xz` |
+| Anciennes macros SolidWorks et scripts KiCad (avant r21) | `fabrication/outils/atelier/anciens_scripts_solidworks_kicad.zip`, pour mémoire |
+| Code des écrans | [`../../IHM/`](../../IHM/) |
+
+**Attention aux doubles** : les dépôts séparés `khepri-carte-facade`, `khepri-carte-controle`, `khepri-carte-pmp`, `khepri-bsr-drive` et `khepri-ecran-rond-1.75` datent du 9 décembre et n'ont pas les reprises r21 à r26. Les cartes à jour sont **ici**.
+
+## Décisions prises, à ne pas défaire
+
+- Le levier sous capot rouge envoie une trame CAN. La coupure physique (contacteur) sera ailleurs dans le planeur.
+- Bornes de phase de la BSR Drive en M5, 70 A. Les vias serrés de cette carte restent tels quels.
+- Tableau de bord : un simple trou de Ø 80 et 4 trous Ø 4,3. Le bouton se clipse en dernier, par l'avant.
+- La carte microSD sort par une encoche de la bague, à un seul angle (trait en haut), au sol. La pile CR1220 n'est plus accessible une fois l'écran collé.
+- Chaque faisceau est une pièce unique ; un seul haut-parleur du commerce.
+- La tôle du bas est une seule feuille, joues de l'encoche comprises.
+- Ne jamais brancher en même temps la prise USB J1 de la BSR Drive et le câble de J29.
+- La carte Altium d'origine (`bsr-drive/`, sous-module) sert de référence et ne se modifie pas.
+- Les scripts de `retouches_r21/` et des dossiers `outils*/` des cartes sont déjà appliqués : ne pas les relancer.
+
+## Ce qui reste à faire
+
+1. La liste « À régler avant de commander » de [`fabrication/README.md`](fabrication/README.md), en commençant par mesurer une vraie prise SurLok de phase et une de bus.
+2. Faire relire le dossier par une personne qualifiée.
+3. Faire plier une première tôle du bas et l'essayer avec une prise : 0,4 mm de jeu à l'avant.
+4. Dessiner la patte de l'appui arrière (1,7 kg, 235 mm derrière le tableau).
+5. Côté planeur : fusible principal, précharge et coupure câblée en dur ([étape 14 de la notice](fabrication/montage/NOTICE_DE_MONTAGE.md)).
+6. Logiciel : `PMP_CHG_EN` (IO12) haut = charge permise, bas par défaut ; chien de garde de la BSR Drive ; courant limité à 50 A efficaces aux premiers essais.
+
+## Remettre l'atelier en route
+
+Les chemins sont écrits en dur : tout doit être sous `/home/claude`, avec ce dépôt cloné dans `/home/claude/khepri`.
+
+```bash
+mkdir -p /home/claude/work
+tar -xJf "fabrication/outils/atelier/atelier_r26.tar.xz" -C /home/claude/work
+```
+
+Il faut Linux, KiCad 9, un compilateur C++ et Python 3 avec `cadquery-ocp`, `vtk`, `shapely`, `ezdxf` et `gerbonara`. `atelier_bin/kc` et `atelier_bin/kpy` lançaient KiCad 9 depuis `/opt/kc9` : avec un KiCad 9 installé normalement, les remplacer par un appel direct. L'archive ne contient pas les fichiers recalculables (STEP des cartes, maillages, images) : lancer d'abord `step/export.sh` puis `step/maj.sh`. Les fichiers de `fab/sortie/` et `fab/circuits/` sont ceux de `fabrication/`. L'ancien assemblage SolidWorks r16 est dans `hardware/models 3d/instrument/r16/`.
+
+Après une modification de pièce : `cad3/pieces.py`, `cad3/ajouts.py`, puis `final/refaire.sh` (interférences et montage), `final/docs3d.sh` (notice et STEP) et `fab/maj_depot.py` (copie dans ce dépôt).

@@ -6,6 +6,8 @@ dissipateur.
 
 > **À fabriquer : [`fabrication/`](fabrication/README.md)** (r26, 25 décembre 2026). Gerbers, nomenclatures, plans de tôlerie et d'usinage, pièces à imprimer, faisceaux et notice de montage. Prototype jamais monté : à faire relire par une personne qualifiée avant de commander.
 
+> **Voir le montage** : [vidéo](fabrication/maquette/Assemblage.mp4) ou [page 3D interactive](fabrication/maquette/LISEZMOI.md). **Reprendre le travail** : [`REPRISE.md`](REPRISE.md).
+
 ## Architecture
 
 - **Façade** — smart knob et écran rond Waveshare ESP32-S3-Touch-AMOLED 1,75".

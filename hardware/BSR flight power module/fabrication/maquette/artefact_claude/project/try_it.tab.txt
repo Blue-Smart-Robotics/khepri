@@ -1,0 +1,2637 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "illustrated",
+ "scaleProp": false,
+ "place": "airfield",
+ "floor": {
+  "z": "-920 mm"
+ },
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "all"
+  ],
+  "standIns": {
+   "all": []
+  }
+ },
+ "joints": {
+  "rotation": {
+   "friction": "0.02 N·m",
+   "sound": "plain"
+  },
+  "ouverture": {
+   "friction": "0.004 N·m",
+   "sound": "plain"
+  }
+ },
+ "grips": {
+  "bouton.bague_tournante": {
+   "kind": "claw",
+   "at": [
+    0,
+    0,
+    "29 mm"
+   ],
+   "from": [
+    0.62,
+    -0.74,
+    0.26
+   ],
+   "thumb": [
+    -0.74,
+    -0.62,
+    0
+   ]
+  },
+  "garde.capot_rouge_couvercle": {
+   "kind": "finger",
+   "at": [
+    "-4.1 mm",
+    "6 mm",
+    "23.8 mm"
+   ],
+   "from": [
+    -0.5,
+    0.25,
+    0.83
+   ]
+  }
+ },
+ "props": {
+  "tableau": {
+   "at": [
+    0,
+    "-10.5 mm",
+    0
+   ],
+   "material": "aluminium",
+   "fixed": true,
+   "shapes": [
+    {
+     "prism": [
+      [
+       "-98.09 mm",
+       "2.79 mm"
+      ],
+      [
+       "-94.89 mm",
+       "12.9 mm"
+      ],
+      [
+       "-90.47 mm",
+       "22.67 mm"
+      ],
+      [
+       "-84.86 mm",
+       "32 mm"
+      ],
+      [
+       "-78.13 mm",
+       "40.78 mm"
+      ],
+      [
+       "-70.36 mm",
+       "48.91 mm"
+      ],
+      [
+       "-61.63 mm",
+       "56.31 mm"
+      ],
+      [
+       "-52.03 mm",
+       "62.9 mm"
+      ],
+      [
+       "-41.67 mm",
+       "68.6 mm"
+      ],
+      [
+       "-30.66 mm",
+       "73.35 mm"
+      ],
+      [
+       "-19.13 mm",
+       "77.11 mm"
+      ],
+      [
+       "-7.2 mm",
+       "79.81 mm"
+      ],
+      [
+       "5 mm",
+       "81.45 mm"
+      ],
+      [
+       "17.33 mm",
+       "82 mm"
+      ],
+      [
+       "29.66 mm",
+       "81.45 mm"
+      ],
+      [
+       "41.86 mm",
+       "79.81 mm"
+      ],
+      [
+       "53.79 mm",
+       "77.11 mm"
+      ],
+      [
+       "65.32 mm",
+       "73.35 mm"
+      ],
+      [
+       "76.33 mm",
+       "68.6 mm"
+      ],
+      [
+       "86.69 mm",
+       "62.9 mm"
+      ],
+      [
+       "96.29 mm",
+       "56.31 mm"
+      ],
+      [
+       "105.02 mm",
+       "48.91 mm"
+      ],
+      [
+       "112.79 mm",
+       "40.78 mm"
+      ],
+      [
+       "119.52 mm",
+       "32 mm"
+      ],
+      [
+       "125.13 mm",
+       "22.67 mm"
+      ],
+      [
+       "129.55 mm",
+       "12.9 mm"
+      ],
+      [
+       "132.75 mm",
+       "2.79 mm"
+      ],
+      [
+       "133.27 mm",
+       0
+      ],
+      [
+       "57.33 mm",
+       0
+      ],
+      [
+       "57.28 mm",
+       "1.96 mm"
+      ],
+      [
+       "57.14 mm",
+       "3.92 mm"
+      ],
+      [
+       "56.9 mm",
+       "5.87 mm"
+      ],
+      [
+       "56.56 mm",
+       "7.8 mm"
+      ],
+      [
+       "56.13 mm",
+       "9.72 mm"
+      ],
+      [
+       "55.61 mm",
+       "11.61 mm"
+      ],
+      [
+       "54.99 mm",
+       "13.48 mm"
+      ],
+      [
+       "54.29 mm",
+       "15.31 mm"
+      ],
+      [
+       "53.49 mm",
+       "17.1 mm"
+      ],
+      [
+       "52.61 mm",
+       "18.86 mm"
+      ],
+      [
+       "51.64 mm",
+       "20.56 mm"
+      ],
+      [
+       "50.59 mm",
+       "22.22 mm"
+      ],
+      [
+       "49.46 mm",
+       "23.83 mm"
+      ],
+      [
+       "48.25 mm",
+       "25.38 mm"
+      ],
+      [
+       "46.97 mm",
+       "26.86 mm"
+      ],
+      [
+       "45.61 mm",
+       "28.28 mm"
+      ],
+      [
+       "44.19 mm",
+       "29.64 mm"
+      ],
+      [
+       "42.71 mm",
+       "30.92 mm"
+      ],
+      [
+       "41.16 mm",
+       "32.13 mm"
+      ],
+      [
+       "39.55 mm",
+       "33.26 mm"
+      ],
+      [
+       "37.89 mm",
+       "34.31 mm"
+      ],
+      [
+       "36.19 mm",
+       "35.28 mm"
+      ],
+      [
+       "34.43 mm",
+       "36.16 mm"
+      ],
+      [
+       "32.64 mm",
+       "36.96 mm"
+      ],
+      [
+       "30.81 mm",
+       "37.66 mm"
+      ],
+      [
+       "28.94 mm",
+       "38.28 mm"
+      ],
+      [
+       "27.05 mm",
+       "38.8 mm"
+      ],
+      [
+       "25.13 mm",
+       "39.23 mm"
+      ],
+      [
+       "23.2 mm",
+       "39.57 mm"
+      ],
+      [
+       "21.25 mm",
+       "39.81 mm"
+      ],
+      [
+       "19.29 mm",
+       "39.95 mm"
+      ],
+      [
+       "17.33 mm",
+       "40 mm"
+      ],
+      [
+       "15.37 mm",
+       "39.95 mm"
+      ],
+      [
+       "13.41 mm",
+       "39.81 mm"
+      ],
+      [
+       "11.46 mm",
+       "39.57 mm"
+      ],
+      [
+       "9.53 mm",
+       "39.23 mm"
+      ],
+      [
+       "7.61 mm",
+       "38.8 mm"
+      ],
+      [
+       "5.72 mm",
+       "38.28 mm"
+      ],
+      [
+       "3.85 mm",
+       "37.66 mm"
+      ],
+      [
+       "2.02 mm",
+       "36.96 mm"
+      ],
+      [
+       "0.23 mm",
+       "36.16 mm"
+      ],
+      [
+       "-1.53 mm",
+       "35.28 mm"
+      ],
+      [
+       "-3.23 mm",
+       "34.31 mm"
+      ],
+      [
+       "-4.89 mm",
+       "33.26 mm"
+      ],
+      [
+       "-6.5 mm",
+       "32.13 mm"
+      ],
+      [
+       "-8.05 mm",
+       "30.92 mm"
+      ],
+      [
+       "-9.53 mm",
+       "29.64 mm"
+      ],
+      [
+       "-10.95 mm",
+       "28.28 mm"
+      ],
+      [
+       "-12.31 mm",
+       "26.86 mm"
+      ],
+      [
+       "-13.59 mm",
+       "25.38 mm"
+      ],
+      [
+       "-14.8 mm",
+       "23.83 mm"
+      ],
+      [
+       "-15.93 mm",
+       "22.22 mm"
+      ],
+      [
+       "-16.98 mm",
+       "20.56 mm"
+      ],
+      [
+       "-17.95 mm",
+       "18.86 mm"
+      ],
+      [
+       "-18.83 mm",
+       "17.1 mm"
+      ],
+      [
+       "-19.63 mm",
+       "15.31 mm"
+      ],
+      [
+       "-20.33 mm",
+       "13.48 mm"
+      ],
+      [
+       "-20.95 mm",
+       "11.61 mm"
+      ],
+      [
+       "-21.47 mm",
+       "9.72 mm"
+      ],
+      [
+       "-21.9 mm",
+       "7.8 mm"
+      ],
+      [
+       "-22.24 mm",
+       "5.87 mm"
+      ],
+      [
+       "-22.48 mm",
+       "3.92 mm"
+      ],
+      [
+       "-22.62 mm",
+       "1.96 mm"
+      ],
+      [
+       "-22.67 mm",
+       0
+      ],
+      [
+       "-98.61 mm",
+       0
+      ]
+     ],
+     "width": "3 mm",
+     "color": "#c9cdd1"
+    },
+    {
+     "prism": [
+      [
+       "109 mm",
+       "-96 mm"
+      ],
+      [
+       "-74 mm",
+       "-96 mm"
+      ],
+      [
+       "-92 mm",
+       "-78 mm"
+      ],
+      [
+       "-100.67 mm",
+       "-18 mm"
+      ],
+      [
+       "-100.02 mm",
+       "-7.55 mm"
+      ],
+      [
+       "-98.61 mm",
+       0
+      ],
+      [
+       "-22.67 mm",
+       0
+      ],
+      [
+       "-22.62 mm",
+       "-1.96 mm"
+      ],
+      [
+       "-22.48 mm",
+       "-3.92 mm"
+      ],
+      [
+       "-22.24 mm",
+       "-5.87 mm"
+      ],
+      [
+       "-21.9 mm",
+       "-7.8 mm"
+      ],
+      [
+       "-21.47 mm",
+       "-9.72 mm"
+      ],
+      [
+       "-20.95 mm",
+       "-11.61 mm"
+      ],
+      [
+       "-20.33 mm",
+       "-13.48 mm"
+      ],
+      [
+       "-19.63 mm",
+       "-15.31 mm"
+      ],
+      [
+       "-18.83 mm",
+       "-17.1 mm"
+      ],
+      [
+       "-17.95 mm",
+       "-18.86 mm"
+      ],
+      [
+       "-16.98 mm",
+       "-20.56 mm"
+      ],
+      [
+       "-15.93 mm",
+       "-22.22 mm"
+      ],
+      [
+       "-14.8 mm",
+       "-23.83 mm"
+      ],
+      [
+       "-13.59 mm",
+       "-25.38 mm"
+      ],
+      [
+       "-12.31 mm",
+       "-26.86 mm"
+      ],
+      [
+       "-10.95 mm",
+       "-28.28 mm"
+      ],
+      [
+       "-9.53 mm",
+       "-29.64 mm"
+      ],
+      [
+       "-8.05 mm",
+       "-30.92 mm"
+      ],
+      [
+       "-6.5 mm",
+       "-32.13 mm"
+      ],
+      [
+       "-4.89 mm",
+       "-33.26 mm"
+      ],
+      [
+       "-3.23 mm",
+       "-34.31 mm"
+      ],
+      [
+       "-1.53 mm",
+       "-35.28 mm"
+      ],
+      [
+       "0.23 mm",
+       "-36.16 mm"
+      ],
+      [
+       "2.02 mm",
+       "-36.96 mm"
+      ],
+      [
+       "3.85 mm",
+       "-37.66 mm"
+      ],
+      [
+       "5.72 mm",
+       "-38.28 mm"
+      ],
+      [
+       "7.61 mm",
+       "-38.8 mm"
+      ],
+      [
+       "9.53 mm",
+       "-39.23 mm"
+      ],
+      [
+       "11.46 mm",
+       "-39.57 mm"
+      ],
+      [
+       "13.41 mm",
+       "-39.81 mm"
+      ],
+      [
+       "15.37 mm",
+       "-39.95 mm"
+      ],
+      [
+       "17.33 mm",
+       "-40 mm"
+      ],
+      [
+       "19.29 mm",
+       "-39.95 mm"
+      ],
+      [
+       "21.25 mm",
+       "-39.81 mm"
+      ],
+      [
+       "23.2 mm",
+       "-39.57 mm"
+      ],
+      [
+       "25.13 mm",
+       "-39.23 mm"
+      ],
+      [
+       "27.05 mm",
+       "-38.8 mm"
+      ],
+      [
+       "28.94 mm",
+       "-38.28 mm"
+      ],
+      [
+       "30.81 mm",
+       "-37.66 mm"
+      ],
+      [
+       "32.64 mm",
+       "-36.96 mm"
+      ],
+      [
+       "34.43 mm",
+       "-36.16 mm"
+      ],
+      [
+       "36.19 mm",
+       "-35.28 mm"
+      ],
+      [
+       "37.89 mm",
+       "-34.31 mm"
+      ],
+      [
+       "39.55 mm",
+       "-33.26 mm"
+      ],
+      [
+       "41.16 mm",
+       "-32.13 mm"
+      ],
+      [
+       "42.71 mm",
+       "-30.92 mm"
+      ],
+      [
+       "44.19 mm",
+       "-29.64 mm"
+      ],
+      [
+       "45.61 mm",
+       "-28.28 mm"
+      ],
+      [
+       "46.97 mm",
+       "-26.86 mm"
+      ],
+      [
+       "48.25 mm",
+       "-25.38 mm"
+      ],
+      [
+       "49.46 mm",
+       "-23.83 mm"
+      ],
+      [
+       "50.59 mm",
+       "-22.22 mm"
+      ],
+      [
+       "51.64 mm",
+       "-20.56 mm"
+      ],
+      [
+       "52.61 mm",
+       "-18.86 mm"
+      ],
+      [
+       "53.49 mm",
+       "-17.1 mm"
+      ],
+      [
+       "54.29 mm",
+       "-15.31 mm"
+      ],
+      [
+       "54.99 mm",
+       "-13.48 mm"
+      ],
+      [
+       "55.61 mm",
+       "-11.61 mm"
+      ],
+      [
+       "56.13 mm",
+       "-9.72 mm"
+      ],
+      [
+       "56.56 mm",
+       "-7.8 mm"
+      ],
+      [
+       "56.9 mm",
+       "-5.87 mm"
+      ],
+      [
+       "57.14 mm",
+       "-3.92 mm"
+      ],
+      [
+       "57.28 mm",
+       "-1.96 mm"
+      ],
+      [
+       "57.33 mm",
+       0
+      ],
+      [
+       "133.27 mm",
+       0
+      ],
+      [
+       "134.68 mm",
+       "-7.55 mm"
+      ],
+      [
+       "135.33 mm",
+       "-18 mm"
+      ],
+      [
+       "127 mm",
+       "-78 mm"
+      ]
+     ],
+     "width": "3 mm",
+     "color": "#c9cdd1"
+    }
+   ]
+  },
+  "pied": {
+   "at": [
+    "17.33 mm",
+    "14 mm",
+    "-505 mm"
+   ],
+   "material": "aluminium",
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "150 mm",
+      "40 mm",
+      "820 mm"
+     ],
+     "round": "12 mm",
+     "color": "#c9cdd1"
+    }
+   ]
+  },
+  "voyant": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0.6 mm",
+       "27.69 mm",
+       "13.2 mm"
+      ],
+      [
+       "2.21 mm",
+       "27.61 mm",
+       "13.2 mm"
+      ],
+      [
+       "3.82 mm",
+       "27.44 mm",
+       "13.2 mm"
+      ],
+      [
+       "5.4 mm",
+       "27.17 mm",
+       "13.2 mm"
+      ],
+      [
+       "6.97 mm",
+       "26.81 mm",
+       "13.2 mm"
+      ],
+      [
+       "8.52 mm",
+       "26.36 mm",
+       "13.2 mm"
+      ],
+      [
+       "10.04 mm",
+       "25.82 mm",
+       "13.2 mm"
+      ]
+     ],
+     "d": "2.6 mm",
+     "color": "#e8ebe8",
+     "finish": "frosted"
+    }
+   ]
+  },
+  "jauge0": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-14.97 mm",
+       "-14.15 mm",
+       "35.2 mm"
+      ],
+      [
+       "-15.79 mm",
+       "-13.23 mm",
+       "35.2 mm"
+      ],
+      [
+       "-16.55 mm",
+       "-12.26 mm",
+       "35.2 mm"
+      ],
+      [
+       "-17.25 mm",
+       "-11.26 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge1": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-17.86 mm",
+       "-10.26 mm",
+       "35.2 mm"
+      ],
+      [
+       "-18.44 mm",
+       "-9.18 mm",
+       "35.2 mm"
+      ],
+      [
+       "-18.96 mm",
+       "-8.06 mm",
+       "35.2 mm"
+      ],
+      [
+       "-19.4 mm",
+       "-6.92 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge2": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-19.76 mm",
+       "-5.81 mm",
+       "35.2 mm"
+      ],
+      [
+       "-20.08 mm",
+       "-4.62 mm",
+       "35.2 mm"
+      ],
+      [
+       "-20.32 mm",
+       "-3.41 mm",
+       "35.2 mm"
+      ],
+      [
+       "-20.48 mm",
+       "-2.2 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge3": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-20.57 mm",
+       "-1.04 mm",
+       "35.2 mm"
+      ],
+      [
+       "-20.6 mm",
+       "0.19 mm",
+       "35.2 mm"
+      ],
+      [
+       "-20.55 mm",
+       "1.42 mm",
+       "35.2 mm"
+      ],
+      [
+       "-20.43 mm",
+       "2.65 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge4": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-20.25 mm",
+       "3.8 mm",
+       "35.2 mm"
+      ],
+      [
+       "-19.98 mm",
+       "5 mm",
+       "35.2 mm"
+      ],
+      [
+       "-19.65 mm",
+       "6.18 mm",
+       "35.2 mm"
+      ],
+      [
+       "-19.25 mm",
+       "7.34 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge5": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-18.8 mm",
+       "8.42 mm",
+       "35.2 mm"
+      ],
+      [
+       "-18.27 mm",
+       "9.52 mm",
+       "35.2 mm"
+      ],
+      [
+       "-17.67 mm",
+       "10.6 mm",
+       "35.2 mm"
+      ],
+      [
+       "-17 mm",
+       "11.63 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge6": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-16.32 mm",
+       "12.57 mm",
+       "35.2 mm"
+      ],
+      [
+       "-15.54 mm",
+       "13.53 mm",
+       "35.2 mm"
+      ],
+      [
+       "-14.7 mm",
+       "14.43 mm",
+       "35.2 mm"
+      ],
+      [
+       "-13.82 mm",
+       "15.28 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge7": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-12.93 mm",
+       "16.04 mm",
+       "35.2 mm"
+      ],
+      [
+       "-11.95 mm",
+       "16.78 mm",
+       "35.2 mm"
+      ],
+      [
+       "-10.93 mm",
+       "17.46 mm",
+       "35.2 mm"
+      ],
+      [
+       "-9.87 mm",
+       "18.08 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge8": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-8.83 mm",
+       "18.61 mm",
+       "35.2 mm"
+      ],
+      [
+       "-7.7 mm",
+       "19.11 mm",
+       "35.2 mm"
+      ],
+      [
+       "-6.55 mm",
+       "19.53 mm",
+       "35.2 mm"
+      ],
+      [
+       "-5.37 mm",
+       "19.89 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge9": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-4.24 mm",
+       "20.16 mm",
+       "35.2 mm"
+      ],
+      [
+       "-3.03 mm",
+       "20.38 mm",
+       "35.2 mm"
+      ],
+      [
+       "-1.81 mm",
+       "20.52 mm",
+       "35.2 mm"
+      ],
+      [
+       "-0.58 mm",
+       "20.59 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge10": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0.58 mm",
+       "20.59 mm",
+       "35.2 mm"
+      ],
+      [
+       "1.81 mm",
+       "20.52 mm",
+       "35.2 mm"
+      ],
+      [
+       "3.03 mm",
+       "20.38 mm",
+       "35.2 mm"
+      ],
+      [
+       "4.24 mm",
+       "20.16 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge11": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "5.37 mm",
+       "19.89 mm",
+       "35.2 mm"
+      ],
+      [
+       "6.55 mm",
+       "19.53 mm",
+       "35.2 mm"
+      ],
+      [
+       "7.7 mm",
+       "19.11 mm",
+       "35.2 mm"
+      ],
+      [
+       "8.83 mm",
+       "18.61 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge12": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "9.87 mm",
+       "18.08 mm",
+       "35.2 mm"
+      ],
+      [
+       "10.93 mm",
+       "17.46 mm",
+       "35.2 mm"
+      ],
+      [
+       "11.95 mm",
+       "16.78 mm",
+       "35.2 mm"
+      ],
+      [
+       "12.93 mm",
+       "16.04 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge13": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "13.82 mm",
+       "15.28 mm",
+       "35.2 mm"
+      ],
+      [
+       "14.7 mm",
+       "14.43 mm",
+       "35.2 mm"
+      ],
+      [
+       "15.54 mm",
+       "13.53 mm",
+       "35.2 mm"
+      ],
+      [
+       "16.32 mm",
+       "12.57 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge14": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "17 mm",
+       "11.63 mm",
+       "35.2 mm"
+      ],
+      [
+       "17.67 mm",
+       "10.6 mm",
+       "35.2 mm"
+      ],
+      [
+       "18.27 mm",
+       "9.52 mm",
+       "35.2 mm"
+      ],
+      [
+       "18.8 mm",
+       "8.42 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge15": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "19.25 mm",
+       "7.34 mm",
+       "35.2 mm"
+      ],
+      [
+       "19.65 mm",
+       "6.18 mm",
+       "35.2 mm"
+      ],
+      [
+       "19.98 mm",
+       "5 mm",
+       "35.2 mm"
+      ],
+      [
+       "20.25 mm",
+       "3.8 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge16": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "20.43 mm",
+       "2.65 mm",
+       "35.2 mm"
+      ],
+      [
+       "20.55 mm",
+       "1.42 mm",
+       "35.2 mm"
+      ],
+      [
+       "20.6 mm",
+       "0.19 mm",
+       "35.2 mm"
+      ],
+      [
+       "20.57 mm",
+       "-1.04 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge17": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "20.48 mm",
+       "-2.2 mm",
+       "35.2 mm"
+      ],
+      [
+       "20.32 mm",
+       "-3.41 mm",
+       "35.2 mm"
+      ],
+      [
+       "20.08 mm",
+       "-4.62 mm",
+       "35.2 mm"
+      ],
+      [
+       "19.76 mm",
+       "-5.81 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge18": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "19.4 mm",
+       "-6.92 mm",
+       "35.2 mm"
+      ],
+      [
+       "18.96 mm",
+       "-8.06 mm",
+       "35.2 mm"
+      ],
+      [
+       "18.44 mm",
+       "-9.18 mm",
+       "35.2 mm"
+      ],
+      [
+       "17.86 mm",
+       "-10.26 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "jauge19": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "17.25 mm",
+       "-11.26 mm",
+       "35.2 mm"
+      ],
+      [
+       "16.55 mm",
+       "-12.26 mm",
+       "35.2 mm"
+      ],
+      [
+       "15.79 mm",
+       "-13.23 mm",
+       "35.2 mm"
+      ],
+      [
+       "14.97 mm",
+       "-14.15 mm",
+       "35.2 mm"
+      ]
+     ],
+     "d": "1.7 mm",
+     "color": "#23272b",
+     "finish": "matte"
+    }
+   ]
+  },
+  "chiffre": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    "-35.1 mm",
+    "1.5 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "25 mm",
+      "11 mm",
+      "0.3 mm"
+     ],
+     "text": "",
+     "color": "#050607",
+     "ink": "#ffffff",
+     "finish": "matte"
+    }
+   ]
+  },
+  "watts": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    "-35.1 mm",
+    "-7.5 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "17 mm",
+      "5 mm",
+      "0.3 mm"
+     ],
+     "text": "",
+     "color": "#050607",
+     "ink": "#9aa3ab",
+     "finish": "matte"
+    }
+   ]
+  },
+  "mode": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    0,
+    "-35.1 mm",
+    "10.5 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "19 mm",
+      "4.5 mm",
+      "0.3 mm"
+     ],
+     "text": "",
+     "color": "#050607",
+     "ink": "#f5b83d",
+     "finish": "matte"
+    }
+   ]
+  },
+  "titre164": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    "41 mm",
+    "-12.1 mm",
+    "8 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "17 mm",
+      "3.6 mm",
+      "0.3 mm"
+     ],
+     "text": "",
+     "color": "#050607",
+     "ink": "#9aa3ab",
+     "finish": "matte"
+    }
+   ]
+  },
+  "puis164": {
+   "on": "design",
+   "ghost": true,
+   "at": [
+    "41 mm",
+    "-12.1 mm",
+    "2 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "17 mm",
+      "5.5 mm",
+      "0.3 mm"
+     ],
+     "text": "",
+     "color": "#050607",
+     "ink": "#ffffff",
+     "finish": "matte"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-20 deg",
+   "9 deg"
+  ],
+  "at": [
+   "12 mm",
+   0,
+   "2 mm"
+  ],
+  "span": "205 mm"
+ },
+ "electronics": {
+  "sensors": {
+   "bouton": {
+    "joint": "rotation"
+   }
+  },
+  "loop": {
+   "p": "clamp(round(-bouton / 2.7 deg), 0, 100)",
+   "kw": "p * 0.06",
+   "w": "p * 60"
+  },
+  "outputs": [
+   {
+    "change": "jauge0",
+    "when": "p > 0",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge1",
+    "when": "p > 5",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge2",
+    "when": "p > 10",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge3",
+    "when": "p > 15",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge4",
+    "when": "p > 20",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge5",
+    "when": "p > 25",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge6",
+    "when": "p > 30",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge7",
+    "when": "p > 35",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge8",
+    "when": "p > 40",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge9",
+    "when": "p > 45",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge10",
+    "when": "p > 50",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge11",
+    "when": "p > 55",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "jauge12",
+    "when": "p > 60",
+    "glow": 1,
+    "color": "#f5b83d"
+   },
+   {
+    "change": "jauge13",
+    "when": "p > 65",
+    "glow": 1,
+    "color": "#f5b83d"
+   },
+   {
+    "change": "jauge14",
+    "when": "p > 70",
+    "glow": 1,
+    "color": "#f5b83d"
+   },
+   {
+    "change": "jauge15",
+    "when": "p > 75",
+    "glow": 1,
+    "color": "#f5b83d"
+   },
+   {
+    "change": "jauge16",
+    "when": "p > 80",
+    "glow": 1,
+    "color": "#f5b83d"
+   },
+   {
+    "change": "jauge17",
+    "when": "p > 85",
+    "glow": 1,
+    "color": "#f5b83d"
+   },
+   {
+    "change": "jauge18",
+    "when": "p > 90",
+    "glow": 1,
+    "color": "#f5b83d"
+   },
+   {
+    "change": "jauge19",
+    "when": "p > 95",
+    "glow": 1,
+    "color": "#f5b83d"
+   },
+   {
+    "change": "voyant",
+    "when": "p >= 1",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "voyant",
+    "when": "p >= 99",
+    "glow": 1,
+    "color": "#f43c28"
+   },
+   {
+    "screen": "chiffre",
+    "text": "{p} %"
+   },
+   {
+    "screen": "watts",
+    "text": "{kw:1} kW"
+   },
+   {
+    "screen": "titre164",
+    "text": "MOTEURS"
+   },
+   {
+    "screen": "puis164",
+    "text": "{w} W"
+   },
+   {
+    "screen": "mode",
+    "when": "p > 58",
+    "text": "OVERRIDE"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "Régler la puissance",
+   "duration": "9 s",
+   "expect": [
+    "joint of rotation over -5 deg"
+   ],
+   "inputs": [
+    "79 mm <= pieces.capot_de_fa_ade.xsize <= 81 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2.2 s",
+     "drive": "rotation",
+     "to": "-122 deg",
+     "grip": "bouton.bague_tournante",
+     "steady": true
+    },
+    {
+     "t": "4 s",
+     "for": "2 s",
+     "drive": "rotation",
+     "to": "-270 deg",
+     "hand": false,
+     "button": "Pleine puissance"
+    },
+    {
+     "t": "7 s",
+     "for": "2 s",
+     "drive": "rotation",
+     "to": 0,
+     "hand": false,
+     "button": "Couper le moteur"
+    }
+   ]
+  },
+  {
+   "title": "Ouvrir la coupure",
+   "duration": "5 s",
+   "expect": [
+    "joint of ouverture under 4 deg"
+   ],
+   "inputs": [
+    "79 mm <= pieces.capot_de_fa_ade.xsize <= 81 mm"
+   ],
+   "camera": {
+    "from": [
+     "-34 deg",
+     "16 deg"
+    ],
+    "at": [
+     "30 mm",
+     "-14 mm",
+     "26 mm"
+    ],
+    "span": "120 mm"
+   },
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "drive": "ouverture",
+     "to": "92 deg",
+     "grip": "garde.capot_rouge_couvercle",
+     "steady": true,
+     "button": "Soulever le capot rouge"
+    },
+    {
+     "t": "3.2 s",
+     "for": "1.2 s",
+     "drive": "ouverture",
+     "to": 0,
+     "grip": "garde.capot_rouge_couvercle",
+     "steady": true,
+     "button": "Refermer le capot"
+    }
+   ]
+  },
+  {
+   "title": "Voir l'intérieur",
+   "duration": "7 s",
+   "expect": [],
+   "inputs": [
+    "79 mm <= pieces.capot_de_fa_ade.xsize <= 81 mm"
+   ],
+   "camera": {
+    "from": [
+     "118 deg",
+     "16 deg"
+    ],
+    "at": [
+     "17 mm",
+     "105 mm",
+     0
+    ],
+    "span": "330 mm"
+   },
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.cadre_du_ventilateur",
+     "opacity": 0.07,
+     "button": "Boîtier transparent"
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.capot_de_fa_ade",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.fond_arri_re",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.plaque_de_fond",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.t_le_du_bas",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.t_le_du_haut",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[0]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[10]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[11]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[12]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[13]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[14]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[1]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[2]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[3]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[4]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[5]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[6]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[7]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[8]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[9]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[0]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[10]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[11]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[12]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[13]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[14]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[15]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[16]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[17]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[1]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[2]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[3]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[4]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[5]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[6]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[7]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[8]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[9]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2x8_de_la_plaque_de_fond[0]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2x8_de_la_plaque_de_fond[1]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2x8_de_la_plaque_de_fond[2]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2x8_de_la_plaque_de_fond[3]",
+     "opacity": 0.07
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.cadre_du_ventilateur",
+     "opacity": 1,
+     "button": "Remettre le boîtier"
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.capot_de_fa_ade",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.fond_arri_re",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.plaque_de_fond",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.t_le_du_bas",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.t_le_du_haut",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[0]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[10]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[11]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[12]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[13]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[14]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[1]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[2]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[3]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[4]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[5]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[6]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[7]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[8]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[9]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[0]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[10]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[11]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[12]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[13]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[14]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[15]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[16]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[17]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[1]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[2]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[3]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[4]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[5]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[6]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[7]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[8]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[9]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2x8_de_la_plaque_de_fond[0]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2x8_de_la_plaque_de_fond[1]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2x8_de_la_plaque_de_fond[2]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2x8_de_la_plaque_de_fond[3]",
+     "opacity": 1
+    }
+   ]
+  }
+ ]
+}

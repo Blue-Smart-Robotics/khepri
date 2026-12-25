@@ -1,0 +1,11 @@
+partdown 3
+part "Boîtier Deutsch moteur gauche" {
+  material "PBT" (density: 1350 kg/m3)
+  color "#9ea1a3"
+  bought
+  designation "Deutsch DTM04-08PA-E005, 8 contacts taille 20, cale WM-8P"
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("deutsch_08pa.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

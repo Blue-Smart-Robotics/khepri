@@ -1,0 +1,11 @@
+partdown 3
+part "Circuit BSR Drive" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#0d331f"
+  bought
+  designation "BSR Drive instrument, assemblée (fabrication/circuits)"
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("bsr_drive_pcb.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

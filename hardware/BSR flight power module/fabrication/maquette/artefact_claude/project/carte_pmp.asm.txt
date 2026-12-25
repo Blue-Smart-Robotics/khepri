@@ -1,0 +1,11 @@
+partdown 3
+assembly "Carte de charge USB-C (PMP)" {
+  use pcb = part("carte_pmp_pcb.part")
+  joint j_pcb = fixed(world, pcb.repere, same_way: true)
+  use noir = part("carte_pmp_noir.part")
+  joint j_noir = fixed(world, noir.repere, same_way: true)
+  use metal = part("carte_pmp_metal.part")
+  joint j_metal = fixed(world, metal.repere, same_way: true)
+  use ceramique = part("carte_pmp_ceramique.part")
+  joint j_ceramique = fixed(world, ceramique.repere, same_way: true)
+}

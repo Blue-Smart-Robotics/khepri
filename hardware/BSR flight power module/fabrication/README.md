@@ -1,6 +1,6 @@
 # Dossier de fabrication — instrument de vol KHEPRI (r26)
 
-24 décembre 2026. Tout ce qu'il faut pour commander, imprimer, plier, câbler et monter un exemplaire. **Ce dossier fait foi** : si un README de carte dit autre chose plus bas dans son historique, c'est ici qu'est l'état à fabriquer.
+25 décembre 2026. Tout ce qu'il faut pour commander, imprimer, plier, câbler et monter un exemplaire. **Ce dossier fait foi** : si un README de carte dit autre chose plus bas dans son historique, c'est ici qu'est l'état à fabriquer.
 
 > **Prototype, jamais monté.** Les pièces ont été vérifiées ensemble en 3D et les cartes par le contrôle de règles de KiCad. Rien n'a encore été fabriqué ni mis sous tension. Faire relire par une personne qualifiée avant de commander, puis avant toute mise sous 48 V et tout usage en vol.
 
@@ -14,7 +14,7 @@
 | [`impression_3d/`](impression_3d/LISEZMOI.md) | service d'impression, ou votre imprimante | 19 pièces, STL et STEP |
 | [`cables/`](cables/LISEZMOI.md) | câbleur, ou vous | 21 faisceaux : longueurs, contacts, table fil à fil, tracé 3D |
 | [`montage/`](montage/NOTICE_DE_MONTAGE.pdf) | la personne qui monte | notice illustrée, dans l'ordre vérifié en 3D. Le détail du contrôle est dans [`CONTROLE_DU_MONTAGE.md`](montage/CONTROLE_DU_MONTAGE.md) |
-| [`maquette/`](maquette) | vous, l'usineur, la CAO | assemblage complet en STEP, zippé (80 Mo une fois ouvert) |
+| [`maquette/`](maquette/LISEZMOI.md) | vous, la personne qui monte, la CAO | **animation d'assemblage** (vidéo et page 3D interactive), assemblage complet en STEP zippé, sources de la maquette |
 | [`NOMENCLATURE.csv`](NOMENCLATURE.csv) | achats | toutes les pièces hors composants soudés |
 
 ## À régler avant de commander

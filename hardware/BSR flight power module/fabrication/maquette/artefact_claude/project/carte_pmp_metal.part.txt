@@ -1,0 +1,11 @@
+partdown 3
+part "Composants charge PMP, metal" {
+  material "Electronics" (density: 2300 kg/m3)
+  color "#bdbfc4"
+  bought
+  designation ""
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("carte_pmp_metal.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

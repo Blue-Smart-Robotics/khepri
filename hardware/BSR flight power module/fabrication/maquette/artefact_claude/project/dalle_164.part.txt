@@ -1,0 +1,11 @@
+partdown 3
+part "Dalle AMOLED 1,64″" {
+  material "PBT" (density: 1350 kg/m3)
+  color "#090a0d"
+  bought
+  designation "Dalle AMOLED 1,64″ avec sa nappe (MS-DO0164FMST02)"
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("dalle_164.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

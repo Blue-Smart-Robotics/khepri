@@ -1,0 +1,11 @@
+partdown 3
+part "Nappe de la dalle 1,64″" {
+  material "PA12"
+  color "#af4303"
+  bought
+  designation ""
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("nappe_dalle_164.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

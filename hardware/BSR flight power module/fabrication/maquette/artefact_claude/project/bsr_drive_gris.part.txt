@@ -1,0 +1,11 @@
+partdown 3
+part "Composants BSR Drive, gris" {
+  material "Electronics" (density: 2300 kg/m3)
+  color "#45474c"
+  bought
+  designation ""
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("bsr_drive_gris.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

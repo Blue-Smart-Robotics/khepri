@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assemblage de l'instrument KHEPRI (r26)</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:16px/1.45 system-ui,sans-serif;color:#1d2529;background:#e9ecee}
+#cadre{flex:1;min-height:0;position:relative}#vue{width:100%;height:100%;display:block;touch-action:none}
+#nom{position:absolute;left:16px;top:12px;font-size:14px;color:#4b575e;pointer-events:none}#attente{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:#e9ecee}
+#bas{background:#fff;border-top:1px solid #cdd4d8;padding:16px}#dedans{max-width:900px;margin:auto}h1{font-size:20px;line-height:1.25;margin:0 0 8px;font-weight:650}#note{white-space:pre-line;margin:0 0 12px;height:min(8.8em,24vh);overflow:auto;max-width:70ch}
+#cde{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select{font:inherit;min-height:44px;padding:0 16px;border:1px solid #9aa6ad;border-radius:6px;background:#fff;color:inherit}button:hover:enabled{background:#eef1f3}button:disabled{opacity:.45}#suiv{background:#a3291c;border-color:#a3291c;color:#fff}#suiv:hover:enabled{background:#86200f}select{flex:1 1 220px;min-width:0}:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}label{display:flex;gap:8px;align-items:center;min-height:44px}
+</style></head><body>
+<div id="cadre"><canvas id="vue" aria-label="Vue 3D de l'étape"></canvas><div id="nom">Toucher une pièce pour lire son nom</div><div id="attente">Chargement de la maquette…</div></div>
+<div id="bas"><div id="dedans"><h1 id="titre"></h1><p id="note"></p><div id="cde"><button id="prec">Précédente</button><button id="lire">Pause</button><button id="suiv">Suivante</button><select id="liste" aria-label="Choisir une étape"></select><label><input type="checkbox" id="auto"> Enchaîner</label></div></div></div>
+<script type="application/json" id="scene">%SCENE%</script><script type="text/plain" id="geo">%GEO%</script><script>%JS%</script></body></html>

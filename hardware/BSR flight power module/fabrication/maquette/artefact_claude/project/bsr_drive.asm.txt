@@ -1,0 +1,15 @@
+partdown 3
+assembly "BSR Drive instrument" {
+  use pcb = part("bsr_drive_pcb.part")
+  joint j_pcb = fixed(world, pcb.repere, same_way: true)
+  use metal = part("bsr_drive_metal.part")
+  joint j_metal = fixed(world, metal.repere, same_way: true)
+  use noir = part("bsr_drive_noir.part")
+  joint j_noir = fixed(world, noir.repere, same_way: true)
+  use ceramique = part("bsr_drive_ceramique.part")
+  joint j_ceramique = fixed(world, ceramique.repere, same_way: true)
+  use gris = part("bsr_drive_gris.part")
+  joint j_gris = fixed(world, gris.repere, same_way: true)
+  use ivoire = part("bsr_drive_ivoire.part")
+  joint j_ivoire = fixed(world, ivoire.repere, same_way: true)
+}

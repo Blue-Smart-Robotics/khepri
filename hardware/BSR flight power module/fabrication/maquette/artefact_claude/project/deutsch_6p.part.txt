@@ -1,0 +1,11 @@
+partdown 3
+part "Boîtier Deutsch chaussettes" {
+  material "PBT" (density: 1350 kg/m3)
+  color "#9ea1a3"
+  bought
+  designation "Deutsch DTM04-6P-E005, 6 contacts taille 20, cale WM-6P"
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("deutsch_6p.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

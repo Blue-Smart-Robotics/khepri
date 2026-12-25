@@ -1,0 +1,11 @@
+partdown 3
+part "Composants façade, gris" {
+  material "Electronics" (density: 2300 kg/m3)
+  color "#45474c"
+  bought
+  designation ""
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("carte_facade_gris.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

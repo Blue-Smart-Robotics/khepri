@@ -1,0 +1,11 @@
+partdown 3
+part "Composants écran rond, ceramique" {
+  material "Electronics" (density: 2300 kg/m3)
+  color "#b29466"
+  bought
+  designation ""
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("ecran_rond_ceramique.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

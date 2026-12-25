@@ -1,0 +1,13 @@
+partdown 3
+assembly "Carte de l'écran rond" {
+  use pcb = part("ecran_rond_pcb.part")
+  joint j_pcb = fixed(world, pcb.repere, same_way: true)
+  use ceramique = part("ecran_rond_ceramique.part")
+  joint j_ceramique = fixed(world, ceramique.repere, same_way: true)
+  use ivoire = part("ecran_rond_ivoire.part")
+  joint j_ivoire = fixed(world, ivoire.repere, same_way: true)
+  use noir = part("ecran_rond_noir.part")
+  joint j_noir = fixed(world, noir.repere, same_way: true)
+  use metal = part("ecran_rond_metal.part")
+  joint j_metal = fixed(world, metal.repere, same_way: true)
+}

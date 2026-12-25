@@ -1,0 +1,1934 @@
+{
+ "title": "Build it",
+ "about": "Fabriquer les pièces et monter l'instrument",
+ "show": "build",
+ "format": "4.0",
+ "inputs": [],
+ "buy": [
+  {
+   "name": "Vis M1,6 × 10 à tête cylindrique",
+   "note": "Moteur sous la carte de façade. Longueur à vérifier sur le moteur reçu",
+   "count": 3
+  },
+  {
+   "name": "Vis M2 × 4 autoformeuse pour plastique",
+   "note": "Carte ronde sur son support",
+   "count": 3
+  },
+  {
+   "name": "Vis M2 × 8 à tête bombée",
+   "note": "Plaque de fond de la façade",
+   "count": 4
+  },
+  {
+   "name": "Vis fraisée M2,5 × 6",
+   "note": "Tôles. 30 dans les inserts, 6 dans le dissipateur",
+   "count": 36
+  },
+  {
+   "name": "Vis M3 × 6 à tête bombée",
+   "note": "Carte de contrôle (3), entretoises F-F (2), PMP et tiroir (2)",
+   "count": 7
+  },
+  {
+   "name": "Vis M3 × 8 à tête bombée",
+   "note": "Prises de phase (12), BSR Drive (7)",
+   "count": 19
+  },
+  {
+   "name": "Vis M3 × 10 à tête bombée",
+   "note": "Brides Deutsch (8), montant avant (2)",
+   "count": 10
+  },
+  {
+   "name": "Vis fraisée M3 × 8",
+   "note": "Guide de nappe",
+   "count": 1
+  },
+  {
+   "name": "Vis M4 × 6 à tête bombée",
+   "note": "Bus DC (6), JB1 et JB2 (2), PMP (2)",
+   "count": 10
+  },
+  {
+   "name": "Vis M4 × 8 à tête bombée",
+   "note": "Prises du bus (8), tableau de bord (4). Tableau de 3 mm ; plus épais : allonger d'autant",
+   "count": 12
+  },
+  {
+   "name": "Insert laiton M2,5, longueur 4 mm, Ø ext. 3,6",
+   "note": "Capot (10), cadre (10), fond (10)",
+   "count": 30
+  },
+  {
+   "name": "Insert laiton M2, longueur 3 mm, Ø ext. 3,2",
+   "note": "Capot",
+   "count": 4
+  },
+  {
+   "name": "Insert laiton M3, longueur 5 mm, Ø ext. 4,2",
+   "note": "Brides Deutsch",
+   "count": 8
+  },
+  {
+   "name": "Insert laiton M4, longueur 5 mm, Ø ext. 5,6",
+   "note": "Fond arrière",
+   "count": 8
+  },
+  {
+   "name": "Entretoise M3 mâle-femelle, 14 mm, six pans 5,5",
+   "note": "BSR Drive vers carte de contrôle",
+   "count": 3
+  },
+  {
+   "name": "Entretoise M3 femelle-femelle, 15 mm, six pans 5,5",
+   "note": "Carte de contrôle vers PMP",
+   "count": 2
+  },
+  {
+   "name": "Rondelle isolante M3, 7 × 1 mm",
+   "note": "Entre la BSR Drive et le dissipateur",
+   "count": 10
+  },
+  {
+   "name": "Rondelle plate M4",
+   "note": "JB1 et JB2",
+   "count": 4
+  },
+  {
+   "name": "Rondelle ressort M4",
+   "note": "JB1 et JB2",
+   "count": 2
+  },
+  {
+   "name": "Vis M5 × 8 à tête basse",
+   "note": "Bornes de phase. 2 N·m, 2,2 au maximum",
+   "count": 6
+  },
+  {
+   "name": "Rondelle M5 étroite, Ø 9",
+   "note": "Bornes de phase. Pas de rondelle plus large",
+   "count": 6
+  },
+  {
+   "name": "Écrou M6 à collet, laiton, sur plan",
+   "note": "Goujons de phase. Pièce tournée",
+   "count": 6
+  },
+  {
+   "name": "Écrou M8 mince, laiton",
+   "note": "Goujons du bus",
+   "count": 2
+  },
+  {
+   "name": "Écrou M4 mince, laiton",
+   "note": "Traversées pneumatiques",
+   "count": 3
+  },
+  {
+   "name": "Joint plat Ø 4,2 × Ø 7,4 × 0,8 mm",
+   "note": "Traversées pneumatiques",
+   "count": 3
+  },
+  {
+   "name": "Prise de phase rouge, 3,6 mm, clé 1 (20°)",
+   "note": "SLPHIRMTPSR1. Rangée avant : moteur GAUCHE. Le dernier chiffre est la clé : ne pas commander 6 prises identiques",
+   "count": 1
+  },
+  {
+   "name": "Prise de phase noire, 3,6 mm, clé 1 (20°)",
+   "note": "SLPHIRMTPSB1. Rangée avant : moteur GAUCHE. Le dernier chiffre est la clé : ne pas commander 6 prises identiques",
+   "count": 1
+  },
+  {
+   "name": "Prise de phase orange, 3,6 mm, clé 1 (20°)",
+   "note": "SLPHIRMTPSO1. Rangée avant : moteur GAUCHE. Le dernier chiffre est la clé : ne pas commander 6 prises identiques",
+   "count": 1
+  },
+  {
+   "name": "Fiches de phase coudées, câble 10 mm², clé 1 (20°)",
+   "note": "SLPHPM10BSR1 / BSB1 / BSO1. Côté avion, moteur GAUCHE. 1 rouge, 1 noire, 1 orange",
+   "count": 3
+  },
+  {
+   "name": "Prise de phase rouge, 3,6 mm, clé 2 (30°)",
+   "note": "SLPHIRMTPSR2. Rangée arrière : moteur DROIT. Le dernier chiffre est la clé : ne pas commander 6 prises identiques",
+   "count": 1
+  },
+  {
+   "name": "Prise de phase noire, 3,6 mm, clé 2 (30°)",
+   "note": "SLPHIRMTPSB2. Rangée arrière : moteur DROIT. Le dernier chiffre est la clé : ne pas commander 6 prises identiques",
+   "count": 1
+  },
+  {
+   "name": "Prise de phase orange, 3,6 mm, clé 2 (30°)",
+   "note": "SLPHIRMTPSO2. Rangée arrière : moteur DROIT. Le dernier chiffre est la clé : ne pas commander 6 prises identiques",
+   "count": 1
+  },
+  {
+   "name": "Fiches de phase coudées, câble 10 mm², clé 2 (30°)",
+   "note": "SLPHPM10BSR2 / BSB2 / BSO2. Côté avion, moteur DROIT. 1 rouge, 1 noire, 1 orange",
+   "count": 3
+  },
+  {
+   "name": "Prise de bus rouge (+), 8 mm",
+   "note": "SLPIRBTPSR0. Fond arrière",
+   "count": 1
+  },
+  {
+   "name": "Prise de bus noire (−), 8 mm",
+   "note": "SLPIRBTPSB1. Fond arrière",
+   "count": 1
+  },
+  {
+   "name": "Fiches de bus coudées, câble 35 mm²",
+   "note": "SLPPB35BSR0 / SLPPB35BSB1. Côté avion. 1 rouge, 1 noire",
+   "count": 2
+  },
+  {
+   "name": "Fusible continu d'environ 200 A, 58 V au moins, avec son porte-fusible",
+   "note": "Hors instrument. Côté planeur, au plus près de la batterie. OBLIGATOIRE : l'instrument n'a pas de fusible principal",
+   "count": 1
+  },
+  {
+   "name": "Contacteur de batterie avec précharge",
+   "note": "Hors instrument. Côté planeur. OBLIGATOIRE ; sa bobine doit pouvoir être coupée par un organe câblé en dur, à portée du pilote",
+   "count": 1
+  },
+  {
+   "name": "Vis M4 × 10 et rondelles",
+   "note": "ISO 7380. Appui arrière, flanc droit du dissipateur. La patte d'appui dépend du planeur : à dessiner",
+   "count": 2
+  },
+  {
+   "name": "Axe acier inox Ø 1,5 × 11 mm",
+   "note": "Corde à piano ou goupille. Charnière du capot rouge. Une goutte de colle en haut",
+   "count": 1
+  },
+  {
+   "name": "Dalle AMOLED ronde 1,75\", tactile",
+   "note": "CO5300 + CST9217. Écran du bouton. Nappe 31 voies, pas de 0,3 mm",
+   "count": 1
+  },
+  {
+   "name": "Moteur sans balais à arbre creux, avec aimant d'angle",
+   "note": "Type SmartKnob. Bouton. Vérifier l'entraxe des 3 trous et la profondeur des taraudages",
+   "count": 1
+  },
+  {
+   "name": "Haut-parleur rond Ø 28 × 5,5 mm, 8 Ω, 1 W",
+   "note": "Visaton K 28 WP - 8 OHM (n° 2909). Bague de la plaque de fond, devant le ventilateur. Remplace la paire livrée avec l'écran",
+   "count": 1
+  },
+  {
+   "name": "Antenne souple 2,4 GHz, 26 × 7 mm environ, câble de 80 à 100 mm",
+   "note": "Fiche W.FL / MHF III. Nervure du capot. Pas de fiche U.FL ordinaire",
+   "count": 1
+  },
+  {
+   "name": "Jonc PMMA transparent Ø 3 mm, 8,6 mm",
+   "note": "Capot, au-dessus du bouton. Guide de lumière",
+   "count": 1
+  },
+  {
+   "name": "Cellule LiPo 404050 avec circuit de protection",
+   "note": "4 × 40 × 50 mm. Tiroir au-dessus de la PMP. Polarité à vérifier au multimètre ; à garder hors du montage jusqu'à l'étape 11",
+   "count": 2
+  },
+  {
+   "name": "CTN 10 kΩ B 3435 à fils isolés",
+   "note": "TH1 et TH2 : à souder seules, à coller sur les cellules à l'étape 11",
+   "count": 2
+  },
+  {
+   "name": "Mousse thermique 1,5 mm : 10 × 48, 10 × 67 et 2 fois 8 × 14 mm",
+   "note": "Conductivité ≥ 5 W/m·K. Entre transistors et dissipateur",
+   "count": 4
+  },
+  {
+   "name": "Pile CR1220",
+   "note": "Carte de l'écran rond. Horloge",
+   "count": 1
+  },
+  {
+   "name": "Carte microSD",
+   "note": "Carte de l'écran rond",
+   "count": 1
+  },
+  {
+   "name": "Tube silicone 1,6 × 3,2 mm, 0,6 m",
+   "note": "Prises de pression. 5 morceaux, voir cables/"
+  },
+  {
+   "name": "Té cannelé 1/16\"",
+   "note": "Prise statique",
+   "count": 1
+  },
+  {
+   "name": "Collier 2,5 mm",
+   "note": "Guide de nappe",
+   "count": 2
+  },
+  {
+   "name": "Film Kapton ou Nomex adhésif",
+   "note": "Sous la tôle du haut, sous la PMP, barrettes",
+   "count": 1
+  },
+  {
+   "name": "Mastic polyuréthane",
+   "note": "Cloches des MS5611. Pas de silicone acétique",
+   "count": 1
+  },
+  {
+   "name": "Ruban adhésif double face 0,1 mm",
+   "note": "Dalles et cellules",
+   "count": 1
+  },
+  {
+   "name": "JST EHR-5",
+   "note": "W06",
+   "count": 1
+  },
+  {
+   "name": "JST GHR-04V-S",
+   "note": "W05",
+   "count": 2
+  },
+  {
+   "name": "JST GHR-06V-S",
+   "note": "W02",
+   "count": 2
+  },
+  {
+   "name": "JST GHR-08V-S",
+   "note": "W03",
+   "count": 1
+  },
+  {
+   "name": "JST GHR-14V-S",
+   "note": "W01",
+   "count": 2
+  },
+  {
+   "name": "JST PHR-2",
+   "note": "W15, W16, W18",
+   "count": 3
+  },
+  {
+   "name": "JST PHR-4",
+   "note": "W06",
+   "count": 1
+  },
+  {
+   "name": "JST PHR-6",
+   "note": "W03, W07, W10, W11",
+   "count": 5
+  },
+  {
+   "name": "JST XHP-4",
+   "note": "W08",
+   "count": 1
+  },
+  {
+   "name": "Molex 105308-1206",
+   "note": "W04b",
+   "count": 1
+  },
+  {
+   "name": "Molex 201444 (fiche mâle volante 2×3)",
+   "note": "W04a",
+   "count": 1
+  },
+  {
+   "name": "Molex 43025-0600",
+   "note": "W09",
+   "count": 1
+  },
+  {
+   "name": "Molex 51021-0300",
+   "note": "W12",
+   "count": 1
+  },
+  {
+   "name": "Cosse à œillet M4, 1,5 mm²",
+   "note": "W19",
+   "count": 1
+  },
+  {
+   "name": "Cosse à œillet M4, 1,5 mm², relevée de 30°",
+   "note": "W20",
+   "count": 1
+  },
+  {
+   "name": "Cosse à œillet M8, 1,5 mm² (AWG 16), languette pliée à 90°",
+   "note": "W19, W20",
+   "count": 2
+  },
+  {
+   "name": "Contact 0460-202-20141",
+   "note": "W09, W10, W11. Prévoir 20 % de plus",
+   "count": 18
+  },
+  {
+   "name": "Contact 105300",
+   "note": "W04b. Prévoir 20 % de plus",
+   "count": 4
+  },
+  {
+   "name": "Contact 201447",
+   "note": "W04a. Prévoir 20 % de plus",
+   "count": 4
+  },
+  {
+   "name": "Contact 43030-0007",
+   "note": "W09. Prévoir 20 % de plus",
+   "count": 6
+  },
+  {
+   "name": "Contact 50079-8000",
+   "note": "W12. Prévoir 20 % de plus",
+   "count": 3
+  },
+  {
+   "name": "Contact SEH-001T-P0.6",
+   "note": "W06. Prévoir 20 % de plus",
+   "count": 4
+  },
+  {
+   "name": "Contact SPH-002T-P0.5S",
+   "note": "W06, W07, W10, W11, W15, W16, W18. Prévoir 20 % de plus",
+   "count": 34
+  },
+  {
+   "name": "Contact SPH-002T-P0.5S (6 fils) ; 2 fils libres à souder sur le haut-parleur",
+   "note": "W03. Prévoir 20 % de plus",
+   "count": 8
+  },
+  {
+   "name": "Contact SSHL-002T-P0.2",
+   "note": "W01, W02, W03, W05. Prévoir 20 % de plus",
+   "count": 56
+  },
+  {
+   "name": "Contact SXH-001T-P0.6",
+   "note": "W08. Prévoir 20 % de plus",
+   "count": 3
+  },
+  {
+   "name": "WM-6P",
+   "note": "W09",
+   "count": 1
+  },
+  {
+   "name": "WM-8P",
+   "note": "W10, W11",
+   "count": 2
+  },
+  {
+   "name": "Bouchon de cavité vide Deutsch taille 20 (0413-204-2005, à vérifier au catalogue)",
+   "note": "W10, W11",
+   "count": 4
+  },
+  {
+   "name": "Verrou 105325",
+   "note": "W04b",
+   "count": 1
+  },
+  {
+   "name": "Gaine thermorétractable",
+   "note": "Barrettes et soudures"
+  },
+  {
+   "name": "Frein filet bleu",
+   "note": "Dans le métal seulement, jamais sur le plastique"
+  },
+  {
+   "name": "Appui arrière au tableau de bord",
+   "note": "À prévoir sur la cellule : il n'est pas dessiné ici"
+  }
+ ],
+ "tools": [
+  "Alimentation de laboratoire limitée en courant",
+  "Multimètre",
+  "Clé six pans 2,5 mm à boule",
+  "Douille de 13 courte",
+  "Tournevis dynamométrique 0,1 à 5 N·m",
+  "Fer à souder 80 W et pose-inserts",
+  "Pince Deutsch à matricer, contacts taille 20",
+  "Pinces à sertir JST et Molex",
+  "Bracelet antistatique"
+ ],
+ "before": [
+  {
+   "title": "Commander les pièces",
+   "note": "6 cartes : gerbers, placement et nomenclature dans fabrication/circuits.\n19 pièces imprimées en PA12, sauf les 2 cloches et la bande lumineuse, en résine.\nFond arrière et tiroir des cellules : PA12 ignifugé, UL 94 V-0.\nCommander d'abord une prise SurLok de chaque sorte et la mesurer avant de lancer le cuivre."
+  },
+  {
+   "title": "Fabriquer les 20 faisceaux",
+   "note": "Planches à plat à l'échelle 1 : fabrication/cables, à imprimer. Longueur, broche 1 et référence de chaque connecteur.\nSertir avec la pince du fabricant, puis tirer sur chaque fil.\nNe pas encore mettre les boîtiers Deutsch de W09, W10 et W11."
+  },
+  {
+   "title": "Poser les inserts laiton",
+   "note": "Fer à 240–260 °C pour le PA12, insert droit et à fleur.\nCapot : 10 M2,5 et 4 M2. Cadre : 10 M2,5. Fond : 10 M2,5 et 8 M4.\nBrides Deutsch : 4 M3 chacune.\nTarauder M4 les 4 trous de façade du capot."
+  },
+  {
+   "title": "Débrancher la batterie",
+   "note": "Le bus monte à 50,5 V et peut souder un outil.\nRetirer bagues et montre.\nAttendre moins de 5 V entre les deux barrettes avant de toucher."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "main.asm#pieces.t_le_du_haut",
+    "main.asm#pieces.t_le_du_bas"
+   ],
+   "inputs": ["method = Tôlerie aluminium"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Commander les 2 tôles",
+     "note": "Aluminium 5754 H111 de 1 mm, découpe laser puis pliage.\nCelle du bas est une seule feuille, encoche et joues comprises : plier d'abord les 2 joues.\nDéveloppés DXF et plan coté : fabrication/tolerie_et_cuivre.\nFraisurer les trous des vis M2,5 côté extérieur.",
+     "do": [
+      {
+       "tool": "laser_cutter"
+      },
+      {
+       "tool": "press_brake"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "main.asm#pieces.barrette_dc_plus",
+    "main.asm#pieces.barrette_dc_moins"
+   ],
+   "inputs": ["method = Cuivre plié"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Commander les barrettes du bus",
+     "note": "Cuivre Cu-ETP de 3 mm, découpe puis 2 plis à 90°.\nTarauder M4 le trou de Ø 3,3.\nIsoler à la gaine ou au Kapton, sauf aux points de contact.",
+     "do": [
+      {
+       "tool": "laser_cutter"
+      },
+      {
+       "tool": "press_brake"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "main.asm#pieces.barrette_de_phase",
+    "main.asm#pieces.barrette_de_phase_13",
+    "main.asm#pieces.barrette_de_phase_14",
+    "main.asm#pieces.barrette_de_phase_15",
+    "main.asm#pieces.barrette_de_phase_16",
+    "main.asm#pieces.barrette_de_phase_17"
+   ],
+   "inputs": ["method = laser"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Commander les 6 barrettes de phase",
+     "note": "Cuivre Cu-ETP de 2 mm : trois formes, 2 de chaque, sans pli.\nÉbavurer les deux faces : elles doivent porter à plat.",
+     "do": {
+      "tool": "laser_cutter"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "main.asm#pieces.dissipateur"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Usiner le dissipateur",
+     "note": "Aluminium 6061, d'après le STEP et le plan de fabrication/usinage.\nLe plateau doit être plan : il refroidit les transistors.",
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "main.asm#pieces.entretoise_de_phase",
+    "main.asm#pieces.travers_e_pneumatique[0]"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Tourner entretoises et traversées",
+     "note": "6 entretoises en cuivre, 6 écrous à collet et 3 traversées à double embout en laiton.\nPlans dans fabrication/usinage et fabrication/tolerie_et_cuivre.",
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    }
+   ]
+  }
+ ],
+ "made": {
+  "main.asm#pieces.socle_du_moteur": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.support_de_l_cran_rond": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.entretoise_de_l_cran": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.capot_de_fa_ade": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.plaque_de_fond": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.fond_arri_re": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.cadre_du_ventilateur": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.montant_avant": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.guide_de_nappe": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.tiroir_des_cellules": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.bride_deutsch_haute": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.bride_deutsch_basse": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.capot_rouge_embase": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#garde.capot_rouge_couvercle": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#bouton.fourche_du_bouton": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#bouton.bague_tournante": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#pieces.cloche_statique": {
+   "by": [
+    "print"
+   ],
+   "process": "SLA"
+  },
+  "main.asm#pieces.cloche_te": {
+   "by": [
+    "print"
+   ],
+   "process": "SLA"
+  },
+  "main.asm#pieces.bande_diffusante": {
+   "by": [
+    "print"
+   ],
+   "process": "SLA"
+  },
+  "main.asm#pieces.t_le_du_bas": {
+   "by": [
+    "laser",
+    "bend"
+   ],
+   "as": "Tôlerie aluminium"
+  },
+  "main.asm#pieces.t_le_du_haut": {
+   "by": [
+    "laser",
+    "bend"
+   ],
+   "as": "Tôlerie aluminium"
+  },
+  "main.asm#pieces.barrette_dc_plus": {
+   "by": [
+    "laser",
+    "bend"
+   ],
+   "as": "Cuivre plié"
+  },
+  "main.asm#pieces.barrette_dc_moins": {
+   "by": [
+    "laser",
+    "bend"
+   ],
+   "as": "Cuivre plié"
+  },
+  "main.asm#pieces.barrette_de_phase": {
+   "by": [
+    "laser"
+   ],
+   "as": "Cuivre plat"
+  },
+  "main.asm#pieces.barrette_de_phase_13": {
+   "by": [
+    "laser"
+   ],
+   "as": "Cuivre plat"
+  },
+  "main.asm#pieces.barrette_de_phase_14": {
+   "by": [
+    "laser"
+   ],
+   "as": "Cuivre plat"
+  },
+  "main.asm#pieces.barrette_de_phase_15": {
+   "by": [
+    "laser"
+   ],
+   "as": "Cuivre plat"
+  },
+  "main.asm#pieces.barrette_de_phase_16": {
+   "by": [
+    "laser"
+   ],
+   "as": "Cuivre plat"
+  },
+  "main.asm#pieces.barrette_de_phase_17": {
+   "by": [
+    "laser"
+   ],
+   "as": "Cuivre plat"
+  },
+  "main.asm#pieces.dissipateur": "machine",
+  "main.asm#pieces.entretoise_de_phase": "machine",
+  "main.asm#pieces.travers_e_pneumatique[0]": "machine",
+  "main.asm#pieces.entretoise_de_phase_29": "none",
+  "main.asm#pieces.entretoise_de_phase_30": "none",
+  "main.asm#pieces.entretoise_de_phase_31": "none",
+  "main.asm#pieces.entretoise_de_phase_32": "none",
+  "main.asm#pieces.entretoise_de_phase_33": "none",
+  "main.asm#pieces.guide_de_lumi_re": "none",
+  "main.asm#pieces.stator_du_moteur": "none",
+  "main.asm#pieces.dalle_ronde_1_75": "none",
+  "main.asm#pieces.vis_m4x8_du_tableau_de_bord": "none",
+  "main.asm#pieces.vis_m4x8_du_tableau_de_bord_42": "none",
+  "main.asm#pieces.vis_m4x8_du_tableau_de_bord_43": "none",
+  "main.asm#pieces.vis_m4x8_du_tableau_de_bord_44": "none",
+  "main.asm#pieces.vis_m2x8_de_la_plaque_de_fond[0]": "none",
+  "main.asm#pieces.vis_m2_5x6_de_la_t_le_du_haut[0]": "none",
+  "main.asm#pieces.vis_m2_5x6_de_la_t_le_du_bas[0]": "none",
+  "main.asm#pieces.vis_m2_5x6_du_dissipateur[0]": "none",
+  "main.asm#pieces.prise_du_bus_plus": "none",
+  "main.asm#pieces.prise_du_bus_moins": "none",
+  "main.asm#pieces.rondelle_isolante[0]": "none",
+  "main.asm#pieces.vis_m4x6_du_bus[0]": "none",
+  "main.asm#pieces.vis_m3x8_de_la_bsr_drive[0]": "none",
+  "main.asm#pieces.entretoise_m3x14[0]": "none",
+  "main.asm#pieces.entretoise_m3x15[0]": "none",
+  "main.asm#pieces.vis_m4x8_des_prises_du_bus[0]": "none",
+  "main.asm#pieces.vis_m4x6_de_jb1_et_jb2[0]": "none",
+  "main.asm#pieces.vis_m4x6_de_la_pmp[0]": "none",
+  "main.asm#pieces.vis_m3x6_des_entretoises[0]": "none",
+  "main.asm#pieces.prise_de_phase_rouge": "none",
+  "main.asm#pieces.prise_de_phase_noire": "none",
+  "main.asm#pieces.prise_de_phase_rouge_62": "none",
+  "main.asm#pieces.prise_de_phase_orange": "none",
+  "main.asm#pieces.prise_de_phase_noire_64": "none",
+  "main.asm#pieces.prise_de_phase_orange_65": "none",
+  "main.asm#pieces.vis_m3x8_des_prises_de_phase[0]": "none",
+  "main.asm#pieces.joint_de_travers_e[0]": "none",
+  "main.asm#pieces.crou_m4[0]": "none",
+  "main.asm#pieces.connecteur_nano_fit": "none",
+  "main.asm#pieces.axe_du_capot_rouge": "none",
+  "main.asm#pieces.vis_m3x10_du_montant": "none",
+  "main.asm#pieces.vis_m3x10_du_montant_72": "none",
+  "main.asm#pieces.vis_m2x4_de_l_cran_rond": "none",
+  "main.asm#pieces.vis_m2x4_de_l_cran_rond_74": "none",
+  "main.asm#pieces.vis_m2x4_de_l_cran_rond_75": "none",
+  "main.asm#pieces.cellule_lipo": "none",
+  "main.asm#pieces.circuit_de_protection": "none",
+  "main.asm#pieces.cellule_lipo_78": "none",
+  "main.asm#pieces.circuit_de_protection_79": "none",
+  "main.asm#pieces.vis_m3x6_du_tiroir": "none",
+  "main.asm#pieces.vis_m3x6_du_tiroir_81": "none",
+  "main.asm#pieces.rondelle_m5": "none",
+  "main.asm#pieces.vis_m5x8_des_phases": "none",
+  "main.asm#pieces.crou_m6_collet": "none",
+  "main.asm#pieces.rondelle_m5_85": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_86": "none",
+  "main.asm#pieces.crou_m6_collet_87": "none",
+  "main.asm#pieces.rondelle_m5_88": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_89": "none",
+  "main.asm#pieces.crou_m6_collet_90": "none",
+  "main.asm#pieces.rondelle_m5_91": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_92": "none",
+  "main.asm#pieces.crou_m6_collet_93": "none",
+  "main.asm#pieces.rondelle_m5_94": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_95": "none",
+  "main.asm#pieces.crou_m6_collet_96": "none",
+  "main.asm#pieces.rondelle_m5_97": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_98": "none",
+  "main.asm#pieces.crou_m6_collet_99": "none",
+  "main.asm#pieces.mousse_thermique": "none",
+  "main.asm#pieces.mousse_thermique_101": "none",
+  "main.asm#pieces.mousse_thermique_102": "none",
+  "main.asm#pieces.mousse_thermique_103": "none",
+  "main.asm#pieces.haut_parleur": "none",
+  "main.asm#pieces.antenne_2_4_ghz": "none",
+  "main.asm#pieces.vis_m3x10_des_brides": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_107": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_108": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_109": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_110": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_111": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_112": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_113": "none",
+  "main.asm#pieces.t_pneumatique": "none",
+  "main.asm#pieces.vis_m3x8_du_guide": "none",
+  "main.asm#pieces.vis_m3x6_de_la_carte_de_contr_le": "none",
+  "main.asm#pieces.vis_m3x6_de_la_carte_de_contr_le_117": "none",
+  "main.asm#pieces.vis_m3x6_de_la_carte_de_contr_le_118": "none",
+  "main.asm#pieces.vis_m1_6x10_du_moteur": "none",
+  "main.asm#pieces.vis_m1_6x10_du_moteur_120": "none",
+  "main.asm#pieces.vis_m1_6x10_du_moteur_121": "none",
+  "main.asm#pieces.crou_m8": "none",
+  "main.asm#pieces.cosse": "none",
+  "main.asm#pieces.f_t_de_cosse_plus": "none",
+  "main.asm#pieces.cosse_125": "none",
+  "main.asm#pieces.f_t_de_cosse_plus_126": "none",
+  "main.asm#pieces.rondelles_m4": "none",
+  "main.asm#pieces.crou_m8_128": "none",
+  "main.asm#pieces.cosse_129": "none",
+  "main.asm#pieces.f_t_de_cosse_moins": "none",
+  "main.asm#pieces.cosse_131": "none",
+  "main.asm#pieces.f_t_de_cosse_moins_132": "none",
+  "main.asm#pieces.rondelles_m4_133": "none",
+  "main.asm#bouton.rotor_du_moteur": "none",
+  "cables": "none"
+ },
+ "steps": [
+  {
+   "title": "Passer W03 et visser le moteur",
+   "note": "Souder d'abord les 3 fils W13 sur J108.\nW03 est en Y. Enfiler ses 8 fils un par un dans l'arbre creux, par le dessous du socle, puis clipser le boîtier à 8 voies.\nBrancher J102. Passer les 2 fils du haut-parleur dans H109, vers l'arrière.\nStator sur le socle, socle sur la carte : 3 vis M1,6 × 10 par l'arrière. Fils du moteur dans H108, brancher J104.",
+   "moves": [
+    {
+     "add": "cables.faisceau_w13",
+     "on": "carte_facade",
+     "from": "+z"
+    },
+    {
+     "add": "cables.faisceau_w03",
+     "on": "carte_facade",
+     "from": "+z"
+    },
+    {
+     "add": "pieces.socle_du_moteur",
+     "on": "carte_facade",
+     "from": "+z"
+    },
+    {
+     "add": "pieces.stator_du_moteur",
+     "on": "pieces.socle_du_moteur",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "pieces.vis_m1_6x10_du_moteur",
+      "pieces.vis_m1_6x10_du_moteur_120",
+      "pieces.vis_m1_6x10_du_moteur_121"
+     ],
+     "on": "pieces.socle_du_moteur",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "cables.faisceau_w12",
+     "on": "carte_facade",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Poser le capot de façade",
+   "note": "Avant : coller l'antenne sur la nervure ronde, face vers le bouton.\nLeviers au milieu. Passer le câble de l'antenne dans H109 et W13 par la fente à 67,5°.\nEssayer les inverseurs et la prise USB-C à blanc dans le capot, puis les souder.",
+   "moves": [
+    {
+     "add": "pieces.antenne_2_4_ghz",
+     "on": "carte_facade",
+     "from": "+z"
+    },
+    {
+     "add": "pieces.capot_de_fa_ade",
+     "on": "carte_facade",
+     "from": "+z"
+    },
+    {
+     "add": "cables.faisceau_w17",
+     "on": "carte_facade",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Monter l'écran 1,64″",
+   "note": "Par la fenêtre du capot, brancher sa nappe sur J9.\nColler la dalle dans sa feuillure, par l'avant.\nColler le jonc acrylique de 8,6 mm au-dessus du bouton, à fleur : il éclaire le capteur de luminosité.",
+   "moves": [
+    {
+     "add": [
+      "dalle_164",
+      "nappe_dalle_164"
+     ],
+     "on": "pieces.capot_de_fa_ade",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "pieces.guide_de_lumi_re",
+     "on": "pieces.capot_de_fa_ade",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Souder W04a et fermer la façade",
+   "note": "W04a sur J106 : rouge en 1, noir en 2, jaune en 3, bleu en 4. Une gaine sur chaque soudure.\nRanger le mou du câble d'antenne à plat, sans composant dessous.\n4 vis M2 × 8, sans forcer.",
+   "moves": [
+    {
+     "add": "cables.faisceau_w04a",
+     "on": "carte_facade",
+     "from": "-z"
+    },
+    {
+     "add": "pieces.plaque_de_fond",
+     "on": "carte_facade",
+     "from": "-z"
+    },
+    {
+     "add": "pieces.vis_m2x8_de_la_plaque_de_fond",
+     "on": "pieces.plaque_de_fond",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Poser le haut-parleur",
+   "note": "Un seul haut-parleur rond de Ø 28 mm, 8 Ω (Visaton K 28 WP).\nSouder les 2 fils sortis de la plaque : orange sur +, gris sur −.\nLe poser dans sa bague, membrane vers l'arrière, un filet de colle souple sur le bord.",
+   "moves": [
+    {
+     "add": "pieces.haut_parleur",
+     "on": "pieces.plaque_de_fond",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Poser l'anneau de LED et le rotor",
+   "note": "Souder W13 sur l'anneau, le retourner dans sa gorge.\nEnfiler le rotor : le bout fendu de l'arbre se resserre au passage.\nL'aimant doit être à 2 mm environ du capteur.\nLe reste du bouton se posera à la fin, par l'avant du tableau de bord.",
+   "moves": [
+    {
+     "add": "carte_led_anneau",
+     "on": "pieces.capot_de_fa_ade",
+     "from": "+z"
+    },
+    {
+     "add": "bouton.rotor_du_moteur",
+     "on": "pieces.socle_du_moteur",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Poser le dissipateur dans la tôle",
+   "note": "Tôle du bas.\n3 vis fraisées M2,5 × 6 dans le flanc droit, frein filet bleu.",
+   "moves": [
+    {
+     "add": "pieces.t_le_du_bas",
+     "on": "pieces.dissipateur",
+     "from": "-y"
+    },
+    {
+     "add": "pieces.vis_m2_5x6_du_dissipateur",
+     "on": "pieces.t_le_du_bas",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Monter les 6 prises de phase",
+   "note": "Par-dessous, 12 vis M3 × 8 à 0,8 N·m.\nDepuis l'avant : rouge 1, noir 1, orange 1 (moteur gauche), puis rouge 2, noir 2, orange 2 (moteur droit).\nLe chiffre est la clé de détrompage : deux séries identiques laisseraient inverser les moteurs.\nÉtiqueter GAUCHE et DROIT.",
+   "moves": [
+    {
+     "add": [
+      "pieces.prise_de_phase_rouge",
+      "pieces.prise_de_phase_rouge_62",
+      "pieces.prise_de_phase_noire",
+      "pieces.prise_de_phase_noire_64",
+      "pieces.prise_de_phase_orange",
+      "pieces.prise_de_phase_orange_65"
+     ],
+     "on": "pieces.dissipateur",
+     "from": "-y"
+    },
+    {
+     "add": "pieces.vis_m3x8_des_prises_de_phase",
+     "on": "pieces.prise_de_phase_rouge",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Poser mousses et rondelles",
+   "note": "4 mousses thermiques sur le plateau du dissipateur.\n10 rondelles isolantes sur les bossages.\nSans elles, la carte toucherait l'aluminium.",
+   "moves": [
+    {
+     "add": [
+      "pieces.mousse_thermique",
+      "pieces.mousse_thermique_101",
+      "pieces.mousse_thermique_102",
+      "pieces.mousse_thermique_103"
+     ],
+     "on": "pieces.dissipateur",
+     "from": "+y"
+    },
+    {
+     "add": "pieces.rondelle_isolante",
+     "on": "pieces.dissipateur",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Brancher la BSR Drive",
+   "note": "Ces 4 faisceaux ne sont plus accessibles une fois la carte posée.\nW10 sur J4, W11 sur J8, W05 sur J29, W06 sur J3 (trous 2 à 5).\nNe jamais brancher J1 en même temps que J29.",
+   "moves": [
+    {
+     "add": [
+      "cables.faisceau_w10",
+      "cables.faisceau_w11",
+      "cables.faisceau_w05",
+      "cables.faisceau_w06"
+     ],
+     "on": "bsr_drive",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Visser la BSR Drive",
+   "note": "Composants chauds vers le bas.\n7 vis M3 × 8 et 3 entretoises de 14 mm en H2, H4 et H7.\nContrôler à l'ohmmètre : aucune continuité entre l'aluminium et les bornes.",
+   "moves": [
+    {
+     "add": "bsr_drive",
+     "on": "pieces.dissipateur",
+     "from": "+y"
+    },
+    {
+     "add": "pieces.vis_m3x8_de_la_bsr_drive",
+     "on": "bsr_drive",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pieces.entretoise_m3x14",
+     "on": "bsr_drive",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Relier les phases",
+   "note": "Sur chaque goujon M6 : entretoise cuivre, gros bout en haut, puis la barrette de la couleur de la prise.\nCôté carte : vis M5 × 8 et rondelle Ø 9.\nTout poser à la main. Serrer l'écrou à collet à 2,5 N·m, puis la vis à 2 N·m.",
+   "moves": [
+    {
+     "add": [
+      "pieces.entretoise_de_phase",
+      "pieces.entretoise_de_phase_29",
+      "pieces.entretoise_de_phase_30",
+      "pieces.entretoise_de_phase_31",
+      "pieces.entretoise_de_phase_32",
+      "pieces.entretoise_de_phase_33"
+     ],
+     "on": "pieces.prise_de_phase_rouge",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "pieces.barrette_de_phase",
+      "pieces.barrette_de_phase_13",
+      "pieces.barrette_de_phase_14",
+      "pieces.barrette_de_phase_15",
+      "pieces.barrette_de_phase_16",
+      "pieces.barrette_de_phase_17"
+     ],
+     "on": "pieces.entretoise_de_phase",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "pieces.crou_m6_collet",
+      "pieces.crou_m6_collet_87",
+      "pieces.crou_m6_collet_90",
+      "pieces.crou_m6_collet_93",
+      "pieces.crou_m6_collet_96",
+      "pieces.crou_m6_collet_99"
+     ],
+     "on": "pieces.barrette_de_phase",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "pieces.rondelle_m5",
+      "pieces.rondelle_m5_85",
+      "pieces.rondelle_m5_88",
+      "pieces.rondelle_m5_91",
+      "pieces.rondelle_m5_94",
+      "pieces.rondelle_m5_97"
+     ],
+     "on": "pieces.barrette_de_phase",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "pieces.vis_m5x8_des_phases",
+      "pieces.vis_m5x8_des_phases_86",
+      "pieces.vis_m5x8_des_phases_89",
+      "pieces.vis_m5x8_des_phases_92",
+      "pieces.vis_m5x8_des_phases_95",
+      "pieces.vis_m5x8_des_phases_98"
+     ],
+     "on": "pieces.rondelle_m5",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Visser le montant et le guide",
+   "note": "Sur la face avant du dissipateur.\nMontant : 2 vis M3 × 10.\nGuide de nappe : 1 vis fraisée M3 × 8.",
+   "moves": [
+    {
+     "add": "pieces.montant_avant",
+     "on": "pieces.dissipateur",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "pieces.vis_m3x10_du_montant",
+      "pieces.vis_m3x10_du_montant_72"
+     ],
+     "on": "pieces.montant_avant",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pieces.guide_de_nappe",
+     "on": "pieces.dissipateur",
+     "from": "+z"
+    },
+    {
+     "add": "pieces.vis_m3x8_du_guide",
+     "on": "pieces.guide_de_nappe",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Équiper la carte de contrôle",
+   "note": "L'essayer d'abord seule : 48 V limités à 0,1 A, broches 1 et 2 de J29 reliées.\nVisser les 2 entretoises de 15 mm, 2 vis M3 × 6 par-dessous.\nSouder les 2 sondes de température en TH1 et TH2, sans les cellules.\nColler les deux cloches sur les MS5611 au mastic polyuréthane, 24 h.\nBouchon W18 sur J27 : sans lui, le 24 V des chaussettes reste coupé.",
+   "moves": [
+    {
+     "add": "pieces.entretoise_m3x15",
+     "on": "carte_controle",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "pieces.vis_m3x6_des_entretoises",
+     "on": "carte_controle",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "pieces.cloche_statique",
+      "pieces.cloche_te"
+     ],
+     "on": "carte_controle",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "cables.faisceau_w18",
+     "on": "carte_controle",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Poser la carte de contrôle",
+   "note": "Brancher W05 sur J30 et W06 sur J31.\nPoser la carte 5 mm en arrière, puis l'avancer : son bord entre dans la rainure du montant.\n3 vis M3 × 6 en HD2, HD4 et HD7.",
+   "moves": [
+    {
+     "add": "carte_controle",
+     "on": "pieces.entretoise_m3x14[0]",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "-5 mm"
+     ]
+    },
+    {
+     "add": [
+      "pieces.vis_m3x6_de_la_carte_de_contr_le",
+      "pieces.vis_m3x6_de_la_carte_de_contr_le_117",
+      "pieces.vis_m3x6_de_la_carte_de_contr_le_118"
+     ],
+     "on": "carte_controle",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Installer le ventilateur",
+   "note": "Le clipser dans son cadre par l'arrière : 4 crochets.\nL'air va de l'avant vers le dissipateur : suivre la flèche du boîtier.\nDescendre l'ensemble dans la tôle, brancher W08 sur J25.",
+   "moves": [
+    {
+     "add": "ventilateur",
+     "on": "pieces.cadre_du_ventilateur",
+     "from": "-z",
+     "by": "snap",
+     "with": "hand"
+    },
+    {
+     "add": "pieces.cadre_du_ventilateur",
+     "on": "pieces.t_le_du_bas",
+     "from": "+y"
+    },
+    {
+     "add": "cables.faisceau_w08",
+     "on": "carte_controle",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Mettre la façade en place",
+   "note": "La glisser à l'avant de la tôle du bas.\nW01 et W02 descendent dans l'angle, puis remontent par le guide : 2 colliers de 2,5 mm.\nBrancher W01 sur J20 et W02 sur J29 maintenant : la carte de charge les couvrira.",
+   "moves": [
+    {
+     "add": "carte_facade",
+     "on": "pieces.t_le_du_bas",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "cables.faisceau_w01",
+      "cables.faisceau_w02"
+     ],
+     "on": "carte_controle",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "cables.collier_du_guide1",
+      "cables.collier_du_guide2"
+     ],
+     "on": "pieces.guide_de_nappe",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fixer les 3 prises Deutsch",
+   "note": "Par l'extérieur : au milieu les chaussettes, à gauche le moteur gauche, à droite le moteur droit (vu de l'avant).\nPoser les 2 brides, 8 vis M3 × 10 depuis l'intérieur.\nAvant les prises du bus : ensuite la bride haute ne passe plus.",
+   "moves": [
+    {
+     "add": [
+      "deutsch_6p",
+      "deutsch_08pa",
+      "deutsch_08pb"
+     ],
+     "on": "pieces.fond_arri_re",
+     "from": "-z"
+    },
+    {
+     "add": "pieces.bride_deutsch_basse",
+     "on": "pieces.fond_arri_re",
+     "from": "-y"
+    },
+    {
+     "add": "pieces.bride_deutsch_haute",
+     "on": "pieces.fond_arri_re",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "pieces.vis_m3x10_des_brides",
+      "pieces.vis_m3x10_des_brides_107",
+      "pieces.vis_m3x10_des_brides_108",
+      "pieces.vis_m3x10_des_brides_109",
+      "pieces.vis_m3x10_des_brides_110",
+      "pieces.vis_m3x10_des_brides_111",
+      "pieces.vis_m3x10_des_brides_112",
+      "pieces.vis_m3x10_des_brides_113"
+     ],
+     "on": "pieces.fond_arri_re",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fixer les prises de pression",
+   "note": "3 traversées avec leur joint, écrou M4 à l'intérieur.\nHaut du fond, vu de l'avant : Pt, TE, Ps en partant de la gauche.",
+   "moves": [
+    {
+     "add": "pieces.joint_de_travers_e",
+     "on": "pieces.fond_arri_re",
+     "from": "-z"
+    },
+    {
+     "add": "pieces.travers_e_pneumatique",
+     "on": "pieces.fond_arri_re",
+     "from": "-z"
+    },
+    {
+     "add": "pieces.crou_m4",
+     "on": "pieces.fond_arri_re",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Visser les prises du bus",
+   "note": "Rouge à gauche vu de l'avant.\n8 vis M4 × 8 dans les inserts du fond.",
+   "moves": [
+    {
+     "add": [
+      "pieces.prise_du_bus_plus",
+      "pieces.prise_du_bus_moins"
+     ],
+     "on": "pieces.fond_arri_re",
+     "from": "-z"
+    },
+    {
+     "add": "pieces.vis_m4x8_des_prises_du_bus",
+     "on": "pieces.prise_du_bus_plus",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Monter les barrettes du bus",
+   "note": "Barrettes déjà isolées à la gaine ou au Kapton.\nMettre d'abord 3 vis M4 × 6 dans la semelle basse de chacune : ensuite elles n'entrent plus.\nSur chaque goujon : barrette, cosse M8 de W19 (rouge) ou W20 (noir), écrou M8 à 5 N·m.\nDouille de 13 courte, maintenant : après, l'écrou n'est plus accessible.",
+   "moves": [
+    {
+     "add": [
+      "pieces.vis_m4x6_du_bus[3]",
+      "pieces.vis_m4x6_du_bus[4]",
+      "pieces.vis_m4x6_du_bus[5]"
+     ],
+     "on": "pieces.barrette_dc_plus",
+     "from": "+z",
+     "slide": [
+      0,
+      "7 mm",
+      0
+     ]
+    },
+    {
+     "add": [
+      "pieces.vis_m4x6_du_bus[0]",
+      "pieces.vis_m4x6_du_bus[1]",
+      "pieces.vis_m4x6_du_bus[2]"
+     ],
+     "on": "pieces.barrette_dc_moins",
+     "from": "+z",
+     "slide": [
+      0,
+      "7 mm",
+      0
+     ]
+    },
+    {
+     "add": "pieces.barrette_dc_plus",
+     "on": "pieces.prise_du_bus_plus",
+     "from": "+z"
+    },
+    {
+     "add": "pieces.barrette_dc_moins",
+     "on": "pieces.prise_du_bus_moins",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "pieces.cosse",
+      "pieces.cosse_125",
+      "pieces.cosse_129",
+      "pieces.cosse_131",
+      "pieces.f_t_de_cosse_plus",
+      "pieces.f_t_de_cosse_plus_126",
+      "pieces.f_t_de_cosse_moins",
+      "pieces.f_t_de_cosse_moins_132",
+      "cables.faisceau_w19",
+      "cables.faisceau_w20"
+     ],
+     "on": "pieces.barrette_dc_plus",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "pieces.crou_m8",
+      "pieces.crou_m8_128"
+     ],
+     "on": "pieces.prise_du_bus_plus",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Glisser l'ensemble arrière",
+   "note": "Brancher W09 sur J26.\nLe présenter 3 à 4 mm plus haut : les pointes des 6 vis passent au-dessus des bornes. Puis le descendre.\nÀ 3 cm de la fin, pousser les contacts de W09, W10 et W11 dans leurs boîtiers, poser les cales.\nVérifier qu'il reste 2 mm entre la barrette + et la barrette de phase orange arrière.",
+   "moves": [
+    {
+     "add": "cables.faisceau_w09",
+     "on": "carte_controle",
+     "from": "+y"
+    },
+    {
+     "add": "pieces.fond_arri_re",
+     "on": "pieces.t_le_du_bas",
+     "from": "-z",
+     "slide": [
+      0,
+      "3.5 mm",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Serrer le bus, brancher le contrôle",
+   "note": "6 vis M4 × 6 à 1 N·m, clé à boule par les trous de la semelle haute. Les deux près des goujons se prennent en biais.\nW19 (rouge) sur JB1, W20 (noir) sur JB2 : 2 rondelles plates et 1 rondelle ressort sous chaque vis M4 × 6.\nVérifier la polarité à l'ohmmètre avant toute mise sous tension.",
+   "moves": [
+    {
+     "add": [
+      "pieces.rondelles_m4",
+      "pieces.rondelles_m4_133"
+     ],
+     "on": "carte_controle",
+     "from": "+y"
+    },
+    {
+     "add": "pieces.vis_m4x6_de_jb1_et_jb2",
+     "on": "carte_controle",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Brancher les tubes de pression",
+   "note": "Tube silicone 1,6 × 3,2 mm.\nPt sur l'embout gauche du capteur HSC, TE sur la cloche TE.\nPs sur le té, puis cloche statique et embout droit du HSC.",
+   "moves": [
+    {
+     "add": [
+      "pieces.t_pneumatique",
+      "cables.tube_t1",
+      "cables.tube_t2",
+      "cables.tube_t3a",
+      "cables.tube_t3b",
+      "cables.tube_t3c"
+     ],
+     "on": "carte_controle",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Préparer la carte de charge",
+   "note": "Programmer d'abord l'EEPROM U3 avec l'outil TI du TPS26750.\nL'essayer seule : 3,3 V sur J8 broche 6, puis 5 V, 20 V et 48 V en USB-C. Sortie : 50,5 V.\nSans ce 3,3 V, elle doit rester à 0 V : la charge est interdite par défaut.\nBrancher W07 sur J8, dessous. Souder W04b sur J10.",
+   "moves": [
+    {
+     "add": "cables.faisceau_w07",
+     "on": "carte_pmp",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "cables.faisceau_w04b",
+      "pieces.connecteur_nano_fit"
+     ],
+     "on": "carte_pmp",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Poser la carte de charge",
+   "note": "Brancher W07 sur J24. Film Kapton entre la carte et la barrette +.\nPrésenter la carte en biais, l'arrière relevé de 12 mm, l'avant dans la rainure du montant, puis la rabattre.\n2 vis M4 × 6 dans les barrettes.\nAccoupler le connecteur Nano-Fit et le coller à la tôle avec une mousse.",
+   "moves": [
+    {
+     "add": "carte_pmp",
+     "on": "pieces.entretoise_m3x15[0]",
+     "from": "+y"
+    },
+    {
+     "add": "pieces.vis_m4x6_de_la_pmp",
+     "on": "carte_pmp",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Installer les cellules de secours",
+   "note": "Tiroir : le clipser, puis 2 vis M3 × 6 à travers la carte de charge.\nColler les 2 cellules avec un adhésif fin, puis une sonde sur chacune : TH1 sur celle de l'arrière. Ne pas les percer, ne pas les souder.\nVérifier la polarité au multimètre, puis W16 (cellule basse) sur J21 et W15 (cellule haute) sur J22.",
+   "moves": [
+    {
+     "add": "pieces.tiroir_des_cellules",
+     "on": "carte_pmp",
+     "from": "+y",
+     "by": "snap",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "pieces.vis_m3x6_du_tiroir",
+      "pieces.vis_m3x6_du_tiroir_81"
+     ],
+     "on": "pieces.tiroir_des_cellules",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "pieces.cellule_lipo",
+      "pieces.cellule_lipo_78",
+      "pieces.circuit_de_protection",
+      "pieces.circuit_de_protection_79"
+     ],
+     "on": "pieces.tiroir_des_cellules",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": [
+      "cables.faisceau_w15",
+      "cables.faisceau_w16"
+     ],
+     "on": "carte_controle",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Contrôler avant de fermer",
+   "note": "Tôle contre bus + et bus − : plus de 1 MΩ.\nAucun court-circuit entre + et −, ni entre deux phases.\nPrises de pression étanches à la poire, sans dépasser 5 kPa.\nPuis 48 V limités à 0,3 A, moteurs débranchés, inverseur sur SOL.\nCharge USB-C : elle doit s'arrêter dès qu'on passe sur ARRÊT.",
+   "show": [
+    "carte_controle",
+    "bsr_drive"
+   ]
+  },
+  {
+   "title": "Fermer l'instrument",
+   "note": "Coller d'abord un film isolant sous la tôle du haut, au-dessus des cellules.\n19 vis fraisées M2,5 × 6 en haut, 14 en bas.\n0,3 N·m au plus dans les inserts.",
+   "moves": [
+    {
+     "add": "pieces.t_le_du_haut",
+     "on": "pieces.t_le_du_bas",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[0]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[5]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[10]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[11]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[12]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[14]"
+     ],
+     "on": "pieces.t_le_du_haut",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[1]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[6]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[13]"
+     ],
+     "on": "pieces.t_le_du_haut",
+     "from": [
+      -0.70711,
+      0.70711,
+      0.0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[2]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[7]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[15]"
+     ],
+     "on": "pieces.t_le_du_haut",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[3]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[8]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[16]"
+     ],
+     "on": "pieces.t_le_du_haut",
+     "from": [
+      0.70711,
+      0.70711,
+      0.0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[4]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[9]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_haut[17]"
+     ],
+     "on": "pieces.t_le_du_haut",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[0]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[5]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[12]"
+     ],
+     "on": "pieces.t_le_du_bas",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[1]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[6]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[11]"
+     ],
+     "on": "pieces.t_le_du_bas",
+     "from": [
+      0.70711,
+      -0.70711,
+      0.0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[2]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[7]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[13]"
+     ],
+     "on": "pieces.t_le_du_bas",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[3]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[8]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[14]"
+     ],
+     "on": "pieces.t_le_du_bas",
+     "from": [
+      -0.70711,
+      -0.70711,
+      0.0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[4]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[9]",
+      "pieces.vis_m2_5x6_de_la_t_le_du_bas[10]"
+     ],
+     "on": "pieces.t_le_du_bas",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fixer au tableau de bord",
+   "note": "Un simple trou de Ø 80 et 4 trous de Ø 4,3 : aucune autre découpe.\nPrésenter l'instrument par l'arrière, sans son bouton, levier de coupure en bas : 4 vis M4 × 8.\nAppui arrière : 2 taraudages M4 dans le flanc droit, à 170 et 212 mm derrière le tableau. Ces 4 vis ne doivent pas porter seules 1,7 kg.\nBrider les gros câbles à la structure, à moins de 150 mm des prises.",
+   "moves": [
+    {
+     "add": [
+      "pieces.vis_m4x8_du_tableau_de_bord",
+      "pieces.vis_m4x8_du_tableau_de_bord_42",
+      "pieces.vis_m4x8_du_tableau_de_bord_43",
+      "pieces.vis_m4x8_du_tableau_de_bord_44"
+     ],
+     "on": "pieces.capot_de_fa_ade",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Assembler le module écran, sur table",
+   "note": "Mettre la pile CR1220, face + vers l'écran : on n'y accède plus ensuite. Essayer la microSD.\nCarte ronde sur son support : 3 vis M2 × 4 pour plastique.\nColler l'entretoise, plier la nappe une seule fois, la verrouiller dans J3, coller la dalle.",
+   "moves": [
+    {
+     "add": "pieces.support_de_l_cran_rond",
+     "on": "ecran_rond",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "pieces.vis_m2x4_de_l_cran_rond",
+      "pieces.vis_m2x4_de_l_cran_rond_74",
+      "pieces.vis_m2x4_de_l_cran_rond_75"
+     ],
+     "on": "ecran_rond",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "pieces.entretoise_de_l_cran",
+     "on": "ecran_rond",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "cables.nappe_de_la_dalle_ronde",
+     "on": "ecran_rond",
+     "from": "+z"
+    },
+    {
+     "add": "pieces.dalle_ronde_1_75",
+     "on": "pieces.entretoise_de_l_cran",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Poser la bande lumineuse et la bague",
+   "note": "Par l'avant du tableau de bord.\nCentrer la bande sur l'anneau de LED, 2 points d'adhésif fin.\nPresser d'abord la fourche dans la bague, puis pousser l'ensemble sur le rotor.\nLa bague doit tourner sans toucher la bande.",
+   "moves": [
+    {
+     "add": "pieces.bande_diffusante",
+     "on": "pieces.capot_de_fa_ade",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "bouton.bague_tournante",
+     "on": "bouton.fourche_du_bouton",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bouton.fourche_du_bouton",
+     "on": "bouton.rotor_du_moteur",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Clipser l'écran rond",
+   "note": "Passer la fiche à 8 voies par la fenêtre du support et la brancher sur J2, en l'inclinant un peu.\nGlisser les fils dans la fente du moyeu, ranger le mou en boucle sous la carte.\nAligner la nervure avec la fente de l'arbre, pousser jusqu'au clic. Aucune colle.\nPour l'enlever : une petite ventouse, tirer droit.",
+   "moves": [
+    {
+     "add": "ecran_rond",
+     "on": "pieces.socle_du_moteur",
+     "from": "+z",
+     "by": "snap",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Monter le capot rouge",
+   "note": "Embase sur le canon de l'inverseur de coupure, ergot dans son trou, sous l'écrou avant.\nCouvercle, puis axe d'acier de Ø 1,5 mm par le haut, une goutte de colle.\nIl ne doit se fermer que levier en haut (MARCHE).",
+   "moves": [
+    {
+     "add": "pieces.capot_rouge_embase",
+     "on": "carte_facade",
+     "from": "+z"
+    },
+    {
+     "add": "garde.capot_rouge_couvercle",
+     "on": "pieces.capot_rouge_embase",
+     "from": "+z"
+    },
+    {
+     "add": "pieces.axe_du_capot_rouge",
+     "on": "pieces.capot_rouge_embase",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Avant de le brancher au planeur",
+   "note": "Côté batterie : fusible continu d'environ 200 A, 58 V au moins, puis contacteur avec précharge.\nLe levier rouge ne coupe rien lui-même, il envoie un signal. Il faut une coupure câblée en dur, à portée du pilote.\nSur ARRÊT, la carte moteur reste alimentée : activer son chien de garde avant tout essai moteur.\nPremiers essais à 50 A efficaces par phase. Prises et bornes sont données pour 70 A : monter par paliers en mesurant l'échauffement.",
+   "show": [
+    "pieces.t_le_du_bas",
+    "pieces.t_le_du_haut"
+   ]
+  }
+ ],
+ "flexible": [
+  "cables.collier_du_guide1",
+  "cables.collier_du_guide2",
+  "cables.faisceau_w01",
+  "cables.faisceau_w02",
+  "cables.faisceau_w03",
+  "cables.faisceau_w04a",
+  "cables.faisceau_w04b",
+  "cables.faisceau_w05",
+  "cables.faisceau_w06",
+  "cables.faisceau_w07",
+  "cables.faisceau_w08",
+  "cables.faisceau_w09",
+  "cables.faisceau_w10",
+  "cables.faisceau_w11",
+  "cables.faisceau_w12",
+  "cables.faisceau_w13",
+  "cables.faisceau_w15",
+  "cables.faisceau_w16",
+  "cables.faisceau_w17",
+  "cables.faisceau_w18",
+  "cables.faisceau_w19",
+  "cables.faisceau_w20",
+  "cables.nappe_de_la_dalle_ronde",
+  "cables.tube_t1",
+  "cables.tube_t2",
+  "cables.tube_t3a",
+  "cables.tube_t3b",
+  "cables.tube_t3c",
+  "nappe_dalle_164",
+  "pieces.mousse_thermique",
+  "pieces.mousse_thermique_101",
+  "pieces.mousse_thermique_102",
+  "pieces.mousse_thermique_103",
+  "carte_pmp",
+  "pieces.capot_de_fa_ade",
+  "pieces.capot_rouge_embase",
+  "pieces.cosse",
+  "pieces.cosse_125",
+  "pieces.cosse_129",
+  "pieces.cosse_131",
+  "pieces.f_t_de_cosse_plus",
+  "pieces.f_t_de_cosse_plus_126",
+  "pieces.f_t_de_cosse_moins",
+  "pieces.f_t_de_cosse_moins_132"
+ ]
+}

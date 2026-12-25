@@ -1,0 +1,11 @@
+partdown 3
+part "Composants anneau LED, blanc" {
+  material "Electronics" (density: 2300 kg/m3)
+  color "#f2f2eb"
+  bought
+  designation ""
+
+  // Maillage allégé, pour la vue seulement.
+  corps = import("carte_led_anneau_blanc.stl")
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
