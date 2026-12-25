@@ -1,5 +1,5 @@
 Designator,Mid X,Mid Y,Layer,Rotation,Comment,Package
-BT1,100.2500mm,-87.0100mm,bottom,180,CR1220,BatteryHolder_LINX_BAT-HLD-012-SMT
+BT1,100.2500mm,-87.0100mm,bottom,0,CR1220,BatteryHolder_LINX_BAT-HLD-012-SMT
 C1,107.2000mm,-96.7500mm,top,90,10uF,C_0805_2012Metric
 C2,110.9500mm,-101.5000mm,top,0,100nF,C_0402_1005Metric
 C3,113.4500mm,-98.2000mm,top,270,100nF,C_0402_1005Metric

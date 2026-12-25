@@ -48,3 +48,5 @@ Tab = [dict(p, c=(.55, .57, .60)) for p in g("Tableau")]; charn = np.array((cr.P
 rendre("15", "15_tableau_de_bord", Tab+Avant+g("Visserie", src=None, cond=None) if False else Tab+Avant+g("Vis_M4x8", cond=lambda p: p["b"][1][2] > 5), (-.35, .30, 1))
 rendre("17", "17_bouton_par_l_avant", Tab+NUS+g("Vis_M4x8", cond=lambda p: p["b"][1][2] > 5)+bouge(g("Bande_LED"), (0, 0, 22))+bouge(g("Bague_Rot", "RotorSpacer"), (0, 0, 44))+bouge(MODULE, (0, 0, 84)), (-.95, .5, .8))
 rendre("16", "16_capot_rouge", Tab+sans+g("Vis_M4x8", cond=lambda p: p["b"][1][2] > 5)+tourne(g("Capot_Rouge_Couvercle"), 88, charn, None), (.25, .35, 1), centre=(34, 28, 20), taille=46)
+
+rendre("18", "18_encoche_microsd", Tab+Avant+g("Vis_M4x8", cond=lambda p: p["b"][1][2] > 5), (-.25, 1.0, .75), haut=(0, 0, 1), centre=(0, 8, 28), taille=48)

@@ -25,7 +25,7 @@ def vis(n, d, l, dk, k, s, p, dirv):
     a = np.array(p, float); u = np.array(dirv, float); t = cyl(a, u, d/2, l); h = common(cyl(a, -u, dk/2, k), sphere(a+u*(dk*dk/8/k-k/2), dk*dk/8/k+k/2)); h = cut(h, cyl(a-u*(k*0.35), -u, s/2, k)); return fuse(t, h)
 import numpy as np
 for i, x in enumerate((4.0, 23.7)): ajoute(f"Vis_M3x10_Montant_{i+1}", vis("", 3, 10, 5.7, 1.65, 2, (x, -8.75, -49.0), (0, 0, -1)), INOX)
-for i, (x, y) in enumerate(((9.0, 17.9), (7.35, -18.25), (-12.13, -14.15))): ajoute(f"Vis_M2x4_Ecran_{i+1}", vis("", 2, 4, 3.5, 1.3, 1.3, (x, y, 28.95), (0, 0, -1)), INOX)
+for i, (x, y) in enumerate(((9.0, 17.9), (8.65, -18.0), (-12.13, -14.15))): ajoute(f"Vis_M2x4_Ecran_{i+1}", vis("", 2, 4, 3.5, 1.3, 1.3, (x, y, 28.95), (0, 0, -1)), INOX)
 # --- berceau des deux cellules plates 404050 au-dessus de la PMP
 X0, X1 = -8.9, 43.55; b = box(X0, 33.6, -147.6, X1, 34.4, -54.2); b = fuse(b, *[box(X0, 33.6, z0, X1, 38.4, z0+1.2) for z0 in (-147.6, -101.35, -55.4)])
 b = fuse(b, *[box(x, 33.6, -147.6, x+1.2, 38.4, -54.2) for x in (X0, X1-1.2)])

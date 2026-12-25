@@ -57,9 +57,9 @@ def Support_Ecran_175():
     o = orig("Support_Ecran_175"); moyeu = rot(common(o, cyl((0, 0, 15), Z, 7.2, 10)), Z, -60)
     s = fuse(moyeu, cut(cyl((0, 0, 20.75), Z, 20.3, 0.8), cyl((0, 0, 20), Z, 6.8, 3)))
     env = fuse(cyl((0, 0, 20.75), Z, 20.3, 0.81), cone((0, 0, 21.55), Z, 20.3, 26.9, 6.6))               # porte-a-faux a 45 deg
-    for x, y, r in ((9.0, 17.9, 1.8), (7.35, -18.25, 2.0), (-12.13, -14.15, 2.1)): s = fuse(s, common(cyl((x, y, 20.76), Z, r, 28.15-20.76), env))
+    for x, y, r in ((9.0, 17.9, 1.8), (8.65, -18.0, 2.0), (-12.13, -14.15, 2.1)): s = fuse(s, common(cyl((x, y, 20.76), Z, r, 28.15-20.76), env))
     s = fuse(s, common(cyl((-7.6, 18.4, 20.76), Z, 1.5, 28.10-20.76), env))
-    for x, y in ((9.0, 17.9), (7.35, -18.25), (-12.13, -14.15)): s = cut(s, cyl((x, y, 23.2), Z, 0.8, 6)); s = cut(s, cone((x, y, 27.75), Z, 0.8, 1.2, 0.41))
+    for x, y in ((9.0, 17.9), (8.65, -18.0), (-12.13, -14.15)): s = cut(s, cyl((x, y, 23.2), Z, 0.8, 6)); s = cut(s, cone((x, y, 27.75), Z, 0.8, 1.2, 0.41))
     s = cut(s, box(3, 10, 21.6, 14, 16.25, 30))                                                             # meplat devant les pastilles de J2
     s = cut(s, rot(box(-0.35, -2.5, 21.95, 9, 2.5, 24), Z, 225))                                                # sortie des 8 fils au-dessus de l'arbre, a l'oppose de J2 : ils font une boucle de reserve
     s = cut(s, cut(box(3.2, 1.4, 19.5, 21, 12.6, 21.75), cyl((0, 0, 19), Z, 6.2, 4)))      # fenetre sous J2, ouverte au bord : la fiche GH 8 (12,2 mm) y entre a plat
@@ -72,7 +72,15 @@ def Entretoise_Ecran_175():
     for b in boites("ecran_rond", lambda n, b: b[5] > 29.05 and b[2] > 28.5):
         r = max(math.hypot(x, y) for x in (b[0], b[3]) for y in (b[1], b[4]))
         if r > 21.5: s = cut(s, common(box(b[0]-.35, b[1]-.35, 28.9, b[3]+.35, b[4]+.35, b[5]+.4), cyl((0, 0, 28), Z, 23.0, 6)))
-    return cut(s, common(box(3.39-7.2, 19.0, 30.9, 3.39+7.2, 24, 33.2), cyl((0, 0, 28), Z, 23.6, 6)))        # repli de la nappe de la dalle, en haut
+    s = cut(s, common(box(3.39-7.2, 19.0, 30.9, 3.39+7.2, 24, 33.2), cyl((0, 0, 28), Z, 23.6, 6)))        # repli de la nappe de la dalle, en haut
+    return cut(s, box(.06-5.9, 18, 28.9, .06+5.9, 26, 31.2), box(.25-6.65, -26, 28.9, .25+6.65, -18, 31.4))      # r24 : passages de la carte microSD (en haut) et de la pile CR1220 (en bas)
+@piece
+def Bague_Rotative_175_TDB():
+    """r24 : une seule encoche de 13,8 x 3,1 mm, evasee vers l'exterieur, et un trait grave en face avant dans son axe. Repere haut : microSD ; repere bas : pile CR1220"""
+    s = orig("Bague_Rotative_175_TDB"); a = 6.9
+    s = cut(s, box(-a, 22, 28.8, a, 28, 31.9))
+    s = cut(s, prism([(-a, 25.4, 28.81), (-a, 28, 28.81), (-a, 28, 26.6)], (2*a, 0, 0)), prism([(-a, 25.8, 31.89), (-a, 28, 31.89), (-a, 28, 32.9)], (2*a, 0, 0)))
+    return cut(s, box(-.4, 23, 34.6, .4, 28, 36))
 @piece
 def Capot_Facade_Octo():
     """capot : prise USB-C recentree (13,0 ; -33,4) aux cotes GCT, poche de la fiche J102, le reste inchange"""

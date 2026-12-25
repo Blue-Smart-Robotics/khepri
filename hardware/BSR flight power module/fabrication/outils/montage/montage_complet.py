@@ -82,10 +82,22 @@ fi = g(r"F_W03.*fiche_J2$"); cf = boite(fi[0]["s"]); cf = tuple((cf[:3]+cf[3:])/
 pose("14 Bouton", "fiche GH 8 : enfoncée dans J2", fi, [(0, -y, 0) for y in np.arange(.25, 3.01, .25)], E2, "module tenu devant la bague"); pose("14 Bouton", "fiche GH 8 : entrée par la fenêtre du support", fi, [(0, -3.45, -.4*i, X, cf, 2*i) for i in range(1, 9)]+[(0, -3.45-min(.8, .2*z), -3.2-z, X, cf, 16) for z in np.arange(0, 12, .5)], list(M), "par derrière, en biais ; frôle la coque de la prise USB-C (0,2 mm³ de la boîte simplifiée de la fiche) : à essayer sur le premier exemplaire", seuil=.25)
 pose("14 Bouton", "module écran clipsé", M+fi, droit(Z, 40), B, "par l'avant, pousser jusqu'au clic"); pose("15 Capot rouge", "embase du capot rouge", g("Capot_Rouge_Embase"), droit(Z, 30), [p for p in B if p is not s7], "par l'avant, sous l'écrou de l'inverseur")
 pc = (cr.P0[0]+cr.AX, 0, cr.P0[2]+cr.AZ); pose("15 Capot rouge", "couvercle rouge, ouverture 0 à 95°", g("Capot_Rouge_Couvercle"), [(0, 0, 0, Y, pc, t) for t in range(5, 96, 5)], B+g("Capot_Rouge_Embase"), "tourne à droite"); pose("15 Capot rouge", "axe du capot rouge", g("Axe_Capot"), droit(Y, 14), B+g("Capot_Rouge_Embase", "Capot_Rouge_Couvercle"), "par-dessus")
+# ================================================================ r24 : carte microSD et pile CR1220, bouton tourne au repere
+from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
+def libre(nom, forme, sens, axe):
+    c = [dict(nom=nom, court=nom, s=forme, i=2*10**8+len(RAP), src="essai")]; bg = g("Bague_Rotative")[0]; E = [p for p in B if p is not bg and not re.search("microSD|BAT-HLD|BatteryHolder", p["nom"])]; L = []
+    for az in range(0, 360, 5):
+        t = gp_Trsf(); t.SetRotation(gp_Ax1(gp_Pnt(0, 0, 0), gp_Dir(0, 0, 1)), np.radians(az)); q = dict(bg, s=BRepBuilderAPI_Transform(bg["s"], t, True).Shape(), i=3*10**8+az)
+        if not essai(c, E+[q] if az in (axe, axe-5, axe+5) else [q], [(0, sens*v, 0) for v in np.arange(0, 32, .5)], tait=True, seuil=.01): L.append(az)
+    tourne = not essai(c, [bg], [(0, 0, 0, Z, (0, 0, 0), t) for t in range(0, 360, 10)], tait=True, seuil=.01); ok = L == [axe % 360] and tourne; print(nom, "passe aux angles", L, "bague libre une fois en place", tourne); RAP.append(("16 Au sol", nom, 1, f"à la pince fine, repère du bouton {'en haut' if sens > 0 else 'en bas'} ; bloquée aux autres angles (essai tous les 5°)", "oui" if ok else "NON"))
+    if not ok: KO.append((nom, L))
+from OCP.gp import gp_Ax1
+libre("carte microSD", BRepPrimAPI_MakeBox(gp_Pnt(-5.44, 6.56, 29.6), gp_Pnt(5.56, 21.56, 30.7)).Shape(), 1, 0)
+libre("pile CR1220", BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(.25, -12.99, 29.0), gp_Dir(0, 0, 1)), 6.25, 2.0).Shape(), -1, 180)
 # ================================================================ rien d'oublie
 faits = {p["i"] for p in B} | {p["i"] for p in F} | {p["i"] for p in M}; reste = [p["court"] for p in P if p["i"] not in faits and not p["court"].startswith(("F_", "Fiche_SLP", "Collier", "Nappe", "NanoFit", "Insert_M2_L3", "Capot_Rouge", "Axe_Capot"))]; print("pieces non posees :", reste[:20]); print("ECHECS", KO)
 if len(sys.argv) > 1:
     with open(sys.argv[1], "w") as f:
-        f.write("# Contrôle du montage, pièce par pièce (r23)\n\nChaque pièce est amenée à sa place le long du trajet indiqué, avec les formes CAO exactes, contre tout ce qui est déjà monté. Pour chaque vis, un cylindre au diamètre de l'outil vérifie qu'on peut la serrer. Les fils sont souples : seules leurs fiches sont testées.\n\nScript : [`../outils/montage/montage_complet.py`](../outils/montage/montage_complet.py). **C'est un calcul, pas un essai :** aucun exemplaire n'a encore été monté.\n\n| Étape de la notice | Pièce | Corps | Trajet essayé | Passe |\n|---|---|---|---|---|\n")
+        f.write("# Contrôle du montage, pièce par pièce (r24)\n\nChaque pièce est amenée à sa place le long du trajet indiqué, avec les formes CAO exactes, contre tout ce qui est déjà monté. Pour chaque vis, un cylindre au diamètre de l'outil vérifie qu'on peut la serrer. Les fils sont souples : seules leurs fiches sont testées.\n\nScript : [`../outils/montage/montage_complet.py`](../outils/montage/montage_complet.py). **C'est un calcul, pas un essai :** aucun exemplaire n'a encore été monté.\n\n| Étape de la notice | Pièce | Corps | Trajet essayé | Passe |\n|---|---|---|---|---|\n")
         for r in RAP: f.write("| "+" | ".join(str(x) for x in r)+" |\n")
     print("rapport", len(RAP), "lignes")

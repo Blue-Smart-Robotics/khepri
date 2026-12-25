@@ -31,7 +31,7 @@ def mat(L):
     return "["+", ".join(o)+"]"
 B = [n for n in N if n in ("rotor_du_moteur", "fourche_du_bouton", "bague_tournante")]; assert len(B) == 3; G = ["capot_rouge_couvercle"]; assert G[0] in N
 A = f'''partdown 3
-assembly "Instrument de vol KHEPRI r23" {{
+assembly "Instrument de vol KHEPRI r24" {{
   // Pièces à fabriquer, visserie et achats simples, dans le repère de l'instrument (Y vers le haut, Z vers le pilote).
   use pieces = assembly("khepri.step", without: [{", ".join(B+G)}], material: {mat([n for n in N if n not in B+G])})
   joint j_pieces = fixed(world, pieces.world, same_way: true)

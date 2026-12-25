@@ -1,4 +1,4 @@
-# Pièces imprimées (r23)
+# Pièces imprimées (r24)
 
 21 pièces, un exemplaire de chaque. Les fichiers [`STL/`](STL) sont déjà posés dans le bon sens, en millimètres ; les [`STEP/`](STEP) sont dans le repère de l'assemblage. Volume total : 114 cm³.
 
@@ -15,7 +15,7 @@ Trois exceptions :
 | `Fond_Arriere_Octo` | **PA12 ignifugé, UL 94 V-0** | 79,8 × 79,8 × 6,1 | 25,29 | non (ponts courts) | 10 inserts M2,5, 8 inserts M4, 3 passages M4 des traversées |
 | `Capot_Facade_Octo` | PA12 MJF noir (conseillé) ou ASA / PETG | 79,8 × 79,8 × 12,0 | 17,62 | oui, dans les poches | 10 inserts M2,5 et 4 inserts M2 ; avant-trous Ø3,5 des 4 vis de tableau à tarauder M4 ; percer à Ø3,1 le guide de lumière si besoin |
 | `Bride_DTM_haute` | PA12 MJF noir (conseillé) ou ASA / PETG | 71,8 × 19,4 × 12,5 | 9,94 | non | 4 inserts M3 |
-| `Bague_Rotative_175_TDB` | PA12 MJF noir (conseillé) ou ASA / PETG | 54,0 × 54,0 × 20,5 | 9,85 | non | bague tournante, face visible : couche ≤ 0,12 mm |
+| `Bague_Rotative_175_TDB` | PA12 MJF noir (conseillé) ou ASA / PETG | 54,0 × 54,0 × 20,5 | 9,85 | non | bague tournante, encoche microSD / pile (r24), face visible : couche ≤ 0,12 mm |
 | `Bride_DTM_basse` | PA12 MJF noir (conseillé) ou ASA / PETG | 71,8 × 19,5 × 12,5 | 9,68 | non | 4 inserts M3 |
 | `Cadre_Ventilateur` | PA12 MJF noir (conseillé) ou ASA / PETG | 79,8 × 79,8 × 34,2 | 7,47 | oui | 10 inserts M2,5 ; grille d'aspiration venue de matière |
 | `Plaque_Fond_Octo` | PA12 MJF noir (conseillé) ou ASA / PETG | 79,8 × 79,8 × 3,6 | 7,2 | non | serrée par 4 vis M2×8 |
