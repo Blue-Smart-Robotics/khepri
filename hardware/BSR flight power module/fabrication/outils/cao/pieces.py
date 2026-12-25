@@ -73,13 +73,13 @@ def Entretoise_Ecran_175():
         r = max(math.hypot(x, y) for x in (b[0], b[3]) for y in (b[1], b[4]))
         if r > 21.5: s = cut(s, common(box(b[0]-.35, b[1]-.35, 28.9, b[3]+.35, b[4]+.35, b[5]+.4), cyl((0, 0, 28), Z, 23.0, 6)))
     s = cut(s, common(box(3.39-7.2, 19.0, 30.9, 3.39+7.2, 24, 33.2), cyl((0, 0, 28), Z, 23.6, 6)))        # repli de la nappe de la dalle, en haut
-    return cut(s, box(.06-5.9, 18, 28.9, .06+5.9, 26, 31.2), box(.25-6.65, -26, 28.9, .25+6.65, -18, 31.4))      # r24 : passages de la carte microSD (en haut) et de la pile CR1220 (en bas)
+    return cut(s, box(.06-5.9, 18, 28.9, .06+5.9, 26, 31.2))      # passage de la carte microSD (en haut)
 @piece
 def Bague_Rotative_175_TDB():
-    """r24 : une seule encoche de 13,8 x 3,1 mm, evasee vers l'exterieur, et un trait grave en face avant dans son axe. Repere haut : microSD ; repere bas : pile CR1220"""
-    s = orig("Bague_Rotative_175_TDB"); a = 6.9
-    s = cut(s, box(-a, 22, 28.8, a, 28, 31.9))
-    s = cut(s, prism([(-a, 25.4, 28.81), (-a, 28, 28.81), (-a, 28, 26.6)], (2*a, 0, 0)), prism([(-a, 25.8, 31.89), (-a, 28, 31.89), (-a, 28, 32.9)], (2*a, 0, 0)))
+    """r25 : une seule encoche de 12 x 2,6 mm pour la carte microSD, evasee vers l'exterieur, et un trait grave en face avant dans son axe (repere en haut)"""
+    s = orig("Bague_Rotative_175_TDB"); a = 6.0
+    s = cut(s, box(-a, 22, 28.8, a, 28, 31.4))
+    s = cut(s, prism([(-a, 25.4, 28.81), (-a, 28, 28.81), (-a, 28, 26.6)], (2*a, 0, 0)), prism([(-a, 25.8, 31.39), (-a, 28, 31.39), (-a, 28, 32.4)], (2*a, 0, 0)))
     return cut(s, box(-.4, 23, 34.6, .4, 28, 36))
 @piece
 def Capot_Facade_Octo():

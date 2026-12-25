@@ -1,4 +1,4 @@
-# Notice de montage — instrument de vol KHEPRI (r24)
+# Notice de montage — instrument de vol KHEPRI (r25)
 
 24 décembre 2026. À lire avec les plans du dossier [`fabrication`](../README.md). Toutes les pièces, vis et câbles cités ont été modélisés, et le montage a été rejoué en 3D pièce par pièce, dans l'ordre de cette notice ([résultat](CONTROLE_DU_MONTAGE.md)). **Aucun exemplaire n'a encore été monté.** Le premier est un prototype : essais à blanc, réglages et contrôle par une personne qualifiée avant toute mise sous tension et avant tout usage en vol.
 
@@ -77,7 +77,7 @@ Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 q
 
 ![Module écran éclaté](images/02_bouton_eclate.jpg)
 
-1. Essayer la **microSD et la pile CR1220** avant de coller la dalle : elles doivent entrer et sortir librement. Pile : face **+ vers l'écran**, à glisser depuis le bord de la carte.
+1. Glisser la **pile CR1220** depuis le bord de la carte, face **+ vers l'écran** : on n'y accède plus une fois la dalle collée. Prendre une pile neuve. Essayer aussi la **microSD**.
 2. Visser la carte sur son support : 3 vis M2 × 4.
 3. Coller l'entretoise, plier la nappe de la dalle une seule fois, la verrouiller dans J3, coller la dalle.
 4. Presser la fourche dans la bague tournante : les deux se posent ensuite d'un bloc.
@@ -198,15 +198,14 @@ Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 q
 
 ![Arrière fermé](images/13_ferme_arriere.jpg)
 
-### Carte microSD et pile, au sol
+### Carte microSD, au sol
 
 ![Encoche du bouton](images/18_encoche_microsd.jpg)
 
 La bague a une seule encoche, repérée par un trait gravé en face avant. **Instrument coupé, au sol uniquement.**
 
 - **MicroSD** : trait **en haut**. Appuyer sur la carte avec une pince fine en plastique jusqu'au clic, elle ressort de 4 mm, la tirer. Au remontage, l'enfoncer jusqu'au clic. Ne pas tourner le bouton tant qu'elle dépasse : elle le bloque.
-- **Pile CR1220** : trait **en bas**, face + vers l'écran. La tirer avec une pince **en plastique**, jamais en métal (court-circuit).
-- Ensuite, tourner le bouton d'un quart de tour : les deux ouvertures sont refermées.
+- Ensuite, tourner le bouton d'un quart de tour : l'ouverture est refermée.
 
 ## 14. Avant de raccorder au planeur
 

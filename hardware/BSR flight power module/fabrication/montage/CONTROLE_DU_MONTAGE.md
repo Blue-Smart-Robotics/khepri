@@ -1,4 +1,4 @@
-# Contrôle du montage, pièce par pièce (r24)
+# Contrôle du montage, pièce par pièce (r25)
 
 Chaque pièce est amenée à sa place le long du trajet indiqué, avec les formes CAO exactes, contre tout ce qui est déjà monté. Pour chaque vis, un cylindre au diamètre de l'outil vérifie qu'on peut la serrer. Les fils sont souples : seules leurs fiches sont testées.
 
@@ -84,4 +84,4 @@ Script : [`../outils/montage/montage_complet.py`](../outils/montage/montage_comp
 | 15 Capot rouge | couvercle rouge, ouverture 0 à 95° | 1 | tourne à droite | oui |
 | 15 Capot rouge | axe du capot rouge | 1 | par-dessus | oui |
 | 16 Au sol | carte microSD | 1 | à la pince fine, repère du bouton en haut ; bloquée aux autres angles (essai tous les 5°) | oui |
-| 16 Au sol | pile CR1220 | 1 | à la pince fine, repère du bouton en bas ; bloquée aux autres angles (essai tous les 5°) | oui |
+| 3 Écran | pile CR1220, avant l'entretoise et la dalle | 1 | glissée depuis le bord de la carte | oui |

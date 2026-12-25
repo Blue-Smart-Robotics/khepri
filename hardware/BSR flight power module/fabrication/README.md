@@ -1,4 +1,4 @@
-# Dossier de fabrication — instrument de vol KHEPRI (r24)
+# Dossier de fabrication — instrument de vol KHEPRI (r25)
 
 24 décembre 2026. Tout ce qu'il faut pour commander, imprimer, plier, câbler et monter un exemplaire. **Ce dossier fait foi** : si un README de carte dit autre chose plus bas dans son historique, c'est ici qu'est l'état à fabriquer.
 

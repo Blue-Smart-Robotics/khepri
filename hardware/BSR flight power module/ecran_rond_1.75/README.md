@@ -141,7 +141,7 @@ TCA9554 : P3 = RTC_INT (pull-up 10 kΩ), P7 = GPS_RST ; P0–P2 et P4–P6 non u
   4 couches (ni piste, ni via, ni plan) = courtyard Espressif, 15 mm de chaque côté de l'antenne.
   Rien côté B sous les vias thermiques du pad central (GND) du module.
 - microSD : fente vers le bord (bas de la carte), contacts vers le centre.
-- **Pile BT1 (r24)** : support tourné de 180°, ouverture vers le bord de la carte, à l'opposé de la microSD ; aucune piste modifiée. Face + de la pile vers l'écran. L'entretoise a un passage devant chacune, et la bague du bouton une seule encoche : repère en haut pour la microSD, en bas pour la pile.
+- **Pile BT1 (r24)** : support tourné de 180°, ouverture vers le bord de la carte, à l'opposé de la microSD ; aucune piste modifiée. Face + de la pile vers l'écran. La pile se met avant de coller l'entretoise et la dalle. Seule la microSD reste accessible ensuite, par l'encoche de la bague, repère en haut (r25).
 - Zones GND sur In1, In2, B.Cu et F.Cu (remplies).
 - Placement (voir `doc/placement_v0.2.png`) : gros composants placés par recuit simulé
   (`generateur/placer.py` : pas de chevauchement, connecteurs au bord, fente microSD vers
