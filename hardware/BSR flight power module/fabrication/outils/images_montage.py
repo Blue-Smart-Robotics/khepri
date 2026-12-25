@@ -15,7 +15,7 @@ Fa = g(src="carte_facade"); Co = g(src="carte_controle")+g(src="controle"); Pm =
 inserts_capot = g("Insert_M2_L3")+g("Insert_M2_5_L4", cond=lambda p: p["b"][0][2] > 0); Capot = g("Capot_Facade_Octo")+inserts_capot
 Ecran164 = g("MS-DO0164", "Nappe_Dalle_164"); Bouton = g("MountBase", "Stator")
 F = lambda *n: [p for p in P if N(p).startswith(tuple("F_"+q for q in n))]
-bas = g("Tole_Demi_Octo_Bas"); Embases = g("SLPHIRM"); VisEmb = g("Vis_M3x8_ISO7380"); Joues = g("Joue_", "Insert_M2_5_Joue", "Vis_F_M2_5x6_Joue"); Diss = g("Dissipateur_Instrument"); VF = g("Vis_F_M2_5x6")
+bas = g("Tole_Demi_Octo_Bas"); Embases = g("SLPHIRM"); VisEmb = g("Vis_M3x8_ISO7380"); Diss = g("Dissipateur_Instrument"); VF = g("Vis_F_M2_5x6")
 flanc = [p for p in VF if -200 < p["b"][0][2] < -60 and p["b"][1][1] < 0]
 Mod = g("Mousse_Thermique", "Rondelle_Isolante", "Vis_Drive_M3x8", "Entretoise_M3_MF"); Phase = g("Entretoise_Phase", "Barrette_Phase", "Ecrou_M6", "Vis_Phase", "Rondelle_M5")
 Vent = g("Ventilateur", "Cadre_Ventilateur")+g("Insert_M2_5_L4", cond=lambda p: -40 < p["b"][0][2] < 0)
@@ -29,16 +29,16 @@ rendre("1", "01_facade_eclatee", bouge(g("Plaque_Fond"), (0, 0, -62))+bouge(g("H
 rendre("2", "02_bouton_eclate", gris(Fa)+bouge(g("MountBase"), (0, 0, 22))+bouge(g("Stator"), (0, 0, 46))+bouge(g("Rotor"), (0, 0, 62))+bouge(g("Support_Ecran"), (0, 0, 96))+bouge(Ro+g("Nappe_Dalle_175"), (0, 0, 116))+bouge(g("Vis_M2x4"), (0, 0, 130))+bouge(g("Entretoise_Ecran"), (0, 0, 138))+bouge(g("Dalle_AMOLED"), (0, 0, 150)), (-.9, .45, .75))
 MODULE = Ro+g("Nappe_Dalle_175", "Support_Ecran", "Vis_M2x4", "Entretoise_Ecran", "Dalle_AMOLED"); CLIP = MODULE+g("Bague_Rot", "RotorSpacer", "Bande_LED"); GARDE = g("Capot_Rouge", "Axe_Capot"); NUS = [p for p in Avant if not any(p is q for q in CLIP+GARDE)]
 rendre("3", "03_facade_de_dos", [p for p in NUS if N(p) not in ("Plaque_Fond_Octo", "Haut_Parleur_K28WP")]+F("W12", "W14", "W17", "W04a", "W01", "W02")+g("NanoFit"), (.45, .45, -1))
-rendre("4", "04_base_dissipateur", gris(bas)+Diss+Joues+flanc+bouge(Embases, (0, -34, 0))+bouge(VisEmb, (0, -62, 0)), (-.8, -.75, .55))
-rendre("5", "05_drive_et_phases", gris(bas+Diss+Joues+Embases)+Mod+Dr+Phase+F("W05", "W06", "W10", "W11"), (-.6, 1.0, -.35))
+rendre("4", "04_base_dissipateur", gris(bas)+Diss+flanc+bouge(Embases, (0, -34, 0))+bouge(VisEmb, (0, -62, 0)), (-.8, -.75, .55))
+rendre("5", "05_drive_et_phases", gris(bas+Diss+Embases)+Mod+Dr+Phase+F("W05", "W06", "W10", "W11"), (-.6, 1.0, -.35))
 rendre("6", "06_controle_et_ventilateur", gris(bas+Diss+Embases+Dr+Phase)+Co+Vent+g("Montant_Avant", "Vis_M3x10_Montant", "Guide_Nappe", "Vis_F_M3x8", "Cloche", "Entretoise_M3_FF", "Vis_M3x6_Controle", "Vis_M3x6_ISO7380")+F("W05", "W06", "W08", "W10", "W11", "W18"), (-.55, 1.0, .5))
 rendre("7", "07_facade_branchee", gris(bas+Diss+Embases+Dr+Phase)+Co+Vent+g("Montant_Avant", "Guide_Nappe", "Cloche", "Collier")+NUS+F("W01", "W02", "W04a", "W08", "W06")+g("NanoFit"), (-.95, .75, -.35))
 rendre("8", "08_ensemble_arriere", Fond+g("Vis_BusDC"), (-.65, .55, 1))
 rendre("9", "09_arriere_en_place", gris(bas+Diss+Embases+Dr+Phase+Vent+Avant)+Co+Fond+Barres+g("Cloche", "Raccord_T")+F("T1", "T2", "T3", "W19", "W20", "W09", "W10", "W11"), (-.45, 1.0, -.55))
 rendre("10", "10_pmp", gris(bas+Diss+Embases+Dr+Phase+Vent+Avant+Co+Fond)+Pm+VisPMP+F("W04b", "W04a", "W07")+g("NanoFit", "Montant_Avant"), (.6, 1.0, -.3))
 rendre("11", "11_cellules", gris(bas+Diss+Embases+Dr+Vent+Avant+Co+Fond+Pm)+Cell+F("W15", "W16"), (.45, 1.0, .5))
-rendre("12", "12_ferme", Avant+bas+Haut+Vent+Fond+VF+Embases+g("Vis_F_M2_5x6_Joue"), (-.8, .5, 1))
-rendre("13", "13_ferme_arriere", Avant+bas+Haut+Vent+Fond+VF+Embases+g("Vis_F_M2_5x6_Joue"), (.75, .5, -1))
+rendre("12", "12_ferme", Avant+bas+Haut+Vent+Fond+VF+Embases, (-.8, .5, 1))
+rendre("13", "13_ferme_arriere", Avant+bas+Haut+Vent+Fond+VF+Embases, (.75, .5, -1))
 rendre("14", "14_cablage_seul", [dict(p, c=(.86, .87, .89)) for p in Fa+Co+Pm+Dr if "PCB" in p["nom"] or "pcb" in p["nom"]]+[p for p in P if p.get("cable")], (-.8, .7, .9))
 sys.path.insert(0, "/home/claude/work/cad3"); import capot_rouge as cr
 def tourne(L, a, c, axe):

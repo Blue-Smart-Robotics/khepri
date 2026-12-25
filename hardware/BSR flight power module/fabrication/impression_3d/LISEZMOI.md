@@ -1,6 +1,6 @@
-# Pièces imprimées (r25)
+# Pièces imprimées (r26)
 
-21 pièces, un exemplaire de chaque. Les fichiers [`STL/`](STL) sont déjà posés dans le bon sens, en millimètres ; les [`STEP/`](STEP) sont dans le repère de l'assemblage. Volume total : 114 cm³.
+19 pièces, un exemplaire de chaque. Les fichiers [`STL/`](STL) sont déjà posés dans le bon sens, en millimètres ; les [`STEP/`](STEP) sont dans le repère de l'assemblage. Volume total : 111 cm³.
 
 **Le plus simple** : commander en PA12 (MJF ou SLS), noir, **ignifugé UL 94 V-0** si le fournisseur l'a. Deux pièces l'exigent : `Fond_Arriere_Octo`, qui porte les bornes de la batterie, et `Berceau_Cellules`. Ce procédé n'a pas besoin de supports et tient la chaleur du dissipateur. En FDM, prendre de l'ASA, à défaut du PETG : couche de 0,2 mm, 4 parois, remplissage 40 %. Pas de PLA, il ramollit derrière un tableau de bord au soleil.
 
@@ -23,10 +23,8 @@ Trois exceptions :
 | `MountBase` | PA12 MJF noir (conseillé) ou ASA / PETG | 43,0 × 43,0 × 22,0 | 4,8 | oui, sous la couronne | socle du moteur ; 3 vis Moteur M1,6 |
 | `Montant_Avant` | PA12 MJF noir (conseillé) ou ASA / PETG | 35,1 × 17,7 × 47,4 | 3,47 | oui | tient l'avant de la carte de contrôle |
 | `RotorSpacer_TDB` | PA12 MJF noir (conseillé) ou ASA / PETG | 41,0 × 43,0 × 5,8 | 2,02 | non | fourche entre rotor et bague |
-| `Joue_Encoche_Arriere` | PA12 MJF noir (conseillé) ou ASA / PETG | 23,8 × 27,7 × 11,1 | 1,95 | non | 1 insert M2,5 |
 | `Bande_LED` | PETG ou résine translucide | 55,0 × 55,0 × 2,2 | 1,84 | non | diffuseur : PETG ou résine translucide |
 | `Support_Ecran_175` | PA12 MJF noir (conseillé) ou ASA / PETG | 40,6 × 40,6 × 8,4 | 1,43 | oui, 1 mm sous le plateau | 3 avant-trous Ø1,6 pour vis M2×4 autoformeuses |
-| `Joue_Encoche_Avant` | PA12 MJF noir (conseillé) ou ASA / PETG | 22,9 × 27,4 × 8,9 | 1,43 | non | 4 languettes serrées entre les ailettes : retoucher à la lime si besoin |
 | `Entretoise_Ecran_175` | PA12 MJF noir (conseillé) ou ASA / PETG | 48,8 × 48,8 × 4,0 | 1,35 | non | à coller (adhésif double face 0,1 mm) |
 | `Capot_Rouge_Couvercle` | PA12 teinté ou ASA rouge | 16,5 × 17,5 × 23,5 | 1,21 | oui, sous la charnière | couvercle du capot de coupure ; charnière à droite ; ne ferme que levier en haut (MARCHE) |
 | `Guide_Nappe_Gauche` | PA12 MJF noir (conseillé) ou ASA / PETG | 9,2 × 15,9 × 7,4 | 0,41 | non | 1 vis fraisée M3×8 |

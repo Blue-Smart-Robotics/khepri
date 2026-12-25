@@ -1,4 +1,4 @@
-# Dossier de fabrication — instrument de vol KHEPRI (r25)
+# Dossier de fabrication — instrument de vol KHEPRI (r26)
 
 24 décembre 2026. Tout ce qu'il faut pour commander, imprimer, plier, câbler et monter un exemplaire. **Ce dossier fait foi** : si un README de carte dit autre chose plus bas dans son historique, c'est ici qu'est l'état à fabriquer.
 
@@ -11,7 +11,7 @@
 | [`circuits/`](circuits/LISEZMOI.md) | fabricant de circuits (JLCPCB, PCBWay, Eurocircuits…) | 6 cartes : un `.zip` de gerbers, une nomenclature et un fichier de placement par carte. Épaisseurs et cuivres dans le LISEZMOI |
 | [`tolerie_et_cuivre/`](tolerie_et_cuivre) | tôlier (découpe laser et pliage) | 2 tôles alu 5754 de 1 mm ; 2 barrettes DC en cuivre de 3 mm, 6 barrettes de phase en cuivre de 2 mm (3 formes), 6 entretoises cuivre et 6 écrous à collet (tournés). Développés DXF, STEP et plan coté |
 | [`usinage/`](usinage) | usineur | 1 dissipateur aluminium, 3 traversées pneumatiques en laiton |
-| [`impression_3d/`](impression_3d/LISEZMOI.md) | service d'impression, ou votre imprimante | 21 pièces, STL et STEP |
+| [`impression_3d/`](impression_3d/LISEZMOI.md) | service d'impression, ou votre imprimante | 19 pièces, STL et STEP |
 | [`cables/`](cables/LISEZMOI.md) | câbleur, ou vous | 21 faisceaux : longueurs, contacts, table fil à fil, tracé 3D |
 | [`montage/`](montage/NOTICE_DE_MONTAGE.pdf) | la personne qui monte | notice illustrée, dans l'ordre vérifié en 3D. Le détail du contrôle est dans [`CONTROLE_DU_MONTAGE.md`](montage/CONTROLE_DU_MONTAGE.md) |
 | [`maquette/`](maquette) | vous, l'usineur, la CAO | assemblage complet en STEP, zippé (80 Mo une fois ouvert) |

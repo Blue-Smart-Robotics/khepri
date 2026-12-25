@@ -1,4 +1,4 @@
-# Circuits imprimés — paramètres de commande (r25)
+# Circuits imprimés — paramètres de commande (r26)
 
 Pour chaque carte : `_gerbers.zip` (gerbers et perçages), `_nomenclature.csv` (complète, séparateur `;`), `_jlcpcb_bom.csv` et `_jlcpcb_placement.csv` (format JLCPCB), `_implantation_dessus.pdf` et `_implantation_dessous.pdf`.
 

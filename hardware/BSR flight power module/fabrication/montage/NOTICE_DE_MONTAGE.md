@@ -1,4 +1,4 @@
-# Notice de montage — instrument de vol KHEPRI (r25)
+# Notice de montage — instrument de vol KHEPRI (r26)
 
 24 décembre 2026. À lire avec les plans du dossier [`fabrication`](../README.md). Toutes les pièces, vis et câbles cités ont été modélisés, et le montage a été rejoué en 3D pièce par pièce, dans l'ordre de cette notice ([résultat](CONTROLE_DU_MONTAGE.md)). **Aucun exemplaire n'a encore été monté.** Le premier est un prototype : essais à blanc, réglages et contrôle par une personne qualifiée avant toute mise sous tension et avant tout usage en vol.
 
@@ -29,7 +29,7 @@ Outils particuliers : clé six pans 2,5 mm **à boule** (vis du bus), **douille 
 
 ## 1. Préparer les pièces
 
-1. Poser les inserts au fer (PA12 : 240 à 260 °C) : capot 10 × M2,5 et 4 × M2, cadre du ventilateur 10 × M2,5, fond 10 × M2,5 et 8 × M4, brides Deutsch 4 × M3 chacune, joue arrière 1 × M2,5. Tarauder M4 les 4 trous de fixation du capot.
+1. Poser les inserts au fer (PA12 : 240 à 260 °C) : capot 10 × M2,5 et 4 × M2, cadre du ventilateur 10 × M2,5, fond 10 × M2,5 et 8 × M4, brides Deutsch 4 × M3 chacune. Tarauder M4 les 4 trous de fixation du capot.
 2. Vérifier à blanc que le capot, le cadre et le fond glissent dans les tôles : 0,12 mm de jeu par côté est prévu. Poncer si besoin.
 3. Tarauder M4 le trou Ø3,3 de chaque barrette DC, puis isoler les barrettes.
 4. Coller les deux cloches sur les MS5611 au mastic polyuréthane, sans boucher l'orifice du capteur. Laisser prendre 24 h.
@@ -90,9 +90,7 @@ Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 q
 ![Base](images/04_base_dissipateur.jpg)
 
 1. Poser le dissipateur dans la tôle du bas : 3 vis fraisées M2,5 × 6 dans le flanc droit.
-2. Presser la joue avant dans l'encoche, en poussant **vers l'avant** : ses 4 languettes entrent entre les ailettes. Elle se pose après la tôle, pas avant.
-3. Poser la joue arrière par l'arrière : 1 vis fraisée M2,5 × 6 à travers le pan coupé de la tôle.
-4. Par-dessous, monter les 6 prises SurLok : 12 vis M3 × 8. Ordre depuis l'avant : rouge **1**, noir **1**, orange **1** (moteur gauche), puis rouge **2**, noir **2**, orange **2** (moteur droit). Le chiffre est la clé de détrompage : avec deux séries identiques, on pourrait inverser les moteurs. Étiqueter les prises GAUCHE et DROIT.
+2. Par-dessous, monter les 6 prises SurLok : 12 vis M3 × 8. Ordre depuis l'avant : rouge **1**, noir **1**, orange **1** (moteur gauche), puis rouge **2**, noir **2**, orange **2** (moteur droit). Le chiffre est la clé de détrompage : avec deux séries identiques, on pourrait inverser les moteurs. Étiqueter les prises GAUCHE et DROIT.
 
 ## 5. BSR Drive et barrettes de phase
 
@@ -173,7 +171,7 @@ Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 q
 
 ![Fermé](images/12_ferme.jpg)
 
-1. Tôle du haut : 18 vis fraisées M2,5 × 6. Tôle du bas : les 15 qui restent.
+1. Tôle du haut : 19 vis fraisées M2,5 × 6. Tôle du bas : les 14 qui restent.
 2. Découper le tableau au [gabarit](../tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf) : **un simple trou de Ø80** et 4 trous Ø4,3.
 3. Présenter l'instrument par l'arrière, sans son bouton, levier de la coupure en bas pour passer : **4 vis M4 × 8** par l'avant, 5 mm en prise dans le capot.
 

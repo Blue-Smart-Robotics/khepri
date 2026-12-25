@@ -32,21 +32,19 @@
 4. Impression 3D;1;Bride_DTM_haute;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;4 inserts M3
 4. Impression 3D;1;Bride_DTM_basse;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;4 inserts M3
 4. Impression 3D;1;Guide_Nappe_Gauche;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;1 vis fraisée M3×8
-4. Impression 3D;1;Joue_Encoche_Avant;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;4 languettes serrées entre les ailettes : retoucher à la lime si besoin
-4. Impression 3D;1;Joue_Encoche_Arriere;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;1 insert M2,5
 4. Impression 3D;1;Cloche_MS5611_TE;résine SLA rigide;impression_3d/;étanche : résine (SLA) seulement, pas de FDM
 4. Impression 3D;1;Cloche_MS5611_Statique;résine SLA rigide;impression_3d/;étanche : résine (SLA) seulement, pas de FDM
 5. Visserie et inserts;3;vis M1,6 × 10 à tête cylindrique;ISO 4762 ou ISO 7045;moteur sous la carte de façade;longueur à vérifier sur le moteur reçu
 5. Visserie et inserts;3;vis M2 × 4 autoformeuse pour plastique;;carte ronde sur son support;
 5. Visserie et inserts;4;vis M2 × 8 à tête bombée;ISO 7380;plaque de fond de la façade;
-5. Visserie et inserts;37;vis fraisée M2,5 × 6;ISO 10642;tôles;31 dans les inserts, 6 dans le dissipateur
+5. Visserie et inserts;36;vis fraisée M2,5 × 6;ISO 10642;tôles;30 dans les inserts, 6 dans le dissipateur
 5. Visserie et inserts;7;vis M3 × 6 à tête bombée;ISO 7380;carte de contrôle (3), entretoises F-F (2), PMP et tiroir (2);
 5. Visserie et inserts;19;vis M3 × 8 à tête bombée;ISO 7380;prises de phase (12), BSR Drive (7);
 5. Visserie et inserts;10;vis M3 × 10 à tête bombée;ISO 7380;brides Deutsch (8), montant avant (2);
 5. Visserie et inserts;1;vis fraisée M3 × 8;ISO 10642;guide de nappe;
 5. Visserie et inserts;10;vis M4 × 6 à tête bombée;ISO 7380, acier 10.9;bus DC (6), JB1 et JB2 (2), PMP (2);
 5. Visserie et inserts;12;vis M4 × 8 à tête bombée;ISO 7380;prises du bus (8), tableau de bord (4);"tableau de 3 mm ; plus épais : allonger d'autant"
-5. Visserie et inserts;31;insert laiton M2,5, longueur 4 mm, Ø ext. 3,6;à chaud;capot (10), cadre (10), fond (10), joue arrière (1);
+5. Visserie et inserts;30;insert laiton M2,5, longueur 4 mm, Ø ext. 3,6;à chaud;capot (10), cadre (10), fond (10);
 5. Visserie et inserts;4;insert laiton M2, longueur 3 mm, Ø ext. 3,2;à chaud;capot;
 5. Visserie et inserts;8;insert laiton M3, longueur 5 mm, Ø ext. 4,2;à chaud;brides Deutsch;
 5. Visserie et inserts;8;insert laiton M4, longueur 5 mm, Ø ext. 5,6;à chaud;fond arrière;

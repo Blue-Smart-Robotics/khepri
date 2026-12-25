@@ -102,8 +102,6 @@ def fraisee(d, l, dk, p, dirv):
 ajoute("Vis_F_M3x8_Guide", fraisee(3, 8, 6.0, (-17, -8.75, -50.4), (0, 0, -1)), INOX)
 # --- joue arriere de l'encoche : insert M2,5 et vis fraisee, memes references que les 36 autres
 q2 = 1/2**.5; pj = lambda n: (17.33-n*q2, -n*q2, -219.0)
-ajoute("Insert_M2_5_Joue", cut(cyl(pj(47.3), (1, 1, 0), 1.8, 4.0), cyl(pj(47.6), (1, 1, 0), 1.05, 5)), (.83, .68, .30))
-ajoute("Vis_F_M2_5x6_Joue", cut(fuse(cone(pj(48.5), (1, 1, 0), 2.35, 1.25, 1.1), cyl(pj(48.5), (1, 1, 0), 1.05, 6.0)), cyl(pj(48.51), (1, 1, 0), .75, .9)), INOX)
 # --- rondelles a dents DIN 6798A M4 sous les tetes des vis de pied des barrettes (JB1, JB2)
 # --- 3 vis M3x6 qui serrent la carte de controle sur les entretoises M-F (taraudage en haut, y 9,4 -> 15,4), et 3 vis M1,6x10 du stator (par l'arriere de la carte facade)
 for n_, x, z in (("HD2", 21.46, -154.5), ("HD4", 39.86, -199.0), ("HD7", -2.14, -116.0)): ajoute("Vis_M3x6_Controle_"+n_, vis("", 3, 6, 5.7, 1.65, 2, (x, 17.0, z), (0, -1, 0)), INOX)

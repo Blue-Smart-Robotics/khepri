@@ -166,7 +166,11 @@ def Tole_Demi_Octo_Haut():
     for x in (-3.5, 2.5, 8.5, 14.5, 20.5, 26.5): s = cut(s, box(x-2.2, 39.5, -12.9, x+2.2, 41.5, -5.6))                                # entree d'air : 4,4 x 7,3 au lieu de 3 x 6
     for y in (-12, -6, 0, 6, 12): s = cut(s, box(-24, y-2.2, -12.9, -22.4, y+2.2, -5.6))
     for y in (-6, 0, 6, 12): s = cut(s, box(-24, y-2.0, -225.0, -22.4, y+2.0, -212.0))                                                 # sortie : 4 x 13 au lieu de 3 x 13
+    # r26 : deux pans du flanc gauche passent sur la tole du haut, pour laisser a plat la place des joues de l'encoche
+    for z0, z1 in FLANC_G: s = fuse(s, box(-23.67, -26.75, z0, -22.67, -16.0, z1))
+    s = cut(s, cone((-23.67, Y_VIS_G, -231.45), (1, 0, 0), 2.5, 1.5, 1.0), cyl((-23.7, Y_VIS_G, -231.45), (1, 0, 0), 1.5, 2))
     return unify(s)
+FLANC_G = ((-61.9, -33.9), (-234.1, -212.0)); Y_VIS_G = -22.2
 ZE0, ZE1 = -62.9, -211.0        # l'encoche des phases, pliee dans la meme tole : fentes de degagement de 1 mm aux deux bouts
 def encoche(z0, z1):
     """paroi, tablette et leurs deux plis (rayon interieur 1 mm, tole de 1 mm), de z0 a z1"""
@@ -174,13 +178,23 @@ def encoche(z0, z1):
     return fuse(box(1.43, -41, z0, 3.0, -40, z1), an(1.43, -39, box(-1, -42, z0, 1.43, -39, z1)), box(-.57, -39, z0, .43, -14.5, z1), an(-1.57, -14.5, box(-1.57, -14.5, z0, 1, -12, z1)), box(-23.67, -13.5, z0, -1.57, -12.5, z1))
 @piece
 def Tole_Demi_Octo_Bas():
-    """tole du bas : trou du cadre ventilateur deplace de x 1,66 a -4,6 ; les deux joues de l'encoche, indepliables (elles recouvraient les pans a plat), sont remplacees par des pieces imprimees"""
+    """tole du bas : trou du cadre ventilateur deplace de x 1,66 a -4,6 ; une seule feuille, joues de l'encoche comprises (r26)"""
     s = orig("Tole_Demi_Octo_Bas"); s = fuse(s, cyl((1.66, -41, -11), (0, 1, 0), 2.7, 1.0)); s = cut(s, cone((XV, -41, -11), (0, 1, 0), 2.5, 1.5, 1.0))
     trous = [cyl((x, -14, z), (0, 1, 0), r, 2) for x, z, r in TROUS_ENCOCHE()]
-    s = cut(s, box(-24, -41.5, -212.0, 1.43, -12.4, -61.9)); s = fuse(s, cut(encoche(ZE1, ZE0), *trous)); x, y = coin2(-1, -1, 0.0, 48.51); s = cut(s, cone((x, y, -219.0), (1, 1, 0), 2.51, 1.5, 1.01), cyl((x, y, -219.0), (1, 1, 0), 1.5, 3))
+    s = cut(s, box(-24, -41.5, -212.0, 1.43, -12.4, -61.9)); s = fuse(s, cut(encoche(ZE1, ZE0), *trous))
     for x in (8.5, 14.5, 20.5, 26.5, 32.5, 38.5): s = cut(s, box(x-2.2, -41.5, -12.9, x+2.2, -39.5, -5.6), box(x-2.0, -41.5, -225.0, x+2.0, -39.5, -212.0))
     for y in (-12, -6, 0, 6, 12): s = cut(s, box(57.0, y-2.2, -12.9, 58.7, y+2.2, -5.6), box(57.0, y-2.0, -225.0, 58.7, y+2.0, -212.0))
     for z in Z_APPUI: s = cut(s, cyl((56.5, -8.75, z), X_, 2.25, 3))                                                                      # appui arriere : 2 vis M4 dans le flanc droit du dissipateur
+    # r26 : les deux joues sont pliees dans la tablette (rayon interieur 0,5 a l'avant, 1 a l'arriere), plus aucune piece rapportee
+    for z0, z1 in FLANC_G: s = cut(s, prism([(x, y, z0-.1) for x, y in ((-21.564, -26.906), (-24.064, -29.406), (-26, -29.4), (-26, -16), (-21.7, -16))], (0, 0, z1-z0+.25)))
+    s = cut(s, box(-24, -14.4, -63.6, -1.57, -12, -62.0), box(-24, -14.4, -212.0, -1.57, -12, -208.9))
+    X0, X1, XB = -23.55, -2.3, -3.2
+    for sg, zf, ri in ((1, -62.1, .5), (-1, -211.9, 1.0)):                      # zf : face de la joue cote ailettes
+        zc = zf-sg*(1+ri); yc = -13.5-ri; q = box(X0, yc, min(zc, zf), XB, -12.0, max(zc, zf))
+        arc = common(cut(cyl((X0, yc, zc), (1, 0, 0), 1+ri, XB-X0), cyl((X0-1, yc, zc), (1, 0, 0), ri, XB-X0+2)), q)
+        s = fuse(s, box(X0, -13.5, min(zc, -63.6 if sg > 0 else -208.9)-(1.0 if sg > 0 else 0), XB, -12.5, max(zc, -63.6 if sg > 0 else -208.9)+(0 if sg > 0 else 1.0)), arc)
+        d = 51.25-.12; P = [(X0, yc), (X0, -(d+X0)), (-(d-40.95), -40.95), (X1, -40.95), (X1, yc-.6), (XB, yc-.6), (XB, yc)]
+        s = fuse(s, prism([(x, y, zf) for x, y in P], (0, 0, -sg*1.0)))
     return unify(s)
 Z_APPUI = (-160.9, -203.0); X_ = (1, 0, 0)
 def coin2(cx, cy, u, n): return (XC+cx*(n-u)/Q, cy*(n+u)/Q)
@@ -197,18 +211,6 @@ def TROUS_ENCOCHE():
 def poly_encoche(m):
     """contour (x, y) de l'ouverture laissee par l'encoche, retrait m par rapport a la face exterieure des toles"""
     k = 67.18+Q-m*Q; return [(-23.67+m, -13.6), (-23.67+m, -(k-XC-23.67+m)), (-(k-41+m)+XC, -41+m), (-0.75, -41+m), (-0.75, -14.9), (-2.0, -13.65)]
-@piece_neuve
-def Joue_Encoche_Avant():
-    """joue avant de l'encoche des phases : ferme les canaux du dissipateur a z -61,9 ; quatre languettes serrees entre les ailettes, aucune vis"""
-    s = prism([(x, y, -62.0) for x, y in poly_encoche(0.0)], (0, 0, -1.35))
-    for x0, x1, y0 in ((-15.82, -13.18, -31.5), (-11.62, -8.93, -36.5), (-7.42, -4.68, -37.0), (-3.12, -0.9, -37.0)): s = fuse(s, box(x0, y0, -62.05, x1, y0+9, -54.5), box(x0-.12, y0+2, -60.5, x1+.12 if x1 < -1 else x1, y0+3, -56.0), box(x0-.12, y0+6, -60.5, x1+.12 if x1 < -1 else x1, y0+7, -56.0))
-    return unify(s)
-@piece_neuve
-def Joue_Encoche_Arriere():
-    """joue arriere : plaque de 2 mm derriere le bout de l'encoche, jupe le long du pan, une vis M2,5 par l'exterieur"""
-    m = 1.12; p = poly_encoche(m); p = [(-23.67+m, -12.2), p[1], p[2], (1.2, -41+m), (1.2, -12.2)]; s = prism([(x, y, -212.05) for x, y in p], (0, 0, -2.0))
-    a, b, c, d = (coin2(-1, -1, u, n) for u, n in ((-7.2, 47.38), (7.2, 47.38), (7.2, 40.9), (-7.2, 40.9))); s = fuse(s, prism([(x, y, -213.9) for x, y in (a, b, c, d)], (0, 0, -9.2)))
-    x, y = coin2(-1, -1, 0, 47.4); return unify(cut(s, cyl((x, y, -219.0), (1, 1, 0), 1.75, 4.4), cyl((x, y, -219.0), (1, 1, 0), 1.3, 5.3)))
 @piece
 def Tableau_de_bord_ep3():
     """decoupe du tableau : simple trou O80 et 4 trous de vis. Le bouton (bague O54) deborde a gauche : il se monte par l'avant, en dernier"""

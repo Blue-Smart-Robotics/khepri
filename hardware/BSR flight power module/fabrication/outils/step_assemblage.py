@@ -11,7 +11,7 @@ G = [("Carte_facade", lambda p: p["src"] == "carte_facade"), ("Carte_controle", 
 def ascii_(n): return re.sub(r"[^A-Za-z0-9_.+-]+", "_", unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode()).strip("_") or "piece"
 def ecrire(P, path, schema="AP214IS"):
     app = XCAFApp_Application.GetApplication_s(); doc = TDocStd_Document(X_("XmlXCAF")); app.NewDocument(X_("MDTV-XCAF"), doc); st = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main()); ct = XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
-    nom = lambda l, n: TDataStd_Name.Set_s(l, X_(n)); r = st.NewShape(); nom(r, "Instrument_KHEPRI_r25"); from OCP.XCAFDoc import XCAFDoc_ShapeTool; from OCP.TDF import TDF_Label; k = 0
+    nom = lambda l, n: TDataStd_Name.Set_s(l, X_(n)); r = st.NewShape(); nom(r, "Instrument_KHEPRI_r26"); from OCP.XCAFDoc import XCAFDoc_ShapeTool; from OCP.TDF import TDF_Label; k = 0
     for g, L in P:
         a = st.NewShape(); nom(a, g)
         if g == "Cablage":
