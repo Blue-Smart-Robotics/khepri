@@ -1,6 +1,6 @@
 # Reprendre l'instrument de vol KHEPRI
 
-État au 25 décembre 2026, révision **r26**. Cette page suffit pour repartir sans l'historique des conversations. L'instrument n'a jamais été fabriqué ni mis sous tension : tout ce qui suit est vérifié par calcul seulement.
+État au 25 décembre 2026, révision **r27**. Cette page suffit pour repartir sans l'historique des conversations. L'instrument n'a jamais été fabriqué ni mis sous tension : tout ce qui suit est vérifié par calcul seulement.
 
 ## Où est quoi
 
@@ -10,15 +10,17 @@
 | Fichiers à commander | [`fabrication/`](fabrication/README.md) : gerbers, tôlerie, usinage, impression, câbles, notice |
 | Animation d'assemblage et 3D | [`fabrication/maquette/`](fabrication/maquette/LISEZMOI.md) |
 | Scripts | [`fabrication/outils/`](fabrication/outils/LISEZMOI.md) |
-| Espace de travail complet | `fabrication/outils/atelier/atelier_r26.tar.xz` |
+| Espace de travail complet | `fabrication/outils/atelier/atelier_r27.tar.xz` |
 | Anciennes macros SolidWorks et scripts KiCad (avant r21) | `fabrication/outils/atelier/anciens_scripts_solidworks_kicad.zip`, pour mémoire |
 | Code des écrans | [`../../IHM/`](../../IHM/) |
 
-**Attention aux doubles** : les dépôts séparés `khepri-carte-facade`, `khepri-carte-controle`, `khepri-carte-pmp`, `khepri-bsr-drive` et `khepri-ecran-rond-1.75` datent du 9 décembre et n'ont pas les reprises r21 à r26. Les cartes à jour sont **ici**.
+**Attention aux doubles** : les dépôts séparés `khepri-carte-facade`, `khepri-carte-controle`, `khepri-carte-pmp`, `khepri-bsr-drive` et `khepri-ecran-rond-1.75` ont été synchronisés en r26 le 25 décembre au soir. La carte façade et la carte de contrôle ont changé en r27 : à resynchroniser. La référence est **ici**.
 
 ## Décisions prises, à ne pas défaire
 
-- Le levier sous capot rouge envoie une trame CAN. La coupure physique (contacteur) sera ailleurs dans le planeur.
+- Coupure sous une vraie garde **MS25224-1** : fermée = MARCHE, ouverte = coupure possible. Inverseur C&K 7101T sous un socle imprimé, relié aux trous SW103 par 3 fils (W21).
+- Ventilateur : **80 × 25 mm, 24 V, 4 fils, fiche XH** (GDSTIME). J25 de la carte de contrôle : 1 noir, 2 rouge +24 V, 3 jaune, 4 bleu (1 et 2 échangés en r27).
+- Le levier sous la garde rouge envoie une trame CAN. La coupure physique (contacteur) sera ailleurs dans le planeur.
 - Bornes de phase de la BSR Drive en M5, 70 A. Les vias serrés de cette carte restent tels quels.
 - Tableau de bord : un simple trou de Ø 80 et 4 trous Ø 4,3. Le bouton se clipse en dernier, par l'avant.
 - La carte microSD sort par une encoche de la bague, à un seul angle (trait en haut), au sol. La pile CR1220 n'est plus accessible une fois l'écran collé.
@@ -31,11 +33,14 @@
 ## Ce qui reste à faire
 
 1. La liste « À régler avant de commander » de [`fabrication/README.md`](fabrication/README.md), en commençant par mesurer une vraie prise SurLok de phase et une de bus.
-2. Faire relire le dossier par une personne qualifiée.
-3. Faire plier une première tôle du bas et l'essayer avec une prise : 0,4 mm de jeu à l'avant.
-4. Dessiner la patte de l'appui arrière (1,7 kg, 235 mm derrière le tableau).
-5. Côté planeur : fusible principal, précharge et coupure câblée en dur ([étape 14 de la notice](fabrication/montage/NOTICE_DE_MONTAGE.md)).
-6. Logiciel : `PMP_CHG_EN` (IO12) haut = charge permise, bas par défaut ; chien de garde de la BSR Drive ; courant limité à 50 A efficaces aux premiers essais.
+2. Acheter la garde MS25224-1 et le C&K 7101T, mesurer la garde (trou au bout libre : 13,5 mm supposés, 14,5 au plus), puis seulement imprimer `Socle_Garde`. Le STEP officiel (compte RS, Octopart ou TraceParts) peut remplacer le dessin de `cad3/garde.py`.
+3. Comparer l'ordre des couleurs du ventilateur reçu aux lettres N, R, J, B de la carte (J25) avant de le brancher.
+4. Logiciel : refermer la garde réarme la propulsion ; exiger un passage du bouton par zéro. À faire relire par Dominique Colin.
+5. Faire relire le dossier par une personne qualifiée.
+6. Faire plier une première tôle du bas et l'essayer avec une prise : 0,4 mm de jeu à l'avant.
+7. Dessiner la patte de l'appui arrière (1,7 kg, 235 mm derrière le tableau).
+8. Côté planeur : fusible principal, précharge et coupure câblée en dur ([étape 14 de la notice](fabrication/montage/NOTICE_DE_MONTAGE.md)).
+9. Logiciel : `PMP_CHG_EN` (IO12) haut = charge permise, bas par défaut ; chien de garde de la BSR Drive ; courant limité à 50 A efficaces aux premiers essais.
 
 ## Remettre l'atelier en route
 
@@ -43,7 +48,7 @@ Les chemins sont écrits en dur : tout doit être sous `/home/claude`, avec ce d
 
 ```bash
 mkdir -p /home/claude/work
-tar -xJf "fabrication/outils/atelier/atelier_r26.tar.xz" -C /home/claude/work
+tar -xJf "fabrication/outils/atelier/atelier_r27.tar.xz" -C /home/claude/work
 ```
 
 Il faut Linux, KiCad 9, un compilateur C++ et Python 3 avec `cadquery-ocp`, `vtk`, `shapely`, `ezdxf` et `gerbonara`. `atelier_bin/kc` et `atelier_bin/kpy` lançaient KiCad 9 depuis `/opt/kc9` : avec un KiCad 9 installé normalement, les remplacer par un appel direct. L'archive ne contient pas les fichiers recalculables (STEP des cartes, maillages, images) : lancer d'abord `step/export.sh` puis `step/maj.sh`. Les fichiers de `fab/sortie/` et `fab/circuits/` sont ceux de `fabrication/`. L'ancien assemblage SolidWorks r16 est dans `hardware/models 3d/instrument/r16/`.

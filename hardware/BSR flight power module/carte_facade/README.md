@@ -346,11 +346,11 @@ bas, SOL au milieu, VOL en haut**. Empreinte `facade:CK_7211_K12_AV2_Vertical` (
 | Réf. | Fonction | KiCad | Assemblage | Bornes |
 |---|---|---|---|---|
 | SW101 | ARRÊT / SOL / VOL (7211) | (162,95 ; 130,4) | (30,28 ; −30,4) | 1 —, 2 SW_COM, 3 SW_MARCHE ; 4 SW_SOL, 5 SW_COM, 6 SW_VOL |
-| SW103 | COUPURE PROPULSION, **capot rouge** (7101) | (162,3 ; 68), **180° depuis r17** | (29,63 ; 32) | 1 SW_PROP_MARCHE, 2 SW_COM, 3 SW_PROP_COUPE |
+| SW103 | COUPURE PROPULSION, **garde MS25224-1** (**r27 : C&K 7101T déporté**, seuls ses 3 fils arrivent ici) | (162,3 ; 68), **180° depuis r17** | trous (29,63 ; 32), inverseur (33,5 ; 29) | 1 SW_PROP_MARCHE, 2 SW_COM, 3 SW_PROP_COUPE |
 
 Pôle 1 : MARCHE au milieu et en haut (l'instrument est alimenté en SOL et en VOL), ARRÊT en bas. Pôle 2 : VOL en haut,
 SOL au milieu (et en bas, instrument éteint). Les nets sont ceux d'avant (SW_MARCHE, SW_VOL, SW_SOL) : J107, la carte de
-contrôle et le logiciel ne changent pas. SW103 levier en haut = MARCHE (capot fermé), en bas = COUPURE. VOL / SOL et
+contrôle et le logiciel ne changent pas. SW103 levier **à gauche** = MARCHE (garde fermée), **à droite** = COUPURE (r27 ; avant : haut et bas, mêmes signaux). VOL / SOL et
 SW103 sont lus sur leurs deux contacts : les deux ouverts = fil coupé ou inverseur défaillant.
 
 **J107** (JST GH 6 vertical CMS, `BM06B-GHS-TBT`, côté arrière, en (150 ; 126,5)), câble GH 1:1 vers **J29** de la
@@ -442,7 +442,20 @@ carte de contrôle :
     **coupure physique de l'alimentation, hors logiciel** (c'est le point de la coupure propulsion ci-dessus : aujourd'hui par
     trame CAN) ; en parler à l'EASA pour compléter la CS. **Décision d'Antoine (9 déc.) : on garde la trame CAN, un contacteur physique
     existera de toute façon ailleurs dans le circuit de puissance.** Aucune modification de carte faite pour l'instant.
-- **Capot rouge** de SW103 (**r21 : vraie pièce articulée**, l'ancien `Capot_Rouge_SW103` n'était qu'un volume plein) :
+- **r27 : garde MS25224-1 à la place du capot rouge imprimé** (décision d'Antoine, 25 déc. 2026). Fermée, sa pente ramène et
+  tient le levier sur MARCHE ; ouverte, le levier est libre et peut passer sur COUPURE.
+  - Une garde à pente ne va pas avec un levier à verrou K12, et son trou demande un canon 15/32-32 : SW103 devient un
+    **C&K 7101T** (levier de 17,5 mm, canon de 11,4 mm), sous un socle imprimé `Socle_Garde`, **couché** au-dessus de l'écran
+    1,64", charnière à droite. Debout, la garde couvrirait l'écran ou toucherait le bouton.
+  - **Cuivre inchangé.** 3 fils courts (faisceau W21) relient ses cosses aux trous de SW103 : cosse de droite au trou 1
+    (`SW_PROP_MARCHE`), cosse du milieu au trou 2 (`SW_COM`), cosse de gauche au trou 3 (`SW_PROP_COUPE`). Sur cette série, le
+    commun touche la cosse opposée au levier : à vérifier à l'ohmmètre avant de souder.
+  - **Refermer la garde remet la propulsion sur MARCHE.** Le logiciel doit exiger un passage du bouton par zéro avant de
+    redonner de la puissance (à écrire côté maître), et ce point est à faire relire par Dominique Colin.
+  - Garde et inverseur sont **redessinés d'après les cotes publiées** (le modèle du fabricant demande un compte). Hypothèse à
+    mesurer sur la garde reçue avant d'imprimer le socle : 13,5 mm entre l'axe du trou et le bout libre (14,5 au plus).
+  - Marquage blanc gravé de 0,4 mm : MARCHE, COUPURE GÉNÉRALE, VOL, MAINT, ARRÊT, USB.
+- *(remplacé en r27)* **Capot rouge** de SW103 (**r21 : vraie pièce articulée**, l'ancien `Capot_Rouge_SW103` n'était qu'un volume plein) :
   `Capot_Rouge_Embase`, serrée sur le canon par l'écrou avant, avec un ergot dans le trou de détrompage du capot de façade ;
   `Capot_Rouge_Couvercle`, qui tourne sur un axe d'acier de Ø 1,5 × 11 mm. Charnière **à droite** : en bas, le couvercle
   ouvert buterait sur la bague du bouton. Il s'ouvre de 0 à 95° et ne se ferme que levier en haut (MARCHE). Fichiers dans

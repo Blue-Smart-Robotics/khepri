@@ -5,14 +5,14 @@ from trajet import *
 import sys, time
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeCylinder; from OCP.gp import gp_Ax2
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
-sys.path.insert(0, "/home/claude/work/cad3"); import capot_rouge as cr
+sys.path.insert(0, "/home/claude/work/cad3"); import garde as gd
 Z, Y, X = (0, 0, 1), (0, 1, 0), (1, 0, 0); m = lambda v: tuple(-a for a in v); RAP = []; t0 = time.time(); KO = []
 def cond(L, f): return [p for p in L if f(boite(p["s"]))]
 def outil_(p, u, d, L, n=[10**7]):
     n[0] += 1; return dict(nom="outil", court="outil", s=BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(*[float(v) for v in p]), gp_Dir(*[float(v) for v in u])), d/2, L).Shape(), i=n[0], src="outil")
 I25 = g("Insert_M2_5_L4$"); VF = g("Vis_F_M2_5x6$"); V8 = g(".*Vis_M4x8_ISO7380"); PILE = g("Vis_M4x6_ISO7380_Pile")
 # ce qui doit se toucher : filets, serrages, encliquetages
-VOULU = [("Vis_Phase", "REDCUBE"), ("Vis_", "Dissipateur"), ("Vis_", "Insert"), ("Vis_", "Entretoise_M3"), ("Vis_M2x4", "Support_Ecran"), ("Vis_M4x8", "Capot_Facade"), ("Vis_M4x6", "Barrette_DC"), ("Ecrou_M8", "SLPIRB"), ("Rotor", "MountBase"), ("Support_Ecran", "MountBase"), ("Ventilateur", "Cadre"), ("Berceau", "pmp_khepri_PCB"), ("Vis_F_M2_5", ".*"), ("Capot_Rouge_Couvercle", "Capot_Rouge_Embase"), ("Vis_M4x6", "REDCUBE")]
+VOULU = [("Vis_Phase", "REDCUBE"), ("Vis_", "Dissipateur"), ("Vis_", "Insert"), ("Vis_", "Entretoise_M3"), ("Vis_M2x4", "Support_Ecran"), ("Vis_M4x8", "Capot_Facade"), ("Vis_M4x6", "Barrette_DC"), ("Ecrou_M8", "SLPIRB"), ("Rotor", "MountBase"), ("Support_Ecran", "MountBase"), ("Ventilateur", "Cadre"), ("Berceau", "pmp_khepri_PCB"), ("Vis_F_M2_5", ".*"), ("Vis_Socle", "Capot_Facade"), ("CK_7101T_Ecrou", "CK_7101T_Corps"), ("MS25224_1", "MS25224_1"), ("Vis_M4x6", "REDCUBE")]
 def pose(etape, titre, mob, pos, env, geste, outil=None, retrait=1.0, seuil=.05):
     R = {k: v for k, v in essai(mob, [e for e in env if e not in mob], pos, tait=True, seuil=seuil).items() if not any(re.match(a, k[0]) and re.match(b, k[1].split("/")[-1]) for a, b in VOULU)}; ko = [f"{k[0]} / {k[1].split('/')[-1]} ({v[0]:.2f} mm³)" for k, v in R.items()]
     if outil:
@@ -23,10 +23,15 @@ def pose(etape, titre, mob, pos, env, geste, outil=None, retrait=1.0, seuil=.05)
             ko += [f"outil sur {v['court']} / {a[1].split('/')[-1]} ({z[0]:.1f} mm³)" for a, z in Q.items()]
     env.extend([p for p in mob if p not in env]); RAP.append((etape, titre, len(mob), geste, "oui" if not ko else "NON : "+" ; ".join(ko[:4]))); print(f"{time.time()-t0:5.0f} s  {etape:<9s} {titre:<46s} {len(mob):4d}  {geste:<44s} {'libre' if not ko else ko[:4]}", flush=True)
     if ko: KO.append((titre, ko))
+# lettres gravees (0,4 mm de profondeur) sans effet sur le montage : formes sans lettres, pour le temps de calcul
+from OCP.BRepTools import BRepTools; from OCP.BRep import BRep_Builder; from OCP.TopoDS import TopoDS_Shape
+_c = TopoDS_Shape(); BRepTools.Read_s(_c, "/home/claude/work/cad3/capot_sans_lettres.brep", BRep_Builder()); g("Capot_Facade_Octo")[0]["s"] = _c; g("Socle_Garde")[0]["s"] = gd.socle(False)
 # ================================================================ facade
 F = list(g(src="carte_facade")); pose("3 Façade", "socle du moteur", g("MountBase"), droit(Z, 30), F, "par l'avant"); pose("3 Façade", "stator", g("Stator"), droit(Z, 30), F, "par l'avant"); pose("3 Façade", "3 vis M1,6 × 10", g("Vis_M1_6x10"), droit(m(Z), 25), F, "par l'arrière", (m(Z), 3, 60))
 sw = [p for p in F if p["court"].startswith("CK_7")]; F2 = [p for p in F if p not in sw]
-pose("3 Façade", "capot de façade, antenne collée", g("Capot_Facade_Octo", "Insert_M2_L3", "Antenne_2G4")+cond(I25, lambda b: b[2] > 0), droit(Z, 30), F2, "par l'avant, leviers au milieu"); F = F2+sw
+droit_ = [dict(g("CK_7101T_Levier")[0], s=gd.monde(gd.levier(0)), i=10**8+1)]; LEV = g("CK_7101T_Levier")
+pose("3 Façade", "inverseur de coupure, 3 fils courts déjà soudés", g("CK_7101T_Corps")+droit_, droit(Z, 30), F2, "par l'avant, fils dans les trous SW103"); F.extend(g("CK_7101T_Corps")+droit_)
+pose("3 Façade", "capot de façade, antenne collée", g("Capot_Facade_Octo", "Insert_M2_L3", "Antenne_2G4")+cond(I25, lambda b: b[2] > 0), droit(Z, 30), F2, "par l'avant, leviers au milieu"); F = [p for p in F2+sw if p not in droit_]+LEV
 pose("3 Façade", "guide de lumière", g("Guide_Lumiere"), droit(Z, 20), F, "par l'avant"); pose("3 Façade", "dalle 1,64\"", g("MS-DO0164"), droit(Z, 20), F, "par l'avant, nappe déjà sur J9")
 pose("3 Façade", "plaque de fond", g("Plaque_Fond_Octo"), droit(m(Z), 25), F, "par l'arrière"); pose("3 Façade", "haut-parleur dans sa bague", g("Haut_Parleur"), droit(m(Z), 25), F, "par l'arrière"); pose("3 Façade", "4 vis M2 × 8", g("Vis_M2x8"), droit(m(Z), 20), F, "par l'arrière", (m(Z), 3, 60))
 pose("3 Façade", "anneau LED", g(src="carte_led_anneau"), droit(Z, 30), F, "par l'avant")
@@ -72,15 +77,24 @@ for v in [v for v in VF if v not in B]:
     if R: KO.append(("vis fraisee", b.round(1).tolist(), list(R)))
     nb += 1; B.append(v)
 RAP.append(("13 Fermeture", f"{nb} vis fraisées M2,5 × 6", nb, "perpendiculaires à chaque pan", "oui" if not any(k[0] == "vis fraisee" for k in KO) else "NON"))
-# levier de SW103 a l'autre position : miroir autour de son axe
-T = g("Tableau_de_bord"); s7 = g("CK_7101_K12")[0]; mi = gp_Trsf(); mi.SetMirror(gp_Ax2(gp_Pnt(0, 32.0, 0), gp_Dir(0, 1, 0))); bas = dict(s7, s=BRepBuilderAPI_Transform(s7["s"], mi, True).Shape(), i=10**8)
-pose("13 Fermeture", "instrument dans le tableau", [p for p in B if p is not s7]+[bas], droit(m(Z), 60, 1), list(T), "par l'arrière, levier de coupure en bas"); B += T
+# levier de la coupure a l'autre position : bascule a droite
+T = g("Tableau_de_bord"); s7 = LEV[0]; bas = dict(s7, s=gd.monde(gd.levier(gd.TH)), i=10**8)
+pose("13 Fermeture", "instrument dans le tableau", B, droit(m(Z), 60, 1), list(T), "par l'arrière, levier de coupure à gauche (MARCHE)"); B += T
 pose("13 Fermeture", "4 vis M4 × 8", cond(V8, lambda b: b[5] > 5), droit(Z, 30), B, "par l'avant", (Z, 4, 90))
 pose("14 Bouton", "bande diffusante", g("Bande_LED"), droit(Z, 30), B, "par l'avant, sur le tableau"); pose("14 Bouton", "bague et sa fourche, déjà assemblées", g("Bague_Rotative", "RotorSpacer"), droit(Z, 40), B, "par l'avant, pressées sur le rotor")
 fi = g(r"F_W03.*fiche_J2$"); cf = boite(fi[0]["s"]); cf = tuple((cf[:3]+cf[3:])/2); E2 = [p for p in M if "SM08B" not in p["court"]]
 pose("14 Bouton", "fiche GH 8 : enfoncée dans J2", fi, [(0, -y, 0) for y in np.arange(.25, 3.01, .25)], E2, "module tenu devant la bague"); pose("14 Bouton", "fiche GH 8 : entrée par la fenêtre du support", fi, [(0, -3.45, -.4*i, X, cf, 2*i) for i in range(1, 9)]+[(0, -3.45-min(.8, .2*z), -3.2-z, X, cf, 16) for z in np.arange(0, 12, .5)], list(M), "par derrière, en biais ; frôle la coque de la prise USB-C (0,2 mm³ de la boîte simplifiée de la fiche) : à essayer sur le premier exemplaire", seuil=.25)
-pose("14 Bouton", "module écran clipsé", M+fi, droit(Z, 40), B, "par l'avant, pousser jusqu'au clic"); pose("15 Capot rouge", "embase du capot rouge", g("Capot_Rouge_Embase"), droit(Z, 30), [p for p in B if p is not s7], "par l'avant, sous l'écrou de l'inverseur")
-pc = (cr.P0[0]+cr.AX, 0, cr.P0[2]+cr.AZ); pose("15 Capot rouge", "couvercle rouge, ouverture 0 à 95°", g("Capot_Rouge_Couvercle"), [(0, 0, 0, Y, pc, t) for t in range(5, 96, 5)], B+g("Capot_Rouge_Embase"), "tourne à droite"); pose("15 Capot rouge", "axe du capot rouge", g("Axe_Capot"), droit(Y, 14), B+g("Capot_Rouge_Embase", "Capot_Rouge_Couvercle"), "par-dessus")
+pose("14 Bouton", "module écran clipsé", M+fi, droit(Z, 40), B, "par l'avant, pousser jusqu'au clic"); S = [p for p in B if p is not s7]+droit_
+pose("15 Garde", "socle de la garde", g("Socle_Garde"), droit(Z, 30), S, "par l'avant, levier tenu droit"); pose("15 Garde", "vis M2,5 × 6 du socle", g("Vis_Socle"), droit(Z, 30), S, "par l'avant", (Z, 3, 60))
+pose("15 Garde", "étrier de la garde MS25224-1 et son axe", g("MS25224_1_Embase", "MS25224_1_Axe"), droit(Z, 30), S, "par l'avant, garde grande ouverte")
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+pose("15 Garde", "écrou du canon", g("CK_7101T_Ecrou"), droit(Z, 30), S, "par l'avant"); tube = BRepAlgoAPI_Cut(BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(gd.XS, gd.YS, 16.3), gp_Dir(0, 0, 1)), 10.0, 60).Shape(), BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(gd.XS, gd.YS, 10), gp_Dir(0, 0, 1)), 8.4, 90).Shape()).Shape()
+Q = essai([dict(nom="cle", court="clé à tube Ø20", s=tube, i=5*10**8, src="outil")], S, [(0, 0, 0)], tait=True, seuil=.05); print("cle a tube", Q); RAP.append(("15 Garde", "clé à tube de Ø 20 mm au plus sur l'écrou", 1, "garde ouverte", "oui" if not Q else "NON")); KO.extend([("cle a tube", list(Q))] if Q else [])
+hg = (gd.P0[0]+gd.HU, 0, gd.P0[2]+gd.HZ); B += [p for p in S if p not in B and p not in droit_]
+for nom_, lv, ang_ in (("MARCHE", s7, range(4, 101, 4)), ("COUPURE", bas, range(60, 101, 4))):
+    Q = essai(g("MS25224_1_Couvercle"), [p for p in B if p is not s7]+[lv], [(0, 0, 0, Y, hg, t) for t in ang_], tait=True, seuil=.05); Q = {k: v for k, v in Q.items() if "MS25224" not in k[1]}; print("couvercle, levier", nom_, Q)
+    RAP.append(("15 Garde", f"couvercle rouge, levier sur {nom_}, ouverture {ang_[0]} à 100°", 1, "bascule vers la droite", "oui" if not Q else "NON")); KO.extend([("couvercle "+nom_, list(Q))] if Q else [])
+B += g("MS25224_1_Couvercle"); ci = gd.cinematique(); print(ci); RAP.append(("15 Garde", "fermer la garde ramène le levier de COUPURE à MARCHE", 1, "la pente du couvercle pousse le levier (coupe plane)", "oui" if len(ci[0]) > 1 else "NON")); KO.extend([] if len(ci[0]) > 1 else [("cinematique", ci)])
 # ================================================================ r24 : carte microSD, bouton tourne au repere
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
 def libre(nom, forme, sens, axe):
@@ -94,9 +108,9 @@ from OCP.gp import gp_Ax1
 libre("carte microSD", BRepPrimAPI_MakeBox(gp_Pnt(-5.44, 6.56, 29.6), gp_Pnt(5.56, 21.56, 30.7)).Shape(), 1, 0)
 pose("3 Écran", "pile CR1220, avant l'entretoise et la dalle", [dict(nom="pile", court="pile CR1220", s=BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(.25, -12.99, 29.0), gp_Dir(0, 0, 1)), 6.25, 2.0).Shape(), i=4*10**8, src="essai")], [(0, -v, 0) for v in np.arange(.5, 32, .5)], [p for p in g(src="ecran_rond")+g("Support_Ecran_175", "Vis_M2x4_Ecran") if not re.search("BAT-HLD", p["nom"])], "glissée depuis le bord de la carte")
 # ================================================================ rien d'oublie
-faits = {p["i"] for p in B} | {p["i"] for p in F} | {p["i"] for p in M}; reste = [p["court"] for p in P if p["i"] not in faits and not p["court"].startswith(("F_", "Fiche_SLP", "Collier", "Nappe", "NanoFit", "Insert_M2_L3", "Capot_Rouge", "Axe_Capot"))]; print("pieces non posees :", reste[:20]); print("ECHECS", KO)
+faits = {p["i"] for p in B} | {p["i"] for p in F} | {p["i"] for p in M}; reste = [p["court"] for p in P if p["i"] not in faits and not p["court"].startswith(("F_", "Fiche_SLP", "Collier", "Nappe", "NanoFit", "Insert_M2_L3", "Marquage_Blanc"))]; print("pieces non posees :", reste[:20]); print("ECHECS", KO)
 if len(sys.argv) > 1:
     with open(sys.argv[1], "w") as f:
-        f.write("# Contrôle du montage, pièce par pièce (r26)\n\nChaque pièce est amenée à sa place le long du trajet indiqué, avec les formes CAO exactes, contre tout ce qui est déjà monté. Pour chaque vis, un cylindre au diamètre de l'outil vérifie qu'on peut la serrer. Les fils sont souples : seules leurs fiches sont testées.\n\nScript : [`../outils/montage/montage_complet.py`](../outils/montage/montage_complet.py). **C'est un calcul, pas un essai :** aucun exemplaire n'a encore été monté.\n\n| Étape de la notice | Pièce | Corps | Trajet essayé | Passe |\n|---|---|---|---|---|\n")
+        f.write("# Contrôle du montage, pièce par pièce (r27)\n\nChaque pièce est amenée à sa place le long du trajet indiqué, avec les formes CAO exactes, contre tout ce qui est déjà monté. Pour chaque vis, un cylindre au diamètre de l'outil vérifie qu'on peut la serrer. Les fils sont souples : seules leurs fiches sont testées.\n\nScript : [`../outils/montage/montage_complet.py`](../outils/montage/montage_complet.py). **C'est un calcul, pas un essai :** aucun exemplaire n'a encore été monté.\n\n| Étape de la notice | Pièce | Corps | Trajet essayé | Passe |\n|---|---|---|---|---|\n")
         for r in RAP: f.write("| "+" | ".join(str(x) for x in r)+" |\n")
     print("rapport", len(RAP), "lignes")

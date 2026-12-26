@@ -10,7 +10,7 @@ def lire(n):
         f = f"{C}{d}/{n}.brep"
         if os.path.exists(f): s = TopoDS_Shape(); BRepTools.Read_s(s, f, BRep_Builder()); return s, d
     raise SystemExit("absent "+n)
-P = ["MountBase", "Support_Ecran_175", "Entretoise_Ecran_175", "RotorSpacer_TDB", "Bague_Rotative_175_TDB", "Capot_Facade_Octo", "Plaque_Fond_Octo", "Cadre_Ventilateur", "Fond_Arriere_Octo", "Montant_Avant", "Berceau_Cellules", "Bride_DTM_haute", "Bride_DTM_basse", "Guide_Nappe_Gauche", "Capot_Rouge_Embase", "Capot_Rouge_Couvercle", "Bande_LED", "Cloche_MS5611_TE", "Cloche_MS5611_Statique", "Traversee_Pneumatique"]
+P = ["MountBase", "Support_Ecran_175", "Entretoise_Ecran_175", "RotorSpacer_TDB", "Bague_Rotative_175_TDB", "Capot_Facade_Octo", "Plaque_Fond_Octo", "Cadre_Ventilateur", "Fond_Arriere_Octo", "Montant_Avant", "Berceau_Cellules", "Bride_DTM_haute", "Bride_DTM_basse", "Guide_Nappe_Gauche", "Socle_Garde", "Bande_LED", "Cloche_MS5611_TE", "Cloche_MS5611_Statique", "Traversee_Pneumatique"]
 O = {"+z": np.eye(3), "-z": np.diag([1., -1, -1]), "+x": np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]]), "-x": np.array([[0, 0, 1.], [0, 1, 0], [-1, 0, 0]]), "+y": np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]]), "-y": np.array([[1., 0, 0], [0, 0, 1], [0, -1, 0]])}   # axe de la piece tourne vers le haut
 def tri(s, d=0.02, a=0.2):
     T = mesh(s, d, a); m = trimesh.Trimesh(vertices=T.reshape(-1, 3), faces=np.arange(len(T)*3).reshape(-1, 3), process=True); m.merge_vertices(); return m

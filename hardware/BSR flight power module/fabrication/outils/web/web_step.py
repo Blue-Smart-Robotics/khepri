@@ -8,7 +8,7 @@ W = "/home/claude/work/web/"; os.makedirs(W+"stl", exist_ok=True)
 ALU, NOIR, CUIVRE, LAITON, ACIER = (.77, .79, .81), (.16, .165, .175), (.80, .45, .22), (.80, .66, .30), (.70, .71, .73)
 F = [("Tole_Demi_Octo_Haut", "Tôle du haut", ALU), ("Tole_Demi_Octo_Bas", "Tôle du bas", ALU), ("Dissipateur_Instrument", "Dissipateur", (.62, .64, .67)), ("Capot_Facade_Octo", "Capot de façade", NOIR), ("Plaque_Fond_Octo", "Plaque de fond", NOIR), ("Cadre_Ventilateur", "Cadre du ventilateur", NOIR), ("Fond_Arriere_Octo", "Fond arrière", NOIR),
      ("Montant_Avant", "Montant avant", NOIR), ("Guide_Nappe", "Guide de nappe", NOIR), ("Berceau_Cellules", "Tiroir des cellules", NOIR), ("Bride_DTM_haute", "Bride Deutsch haute", NOIR), ("Bride_DTM_basse", "Bride Deutsch basse", NOIR),
-     ("Cloche_MS5611_TE", "Cloche TE", (.86, .87, .84)), ("Cloche_MS5611_Statique", "Cloche statique", (.86, .87, .84)), ("MountBase", "Socle du moteur", NOIR), ("RotorSpacer", "Fourche du bouton", NOIR), ("Support_Ecran", "Support de l'écran rond", NOIR), ("Entretoise_Ecran", "Entretoise de l'écran", NOIR), ("Bague_Rotative", "Bague tournante", (.13, .135, .145)), ("Bande_LED", "Bande diffusante", (.93, .94, .92)), ("Capot_Rouge_Embase", "Capot rouge embase", (.66, .06, .05)), ("Capot_Rouge_Couvercle", "Capot rouge couvercle", (.78, .08, .07)),
+     ("Cloche_MS5611_TE", "Cloche TE", (.86, .87, .84)), ("Cloche_MS5611_Statique", "Cloche statique", (.86, .87, .84)), ("MountBase", "Socle du moteur", NOIR), ("RotorSpacer", "Fourche du bouton", NOIR), ("Support_Ecran", "Support de l'écran rond", NOIR), ("Entretoise_Ecran", "Entretoise de l'écran", NOIR), ("Bague_Rotative", "Bague tournante", (.13, .135, .145)), ("Bande_LED", "Bande diffusante", (.93, .94, .92)), ("Socle_Garde", "Socle de la garde", NOIR), ("MS25224_1_Embase", "Garde etrier", (.07, .07, .075)), ("MS25224_1_Couvercle", "Garde couvercle", (.78, .08, .07)), ("MS25224_1_Axe", "Garde axe", ACIER), ("CK_7101T_Corps", "Inverseur de coupure", (.60, .61, .64)), ("CK_7101T_Levier", "Levier de coupure", ACIER), ("CK_7101T_Ecrou", "Ecrou de coupure", ACIER), ("Marquage_Blanc_Socle", "Lettres du socle", (.96, .96, .95)), ("Marquage_Blanc_Capot", "Lettres du capot", (.96, .96, .95)),
      ("Barrette_DC_Plus", "Barrette DC plus", CUIVRE), ("Barrette_DC_Moins", "Barrette DC moins", CUIVRE), ("Barrette_Phase", "Barrette de phase", CUIVRE), ("Entretoise_Phase", "Entretoise de phase", CUIVRE), ("Traversee_Pneumatique", "Traversée pneumatique", LAITON), ("Guide_Lumiere", "Guide de lumière", (.80, .90, .95))]
 
 SL = {"R": (.75, .07, .06), "B": (.09, .09, .10), "O": (.95, .45, .06)}
@@ -22,7 +22,7 @@ def visserie(O):
         if b.startswith("Vis_F_M2_5x6"): 
             if "Joue" in b: n = "Vis M2,5x6 de la joue"
             else:
-                haut = m[1] > 17.2 if m[0] > 50 else m[1] > -17.2 if m[0] < -15 else m[1] > 0; flanc = -200 < bb[2] < -60; n = "Vis M2,5x6 de la tôle du haut" if haut else "Vis M2,5x6 du dissipateur" if flanc else "Vis M2,5x6 de la tôle du bas"
+                haut = m[1] > 17.2 if m[0] > 50 else m[1] > (-23 if m[2] < -220 else -17.2) if m[0] < -15 else m[1] > 0; flanc = -200 < bb[2] < -60; n = "Vis M2,5x6 de la tôle du haut" if haut else "Vis M2,5x6 du dissipateur" if flanc else "Vis M2,5x6 de la tôle du bas"
         elif b.startswith("Vis_F_M3x8"): n = "Vis M3x8 du guide"
         elif b.startswith("Vis_Drive"): n = "Vis M3x8 de la BSR Drive"
         elif b.startswith("Vis_M3x8"): n = "Vis M3x8 des prises de phase"
@@ -54,7 +54,7 @@ def visserie(O):
         elif b.startswith("Mousse_Thermique"): n, c = "Mousse thermique", (.45, .62, .78)
         elif b.startswith("Haut_Parleur"): n, c = "Haut-parleur", (.2, .2, .21)
         elif b.startswith("Antenne_2G4"): n, c = "Antenne 2,4 GHz", (.85, .55, .15)
-        elif b.startswith("Axe_Capot"): n = "Axe du capot rouge"
+        elif b.startswith("Vis_Socle"): n = "Vis M2,5x6 du socle"
         elif b.startswith("Raccord_T"): n, c = "Té pneumatique", (.92, .92, .90)
         elif b.startswith("Cosse_M") and "fut" not in b: n, c = "Cosse", (.82, .83, .85)
         elif b.startswith("Cosse_M"): n, c = "Fût de cosse plus" if "Plus" in b else "Fût de cosse moins", SL["R"] if "Plus" in b else SL["B"]

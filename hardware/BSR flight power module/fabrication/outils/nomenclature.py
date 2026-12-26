@@ -8,7 +8,7 @@ FAB = [(r"^(GRM|GCM|GCJ|GRJ|BLM|NCP)", "Murata"), (r"^(C\d{4}X|CGA|MCZ)", "TDK")
 fab = lambda m: next((f for r, f in FAB if re.match(r, m)), "")
 REM = {"carte_pmp": {"U3": "EEPROM de configuration du TPS26750 : à programmer (outil TI « Application Customization ») avant ou après montage", "J3": "NON MONTÉ : barrette de programmation, trop haute dans l'instrument ; les trous restent accessibles", "Q12": "ajout KHEPRI"},
        "bsr_drive_instrument": {**{f"C{i}": "10 x 10,2 mm OBLIGATOIRE (hauteur ≤ 10,5 mm). Les EEE-FK1K101AQ d'origine (12,5 x 13,5 mm) toucheraient la carte de contrôle. À défaut : EEE-FN1J101P (100 µF 63 V, 10 x 10,2)" for i in range(11, 19)}, "J3": "embase 5 points sur les trous 1 à 5 ; trous 6 à 20 libres", "J2": "NON MONTÉ : toucherait le dissipateur (souder 5 fils ou pointer pour programmer)"},
-       "carte_facade": {"SW101": "à souder après essai à blanc dans le capot", "SW103": "à souder après essai à blanc dans le capot"}, "carte_controle": {}, "ecran_rond_1.75": {}, "carte_led_anneau": {}}
+       "carte_facade": {"SW101": "à souder après essai à blanc dans le capot", "SW103": "pas sur la carte : monté sous la garde, 3 fils W21 dans ces trous"}, "carte_controle": {}, "ecran_rond_1.75": {}, "carte_led_anneau": {}}
 SPEC_D = {}   # specification courte des composants de la Drive
 def ligne(bd, f):
     """-> (specification, reference, fabricant, lcsc, remarque)"""

@@ -60,9 +60,9 @@ auto("W06_CAN_Drive_Controle", "J3 BSR Drive (JST EH 5) -> J31 controle (PH 4)",
 # --- 7. J24 controle -> J8 PMP (I2C, 3,3 V, inhibition de charge), PH 6 / PH 6, fils 1:1
 a, b = conn("controle", "J24", "PHS"), conn("pmp", "J8", "PHS")
 auto("W07_Controle_PMP_PH6", "J24 controle -> J8 PMP", F(1, [("GND", 26, 1.0, NOIRF), ("+3.3V", 26, 1.0, ROUGE), ("I2C_PMP_SDA", 26, 1.0, BLEU), ("I2C_PMP_SCL", 26, 1.0, JAUNE), ("INT_PWR", 26, 1.0, VERT), ("PMP_CHG_EN", 26, 1.0, BLANCF)]), a, b, via=[(46, 27.6, -100), (42, 25, -150)], b0=(-1, 0, 0), b1=(1, 0, 0), L0=2.6, L1=2.6)
-# --- 8. ventilateur -> J25 controle (XH 4)
-b = conn("controle", "J25", "XH"); a = libre([(-6.1, 37.4, -38.5), (-7.2, 36.4, -38.5), (-8.3, 35.4, -38.5)], (0, 0, -1), "ventilateur")
-auto("W08_Ventilateur_Controle", "ventilateur 80 x 25 -> J25 controle (XH 4)", N_([(1, 1, "+24V", 26, 1.3, ROUGE), (2, 2, "GND", 26, 1.3, NOIRF), (3, 3, "FAN_TACH", 26, 1.3, JAUNE)]), a, b, L0=2.5, L1=3, b1=(0, 0, 1))
+# --- 8. ventilateur 24 V 4 fils -> J25 controle (XH 4)
+b = conn("controle", "J25", "XH"); a = libre([(-6.1, 37.4, -38.5), (-7.2, 36.4, -38.5), (-8.3, 35.4, -38.5), (-8.15, 37.35, -38.5)], (0, 0, -1), "ventilateur")
+auto("W08_Ventilateur_Controle", "ventilateur 80 x 25, 24 V, 4 fils -> J25 controle (XH 4)", N_([(1, 1, "GND", 26, 1.3, NOIRF), (2, 2, "+24V", 26, 1.3, ROUGE), (3, 3, "FAN_TACH", 26, 1.3, JAUNE), (4, 4, "FAN_PWM", 26, 1.3, BLEU)]), a, b, L0=2.5, L1=2.2, b1=(0, 0, 1), via=[(-10.4, 28.6, -53.5)])
 # --- 9. J26 controle (Micro-Fit 2 x 3) -> embase Deutsch DTM 6 : +24 V et CAN des chaussettes
 DT = lambda x0, n, ys: [(x0-3.56, y) for y in ys]+[(x0+3.57, y) for y in reversed(ys)]
 D6 = DT(17.33, 6, (-12.7, -16.9, -21.1)); D8 = (-11.7, -15.9, -20.0, -24.2)
@@ -81,6 +81,11 @@ cable("W12_Moteur_bouton", "stator du moteur -> J104 facade (par H108)", F(1, [(
 # --- 13. trois fils facade -> anneau de LED
 pa = lambda bb, r, s: [BR[bb][0](q[1], q[2], 0, s) for q in sorted(J[bb][r]["pads"], key=lambda q: q[0]) if q[0] in "123"]
 cable("W13_Anneau_LED", "J108 facade -> J1 anneau de LED (3 fils soudes)", F(1, [("+5V", 26, 1.0, ROUGE), ("LED_D0", 26, 1.0, JAUNE), ("GND", 26, 1.0, NOIRF)]), libre(pa("facade", "J108", "F"), Z_, "facade.J108"), libre(pa("anneau", "J1", "B"), (0, 0, -1), "anneau.J1"), [], lead=(1.5, 1.5))
+SW103_PADS = [("1", 162.3, 71.81), ("2", 162.3, 68.0), ("3", 162.3, 64.19)]
+# --- 21. inverseur de coupure deporte : cosses -> trous SW103 ; levier a gauche (MARCHE) = commun + cosse de droite = pastille 1
+import garde as gd; SWP = {p[0]: (p[1], p[2]) for p in SW103_PADS}
+cable("W21_Inverseur_coupure", "SW103 facade (3 trous) -> cosses du C&K 7101T sous la garde", F(1, [("SW_PROP_MARCHE", 26, 1.0, BLEU), ("SW_COM (GND)", 26, 1.0, NOIRF), ("SW_PROP_COUPE", 26, 1.0, BLANCF)]),
+      libre([BR["facade"][0](*SWP[k], 0, "F") for k in ("1", "2", "3")], Z_, "facade.SW103"), libre([(gd.XS+u, gd.YS+w, 2.3) for u, w in ((4.7, -1.2), (0, 0), (-4.7, 1.2))], (0, 0, -1), "7101T"), [], lead=(.6, .3))
 # --- 14. haut-parleur (derriere la facade) -> J2 de l'ecran rond, broches 7 et 8 : trou H109, rainure du socle, arbre
 b = conn("rond", "J2", "GHH", pins=(7, 8)); b.boites = []
 r116 = lambda r, d=0: v(22+r*math.cos(math.radians(116+d)), 2+r*math.sin(math.radians(116+d)), 0); u116 = r116(1)-r116(0)

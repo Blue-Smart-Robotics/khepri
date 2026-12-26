@@ -38,7 +38,7 @@ T = {"title": "Try it", "show": "world", "format": "4.156", "physics": 8, "resul
      "design": {"fixed": True, "flexible": ["all"], "standIns": {"all": []}},
      "joints": {"rotation": {"friction": "0.02 N·m", "sound": "plain"}, "ouverture": {"friction": "0.004 N·m", "sound": "plain"}},
      "grips": {"bouton.bague_tournante": {"kind": "claw", "at": [0, 0, "29 mm"], "from": [.62, -.74, .26], "thumb": [-.74, -.62, 0]},
-               "garde.capot_rouge_couvercle": {"kind": "finger", "at": ["-4.1 mm", "6 mm", "23.8 mm"], "from": [-.5, .25, .83]}},
+               "garde.garde_couvercle": {"kind": "finger", "at": ["21.5 mm", "0 mm", "33 mm"], "from": [-.5, .25, .83]}},
      "props": props, "camera": {"from": ["-20 deg", "9 deg"], "at": ["12 mm", 0, "2 mm"], "span": "205 mm"},
      "electronics": {"sensors": {"bouton": {"joint": "rotation"}}, "loop": {"p": "clamp(round(-bouton / 2.7 deg), 0, 100)", "kw": "p * 0.06", "w": "p * 60"}, "outputs": sorties},
      "scenes": [
@@ -47,8 +47,8 @@ T = {"title": "Try it", "show": "world", "format": "4.156", "physics": 8, "resul
                  {"t": "4 s", "for": "2 s", "drive": "rotation", "to": "-270 deg", "hand": False, "button": "Pleine puissance"},
                  {"t": "7 s", "for": "2 s", "drive": "rotation", "to": 0, "hand": False, "button": "Couper le moteur"}]},
       {"title": "Ouvrir la coupure", "duration": "5 s", "expect": ["joint of ouverture under 4 deg"], "inputs": ["79 mm <= pieces.capot_de_fa_ade.xsize <= 81 mm"], "camera": {"from": ["-34 deg", "16 deg"], "at": ["30 mm", "-14 mm", "26 mm"], "span": "120 mm"},
-       "steps": [{"t": "0.8 s", "for": "1.2 s", "drive": "ouverture", "to": "92 deg", "grip": "garde.capot_rouge_couvercle", "steady": True, "button": "Soulever le capot rouge"},
-                 {"t": "3.2 s", "for": "1.2 s", "drive": "ouverture", "to": 0, "grip": "garde.capot_rouge_couvercle", "steady": True, "button": "Refermer le capot"}]},
+       "steps": [{"t": "0.8 s", "for": "1.2 s", "drive": "ouverture", "to": "92 deg", "grip": "garde.garde_couvercle", "steady": True, "button": "Soulever la garde"},
+                 {"t": "3.2 s", "for": "1.2 s", "drive": "ouverture", "to": 0, "grip": "garde.garde_couvercle", "steady": True, "button": "Refermer : retour sur MARCHE"}]},
       {"title": "Voir l'intérieur", "duration": "7 s", "expect": [], "inputs": ["79 mm <= pieces.capot_de_fa_ade.xsize <= 81 mm"], "camera": {"from": ["118 deg", "16 deg"], "at": ["17 mm", "105 mm", 0], "span": "330 mm"},
        "steps": [*[{"t": "0.8 s", "for": "1.2 s", "change": f"pieces.{n}", "opacity": .07, **({"button": "Boîtier transparent"} if i == 0 else {})} for i, n in enumerate(boite)],
                  *[{"t": "5 s", "for": "1 s", "change": f"pieces.{n}", "opacity": 1, **({"button": "Remettre le boîtier"} if i == 0 else {})} for i, n in enumerate(boite)]]}]}

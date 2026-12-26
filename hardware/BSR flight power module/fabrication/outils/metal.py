@@ -8,7 +8,7 @@ from shapely.geometry import Polygon, Point
 from shapely.ops import unary_union
 from OCP.STEPControl import STEPControl_Writer, STEPControl_AsIs; from OCP.TopoDS import TopoDS_Shape; from OCP.BRepTools import BRepTools; from OCP.BRep import BRep_Builder
 OUT = sys.argv[1]; T_, U_ = OUT+"/tolerie_et_cuivre", OUT+"/usinage"; [os.makedirs(d, exist_ok=True) for d in (T_, U_)]
-REV = "KHEPRI, instrument de vol — r26 — 25 décembre 2026"
+REV = "KHEPRI, instrument de vol — r27 — 25 décembre 2026"
 def step(s, f): w = STEPControl_Writer(); w.Transfer(s, STEPControl_AsIs); w.Write(f)
 def dxf(f, ext, inter, cercles, fraises=(), plis=(), note=""):
     d = ezdxf.new("R2010"); d.units = 4; m = d.modelspace()

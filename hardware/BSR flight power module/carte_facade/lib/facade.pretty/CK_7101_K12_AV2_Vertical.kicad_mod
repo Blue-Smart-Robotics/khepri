@@ -218,15 +218,4 @@
 		(uuid "e5fbfe6f-2145-4ec0-b80f-9734d5c06aca")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/lib/inverseurs.3dshapes/CK_7101_K12_encombrement.step"
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
 )

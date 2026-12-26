@@ -51,7 +51,7 @@
 1;J22;Cellule droite (haute);embase JST PH 2 v verticale CMS;B2B-PH-SM4-TB(LF)(SN);JST;;JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical;CMS;dessus;
 1;J23;Inter secours tableau;embase JST PH 2 v verticale CMS;B2B-PH-SM4-TB(LF)(SN);JST;;JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical;CMS;dessus;
 1;J24;to USB-C EPR;embase JST PH 6 v verticale CMS;B6B-PH-SM4-TB(LF)(SN);JST;;JST_PH_B6B-PH-SM4-TB_1x06-1MP_P2.00mm_Vertical;CMS;dessus;
-1;J25;Ventilateur 8038 24V PWM;embase JST XH 4 v;B4B-XH-A(LF)(SN);JST;;JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;traversant;dessus;
+1;J25;Ventilateur 8025 24V PWM;embase JST XH 4 v;B4B-XH-A(LF)(SN);JST;;JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;traversant;dessus;
 1;J26;faisceau DTM 6 (Micro-Fit 43045-0600 couche, bord arriere);embase Micro-Fit 2x3 couchée;43045-0600;Molex;;Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal;traversant;dessus;débord du bord de carte : voir README
 1;J27;AU tableau (NF);embase JST PH 2 v verticale CMS;B2B-PH-SM4-TB(LF)(SN);JST;;JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical;CMS;dessus;
 1;J29;INVERSEURS facade (GH 6, cable 1:1 vers J107);embase JST GH 6 v verticale CMS;BM06B-GHS-TBT(LF)(SN);JST;;JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical;CMS;dessus;

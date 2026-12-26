@@ -317,9 +317,10 @@ sur le bus du pack.
 
 ## 8. Ventilation de la BSR Drive (`ventilation.kicad_sch`, bas gauche)
 
-- **J25 JST XH 4 voies**, ventilateur **8038 24 V** sur le +24V interne.
-  Brochage supposé : 1 rouge +24V, 2 noir GND, 3 jaune tachymètre, 4 bleu
-  PWM. **À vérifier sur le ventilateur reçu.**
+- **J25 JST XH 4 voies** (« XH2.54 »), ventilateur **80 × 80 × 25, 24 V, 4 fils** (GDSTIME) sur le +24V interne.
+  **Brochage changé en r27** d'après la photo du vendeur : **1 noir GND, 2 rouge +24V**, 3 jaune tachymètre, 4 bleu PWM
+  (avant, 1 et 2 étaient inversés). Lettres N R J B en sérigraphie. **Comparer aux fils du ventilateur reçu avant de
+  brancher** ; si l'ordre diffère, déplacer les contacts dans la fiche.
 - PWM 25 kHz en drain ouvert : Q15 2N7002 commandé par IO15 (R101/R102).
   Au démarrage, IO15 est haut → PWM bas → ventilateur lent.
 - Tachymètre sur IO39 : pull-up R103 10 k, filtre R104 1 k / C67 1 nF.
@@ -451,7 +452,7 @@ câble GH 1:1 vers J107 de la carte façade ([`../carte_facade/README.md`](../ca
 | J21 / J22 | CELL GAUCHE / CELL DROITE 1- 2+ | cellules de secours |
 | J23 | INTER SECOURS | interrupteur de secours du tableau |
 | J24 | to USB-C EPR (PMP) | carte de charge |
-| J25 | FAN 24V PWM | ventilateur 8038 (bord avant depuis r07) |
+| J25 | FAN 24V PWM | ventilateur 8025 (bord avant depuis r07 ; broches 1 et 2 échangées en r27) |
 | J26 | FAISCEAU CHAUSSETTES 24V+CAN | DTM 6 voies |
 | J27 | ARRET URGENCE (NF) | bouton du tableau |
 | J29 (r14) | INVERSEURS FACADE | J107 de la carte façade (GH 6, câble 1:1) |

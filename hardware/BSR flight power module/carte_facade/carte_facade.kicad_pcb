@@ -244,7 +244,7 @@
 				)
 			)
 		)
-		(property "Value" "COUPURE PROPULSION  C&K 7101 K12 AV2 (capot rouge)"
+		(property "Value" "COUPURE PROPULSION  C&K 7101T, canon 12 mm, sous garde MS25224-1 (déporté, 3 fils W21)"
 			(at 0 7.6 180)
 			(layer "F.Fab")
 			(uuid "e84fc376-4b0d-4ac4-96bc-66b8cc4de780")
@@ -452,17 +452,6 @@
 			(uuid "540597f8-08b9-4705-8698-42213156d65f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/lib/inverseurs.3dshapes/CK_7101_K12_encombrement.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")

@@ -41,7 +41,7 @@
 2;R205 R206;22R;22 Ω 1 %;RC0402FR-0722RL;YAGEO;;R_0402_1005Metric;CMS;dessous;
 1;R207;47R;47 Ω 1 %;RC0603FR-0747RL;YAGEO;;R_0603_1608Metric;CMS;dessus;
 1;SW101;ARRET / SOL / VOL  C&K 7211 K12 AV2;inverseur 3 positions stables, levier à verrou, série 7000;7211 K12 AV2 (suffixe contact / étanchéité à choisir);C&K;;CK_7211_K12_AV2_Vertical;traversant;dessus;à souder après essai à blanc dans le capot
-1;SW103;COUPURE PROPULSION  C&K 7101 K12 AV2 (capot rouge);inverseur 2 positions, levier à verrou, série 7000;7101 K12 AV2 (suffixe contact / étanchéité à choisir);C&K;;CK_7101_K12_AV2_Vertical;traversant;dessus;à souder après essai à blanc dans le capot
+1;SW103;COUPURE PROPULSION  C&K 7101T, canon 12 mm, sous garde MS25224-1 (déporté, 3 fils W21);inverseur 2 positions maintenues, levier 17,5 mm, canon 15/32-32, cosses à souder;7101T… à cosses (suffixe contact / étanchéité à choisir);C&K;;CK_7101_K12_AV2_Vertical;traversant;dessus;pas sur la carte : monté sous la garde, 3 fils W21 dans ces trous
 1;U1;TLV62569DRLR;abaisseur 2 A SOT-563;TLV62569DRLR;Texas Instruments;;SOT-563;CMS;dessous;
 1;U4;ESP32-S3-MINI-1U-N4R2;module ESP32-S3, antenne externe;ESP32-S3-MINI-1U-N4R2;Espressif;;ESP32-S3-MINI-1U;CMS;dessous;antenne W.FL (faisceau W17)
 1;U101;STM32G431CBU6;microcontrôleur UFQFPN48;STM32G431CBU6;STMicroelectronics;;QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm;CMS;dessous;

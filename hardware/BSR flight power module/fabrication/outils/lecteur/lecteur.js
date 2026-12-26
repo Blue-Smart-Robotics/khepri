@@ -1,12 +1,13 @@
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { ateliers } from "./atelier.js";
 const $ = i => document.getElementById(i);
 async function gunz(id) { const s = atob($(id).textContent), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }
 (async () => {
   const J = JSON.parse($("scene").textContent), B = await gunz("geo");
   const R = new T.WebGLRenderer({ canvas: $("vue"), antialias: true, preserveDrawingBuffer: true }), S = new T.Scene(), C = new T.PerspectiveCamera(32, 1, 1, 5000), O = new OrbitControls(C, R.domElement);
   S.background = new T.Color("#e9ecee"); S.add(new T.HemisphereLight("#ffffff", "#8d959b", 2.1)); const L = new T.DirectionalLight("#ffffff", 2.2); C.add(L); L.position.set(80, 160, 60); S.add(C);
-  O.enableDamping = false; O.addEventListener("change", () => sale = true); let sale = true;
+  R.localClippingEnabled = true; O.enableDamping = false; O.addEventListener("change", () => sale = true); let sale = true;
   const G = J.formes.map(f => { const g = new T.BufferGeometry(), q = new Uint16Array(B, f.p, f.n * 3), a = new Float32Array(f.n * 3); for (let i = 0; i < a.length; i++) a[i] = f.o[i % 3] + q[i] * f.e; g.setAttribute("position", new T.BufferAttribute(a, 3)); g.setAttribute("normal", new T.BufferAttribute(new Int8Array(B, f.q, f.n * 3), 3, true)); g.setIndex(new T.BufferAttribute(f.g ? new Uint32Array(B, f.i, f.m) : new Uint16Array(B, f.i, f.m), 1)); g.computeBoundingBox(); return g; });
   const M = {}, P = J.pieces.map(p => { const m = new T.Mesh(G[p.f], M[p.c] ??= new T.MeshStandardMaterial({ color: p.c, roughness: .55, metalness: .15, side: T.DoubleSide })), g = new T.Group(); m.matrixAutoUpdate = false; m.matrix.fromArray(p.m); g.add(m); S.add(g); m.updateMatrixWorld(true); g.userData = { nom: p.n, b: G[p.f].boundingBox.clone().applyMatrix4(m.matrix) }; return g; });
   // chaque mouvement deplace la piece ajoutee et tout ce qui y est deja fixe
@@ -14,10 +15,11 @@ async function gunz(id) { const s = atob($(id).textContent), u = new Uint8Array(
   let dernier = [];
   for (const e of E) { e.k = e.mv.map(m => { const a = amas(m.a), o = amas(m.o); const id = gr[o[0] ?? a[0]]; for (const i of [...a, ...o]) gr[i] = id; return { ...m, bouge: a, fixe: o }; });
     const f = new Set(); e.k.forEach(k => [...k.bouge, ...k.fixe].forEach(i => f.add(i))); if (!f.size) dernier.forEach(i => f.add(i)); e.vu = [...f]; dernier = e.vu; e.t = Math.max(1.5, e.k.length * 1.3 + .7); }
+  const AT = ateliers(J.ateliers, G, S); E.unshift(...J.ateliers.map((a, i) => ({ titre: a.titre, note: a.note, at: AT[i], t: AT[i].duree + .5, vu: [], k: Array(Math.ceil(AT[i].duree / 1.3)).fill({}) })));
   const DUR = 1.3, ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
-  function pose(n, t) { const e = E[n]; P.forEach(p => { p.visible = false; p.position.set(0, 0, 0); }); e.vu.forEach(i => P[i].visible = true);
+  function pose(n, t) { const e = E[n]; AT.forEach(a => a.groupe.visible = false); if (e.at) { P.forEach(p => p.visible = false); e.at.groupe.visible = true; e.at.anime(t); sale = true; return; } P.forEach(p => { p.visible = false; p.position.set(0, 0, 0); }); e.vu.forEach(i => P[i].visible = true);
     e.k.forEach((k, j) => { const x = (t - j * DUR) / (DUR - .15); k.bouge.forEach(i => { if (x <= 0) { P[i].visible = false; return; } const g = k.g ? Math.max(0, 1 - Math.max(0, x - .75) / .25) : 0, d = (1 - ease(k.g ? x / .75 : x)) * k.dist; P[i].position.set(k.d[0] * d - (k.g?.[0] || 0) * g, k.d[1] * d - (k.g?.[1] || 0) * g, k.d[2] * d - (k.g?.[2] || 0) * g); }); }); sale = true; }
-  function cadre(n) { const b = new T.Box3(); E[n].vu.forEach(i => b.union(P[i].userData.b)); const s = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()), r = s.length() / 2; const m = new T.Vector3(); E[n].k.forEach(k => { k.dist = Math.min(140, Math.max(35, r * .8)); m.add(new T.Vector3(...k.d)); });
+  function cadre(n) { if (E[n].at) { const b = E[n].at.boite, s = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()), v = new T.Vector3(-.25, .75, 1).normalize(), a = Math.min(1, C.aspect), r = s.length() / 2; O.target.copy(c); C.position.copy(c).addScaledVector(v, r * .7 / Math.sin(C.fov * Math.PI / 360) / a); C.near = r / 20; C.far = r * 60; C.updateProjectionMatrix(); O.update(); return; } const b = new T.Box3(); E[n].vu.forEach(i => b.union(P[i].userData.b)); const s = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()), r = s.length() / 2; const m = new T.Vector3(); E[n].k.forEach(k => { k.dist = Math.min(140, Math.max(35, r * .8)); m.add(new T.Vector3(...k.d)); });
     const v = new T.Vector3(.75, .55, 1); if (m.z < -.5) v.z = -1; if (m.y < -.5 && Math.abs(m.y) > Math.abs(m.z)) v.y = -.75; v.normalize(); const a = Math.min(1, C.aspect); O.target.copy(c); C.position.copy(c).addScaledVector(v, r * .98 / Math.sin(C.fov * Math.PI / 360) / a); C.near = r / 20; C.far = r * 60; C.updateProjectionMatrix(); O.update(); }
   let n = 0, t = 0, joue = false, av = 0;
   $("liste").innerHTML = E.map((e, i) => `<option value="${i}">${i + 1}. ${e.titre}</option>`).join("");

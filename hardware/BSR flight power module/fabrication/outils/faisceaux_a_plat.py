@@ -29,7 +29,7 @@ def lieu(r):
     return r
 PAS = {"GH": 1.25, "PH": 2.0, "EH": 2.5, "XH": 2.5, "Molex 51021": 1.25, "Molex 43025": 3.0, "Deutsch": 2.6, "Molex": 2.5}
 def genre(t):
-    for k, p in (("GHR", 1.25), ("PHR", 2.0), ("EHR", 2.5), ("XHP", 2.5), ("51021", 1.25), ("43025", 3.0), ("DTM04", 4.0), ("Molex", 2.5)):
+    for k, p in (("GHR", 1.25), ("PHR", 2.0), ("EHR", 2.5), ("XHP", 2.5), ("PC 4 broches", 2.54), ("51021", 1.25), ("43025", 3.0), ("DTM04", 4.0), ("Molex", 2.5)):
         if k in t: return k, p
     return None, 1.6
 def dessine(ax, x0, y0, L, fils, A, B, tA, tB, o, coax=False):

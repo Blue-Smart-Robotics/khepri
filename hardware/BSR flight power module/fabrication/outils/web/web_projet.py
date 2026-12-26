@@ -6,7 +6,7 @@ hexa = lambda c: "#%02x%02x%02x" % tuple(int(round(255*min(1, max(0, v)))) for v
 MAT = {"FR4": '"FR4" (density: 1850 kg/m3)', "Electronics": '"Electronics" (density: 2300 kg/m3)', "PBT": '"PBT" (density: 1350 kg/m3)', "PTFE": '"Copper wire" (density: 3200 kg/m3)', "Silicone": '"Silicone" (density: 1150 kg/m3)', "Nylon PA12": '"PA12"'}
 S = json.load(open(W+"stl/liste.json")); U = []
 CARTES = {"carte_facade": "Carte de façade", "carte_controle": "Carte de contrôle", "carte_pmp": "Carte de charge USB-C (PMP)", "bsr_drive": "BSR Drive instrument", "ecran_rond": "Carte de l'écran rond", "carte_led_anneau": "Anneau 16 LED"}
-DES = {"ventilateur": "Ventilateur 80 × 25 mm, 24 V, 3 fils (NMB 3110KL)", "dalle_164": "Dalle AMOLED 1,64″ avec sa nappe (MS-DO0164FMST02)", "deutsch_08pa": "Deutsch DTM04-08PA-E005, 8 contacts taille 20, cale WM-8P", "deutsch_08pb": "Deutsch DTM04-08PB-E005, 8 contacts taille 20, cale WM-8P", "deutsch_6p": "Deutsch DTM04-6P-E005, 6 contacts taille 20, cale WM-6P"}
+DES = {"ventilateur": "Ventilateur 80 × 25 mm, 24 V, 4 fils (GDSTIME 8025)", "dalle_164": "Dalle AMOLED 1,64″ avec sa nappe (MS-DO0164FMST02)", "deutsch_08pa": "Deutsch DTM04-08PA-E005, 8 contacts taille 20, cale WM-8P", "deutsch_08pb": "Deutsch DTM04-08PB-E005, 8 contacts taille 20, cale WM-8P", "deutsch_6p": "Deutsch DTM04-6P-E005, 6 contacts taille 20, cale WM-6P"}
 def carte(n): return next((c for c in CARTES if n.startswith(c+"_")), None)
 for f in os.listdir(R):
     if f.endswith((".part.txt", ".stl.txt")) or f.endswith(".asm.txt"): os.remove(R+f)
@@ -19,7 +19,7 @@ for m in S:
 # materiaux des pieces du STEP
 N = sorted({re.sub(r"\[\d+\]", "", l.split(" ")[0]).split(".")[1] for l in open(W+"noms.txt")})
 PA, CU, LA = '"PA12"', '["Copper Cu-ETP", 8900 kg/m3]', '"360 brass"'
-M = [(r"axe_du_capot", None), (r"t_le_du", '["Aluminium 5754-H111", 2670 kg/m3]'), (r"dissipateur$", '"6061-T6"'), (r"(barrette|entretoise_de_phase)", CU), (r"(crou_|travers_e)", LA), (r"cosse", '["Tinned copper", 8900 kg/m3]'), (r"f_t_de_cosse", '["Tinned copper, sleeved", 6000 kg/m3]'), (r"(prise_de_phase|prise_du_bus)", '["PBT with copper contact", 2600 kg/m3]'), (r"cloche", '["Rigid resin", 1180 kg/m3]'), (r"bande_diff", '"PETG"'), (r"guide_de_lumi", '["PMMA", 1190 kg/m3]'), (r"stator", '["Copper windings", 6000 kg/m3]'), (r"rotor", '"1018 steel"'), (r"dalle", '["Glass", 2500 kg/m3]'),
+M = [(r"(garde_etrier|garde_axe|inverseur_de|levier_de|ecrou_de)", None), (r"lettres", '["White paint", 1300 kg/m3]'), (r"t_le_du", '["Aluminium 5754-H111", 2670 kg/m3]'), (r"dissipateur$", '"6061-T6"'), (r"(barrette|entretoise_de_phase)", CU), (r"(crou_|travers_e)", LA), (r"cosse", '["Tinned copper", 8900 kg/m3]'), (r"f_t_de_cosse", '["Tinned copper, sleeved", 6000 kg/m3]'), (r"(prise_de_phase|prise_du_bus)", '["PBT with copper contact", 2600 kg/m3]'), (r"cloche", '["Rigid resin", 1180 kg/m3]'), (r"bande_diff", '"PETG"'), (r"guide_de_lumi", '["PMMA", 1190 kg/m3]'), (r"stator", '["Copper windings", 6000 kg/m3]'), (r"rotor", '"1018 steel"'), (r"dalle", '["Glass", 2500 kg/m3]'),
      (r"cellule", '["LiPo cell", 2000 kg/m3]'), (r"circuit_de", '["FR4", 1850 kg/m3]'), (r"mousse", '["Thermal pad", 2800 kg/m3]'), (r"haut_parleur", '["Speaker", 3000 kg/m3]'), (r"antenne", '["Polyimide", 1420 kg/m3]'), (r"(t_pneu|rondelle_iso)", '["PA66", 1140 kg/m3]'), (r"joint", '["Nitrile", 1200 kg/m3]'), (r"connecteur_nano", '["PBT", 1350 kg/m3]'), (r"(vis_|entretoise_m3|rondelles_m4)", None), (r"", PA)]
 def mat(L):
     o = ['"304 stainless"']
@@ -29,9 +29,9 @@ def mat(L):
                 if v: o.append(f"{n}: {v}")
                 break
     return "["+", ".join(o)+"]"
-B = [n for n in N if n in ("rotor_du_moteur", "fourche_du_bouton", "bague_tournante")]; assert len(B) == 3; G = ["capot_rouge_couvercle"]; assert G[0] in N
+B = [n for n in N if n in ("rotor_du_moteur", "fourche_du_bouton", "bague_tournante")]; assert len(B) == 3; G = ["garde_couvercle"]; assert G[0] in N
 A = f'''partdown 3
-assembly "Instrument de vol KHEPRI r26" {{
+assembly "Instrument de vol KHEPRI r27" {{
   // Pièces à fabriquer, visserie et achats simples, dans le repère de l'instrument (Y vers le haut, Z vers le pilote).
   use pieces = assembly("khepri.step", without: [{", ".join(B+G)}], material: {mat([n for n in N if n not in B+G])})
   joint j_pieces = fixed(world, pieces.world, same_way: true)
@@ -42,10 +42,10 @@ assembly "Instrument de vol KHEPRI r26" {{
   frame axe = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint rotation = revolute(axe, bouton.world, same_way: true, limit: -270..0 deg, at: 0 deg)
 
-  // Capot rouge de la coupure : le couvercle tourne sur son axe, vers la droite.
+  // Garde MS25224-1 de la coupure : le couvercle tourne vers la droite. Fermé, il tient le levier sur MARCHE.
   use garde = assembly("khepri.step", only: [{G[0]}], material: "PA12")
-  frame charniere = place(origin: [37.73 mm, 32 mm, 14.2 mm], z: [0, 1, 0], x: [1, 0, 0])
-  joint ouverture = revolute(charniere, garde.charniere, same_way: true, limit: 0..95 deg, at: 0 deg)
+  frame charniere = place(origin: [62.4 mm, 29 mm, 18.7 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint ouverture = revolute(charniere, garde.charniere, same_way: true, limit: 0..100 deg, at: 0 deg)
 
   // Faisceaux, tubes et fiches : le tracé réel, une seule pièce par faisceau.
   use cables = assembly("cables.step", material: ["Copper wire", 3200 kg/m3])

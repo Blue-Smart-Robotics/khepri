@@ -83,7 +83,7 @@ def Bague_Rotative_175_TDB():
     return cut(s, box(-.4, 23, 34.6, .4, 28, 36))
 @piece
 def Capot_Facade_Octo():
-    """capot : prise USB-C recentree (13,0 ; -33,4) aux cotes GCT, poche de la fiche J102, le reste inchange"""
+    """capot : r27 garde MS25224-1 et lettres ; prise USB-C recentree (13,0 ; -33,4) aux cotes GCT, poche de la fiche J102, le reste inchange"""
     s = orig("Capot_Facade_Octo"); X, Y = 13.0, -33.4; disque = cyl((XC, 0, 0), Z, 39.8, 12)
     s = fuse(s, common(box(5.7, -38.55, 6.4, 20.1, -30.6, 12), disque)); s = fuse(s, common(slab(X-7.3, Y-4.45, X+7.3, Y+4.45, 2.6, 5.55, 9.5), disque))
     s = cut(s, slab(X-5.5, Y-2.75, X+5.5, Y+2.75, 1.6, 5.4, 6.45), slab(X-4.7, Y-1.8, X+4.7, Y+1.8, 1.5, 6.3, 7.5), slab(X-6.4, Y-3.5, X+6.4, Y+3.5, 3.0, 7.35, 12.5))
@@ -100,7 +100,7 @@ def Capot_Facade_Octo():
     # nervure cylindrique qui porte l'antenne souple 2,4 GHz devant la carte (dans le boitier alu elle serait blindee)
     sect = lambda r0, r1, a0, a1, z0, z1: prism([(r1*math.cos(math.radians(a)), r1*math.sin(math.radians(a)), z0) for a in np.linspace(a0, a1, 33)]+[(r0*math.cos(math.radians(a)), r0*math.sin(math.radians(a)), z0) for a in np.linspace(a1, a0, 33)], (0, 0, z1-z0))
     s = fuse(s, sect(26.3, 28.4, 62, 126, 1.6, 9.0)); s = cut(s, cyl((0, 29.8, -.1), Z, 1.6, 4.55))
-    return sans_lamelle(unify(ajuste(s)), .3, dit="capot")
+    import garde; s = sans_lamelle(unify(ajuste(s)), .3, dit="capot"); BRepTools.Write_s(unify(garde.capot(s, False)), "/home/claude/work/cad3/capot_sans_lettres.brep"); return unify(garde.capot(s))      # r27 : garde MS25224-1 et marquage blanc
 HP = (22.0, 2.0)          # axe du haut-parleur
 @piece
 def Plaque_Fond_Octo():

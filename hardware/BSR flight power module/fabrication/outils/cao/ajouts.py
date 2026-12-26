@@ -18,8 +18,15 @@ m = fuse(m, box(11.2, 22.0, -53, 16.5, 30.0, -43.2)); m = cut(m, box(-9, 29.9, -
 for x in (4.0, 23.7): m = cut(m, cyl((x, -8.75, -53.5), Z, 1.7, 6))
 m = fillet(m, 1.2, lambda b: abs(b[3]-b[0]) < 1e-3 and abs(b[4]-b[1]) < 1e-3 and b[5]-b[2] < 7.5 and b[1] < -12 and (b[0] < 1 or b[0] > 27))
 ajoute("Montant_Avant", unify(m), NOIR)
-import capot_rouge as cr
-for nom, f, coul in (("Capot_Rouge_Embase", cr.embase, (.70, .06, .06)), ("Capot_Rouge_Couvercle", cr.couvercle, (.78, .07, .07)), ("Axe_Capot_Rouge_1_5x11", cr.axe, INOX)): ajoute(nom, cr.monde(f()), coul)
+import garde as gd; from OCP.BRep import BRep_Builder as _BB; from OCP.TopoDS import TopoDS_Compound as _TC
+def lot(S):
+    c = _TC(); b = _BB(); b.MakeCompound(c)
+    for q in S: b.Add(c, q)
+    return c
+ajoute("Socle_Garde", gd.socle(), NOIR); ajoute("MS25224_1_Embase", gd.monde(gd.embase()), gd.NOIR); ajoute("MS25224_1_Couvercle", gd.monde(gd.couvercle()), gd.ROUGE); ajoute("MS25224_1_Axe", gd.monde(gd.axe()), INOX)
+_v = fuse(cone((gd.VX, gd.VY, 14.45), (0, 0, -1), 2.5, 1.25, 1.25), cyl((gd.VX, gd.VY, 13.3), (0, 0, -1), 1.25, 4.85)); ajoute("Vis_Socle_M2_5x6", _v, INOX)
+ajoute("CK_7101T_Corps", gd.monde(gd.corps()), GRIS); ajoute("CK_7101T_Levier", gd.monde(gd.levier()), GRIS); ajoute("CK_7101T_Ecrou", gd.monde(gd.ecrou()), INOX)
+ajoute("Marquage_Blanc_Socle", lot(gd.solide(gd.marques_socle(), 14.1, 14.5)), gd.BLANC); ajoute("Marquage_Blanc_Capot", lot(gd.solide(gd.marques_capot(), 11.6, 12.0)), gd.BLANC)
 def vis(n, d, l, dk, k, s, p, dirv):
     """vis ISO 7380 : p = dessous de tete, dirv = sens de la tige"""
     a = np.array(p, float); u = np.array(dirv, float); t = cyl(a, u, d/2, l); h = common(cyl(a, -u, dk/2, k), sphere(a+u*(dk*dk/8/k-k/2), dk*dk/8/k+k/2)); h = cut(h, cyl(a-u*(k*0.35), -u, s/2, k)); return fuse(t, h)

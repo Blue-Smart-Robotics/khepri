@@ -12,7 +12,7 @@ W04b;prise Nano-Fit -> J10 PMP;4;45;Molex 105308-1206 + 105300 + verrou 105325;s
 W05;J30 controle -> J29 BSR Drive;4;100;JST GHR-04V-S + SSHL-002T-P0.2;JST GHR-04V-S + SSHL-002T-P0.2;torsader D+ et D−
 W06;J3 BSR Drive (JST EH 5) -> J31 controle (PH 4);4;110;JST EHR-5 + SEH-001T-P0.6 (contact 1 vide);JST PHR-4 + SPH-002T-P0.5S;torsader CANH et CANL
 W07;J24 controle -> J8 PMP;6;110;JST PHR-6 + SPH-002T-P0.5S;JST PHR-6 + SPH-002T-P0.5S;à brancher sur J8 avant de poser la PMP
-W08;ventilateur 80 x 25 -> J25 controle (XH 4);3;45;fils du ventilateur recoupés;JST XHP-4 + SXH-001T-P0.6 (contact 4 vide);vérifier les couleurs du ventilateur reçu : + rouge, − noir, tachy jaune ou blanc
+W08;ventilateur 80 x 25, 24 V, 4 fils -> J25 controle (XH 4);4;45;fils d'origine du ventilateur (30 cm), raccourcis;fiche d'origine du ventilateur : JST XHP-4 (« XH2.54 »);1 noir −, 2 rouge +24 V, 3 jaune tachymètre, 4 bleu PWM : comparer au ventilateur reçu. Raccourcir au milieu : 4 soudures décalées, une gaine sur chacune
 W09;J26 controle -> DTM04-6P (chaussettes : 24 V et CAN);6;110;Molex 43025-0600 + 43030-0007;Deutsch DTM04-6P-E005 + 0460-202-20141 + WM-6P;1 = 1 … 6 = 6
 W10;DTM04-08PA (moteur gauche, cle A) -> J4 BSR Drive (M1);6;175;Deutsch DTM04-08PA-E005 + 0460-202-20141 + WM-8P;JST PHR-6 + SPH-002T-P0.5S;"contact 7 : masse de réserve non câblée, contact 8 : libre. Isolant Ø 1,4 à 1,5 mm pour l'étanchéité du joint DTM ; conducteur AWG 24 replié dans le fût AWG 22"
 W11;DTM04-08PB (moteur droit, cle B) -> J8 BSR Drive (M0);6;115;Deutsch DTM04-08PB-E005 + 0460-202-20141 + WM-8P;JST PHR-6 + SPH-002T-P0.5S;comme W10
@@ -24,4 +24,5 @@ W17;W.FL de l'ESP32-S3 facade -> antenne 2,4 GHz (devant la carte, par H109);1;8
 W18;bouchon J27 : broches 1 et 2 reliees (sans bouton d'arret exterieur);1;25;JST PHR-2 + SPH-002T-P0.5S;même boîtier;bouchon : à remplacer par le vrai bouton d'arrêt si on en monte un
 W19;embase DC (+) -> JB1 controle, cosses M8 et M4;1;45;cosse à œillet M8, 1,5 mm² (AWG 16), languette pliée à 90°;cosse à œillet M4, 1,5 mm²;"fil silicone AWG 16 rouge ; cosse M8 sous l'écrou mince du goujon +"
 W20;embase DC (-) -> JB2 controle, cosses M8 et M4;1;70;cosse à œillet M8, 1,5 mm² (AWG 16), languette pliée à 90°;cosse à œillet M4, 1,5 mm², relevée de 30°;"fil silicone AWG 16 noir ; passe au-dessus de J14"
+W21;SW103 facade (3 trous) -> cosses du C&K 7101T sous la garde;3;20;soudé dans les trous SW103;soudé sur les cosses du C&K 7101T;"bleu = pastille 1 (MARCHE), cosse de droite ; noir = pastille 2, cosse du milieu ; blanc = pastille 3 (COUPURE), cosse de gauche. Vérifier à l'ohmmètre : levier à gauche, noir et bleu se touchent"
 N1;nappe de la dalle ronde (fournie avec la dalle) -> J3 ecran rond, 31 voies au pas de 0,3 mm;31;fournie;"dalle AMOLED 1,75""";J3 écran rond (FH26-31S);nappe fournie avec la dalle, repliée une fois, contacts côté circuit

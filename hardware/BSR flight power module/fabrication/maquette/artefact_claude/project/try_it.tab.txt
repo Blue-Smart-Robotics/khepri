@@ -47,12 +47,12 @@
     0
    ]
   },
-  "garde.capot_rouge_couvercle": {
+  "garde.garde_couvercle": {
    "kind": "finger",
    "at": [
-    "-4.1 mm",
-    "6 mm",
-    "23.8 mm"
+    "21.5 mm",
+    "0 mm",
+    "33 mm"
    ],
    "from": [
     -0.5,
@@ -2078,18 +2078,18 @@
      "for": "1.2 s",
      "drive": "ouverture",
      "to": "92 deg",
-     "grip": "garde.capot_rouge_couvercle",
+     "grip": "garde.garde_couvercle",
      "steady": true,
-     "button": "Soulever le capot rouge"
+     "button": "Soulever la garde"
     },
     {
      "t": "3.2 s",
      "for": "1.2 s",
      "drive": "ouverture",
      "to": 0,
-     "grip": "garde.capot_rouge_couvercle",
+     "grip": "garde.garde_couvercle",
      "steady": true,
-     "button": "Refermer le capot"
+     "button": "Refermer : retour sur MARCHE"
     }
    ]
   },
@@ -2178,12 +2178,6 @@
      "t": "0.8 s",
      "for": "1.2 s",
      "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[13]",
-     "opacity": 0.07
-    },
-    {
-     "t": "0.8 s",
-     "for": "1.2 s",
-     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[14]",
      "opacity": 0.07
     },
     {
@@ -2292,6 +2286,12 @@
      "t": "0.8 s",
      "for": "1.2 s",
      "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[17]",
+     "opacity": 0.07
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[18]",
      "opacity": 0.07
     },
     {
@@ -2442,12 +2442,6 @@
     {
      "t": "5 s",
      "for": "1 s",
-     "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[14]",
-     "opacity": 1
-    },
-    {
-     "t": "5 s",
-     "for": "1 s",
      "change": "pieces.vis_m2_5x6_de_la_t_le_du_bas[1]",
      "opacity": 1
     },
@@ -2551,6 +2545,12 @@
      "t": "5 s",
      "for": "1 s",
      "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[17]",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "change": "pieces.vis_m2_5x6_de_la_t_le_du_haut[18]",
      "opacity": 1
     },
     {

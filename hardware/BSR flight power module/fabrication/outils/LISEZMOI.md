@@ -1,6 +1,6 @@
 # Scripts du dossier de fabrication
 
-Ils ont produit les fichiers r21 à r26. Les chemins sont ceux de l'espace de travail d'origine (`/home/claude/work/…`) : les adapter avant de relancer. Ils demandent KiCad 9, Python 3 avec `cadquery-ocp`, `vtk`, `shapely`, `ezdxf` et `gerbonara`, et un compilateur C++.
+Ils ont produit les fichiers r21 à r27. Les chemins sont ceux de l'espace de travail d'origine (`/home/claude/work/…`) : les adapter avant de relancer. Ils demandent KiCad 9, Python 3 avec `cadquery-ocp`, `vtk`, `shapely`, `ezdxf` et `gerbonara`, et un compilateur C++.
 
 | Dossier | Rôle |
 |---|---|

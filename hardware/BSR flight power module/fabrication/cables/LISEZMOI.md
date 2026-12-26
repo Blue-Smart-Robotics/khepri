@@ -1,6 +1,6 @@
-# Faisceaux et tubes (r26)
+# Faisceaux et tubes (r27)
 
-- [`table_des_faisceaux.csv`](table_des_faisceaux.csv) : 20 faisceaux électriques, la nappe de l'écran rond et 5 tubes. Longueur de coupe, connecteur et contact de chaque bout.
+- [`table_des_faisceaux.csv`](table_des_faisceaux.csv) : 21 faisceaux électriques, la nappe de l'écran rond et 5 tubes. Longueur de coupe, connecteur et contact de chaque bout.
 - [`table_des_fils.csv`](table_des_fils.csv) : chaque fil, de quelle broche à quelle broche, signal, section et couleur.
 - [`Faisceaux_a_plat_echelle_1.pdf`](Faisceaux_a_plat_echelle_1.pdf) : chaque faisceau **posé à plat, à l'échelle 1** : longueur de coupe, broche 1, référence des deux connecteurs, sens de pose. À imprimer sans mise à l'échelle, on travaille dessus.
 - [`KHEPRI_cablage_3D.step`](KHEPRI_cablage_3D.step) : les faisceaux à leur place dans l'instrument. **Une seule pièce par faisceau** (fils et fiches ensemble), à ouvrir dans SolidWorks avec le reste.

@@ -1,4 +1,4 @@
-# Notice de montage — instrument de vol KHEPRI (r26)
+# Notice de montage — instrument de vol KHEPRI (r27)
 
 24 décembre 2026. À lire avec les plans du dossier [`fabrication`](../README.md). Toutes les pièces, vis et câbles cités ont été modélisés, et le montage a été rejoué en 3D pièce par pièce, dans l'ordre de cette notice ([résultat](CONTROLE_DU_MONTAGE.md)). **Aucun exemplaire n'a encore été monté.** Le premier est un prototype : essais à blanc, réglages et contrôle par une personne qualifiée avant toute mise sous tension et avant tout usage en vol.
 
@@ -60,8 +60,8 @@ La charge est **interdite par défaut**. Elle ne démarre que si la carte de con
 1. Carte de façade, face avant : souder les 3 fils W13 (20 mm) sur les pastilles J108.
 2. Câble W03, en Y : sertir le bout PH 6 et mettre son boîtier ; laisser nus les 2 fils orange et gris du haut-parleur. Enfiler les 8 fils **un par un**, par le dessous du socle, dans l'arbre creux. Le boîtier GH 8, côté écran, se met après.
 3. Brancher W03 sur J102, face avant, et passer les 2 fils du haut-parleur dans le trou H109, vers l'arrière. Poser le stator sur le socle, puis le socle sur la carte, les 8 fils à plat dans sa rainure : 3 vis M1,6 × 10 par l'arrière (à raccourcir si elles touchent le fond des taraudages du moteur reçu). Passer les 3 fils du moteur dans le trou H108 et brancher J104.
-4. Essayer les deux inverseurs et la prise USB-C à blanc dans le capot, **puis** les souder.
-5. Poser le capot par l'avant, leviers des inverseurs au milieu. Passer d'abord le câble de l'antenne dans le trou H109, de l'avant vers l'arrière, et sortir les fils W13 par la fente à 67,5°.
+4. Essayer l'inverseur du bas (SW101) et la prise USB-C à blanc dans le capot, **puis** les souder. L'inverseur de coupure (C&K 7101T) n'est pas soudé à plat sur la carte : souder 3 fils de 20 mm, gainés, sur ses cosses, puis dans les trous SW103 (faisceau W21). Bleu : trou 1 et cosse de droite. Noir : trou 2 et cosse du milieu. Blanc : trou 3 et cosse de gauche. **Vérifier à l'ohmmètre** : levier à gauche, noir et bleu se touchent ; levier à droite, noir et blanc.
+5. Remplir de peinture blanche les lettres gravées du capot et du socle de la garde, essuyer le surplus. Poser le capot par l'avant, levier du bas au milieu et levier de coupure tenu droit. Passer d'abord le câble de l'antenne dans le trou H109, de l'avant vers l'arrière, et sortir les fils W13 par la fente à 67,5°.
 6. Écran 1,64" : par la fenêtre du capot, brancher sa nappe sur J9, puis coller la dalle dans sa feuillure, par l'avant (colle souple ou adhésif fin).
 7. Au dos, souder W04a sur J106 : rouge 1, noir 2, jaune 3, bleu 4. Gaine sur chaque soudure.
 8. Clipser la fiche W.FL de l'antenne sur le module ESP32 et ranger le mou du câble en une boucle à plat sur la carte, là où il n'y a pas de composant.
@@ -110,7 +110,7 @@ Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 q
 2. Brancher W05 sur J30 et W06 sur J31, descendre la carte 5 mm en arrière de sa place, puis l'avancer : son bord avant entre dans la rainure du montant.
 3. La serrer avec 3 vis M3 × 6 en HD2, HD4 et HD7.
 4. Mettre le bouchon W18 sur J27. Sans lui, la sortie 24 V des chaussettes reste coupée.
-5. Clipser le ventilateur dans son cadre par l'arrière (4 crochets), puis descendre l'ensemble dans la tôle : l'air va **de l'avant vers le dissipateur**. Brancher W08 sur J25.
+5. Clipser le ventilateur dans son cadre par l'arrière (4 crochets), puis descendre l'ensemble dans la tôle : l'air va **de l'avant vers le dissipateur**. Brancher W08 sur J25, **ventilateur 24 V à 4 fils** : fil noir en face du repère 1 (N), puis rouge, jaune, bleu. Si l'ordre du ventilateur reçu est différent, ne pas brancher : déplacer les contacts dans la fiche. Ranger le fil en trop ou le raccourcir, loin des pales.
 
 ## 7. Façade en place
 
@@ -173,7 +173,7 @@ Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 q
 
 1. Tôle du haut : 19 vis fraisées M2,5 × 6. Tôle du bas : les 14 qui restent.
 2. Découper le tableau au [gabarit](../tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf) : **un simple trou de Ø80** et 4 trous Ø4,3.
-3. Présenter l'instrument par l'arrière, sans son bouton, levier de la coupure en bas pour passer : **4 vis M4 × 8** par l'avant, 5 mm en prise dans le capot.
+3. Présenter l'instrument par l'arrière, sans son bouton, levier de la coupure à gauche (à droite, il accroche le bord du trou) : **4 vis M4 × 8** par l'avant, 5 mm en prise dans le capot.
 
 4. **Clipser le bouton par l'avant.**
 
@@ -187,9 +187,14 @@ Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 q
 
 ![Dans le tableau](images/15_tableau_de_bord.jpg)
 
-5. Capot rouge de la coupure : poser l'embase sur le canon de l'inverseur, son ergot dans le trou de la façade, et la serrer avec l'écrou avant. Présenter le couvercle, enfiler l'axe d'acier Ø1,5 × 11 mm par le haut, une goutte de colle au bout. Il s'ouvre vers la droite et ne se ferme que levier en haut (MARCHE).
+5. **Garde MS25224-1 de la coupure**, charnière à droite. Enfiler le socle imprimé sur le canon de l'inverseur, 1 vis fraisée M2,5 × 6 à droite et un peu d'adhésif double face sous le bout qui repose sur le tableau. Poser la garde grande ouverte, serrer l'écrou du canon avec une clé à tube de Ø 20 mm au plus. Contrôler ensuite, dix fois de suite :
+   - garde fermée : le levier est à gauche, **MARCHE**, et ne peut pas en partir ;
+   - garde ouverte : le levier n'a pas bougé, et il peut passer à droite, **COUPURE** ;
+   - garde refermée depuis COUPURE : le levier revient tout seul sur MARCHE. **Refermer la garde réarme donc la propulsion** : le logiciel doit exiger un retour du bouton à zéro avant de redonner de la puissance.
 
-![Capot rouge ouvert](images/16_capot_rouge.jpg)
+![Garde fermée](images/19_garde_fermee.jpg)
+
+![Garde ouverte](images/16_garde_ouverte.jpg)
 
 6. **Poser un appui à l'arrière.** L'instrument pèse environ 1,6 à 1,8 kg et dépasse de 235 mm derrière le tableau : les 4 vis du capot plastique ne doivent pas porter seules cette charge. Deux taraudages M4 l'attendent dans le flanc droit du dissipateur, à 170 et 212 mm derrière le tableau : 2 vis M4 × 10 à travers la tôle (épaisseur de patte 2 mm au plus). La patte dépend du planeur, elle reste à dessiner.
 7. **Brider les câbles** 35 et 10 mm² à la structure, à moins de 150 mm des prises. Sinon leur poids tire sur les barrettes, et les barrettes sur les bornes soudées.
@@ -211,7 +216,7 @@ Rien de ce qui suit n'est dans l'instrument. **Ne pas le brancher à une batteri
 
 1. **Fusible principal** : environ 200 A, continu, 58 V au moins, au plus près de la batterie.
 2. **Contacteur avec précharge**, commandé par le BMS.
-3. **Coupure câblée en dur.** Le levier sous capot rouge ne coupe rien lui-même : il envoie un signal, que le logiciel transforme en ordre au BMS. Il faut un organe à portée du pilote qui ouvre la bobine du contacteur sans passer par un logiciel.
+3. **Coupure câblée en dur.** Le levier sous garde rouge ne coupe rien lui-même : il envoie un signal, que le logiciel transforme en ordre au BMS. Il faut un organe à portée du pilote qui ouvre la bobine du contacteur sans passer par un logiciel.
 4. **Sur ARRÊT, seule la carte de contrôle s'éteint** : la BSR Drive reste alimentée par le bus. Avant tout essai avec un moteur, activer dans la Drive le chien de garde de chaque axe (`enable_watchdog`, `watchdog_timeout`) : sans message pendant 0,5 s, les moteurs doivent se couper.
 5. **Courant moteur limité à 50 A efficaces par phase** (70 A crête), soit environ 2,4 kW par moteur, **pour les premiers essais**. Les prises SurLok et les bornes M5 (Würth 7466005R) sont annoncées pour 70 A ; à 3 kW par moteur il en passe environ 61. Monter par paliers en mesurant l'échauffement des bornes, des barrettes et du circuit.
 6. **Logiciel à écrire et à essayer moteurs déposés** : retour du bouton à zéro exigé avant tout redémarrage ; charge permise seulement si le ventilateur tourne et si les deux CTN sont entre 0 et 45 °C ; coupure des moteurs si le ventilateur s'arrête ou si le dissipateur chauffe trop.

@@ -21,8 +21,7 @@
 4. Impression 3D;1;Entretoise_Ecran_175;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;à coller (adhésif double face 0,1 mm)
 4. Impression 3D;1;Bague_Rotative_175_TDB;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;bague tournante, face visible : couche ≤ 0,12 mm
 4. Impression 3D;1;Bande_LED;PETG ou résine translucide;impression_3d/;diffuseur : PETG ou résine translucide
-4. Impression 3D;1;Capot_Rouge_Embase;PA12 teinté ou ASA rouge;impression_3d/;"serrée par l'écrou avant de l'inverseur ; ergot Ø2,2 dans le trou de détrompage du capot"
-4. Impression 3D;1;Capot_Rouge_Couvercle;PA12 teinté ou ASA rouge;impression_3d/;"charnière à droite, axe acier Ø1,5 × 11 mm ; ne ferme que levier en haut (MARCHE)"
+4. Impression 3D;1;Socle_Garde;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"socle de la garde MS25224-1 : lettres gravées 0,4 mm à remplir de peinture blanche ; à imprimer après avoir mesuré la garde reçue"
 4. Impression 3D;1;Capot_Facade_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"10 inserts M2,5 + 4 inserts M2 ; taraudage M4 des 4 vis de tableau à reprendre"
 4. Impression 3D;1;Plaque_Fond_Octo;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;serrée par 4 vis M2×8
 4. Impression 3D;1;Cadre_Ventilateur;PA12 MJF noir (conseillé) ou ASA / PETG;impression_3d/;"10 inserts M2,5 ; grille d'aspiration venue de matière"
@@ -73,8 +72,10 @@
 6. Connecteurs de puissance (Amphenol SurLok);1;fusible continu d'environ 200 A, 58 V au moins, avec son porte-fusible;hors instrument;côté planeur, au plus près de la batterie;OBLIGATOIRE : l'instrument n'a pas de fusible principal
 6. Connecteurs de puissance (Amphenol SurLok);1;contacteur de batterie avec précharge;hors instrument;côté planeur;"OBLIGATOIRE ; sa bobine doit pouvoir être coupée par un organe câblé en dur, à portée du pilote"
 6. Connecteurs de puissance (Amphenol SurLok);2;vis M4 × 10 et rondelles;ISO 7380;appui arrière, flanc droit du dissipateur;la patte d'appui dépend du planeur : à dessiner
-7. Composants achetés;1;axe acier inox Ø 1,5 × 11 mm;corde à piano ou goupille;charnière du capot rouge;une goutte de colle en haut
-7. Composants achetés;1;ventilateur 80 × 25 mm, 24 V, 3 fils;NMB 3110KL (série 24 V, tachymètre);cadre du ventilateur;l'air va de l'avant vers le dissipateur
+7. Composants achetés;1;garde rouge d'inverseur MS25224-1;MS25224-1 (Eaton 8497K1, OTTO TG-00001 ou équivalent);coupure de la propulsion;à recevoir AVANT d'imprimer le socle : mesurer la distance du trou aux deux bouts
+7. Composants achetés;1;flacon de peinture blanche mate, pinceau fin;;lettres du capot et du socle;
+5. Visserie et inserts;1;vis fraisée M2,5 × 6;ISO 10642;socle de la garde, dans l'avant-trou Ø 2,06 du capot;
+7. Composants achetés;1;ventilateur 80 × 80 × 25 mm, 24 V, 4 fils PWM;GDSTIME 8025, double roulement à billes, fiche XH2.54 4 broches;cadre du ventilateur;l'air va de l'avant vers le dissipateur
 7. Composants achetés;1;"dalle AMOLED ronde 1,75"", tactile";CO5300 + CST9217;écran du bouton;nappe 31 voies, pas de 0,3 mm
 7. Composants achetés;1;"dalle AMOLED 1,64""";MS-DO0164FMST02;façade;sa nappe se branche sur J9 (AXE530127)
 7. Composants achetés;1;moteur sans balais à arbre creux, avec aimant d'angle;type SmartKnob;bouton;vérifier l'entraxe des 3 trous et la profondeur des taraudages
@@ -103,7 +104,6 @@
 8. Connecteurs des faisceaux;3;boîtier ou cosse;JST PHR-2;W15, W16, W18;
 8. Connecteurs des faisceaux;1;boîtier ou cosse;JST PHR-4;W06;
 8. Connecteurs des faisceaux;5;boîtier ou cosse;JST PHR-6;W03, W07, W10, W11;
-8. Connecteurs des faisceaux;1;boîtier ou cosse;JST XHP-4;W08;
 8. Connecteurs des faisceaux;1;boîtier ou cosse;Molex 105308-1206;W04b;
 8. Connecteurs des faisceaux;1;boîtier ou cosse;Molex 201444 (fiche mâle volante 2×3);W04a;
 8. Connecteurs des faisceaux;1;boîtier ou cosse;Molex 43025-0600;W09;
@@ -120,7 +120,6 @@
 8. Connecteurs des faisceaux;34;contact à sertir;SPH-002T-P0.5S;W06, W07, W10, W11, W15, W16, W18;prévoir 20 % de plus
 8. Connecteurs des faisceaux;8;contact à sertir;"SPH-002T-P0.5S (6 fils) ; 2 fils libres à souder sur le haut-parleur";W03;prévoir 20 % de plus
 8. Connecteurs des faisceaux;56;contact à sertir;SSHL-002T-P0.2;W01, W02, W03, W05;prévoir 20 % de plus
-8. Connecteurs des faisceaux;3;contact à sertir;SXH-001T-P0.6;W08;prévoir 20 % de plus
 8. Connecteurs des faisceaux;1;cale, verrou ou bouchon;WM-6P;W09;
 8. Connecteurs des faisceaux;2;cale, verrou ou bouchon;WM-8P;W10, W11;
 8. Connecteurs des faisceaux;4;cale, verrou ou bouchon;bouchon de cavité vide Deutsch taille 20 (0413-204-2005, à vérifier au catalogue);W10, W11;

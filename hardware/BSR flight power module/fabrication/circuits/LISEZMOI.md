@@ -1,4 +1,4 @@
-# Circuits imprimés — paramètres de commande (r26)
+# Circuits imprimés — paramètres de commande (r27)
 
 Pour chaque carte : `_gerbers.zip` (gerbers et perçages), `_nomenclature.csv` (complète, séparateur `;`), `_jlcpcb_bom.csv` et `_jlcpcb_placement.csv` (format JLCPCB), `_implantation_dessus.pdf` et `_implantation_dessous.pdf`.
 
@@ -20,7 +20,7 @@ L'épaisseur compte : les entretoises, les rainures et les prises sont calées d
 - **PMP** : tous les composants sont dessous. Rien ne se soude dessus.
 - **Anneau LED** : tous les composants sont dessus, `J1` = 3 fils à souder.
 - **BSR Drive** : les pièces de puissance côté dissipateur, les condensateurs et connecteurs de l'autre côté. Les 12 bornes REDCUBE demandent un profil de refusion long, ou une station à plaque chauffante.
-- **À souder à la main, à la fin** : façade `SW101`, `SW103`, `J105`, `J102`, `J108` (3 fils), `J106` (4 fils) ; contrôle `J14`, `J25`, `J26`, `JP1`, `TH1`, `TH2` ; Drive `J3`, `J4`, `J8` ; PMP `J10` (4 fils).
+- **À souder à la main, à la fin** : façade `SW101`, `J105`, `J102`, `J108` (3 fils), `SW103` (3 fils W21, l'inverseur est sous la garde), `J106` (4 fils) ; contrôle `J14`, `J25`, `J26`, `JP1`, `TH1`, `TH2` ; Drive `J3`, `J4`, `J8` ; PMP `J10` (4 fils).
 - Souder les inverseurs et la prise USB-C de la façade **après essai à blanc dans le capot** (notice, étape 3).
 - BSR Drive `J3` : embase JST EH 5 sur les trous 1 à 5.
 - **Non montés, volontairement** : Drive `J2`, `J14`, `J19`, `J23` ; PMP `C65`, `C66`, `C67`, `J3`, `J5`, `J6`, `R3`, `R4`, `R5`, `R41`, `R42`, `R53`, `R111`, `U8` ; contrôle `R121`.

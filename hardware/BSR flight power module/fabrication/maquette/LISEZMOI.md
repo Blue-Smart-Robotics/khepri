@@ -1,10 +1,10 @@
-# Maquette 3D et animation d'assemblage (r26)
+# Maquette 3D, atelier et animation d'assemblage (r27)
 
 | Fichier | Pour quoi faire |
 |---|---|
-| [`Assemblage.mp4`](Assemblage.mp4) | la vidéo du montage, 35 étapes, 4 min 20. Se lit partout, téléphone compris |
+| [`Assemblage.mp4`](Assemblage.mp4) | la vidéo : l'atelier (découpe laser et pliage, fraiseuse, tour, imprimante 3D), puis le montage en 37 étapes, 6 min. Se lit partout, téléphone compris |
 | [`Assemblage_interactif.html`](Assemblage_interactif.html) | la même animation en 3D : tourner, zoomer, passer d'une étape à l'autre, toucher une pièce pour lire son nom. **Télécharger le fichier puis l'ouvrir dans un navigateur** (GitHub n'affiche que son code). Marche sans internet et sans compte |
-| `KHEPRI_instrument_r26.zip` | assemblage complet en STEP, pour SolidWorks ou une autre CAO (80 Mo une fois ouvert) |
+| `KHEPRI_instrument_r27.zip` | assemblage complet en STEP, pour SolidWorks ou une autre CAO (80 Mo une fois ouvert) |
 | [`artefact_claude/project/`](artefact_claude/project) | les fichiers sources de la maquette « 3D Builds » de Claude : pièces, étapes (`build_it.tab.txt`), démonstration (`try_it.tab.txt`) |
 
 ## Rouvrir la maquette dans Claude
@@ -13,4 +13,4 @@ La maquette en ligne reste sur le compte d'Antoine : <https://claude.ai/artifact
 
 ## Refaire l'animation
 
-`outils/lecteur/lecteur.py` fabrique la page, `outils/lecteur/film.py` la vidéo. Il faut l'export `--built` de l'outil 3D Builds et `build_it.tab.txt`.
+`outils/lecteur/lecteur.py` fabrique la page (`atelier.py` et `atelier.js` pour les machines), `outils/lecteur/film.py` la vidéo. Il faut l'export `--built` de l'outil 3D Builds et `build_it.tab.txt`.

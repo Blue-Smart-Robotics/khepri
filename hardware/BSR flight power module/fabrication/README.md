@@ -1,4 +1,4 @@
-# Dossier de fabrication — instrument de vol KHEPRI (r26)
+# Dossier de fabrication — instrument de vol KHEPRI (r27)
 
 25 décembre 2026. Tout ce qu'il faut pour commander, imprimer, plier, câbler et monter un exemplaire. **Ce dossier fait foi** : si un README de carte dit autre chose plus bas dans son historique, c'est ici qu'est l'état à fabriquer.
 
@@ -20,12 +20,13 @@
 ## À régler avant de commander
 
 1. **Prises SurLok** : commander d'abord une prise de phase et une prise de bus, puis mesurer l'embase et la longueur du goujon. Ces cotes viennent du catalogue. Les barrettes et les trous des tôles en dépendent.
-2. **Inverseurs C&K 7211 et 7101** : choisir le suffixe de contact et d'étanchéité. Contacts dorés conseillés, le courant est très faible.
+   - **Ventilateur** : 24 V à 4 fils, fiche XH. L'ordre des fils (noir, rouge, jaune, bleu) vient de la photo du vendeur : le comparer aux lettres N R J B de la carte avant de brancher, une inversion détruirait le ventilateur.
+2. **Inverseurs C&K 7211 K12 et 7101T** : choisir le suffixe de contact et d'étanchéité. **Garde MS25224-1** : redessinée d'après les cotes publiées. L'acheter d'abord, mesurer la distance du trou au bout libre (13,5 mm supposés, 14,5 au plus) et sa forme avant d'imprimer le socle. Contacts dorés conseillés, le courant est très faible.
 3. **Fusibles Schurter UMT-H** (F2 du contrôle, F1 de la PMP) : confirmer les codes, et comparer leur pouvoir de coupure de 1 kA au courant de court-circuit de la batterie.
 4. **Codes LCSC** : laissés vides quand ils n'ont pas pu être vérifiés. Le fabricant les retrouve avec la référence. Trois quartz restent à choisir selon leur spécification.
 5. **Écrans et moteur** : vérifier sur les pièces reçues la nappe des deux dalles et l'entraxe des 3 trous du moteur.
 6. **Tableau de bord** : découpe [`Gabarit_tableau_de_bord.dxf`](tolerie_et_cuivre/Gabarit_tableau_de_bord.dxf). Un simple trou rond de Ø 80 et 4 trous Ø 4,3. L'instrument entre par l'arrière ; la bande lumineuse, la bague et l'écran rond se clipsent ensuite par l'avant. Prévoir un appui à l'arrière : l'instrument pèse environ 1,7 kg et dépasse de 235 mm derrière le tableau.
-7. **Côté planeur** : l'instrument n'a ni fusible principal, ni précharge, ni coupure physique. Lire l'[étape 14 de la notice](montage/NOTICE_DE_MONTAGE.md) avant de concevoir le câblage de la batterie. Le levier sous capot rouge n'envoie qu'un signal.
+7. **Côté planeur** : l'instrument n'a ni fusible principal, ni précharge, ni coupure physique. Lire l'[étape 14 de la notice](montage/NOTICE_DE_MONTAGE.md) avant de concevoir le câblage de la batterie. Le levier sous garde rouge n'envoie qu'un signal.
 8. **Plastique ignifugé** (UL 94 V-0) pour `Fond_Arriere_Octo`, qui porte les bornes de la batterie, et `Berceau_Cellules`. Le demander aussi pour les autres pièces noires si le fournisseur l'a.
 9. **Deux séries de prises de phase**, clé 1 à gauche et clé 2 à droite : ne pas commander six prises identiques.
 

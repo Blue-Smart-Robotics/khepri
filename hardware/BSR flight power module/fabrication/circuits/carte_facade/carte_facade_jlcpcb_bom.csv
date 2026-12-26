@@ -41,7 +41,7 @@ PNP SOT-23,Q101,SOT-23,,MMBT4403LT1G
 22 Ω 1 %,"R205,R206",R_0402_1005Metric,,RC0402FR-0722RL
 47 Ω 1 %,R207,R_0603_1608Metric,,RC0603FR-0747RL
 "inverseur 3 positions stables, levier à verrou, série 7000",SW101,CK_7211_K12_AV2_Vertical,,7211 K12 AV2 (suffixe contact / étanchéité à choisir)
-"inverseur 2 positions, levier à verrou, série 7000",SW103,CK_7101_K12_AV2_Vertical,,7101 K12 AV2 (suffixe contact / étanchéité à choisir)
+"inverseur 2 positions maintenues, levier 17,5 mm, canon 15/32-32, cosses à souder",SW103,CK_7101_K12_AV2_Vertical,,7101T… à cosses (suffixe contact / étanchéité à choisir)
 abaisseur 2 A SOT-563,U1,SOT-563,,TLV62569DRLR
 "module ESP32-S3, antenne externe",U4,ESP32-S3-MINI-1U,,ESP32-S3-MINI-1U-N4R2
 microcontrôleur UFQFPN48,U101,QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm,,STM32G431CBU6
