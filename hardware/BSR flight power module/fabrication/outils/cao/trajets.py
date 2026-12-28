@@ -41,7 +41,7 @@ cable("W04b_USB_NanoFit_PMP", "prise Nano-Fit -> J10 PMP", F(1, U4), m2, b, S, l
 # --- 5. J30 controle -> J29 Drive, USB, GH 4 (boucle de mou de 80 mm pour brancher avant de poser la carte)
 a, b = conn("controle", "J30", "GHH"), conn("drive", "J29", "GHV")
 G = F(1, [("GND", 28, .8, NOIRF), ("USB_D+", 28, .8, VERT), ("USB_D-", 28, .8, BLANCF), ("GND", 28, .8, NOIRF)])
-S = [sec((22.5, 13.3, -89), (-.35, 0, -1), (0, 1, 0), 2, 2), sec((19.6, 12.4, -108), (.05, 0, -1), (0, 1, 0), 2, 2), sec((23.6, 11.6, -117), (1, 0, 0), (0, 1, 0), 2, 2), sec((27.6, 11.0, -108), (0, 0, 1), (0, 1, 0), 2, 2), sec((25.8, 11.8, -91), (-.35, .05, 1), (0, 1, 0), 2, 2)]
+S = [sec((22.5, 13.3, -89), (-.35, 0, -1), (0, 1, 0), 2, 2), sec((19.6, 12.4, -102), (.05, 0, -1), (0, 1, 0), 2, 2), sec((23.6, 11.6, -110), (1, 0, 0), (0, 1, 0), 2, 2), sec((27.6, 11.0, -102), (0, 0, 1), (0, 1, 0), 2, 2), sec((25.8, 11.6, -88), (-.12, .02, 1), (0, 1, 0), 2, 2), sec((24.0, 11.8, -76), (-.2, 0, 1), (0, 1, 0), 2, 2)]      # r28 : J29 a change de place, boucle plus courte pour passer a 2,3 mm de C18
 cable("W05_Controle_Drive_USB", "J30 controle -> J29 BSR Drive", G, a, b, S, pre=arc((0, 0, -1), 2.2, .3), post=retour(arc((.35, 0, -1), 2.2, .3)))
 # --- 0. tubes pneumatiques 1,6 x 3,2 mm (silicone) : traversees du fond -> capteurs ; poses en premier, ce sont les moins souples
 tube = lambda nom, c: [(1, 1, nom, 0, 3.2, c)]
@@ -81,11 +81,6 @@ cable("W12_Moteur_bouton", "stator du moteur -> J104 facade (par H108)", F(1, [(
 # --- 13. trois fils facade -> anneau de LED
 pa = lambda bb, r, s: [BR[bb][0](q[1], q[2], 0, s) for q in sorted(J[bb][r]["pads"], key=lambda q: q[0]) if q[0] in "123"]
 cable("W13_Anneau_LED", "J108 facade -> J1 anneau de LED (3 fils soudes)", F(1, [("+5V", 26, 1.0, ROUGE), ("LED_D0", 26, 1.0, JAUNE), ("GND", 26, 1.0, NOIRF)]), libre(pa("facade", "J108", "F"), Z_, "facade.J108"), libre(pa("anneau", "J1", "B"), (0, 0, -1), "anneau.J1"), [], lead=(1.5, 1.5))
-SW103_PADS = [("1", 162.3, 71.81), ("2", 162.3, 68.0), ("3", 162.3, 64.19)]
-# --- 21. inverseur de coupure deporte : cosses -> trous SW103 ; levier a gauche (MARCHE) = commun + cosse de droite = pastille 1
-import garde as gd; SWP = {p[0]: (p[1], p[2]) for p in SW103_PADS}
-cable("W21_Inverseur_coupure", "SW103 facade (3 trous) -> cosses du C&K 7101T sous la garde", F(1, [("SW_PROP_MARCHE", 26, 1.0, BLEU), ("SW_COM (GND)", 26, 1.0, NOIRF), ("SW_PROP_COUPE", 26, 1.0, BLANCF)]),
-      libre([BR["facade"][0](*SWP[k], 0, "F") for k in ("1", "2", "3")], Z_, "facade.SW103"), libre([(gd.XS+u, gd.YS+w, 2.3) for u, w in ((4.7, -1.2), (0, 0), (-4.7, 1.2))], (0, 0, -1), "7101T"), [], lead=(.6, .3))
 # --- 14. haut-parleur (derriere la facade) -> J2 de l'ecran rond, broches 7 et 8 : trou H109, rainure du socle, arbre
 b = conn("rond", "J2", "GHH", pins=(7, 8)); b.boites = []
 r116 = lambda r, d=0: v(22+r*math.cos(math.radians(116+d)), 2+r*math.sin(math.radians(116+d)), 0); u116 = r116(1)-r116(0)

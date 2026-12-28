@@ -1,4 +1,4 @@
-# Circuits imprimés — paramètres de commande (r27, BSR Drive en r28)
+# Circuits imprimés — paramètres de commande (r28)
 
 Pour chaque carte : `_gerbers.zip` (gerbers et perçages), `_nomenclature.csv` (complète, séparateur `;`), `_jlcpcb_bom.csv` et `_jlcpcb_placement.csv` (format JLCPCB), `_implantation_dessus.pdf` et `_implantation_dessous.pdf`. **La BSR Drive r28 a son propre dossier**, avec ses notes de fabrication, son plan de montage et sa procédure d'essai : [`bsr_drive_instrument/LISEZMOI.md`](bsr_drive_instrument/LISEZMOI.md).
 
@@ -11,7 +11,7 @@ Pour chaque carte : `_gerbers.zip` (gerbers et perçages), `_nomenclature.csv` (
 | `ecran_rond_1.75` | Ø 46,1 | 4 | **1,0 mm** | 35 µm | 0,15 / 0,125 | 0,2 / 0,45 |
 | `carte_led_anneau` | Ø 42,85 (anneau) | 2 | **1,0 mm** | 35 µm | 0,2 / 0,2 | 0,3 / 0,6 |
 
-Finition **ENIG** (or chimique) sur toutes, à cause des pas fins de 0,3 et 0,4 mm. Vernis épargne au choix, vias recouverts de vernis. FR-4 de Tg ≥ 150 °C pour la PMP, ≥ 170 °C pour la BSR Drive.
+Finition **ENIG** (or chimique) sur toutes, à cause des pas fins de 0,3 et 0,4 mm. Vernis épargne **vert** partout, vias recouverts de vernis : entre des broches écartées de 0,15 à 0,20 mm, c'est la couleur qui garde les barrettes les plus fines (chez PCBWay, les autres les perdent [sous 0,22 mm](https://www.pcbway.com/helpcenter/soldermask_issues/Soldermask_bridge.html)). FR-4 de Tg ≥ 150 °C pour la PMP, ≥ 170 °C pour la BSR Drive.
 
 **BSR Drive : à commander chez PCBWay** (empilage n° 60). JLCPCB ne propose pas ce cuivre en 6 couches.
 
@@ -22,7 +22,7 @@ L'épaisseur compte : les entretoises, les rainures et les prises sont calées d
 - **PMP** : tous les composants sont dessous. Rien ne se soude dessus.
 - **Anneau LED** : tous les composants sont dessus, `J1` = 3 fils à souder.
 - **BSR Drive** : les pièces de puissance côté dissipateur, les condensateurs et connecteurs de l'autre côté. Les 12 bornes REDCUBE demandent un profil de refusion long, ou une station à plaque chauffante.
-- **À souder à la main, à la fin** : façade `SW101`, `J105`, `J102`, `J108` (3 fils), `SW103` (3 fils W21, l'inverseur est sous la garde), `J106` (4 fils) ; contrôle `J14`, `J25`, `J26`, `JP1`, `TH1`, `TH2` ; Drive `J3`, `J4`, `J8` ; PMP `J10` (4 fils).
+- **À souder à la main, à la fin** : façade `SW101`, `J105`, `J102`, `J108` (3 fils), `SW103` (C&K 7101**SYC**, broches droites ; pas la version AV2), `J106` (4 fils) ; contrôle `J14`, `J25`, `J26`, `JP1`, `TH1`, `TH2` ; Drive `J3`, `J4`, `J8` ; PMP `J10` (4 fils).
 - Souder les inverseurs et la prise USB-C de la façade **après essai à blanc dans le capot** (notice, étape 3).
 - BSR Drive `J3` : embase JST EH 5, sur sa vraie empreinte. `D6` à `D17` : cathode vers les DRV8301.
 - **Non montés, volontairement** : Drive `J2`, `J7` ; PMP `C65`, `C66`, `C67`, `J3`, `J5`, `J6`, `R3`, `R4`, `R5`, `R41`, `R42`, `R53`, `R111`, `U8` ; contrôle `R121`.

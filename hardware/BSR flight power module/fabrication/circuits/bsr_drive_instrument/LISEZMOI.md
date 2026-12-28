@@ -32,7 +32,7 @@ Commande des deux moteurs de l'instrument KHEPRI : 42 à 51 V continus, 143 A à
 
 ## Commander les 2 premières cartes
 
-1. Fabricant : **PCBWay**, empilage catalogue n° 60 (6 couches, 2,0 mm, 70 µm partout). JLCPCB ne propose pas ce cuivre en 6 couches de 2,0 mm. Envoyer le zip et les notes. Faire confirmer par écrit : empilage, cuivre 70 µm sur les six couches, vias bouchés et recouverts, 12 grands trous non métallisés à ±0,05 mm, anneaux de 0,15 mm.
+1. Fabricant : **PCBWay**, empilage catalogue n° 60 (6 couches, 2,0 mm, 70 µm partout). JLCPCB ne propose pas ce cuivre en 6 couches de 2,0 mm. Envoyer le zip et les notes. Faire confirmer par écrit : empilage, cuivre 70 µm sur les six couches, vias bouchés et recouverts, 12 grands trous non métallisés à ±0,05 mm, anneaux de 0,15 mm, **vernis vert** avec ses barrettes entre les broches de U2, U4, U5, U7, U9 et J1 (0,20 mm d'écart : dans une autre couleur, PCBWay les perd [sous 0,22 mm](https://www.pcbway.com/helpcenter/soldermask_issues/Soldermask_bridge.html)).
 2. Assembleur : fichier d'achat, fichier de placement, plan de montage. Vérifier avec lui le sens de chaque pièce polarisée.
 3. Fournisseurs : confirmer NTMFS2D1N08XT1G (délai d'usine annoncé de 66 semaines ; remplaçant : NTMFS6H801NT1G, plus résistant de 47 %) et EEHZV1J101UP. Diodes D6 à D17 : PMEG2010BELD, garantie pour des pointes répétées de 3 A quand la simulation en donne 2 ; ne pas la remplacer par une PMEG3005EL, garantie pour 1 A.
 4. Micrologiciel du dossier 5, puis procédure d'essai dans l'ordre.

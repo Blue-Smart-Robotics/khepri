@@ -332,8 +332,8 @@ Faisceau, Nano-Fit et trajet : [`usb_c/README.md`](usb_c/README.md).
 Inverseurs **C&K série 7000, 7101** (unipolaire, 2 positions verrouillées), **levier verrouillable K12** (tirer le levier
 pour le basculer : pas de changement d'état involontaire), **bornes PC verticales AV2** (pas de 3,81), soudés côté avant.
 Le corps (6,9 × 13 × 8,9 estimés) est logé sous le capot ; seuls le canon 1/4-40 (Ø6,35, 4 mm au-dessus de la face) et
-le levier sortent, dans le disque de 79,6. Empreinte `facade:CK_7101_K12_AV2_Vertical`, modèle 3D d'encombrement
-`lib/inverseurs.3dshapes/CK_7101_K12_encombrement.step` (levier dessiné en bas). **Dimensions estimées : à caler sur le
+le levier sortent, dans le disque de 79,6. Empreinte `facade:CK_7101_SYC_Vertical` depuis r28, modèle 3D d'encombrement
+`lib/inverseurs.3dshapes/CK_7101_SYC_encombrement.step`. **Dimensions estimées : à caler sur le
 plan C&K** (corps, canon, levier, sens levier / borne).
 
 **Depuis r19, SW101 et SW102 ne font plus qu'un :** un **C&K 7211 K12 AV2** (bipolaire, trois positions ON-ON-ON,
@@ -346,11 +346,11 @@ bas, SOL au milieu, VOL en haut**. Empreinte `facade:CK_7211_K12_AV2_Vertical` (
 | Réf. | Fonction | KiCad | Assemblage | Bornes |
 |---|---|---|---|---|
 | SW101 | ARRÊT / SOL / VOL (7211) | (162,95 ; 130,4) | (30,28 ; −30,4) | 1 —, 2 SW_COM, 3 SW_MARCHE ; 4 SW_SOL, 5 SW_COM, 6 SW_VOL |
-| SW103 | COUPURE PROPULSION, **garde MS25224-1** (**r27 : C&K 7101T déporté**, seuls ses 3 fils arrivent ici) | (162,3 ; 68), **180° depuis r17** | trous (29,63 ; 32), inverseur (33,5 ; 29) | 1 SW_PROP_MARCHE, 2 SW_COM, 3 SW_PROP_COUPE |
+| SW103 | COUPURE PROPULSION, **petit cache rouge** (**r28 : C&K 7101SYC**, levier simple) | (162,3 ; 68), 180° depuis r17 | (29,63 ; 32) | 1 SW_PROP_MARCHE, 2 SW_COM, 3 SW_PROP_COUPE |
 
 Pôle 1 : MARCHE au milieu et en haut (l'instrument est alimenté en SOL et en VOL), ARRÊT en bas. Pôle 2 : VOL en haut,
 SOL au milieu (et en bas, instrument éteint). Les nets sont ceux d'avant (SW_MARCHE, SW_VOL, SW_SOL) : J107, la carte de
-contrôle et le logiciel ne changent pas. SW103 levier **à gauche** = MARCHE (garde fermée), **à droite** = COUPURE (r27 ; avant : haut et bas, mêmes signaux). VOL / SOL et
+contrôle et le logiciel ne changent pas. SW103 levier **en haut** = MARCHE (cache fermé), **en bas** = COUPURE. VOL / SOL et
 SW103 sont lus sur leurs deux contacts : les deux ouverts = fil coupé ou inverseur défaillant.
 
 **J107** (JST GH 6 vertical CMS, `BM06B-GHS-TBT`, côté arrière, en (150 ; 126,5)), câble GH 1:1 vers **J29** de la
@@ -442,7 +442,15 @@ carte de contrôle :
     **coupure physique de l'alimentation, hors logiciel** (c'est le point de la coupure propulsion ci-dessus : aujourd'hui par
     trame CAN) ; en parler à l'EASA pour compléter la CS. **Décision d'Antoine (9 déc.) : on garde la trame CAN, un contacteur physique
     existera de toute façon ailleurs dans le circuit de puissance.** Aucune modification de carte faite pour l'instant.
-- **r27 : garde MS25224-1 à la place du capot rouge imprimé** (décision d'Antoine, 25 déc. 2026). Fermée, sa pente ramène et
+- **r28 : petit cache rouge, charnière en haut** (décision d'Antoine, 28 déc. 2026), à la place de la garde MS25224-1, trop grosse.
+  - `Cache_Embase` sous l'écrou du canon, `Cache_Couvercle` qui bascule au-dessus du tableau de bord, vis M2 × 16 et écrou frein :
+    le serrage règle le frottement, le cache doit tenir ouvert. Fermé, il ne laisse de place qu'au levier en haut (MARCHE).
+  - SW103 devient un **C&K 7101SYC** : levier simple de 10,7 mm, **sans verrou à tirer**, broches droites. La version AV2 notée
+    jusqu'ici se monte couchée. Pastilles au pas de **4,70 mm** (3,81 avant), trous de 1,5 mm, une piste prolongée ; le reste du
+    cuivre est inchangé. **Pas et broches à mesurer sur la pièce reçue avant de lancer la carte.**
+  - **SW101 (7211 K12 AV2) a le même défaut de référence : à corriger**, pas touché en r28.
+  - Lettres blanches gravées : MARCHE et COUPURE GÉNÉRALE sont à gauche du cache.
+- *(remplacé en r28)* **r27 : garde MS25224-1 à la place du capot rouge imprimé** (décision d'Antoine, 25 déc. 2026). Fermée, sa pente ramène et
   tient le levier sur MARCHE ; ouverte, le levier est libre et peut passer sur COUPURE.
   - Une garde à pente ne va pas avec un levier à verrou K12, et son trou demande un canon 15/32-32 : SW103 devient un
     **C&K 7101T** (levier de 17,5 mm, canon de 11,4 mm), sous un socle imprimé `Socle_Garde`, **couché** au-dessus de l'écran

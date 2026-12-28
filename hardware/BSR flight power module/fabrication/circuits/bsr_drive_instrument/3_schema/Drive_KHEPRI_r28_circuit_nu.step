@@ -1,9 +1,9 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('KiCad electronic assembly'),'2;1');
-FILE_NAME('Drive_KHEPRI_r28_circuit_nu.step','2026-12-28T05:40:08',(
-    'Pcbnew'),('Kicad'),'Open CASCADE STEP processor 7.9',
-  'KiCad to STEP converter','Unknown');
+FILE_NAME('nu.step','2026-12-28T12:42:57',('Pcbnew'),('Kicad'),
+  'Open CASCADE STEP processor 7.9','KiCad to STEP converter','Unknown'
+  );
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;
@@ -15,8 +15,7 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('Drive_KHEPRI_r28_circuit_nu 1',
-  'Drive_KHEPRI_r28_circuit_nu 1','',(#8));
+#7 = PRODUCT('nu 1','nu 1','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15),#19);
@@ -3457,6 +3456,6 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #3411 = SURFACE_STYLE_FILL_AREA(#3412);
 #3412 = FILL_AREA_STYLE('',(#3413));
 #3413 = FILL_AREA_STYLE_COLOUR('',#3414);
-#3414 = COLOUR_RGB('',0.204454873135,0.204454873135,0.204454873135);
+#3414 = COLOUR_RGB('',0.277846546019,0.436627062838,0.370214030736);
 ENDSEC;
 END-ISO-10303-21;
