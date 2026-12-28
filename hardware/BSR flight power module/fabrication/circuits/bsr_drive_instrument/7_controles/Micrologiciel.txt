@@ -1,0 +1,7 @@
+Compilation du micrologiciel corrigé (GCC 14, option BSR_DRIVE_KHEPRI).
+
+96 fichiers compilés, 0 échec(s), 27 avertissement(s)
+édition de liens : réussie
+   text	   data	    bss	    dec	    hex	filename
+ 322140	   3280	 143680	 469100	  7286c	build/f.elf
+

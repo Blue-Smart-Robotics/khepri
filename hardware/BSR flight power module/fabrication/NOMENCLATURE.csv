@@ -84,7 +84,8 @@
 7. Composants achetés;1;jonc PMMA transparent Ø 3 mm, 8,6 mm;;capot, au-dessus du bouton;guide de lumière
 7. Composants achetés;2;cellule LiPo 404050 avec circuit de protection;4 × 40 × 50 mm;tiroir au-dessus de la PMP;"polarité à vérifier au multimètre ; à garder hors du montage jusqu'à l'étape 11"
 7. Composants achetés;2;CTN 10 kΩ B 3435 à fils isolés;;TH1 et TH2 : à souder seules, à coller sur les cellules à l'étape 11;
-7. Composants achetés;4;mousse thermique 1,5 mm : 10 × 48, 10 × 67 et 2 fois 8 × 14 mm;conductivité ≥ 5 W/m·K;entre transistors et dissipateur;
+7. Composants achetés;2;mousse thermique 1,5 mm : 2 fois 8 × 14 mm;conductivité ≥ 5 W/m·K;entre les DRV8301 et le dissipateur;
+7. Composants achetés;1;pâte thermique à combler les jeux, 3 mL;conductivité ≥ 5 W/m·K, isolante, qui ne durcit pas;entre les transistors de la BSR Drive et le dissipateur;remplace les deux grandes mousses (Drive r28)
 7. Composants achetés;1;pile CR1220;;carte de l'écran rond;horloge
 7. Composants achetés;1;carte microSD;;carte de l'écran rond;
 7. Composants achetés;0,6 m;tube silicone 1,6 × 3,2 mm;;prises de pression;5 morceaux, voir cables/

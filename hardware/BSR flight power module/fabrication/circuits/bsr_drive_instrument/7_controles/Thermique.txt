@@ -1,0 +1,14 @@
+« pate » : pâte thermique entre carte et plateau ; « mousses » : montage de la r27 ; « pate_air » : pâte, mais ventilation et dissipateur moins bons.
+
+mousses   40 A eff. x 2 : pertes  44.1 W (cuivre 11.5, demi-pont 2.3+2.3) ; dissipateur 38 ; jonction 76 (Q8) ; condensateurs 78 (C13) ; DRV 74 ; CTN [77, 68] ; cuivre maxi 80 °C en [108.0, 29.2]
+mousses   50 A eff. x 2 : pertes  62.1 W (cuivre 18.0, demi-pont 3.6+2.8) ; dissipateur 43 ; jonction 98 (Q8) ; condensateurs 100 (C13) ; DRV 90 ; CTN [98, 85] ; cuivre maxi 104 °C en [108.0, 29.2]
+mousses   55 A eff. x 2 : pertes  72.4 W (cuivre 21.8, demi-pont 4.4+3.0) ; dissipateur 46 ; jonction 110 (Q8) ; condensateurs 113 (C13) ; DRV 100 ; CTN [111, 95] ; cuivre maxi 117 °C en [108.0, 29.2]
+mousses   61 A eff. x 2 : pertes  85.8 W (cuivre 26.8, demi-pont 5.4+3.3) ; dissipateur 50 ; jonction 126 (Q8) ; condensateurs 130 (C13) ; DRV 113 ; CTN [127, 107] ; cuivre maxi 135 °C en [108.0, 29.2]
+pate      40 A eff. x 2 : pertes  44.1 W (cuivre 11.5, demi-pont 2.3+2.3) ; dissipateur 39 ; jonction 65 (Q2) ; condensateurs 65 (C13) ; DRV 62 ; CTN [56, 50] ; cuivre maxi 66 °C en [129.5, 39.2]
+pate      50 A eff. x 2 : pertes  62.1 W (cuivre 18.0, demi-pont 3.6+2.8) ; dissipateur 44 ; jonction 82 (Q2) ; condensateurs 82 (C13) ; DRV 74 ; CTN [69, 60] ; cuivre maxi 84 °C en [129.2, 39.5]
+pate      55 A eff. x 2 : pertes  72.4 W (cuivre 21.8, demi-pont 4.4+3.0) ; dissipateur 48 ; jonction 92 (Q2) ; condensateurs 92 (C13) ; DRV 81 ; CTN [77, 66] ; cuivre maxi 94 °C en [129.2, 39.5]
+pate      61 A eff. x 2 : pertes  85.8 W (cuivre 26.8, demi-pont 5.4+3.3) ; dissipateur 52 ; jonction 105 (Q2) ; condensateurs 105 (C13) ; DRV 90 ; CTN [87, 74] ; cuivre maxi 107 °C en [129.2, 39.8]
+pate_air  40 A eff. x 2 : pertes  44.1 W (cuivre 11.5, demi-pont 2.3+2.3) ; dissipateur 45 ; jonction 73 (Q2) ; condensateurs 72 (C13) ; DRV 70 ; CTN [63, 57] ; cuivre maxi 74 °C en [139.8, 26.5]
+pate_air  50 A eff. x 2 : pertes  62.1 W (cuivre 18.0, demi-pont 3.6+2.8) ; dissipateur 53 ; jonction 93 (Q2) ; condensateurs 93 (C13) ; DRV 85 ; CTN [79, 70] ; cuivre maxi 94 °C en [139.8, 26.8]
+pate_air  55 A eff. x 2 : pertes  72.4 W (cuivre 21.8, demi-pont 4.4+3.0) ; dissipateur 58 ; jonction 104 (Q2) ; condensateurs 104 (C13) ; DRV 94 ; CTN [88, 77] ; cuivre maxi 106 °C en [139.8, 26.8]
+pate_air  61 A eff. x 2 : pertes  85.8 W (cuivre 26.8, demi-pont 5.4+3.3) ; dissipateur 64 ; jonction 119 (Q2) ; condensateurs 120 (C13) ; DRV 105 ; CTN [100, 86] ; cuivre maxi 122 °C en [139.8, 26.8]

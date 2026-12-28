@@ -1,0 +1,81 @@
+(footprint "NetTie_0.25mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "7b880933-bec2-40b4-9972-cadca0c11c37")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "NetTie_0.25mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "584bb9bb-a39e-4af6-8c19-918340da29fe")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b466be8d-8304-4798-9465-e86920cb9bf3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "71578807-5c90-4cf1-abd0-35941f3ce53c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(net_tie_pad_groups "1,2")
+	(fp_poly
+		(pts
+			(xy -0.1 -0.25) (xy 0.099999 -0.25) (xy 0.099999 0.25) (xy -0.1 0.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "33edb405-3ec4-4077-98ac-8e5a4c28b6db")
+	)
+	(pad "1" smd circle
+		(at 0 0.25)
+		(size 0.2 0.2)
+		(layers "F.Cu")
+		(uuid "315d412e-1291-43f6-bf5b-1e0df17fbd13")
+	)
+	(pad "2" smd circle
+		(at 0 -0.25)
+		(size 0.2 0.2)
+		(layers "F.Cu")
+		(uuid "117a0de0-77f1-4192-b1da-2721d8bf1a7d")
+	)
+	(embedded_fonts no)
+)

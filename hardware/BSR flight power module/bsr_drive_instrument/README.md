@@ -1,8 +1,20 @@
 # BSR Drive — variante instrument KHEPRI (KiCad)
 
-> ## État r23 (25 décembre 2026) — prévaut sur la suite
+> ## État r28 (28 décembre 2026) — prévaut sur tout le reste
 >
-> **Fichiers à fabriquer : [`../fabrication/`](../fabrication/README.md).** Le texte plus bas est l'historique ; s'il contredit cet encadré, c'est cet encadré qui est juste.
+> **Fichiers à fabriquer : [`../fabrication/circuits/bsr_drive_instrument/`](../fabrication/circuits/bsr_drive_instrument/LISEZMOI.md).** La r27 ne doit pas être fabriquée : les bornes du bus n'entrent pas dans leurs trous, le processeur reste en reset, les condensateurs de bus reçoivent trois fois leur courant admissible.
+>
+> - Carte **redessinée** : même contour, mêmes trous, bornes, `J4` et `J8` au même endroit. **6 couches**, 2,0 mm, cuivre de 70 µm partout (PCBWay, empilage n° 60).
+> - Elle a un **schéma KiCad** (`bsr_drive_instrument.kicad_sch`) et ses bibliothèques (`BSR_Drive.pretty`, `BSR_Drive.kicad_sym`). Contrôle KiCad : 0 erreur, 0 liaison manquante, schéma et carte identiques.
+> - Courant continu calculé, par phase, sur les deux moteurs : 55 A efficaces à 25 °C d'air, 50 A à 30 °C, 40 A à 40 °C ; 61 A en montée seulement. Premiers essais à 50 A.
+> - Dans l'instrument : **pâte thermique** à la place des deux grandes mousses, précharge du planeur prévue pour **1 200 µF**, `SW1` à régler avant de visser la carte.
+> - `J1` et `J29` peuvent rester branchés ensemble : un aiguillage donne la priorité à `J1`.
+> - **Chien de garde obligatoire**, comme avant.
+> - Les scripts de `outils/` et les STEP de `step/` datent de la r02 à la r27 : pour mémoire.
+
+> ## État r23 à r27 (25 décembre 2026) — remplacé par la r28
+>
+> Le texte plus bas est l'historique ; s'il contredit cet encadré, c'est cet encadré qui est juste pour la r27.
 >
 > - Carte **entièrement routée** : 0 erreur de règles, 0 liaison manquante. Pas de schéma KiCad : le contrôle porte sur la liste de connexions reprise d'Altium.
 > - **2,0 mm d'épaisseur, cuivre de 70 µm sur les 4 couches.** Isolements repris à 0,2 mm (0,17 au minimum) pour ce cuivre épais ; 26 vias percés dans les trous des bornes retirés.
@@ -52,7 +64,8 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 |---|---|---|
 | r00 | import brut | modèles 3D manquants |
 | r01 | modèles 3D de la bibliothèque KiCad | en-tête J3 mal orienté |
-| r17 | **Fichier actuel** = r16 + **routage refait** après r05, r07 et r16 (pistes et vias seulement, aucun composant déplacé) : J1 USB-C, J29 (USB1_1_P / N, GND), C55, C60, C85, C87, C91 (R68), C92, C94, C97, R63, R69, R71 ; restes de J9 retirés. Modèle géométrique du PCB entier : **33 → 1 connexion manquante** (R62.1), 24 courts-circuits en moins, 0 défaut d'isolement nouveau hors remplissages. **Pas de DRC KiCad** (PC hors ligne). Liste des modifications [`outils/routage_r17_modifs.json`](outils/routage_r17_modifs.json). | voir « Routage r17 » |
+| r28 | **Fichier actuel** : carte redessinée après l'audit de la r27, avec schéma, 6 couches. Voir l'encadré du haut. | 265 pièces placées par calcul, 0 interférence ; pas encore d'essai dans SolidWorks |
+| r17 | r16 + **routage refait** après r05, r07 et r16 (pistes et vias seulement, aucun composant déplacé) : J1 USB-C, J29 (USB1_1_P / N, GND), C55, C60, C85, C87, C91 (R68), C92, C94, C97, R63, R69, R71 ; restes de J9 retirés. Modèle géométrique du PCB entier : **33 → 1 connexion manquante** (R62.1), 24 courts-circuits en moins, 0 défaut d'isolement nouveau hors remplissages. **Pas de DRC KiCad** (PC hors ligne). Liste des modifications [`outils/routage_r17_modifs.json`](outils/routage_r17_modifs.json). | voir « Routage r17 » |
 | r16 | r07 + **J29**, JST GH 4 vertical face B en (100,9 ; 101,0) : USB du F405 (USB1_1_P / N, côté prise de J1) vers J30 de la carte de contrôle, pour l'USB de façade. Zones non remplies. DRC : 6 non connectés de plus (pastilles de J29, à router), sérigraphie. Script [`outils/drive_usb_r16.py`](outils/drive_usb_r16.py). | voir « Pile r16 » |
 | r07 | **Pile tournée de 180° (base du fichier actuel)** : repart de r05. J9 (XT60 2+4) retirée avec ses 11 segments de pistes (CAN et GND vers les broches 1 à 3) ; **pas de J30** (la r06 est abandonnée). Le **CAN monte par J3** (barrette mâle 1 × 20 existante, broches 1 à 5 : VCC non repris, GND, CAN_H, CAN_L, GND) ; **la puissance de la carte de contrôle et de la PMP monte par l'épine du bus DC** (coudes en cuivre vissés, voir « Pile r07 »). DRC par rapport à r05 : aucun nouveau court-circuit, mêmes 27 non connectés ; seuls ajouts : 2 pistes et 1 via GND orphelins de l'ancienne J9 (à supprimer ou garder pour le plan). STEP [`step/bsr_drive_instrument_r07.step`](step/bsr_drive_instrument_r07.step) (origine utilisateur 78,2511 × 130,0036 mm comme les précédents). Scripts [`outils/r07_pile.py`](outils/r07_pile.py), [`outils/pile_r07.ps1`](outils/pile_r07.ps1). | voir « Pile r07 » |
 | r06 | *(abandonnée au profit de r07)* **Liaison de pile sans XT60** : J9 (XT60 2+4) retirée ; **J30, barrette mâle 2 × 10 au pas de 2,54** au même endroit (face B, X 80,7 / 83,2, Y 103,5 → 126,4) : 8 broches PGND (côté USB-C), 8 DCBUS, une rangée CAN_L / CAN_H, une rangée GND. Puissance et CAN de la carte de contrôle passent par là ; la Drive est alimentée par les barrettes du bus DC. Pistes CAN de l'ancienne J9 supprimées : **CAN_H / CAN_L à router jusqu'à J30**. DRC : pas de nouveau court-circuit, 31 non connectés (27 de r05 + CAN). [`outils/r06_pile.py`](outils/r06_pile.py), [`outils/r06_pile_fill.py`](outils/r06_pile_fill.py). | voir « Pile r06 » |

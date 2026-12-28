@@ -1,0 +1,40 @@
+D4.C = DCBUS
+D4.A = PGND
+D5.C = DCBUS
+D5.A = PGND
+C29.1 = 5V
+C29.2 = GND
+C11.1 = DCBUS
+C11.2 = PGND
+C12.1 = DCBUS
+C12.2 = PGND
+C13.1 = DCBUS
+C13.2 = PGND
+C14.1 = DCBUS
+C14.2 = PGND
+C15.1 = DCBUS
+C15.2 = PGND
+C16.1 = DCBUS
+C16.2 = PGND
+C17.1 = DCBUS
+C17.2 = PGND
+C18.1 = DCBUS
+C18.2 = PGND
+C114.1 = DCBUS
+C114.2 = PGND
+C115.1 = DCBUS
+C115.2 = PGND
+C117.1 = DCBUS
+C117.2 = PGND
+C118.1 = DCBUS
+C118.2 = PGND
+D1 {'A': 'GND', 'K': 'Net-(C28-Pad1)'}
+D3 {'1': '/CAN_H', '2': '/CAN_L', '3': 'GND'}
+LED1 {'K': 'Net-(LED1-PadK)', 'A': 'VCC'}
+R2 {'2': '/SWCLK', '1': 'Net-(J2-Pad3)'}
+R4 {'2': '/SWDIO', '1': 'Net-(J2-Pad5)'}
+R58 {'2': 'GND', '1': 'Net-(LED1-PadK)'}
+R82 {'2': '/Th_M0', '1': 'Net-(U2A-PA2)'}
+R83 {'2': '/Th_M1', '1': 'Net-(U2A-PA3)'}
+PWR : [(('C28', '1'), 'Net-(C28-Pad1)'), (('D1', 'K'), 'Net-(C28-Pad1)'), (('L2', '1'), 'Net-(C28-Pad1)'), (('U4', '50'), 'Net-(C28-Pad1)'), (('U4', '51'), 'Net-(C28-Pad1)')]
+écarts : 0

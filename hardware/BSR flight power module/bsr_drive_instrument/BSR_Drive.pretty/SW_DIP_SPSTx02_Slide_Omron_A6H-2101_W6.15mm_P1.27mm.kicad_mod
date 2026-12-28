@@ -1,0 +1,313 @@
+(footprint "SW_DIP_SPSTx02_Slide_Omron_A6H-2101_W6.15mm_P1.27mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "SMD 2x-dip-switch SPST Omron_A6H-2101, Slide, row spacing 6.15 mm (242 mils), body size  (see https://www.omron.com/ecb/products/pdf/en-a6h.pdf)")
+	(tags "SMD DIP Switch SPST Slide 6.15mm 242mil")
+	(property "Reference" "REF**"
+		(at -5.539048 0.8568 180)
+		(layer "F.SilkS")
+		(uuid "05420a5f-4d95-4bc2-874c-93d658a3c6cf")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_DIP_SPSTx02_Slide_Omron_A6H-2101_W6.15mm_P1.27mm"
+		(at 0 2.965 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "238d795a-e5be-4891-bd21-25559efa75dc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d3ab29fe-a88c-45e7-8293-6ed2a43b229f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7ea875dc-fc7c-4ff8-a2bb-27bd0c81a73a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -3.7 -1.315)
+		(end -2.31 -1.315)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "405e77a8-912a-454f-b57e-75778b583386")
+	)
+	(fp_line
+		(start -2.31 -1.965)
+		(end -2.31 -1.315)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "4bcc95d3-7242-41de-a0c6-c9bc502dae26")
+	)
+	(fp_line
+		(start -2.31 -1.965)
+		(end 2.31 -1.965)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "cc7e7d90-50fd-4c36-995f-01dbd340e867")
+	)
+	(fp_line
+		(start -2.31 1.255)
+		(end -2.31 1.965001)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "1cad4f55-3f58-4cf2-9abb-1bd4c35a2af1")
+	)
+	(fp_line
+		(start -2.31 1.965001)
+		(end 2.31 1.965001)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "16bf990c-e7cd-48fd-981f-f1f91e07d402")
+	)
+	(fp_line
+		(start 2.31 -1.965)
+		(end 2.31 -1.254999)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "232a7c23-2bc3-4181-ad92-1f74f0773b56")
+	)
+	(fp_line
+		(start 2.31 1.255)
+		(end 2.31 1.965001)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "7696d17f-26a2-406a-8984-fbc3b6a6f58a")
+	)
+	(fp_rect
+		(start -3.95 -2.22)
+		(end 3.95 2.22)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ef4b1679-5c8f-46f8-9bbb-0f7746d92b0a")
+	)
+	(fp_line
+		(start -2.25 -0.905)
+		(end -1.25 -1.905)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3a3cc064-0589-4bcf-a8c6-03a5dd539ff6")
+	)
+	(fp_line
+		(start -2.25 1.905)
+		(end -2.25 -0.905)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c4396fcb-b598-4045-884b-074ed574fdf1")
+	)
+	(fp_line
+		(start -1.25 -1.905)
+		(end 2.25 -1.905)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "549abe5b-c22e-417c-b90f-1b757330a497")
+	)
+	(fp_line
+		(start -0.533333 -0.885)
+		(end -0.533333 -0.385)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a588192a-e0a7-4bcb-8d30-2c5d77634eef")
+	)
+	(fp_line
+		(start -0.533333 0.385)
+		(end -0.533333 0.885)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "74219c21-9b43-4766-b8f8-2927b1ac6ba9")
+	)
+	(fp_line
+		(start 2.25 -1.905)
+		(end 2.25 1.905)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c1a24cd8-c9fd-4174-b99b-1a60fefa655d")
+	)
+	(fp_line
+		(start 2.25 1.905)
+		(end -2.25 1.905)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "67effee8-b959-4963-90a0-59404d009f02")
+	)
+	(fp_rect
+		(start -1.6 -0.885)
+		(end -0.533333 -0.385)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "49ed31ff-bc35-497b-b625-8db882acea20")
+	)
+	(fp_rect
+		(start -1.6 -0.885)
+		(end 1.6 -0.385)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5719e0b7-772c-48f0-8e10-c20ed9e9cdba")
+	)
+	(fp_rect
+		(start -1.6 0.385)
+		(end -0.533333 0.885)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "faed3d8d-220b-4972-9675-831471df3aa5")
+	)
+	(fp_rect
+		(start -1.6 0.385)
+		(end 1.6 0.885)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "e60fadbb-ca72-471d-90d2-21bd870a8d2d")
+	)
+	(fp_text user "on"
+		(at 0.3875 -1.395 0)
+		(layer "F.Fab")
+		(uuid "7f346a07-326e-4a33-a2f4-7a377950b462")
+		(effects
+			(font
+				(size 0.455 0.455)
+				(thickness 0.06825)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 1.925 0 90)
+		(layer "F.Fab")
+		(uuid "fa586193-6736-4a26-9029-9bb1bfd998ea")
+		(effects
+			(font
+				(size 0.455 0.455)
+				(thickness 0.06825)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -3.075 -0.635)
+		(size 1.25 0.76)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "6b5bdde6-1520-45fc-b664-dec969abb0d5")
+	)
+	(pad "2" smd roundrect
+		(at -3.075 0.635)
+		(size 1.25 0.76)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "289e9dcf-045c-48e1-ad2c-4c4a114d8c5e")
+	)
+	(pad "3" smd roundrect
+		(at 3.075 0.635)
+		(size 1.25 0.76)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "08782ecd-0254-499b-a5cc-e3f113040c96")
+	)
+	(pad "4" smd roundrect
+		(at 3.075 -0.635)
+		(size 1.25 0.76)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "1297a727-7562-4417-88f0-8962af582946")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_DIP_SPSTx02_Slide_Omron_A6H-2101_W6.15mm_P1.27mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

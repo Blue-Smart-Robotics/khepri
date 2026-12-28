@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "BSR_Drive")(type "KiCad")(uri "${KIPRJMOD}/BSR_Drive.kicad_sym")(options "")(descr "Symboles de la BSR Drive"))
+)

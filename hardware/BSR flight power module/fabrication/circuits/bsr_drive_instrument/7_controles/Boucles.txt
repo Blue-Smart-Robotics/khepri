@@ -1,0 +1,8 @@
+Inductance de la boucle de commutation de chaque demi-pont, toutes céramiques comprises.
+
+M0A  1.19 nH (12 céramiques)
+M0B  3.07 nH (12 céramiques)
+M0C  3.03 nH (12 céramiques)
+M1A  1.16 nH (12 céramiques)
+M1B  3.06 nH (12 céramiques)
+M1C  3.06 nH (12 céramiques)

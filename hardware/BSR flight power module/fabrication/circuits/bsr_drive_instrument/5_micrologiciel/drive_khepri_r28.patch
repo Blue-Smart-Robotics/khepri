@@ -1,0 +1,19 @@
+--- a/Firmware/Drivers/DRV8301/drv8301.cpp
++++ b/Firmware/Drivers/DRV8301/drv8301.cpp
+@@ -41,10 +41,16 @@
+     RegisterFile new_config;
+ 
+     new_config.control_register_1 =
++#if defined(BSR_DRIVE_KHEPRI)
++          (13 << 6) // Overcurrent: VDS trip 0.282 V. KHEPRI Drive r28: two NTMFS2D1N08X in
++                    // parallel (0.95 mOhm max at 25 degC, about 1.5 mOhm hot), so this trips
++                    // between roughly 185 A (hot) and 330 A (cold, typical part).
++#else
+           (16 << 6) // Overcurrent: VDS trip 0.403 V. With two NTMFS6H801N in parallel
+                     // (1.4 mOhm max at 25 degC, about 2.4 mOhm hot) this trips between
+                     // roughly 170 A (hot) and 350 A (cold, typical part). The former
+                     // code 21 (0.730 V) allowed 300 to 630 A.
++#endif
+         | (0b01 << 4) // OCP_MODE: latch shut down
+         | (0b0 << 3) // 6x PWM mode
+         | (0b0 << 2) // don't reset latched faults

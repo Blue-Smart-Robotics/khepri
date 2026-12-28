@@ -1,0 +1,169 @@
+VCC                          r28  215.9 mm 53 vias ['B', 'F', 'I4'] | r27  211.5 mm 28 vias
+AVCC                         r28  188.8 mm 22 vias ['B', 'F', 'I4'] | r27  206.7 mm 9 vias
+/SPI_MISO                    r28  119.7 mm 15 vias ['B', 'F', 'I4'] | r27  124.1 mm 3 vias
+/SPI_SCK                     r28  117.9 mm  9 vias ['B', 'F', 'I4'] | r27  125.6 mm 3 vias
+/SPI_MOSI                    r28  107.9 mm  8 vias ['B', 'F', 'I4'] | r27  124.1 mm 3 vias
+/EN_GATE                     r28  104.6 mm  9 vias ['B', 'F', 'I4'] | r27  105.0 mm 4 vias
+/nFAULT                      r28   90.8 mm  3 vias ['B', 'F', 'I4'] | r27  102.5 mm 2 vias
+/M0_ENC_Z                    r28   82.5 mm  7 vias ['B', 'F', 'I4'] | r27   61.2 mm 4 vias
+/M1_CH                       r28   75.4 mm 10 vias ['B', 'F', 'I4'] | r27   66.8 mm 2 vias
+/BOOT0                       r28   72.6 mm  2 vias ['B', 'F'] | r27   93.7 mm 11 vias
+/M0_TEMP                     r28   69.3 mm  3 vias ['B', 'F'] | r27   57.7 mm 4 vias
+/M1_TEMP                     r28   66.0 mm  6 vias ['B', 'F', 'I4'] | r27   87.9 mm 6 vias
+5V                           r28   64.6 mm  5 vias ['B', 'F', 'I4'] | r27   96.8 mm 3 vias
+/USB_N                       r28   63.6 mm  6 vias ['B', 'F', 'I4'] | r27   77.1 mm 2 vias
+/USB_P                       r28   63.4 mm  5 vias ['B', 'F', 'I4'] | r27   76.1 mm 2 vias
+/M1_CL                       r28   61.4 mm  9 vias ['B', 'F', 'I4'] | r27   54.7 mm 2 vias
+/Th_M0                       r28   59.4 mm  7 vias ['B', 'F', 'I4'] | r27   63.3 mm 4 vias
+/CAN_D                       r28   57.7 mm  5 vias ['B', 'F', 'I4'] | r27   59.4 mm 1 vias
+/CAN_R                       r28   56.5 mm  5 vias ['B', 'F'] | r27   62.1 mm 1 vias
+/Th_M1                       r28   53.6 mm  4 vias ['B', 'F', 'I4'] | r27   52.2 mm 2 vias
+/M1_BH                       r28   52.4 mm  5 vias ['B', 'F', 'I4'] | r27   63.0 mm 2 vias
+/M1_AH                       r28   51.3 mm  4 vias ['B', 'F', 'I4'] | r27   59.8 mm 2 vias
+/M0_nCS                      r28   50.8 mm  4 vias ['B', 'F'] | r27   57.3 mm 3 vias
+/M1_ENC_B                    r28   50.6 mm 12 vias ['B', 'F', 'I4'] | r27   41.3 mm 1 vias
+/M0_ENC_B                    r28   47.2 mm  3 vias ['B', 'F', 'I4'] | r27   82.6 mm 6 vias
+/M0_AL                       r28   46.8 mm  2 vias ['B', 'F'] | r27   53.8 mm 2 vias
+/M0_ENC_A                    r28   46.5 mm  5 vias ['B', 'F', 'I4'] | r27   55.8 mm 3 vias
+/M0_AH                       r28   45.5 mm  5 vias ['B', 'F', 'I4'] | r27   51.1 mm 1 vias
+/M1_BL                       r28   44.6 mm  2 vias ['B', 'F'] | r27   51.2 mm 2 vias
+/GPIO_1_FLT                  r28   42.1 mm  3 vias ['B', 'F'] | r27   55.8 mm 2 vias
+/M0_BL                       r28   42.0 mm  2 vias ['F', 'I4'] | r27   49.4 mm 0 vias
+/M1_AL                       r28   41.0 mm  4 vias ['B', 'F', 'I4'] | r27   47.8 mm 2 vias
+/M1_ENC_Z                    r28   40.9 mm  7 vias ['B', 'F', 'I4'] | r27   56.3 mm 3 vias
+/M0_BH                       r28   40.0 mm  5 vias ['B', 'F', 'I4'] | r27   54.9 mm 2 vias
+/M1_SO1                      r28   39.5 mm  3 vias ['B', 'F', 'I4'] | r27   51.3 mm 3 vias
+/M0_SO1                      r28   38.8 mm  4 vias ['B', 'F', 'I4'] | r27   42.9 mm 5 vias
+/M0_CL                       r28   38.7 mm  3 vias ['B', 'F', 'I4'] | r27   49.9 mm 2 vias
+/GPIO_7_FLT                  r28   38.7 mm  4 vias ['B', 'F', 'I4'] | r27   44.4 mm 2 vias
+/nRST                        r28   38.4 mm  3 vias ['B', 'F', 'I4'] | r27   46.5 mm 1 vias
+/M1_ENC_A                    r28   37.4 mm  5 vias ['B', 'F', 'I4'] | r27   40.1 mm 3 vias
+/M0_CH                       r28   36.6 mm  2 vias ['F', 'I4'] | r27   54.4 mm 2 vias
+/M0_SO2                      r28   36.6 mm  4 vias ['B', 'F', 'I4'] | r27   37.2 mm 3 vias
+/GPIO_2_FLT                  r28   36.6 mm  3 vias ['B', 'F', 'I4'] | r27   43.1 mm 2 vias
+/GPIO_6_FLT                  r28   36.0 mm  3 vias ['B', 'F', 'I4'] | r27   40.0 mm 1 vias
+/GND_EXT                     r28   36.0 mm  3 vias ['B', 'F'] | r27    0.0 mm 0 vias
+/M1_nCS                      r28   35.3 mm  2 vias ['B', 'F'] | r27   42.0 mm 0 vias
+/M1_SO2                      r28   32.4 mm  4 vias ['B', 'F', 'I4'] | r27   50.5 mm 3 vias
+/Motor 1/SH_A                r28   29.6 mm 62 vias ['B', 'F'] | r27   35.2 mm 1 vias
+/Motor 0/SL_C                r28   27.6 mm 21 vias ['F'] | r27   28.4 mm 12 vias
+Net-(U5-SO2)                 r28   27.2 mm  3 vias ['B', 'F'] | r27   28.0 mm 2 vias
+/Motor 0/SP2                 r28   27.0 mm  1 vias ['B', 'F'] | r27   28.8 mm 1 vias
+/GPIO_5                      r28   26.9 mm  3 vias ['F', 'I4'] | r27   32.7 mm 1 vias
+/Motor 0/SH_C                r28   26.3 mm 62 vias ['B', 'F'] | r27   39.8 mm 1 vias
+Net-(U5-SO1)                 r28   26.1 mm  3 vias ['B', 'F', 'I4'] | r27   28.5 mm 1 vias
+/Motor 0/SH_A                r28   25.9 mm 62 vias ['B', 'F'] | r27   30.6 mm 1 vias
+/GPIO_8_FLT                  r28   25.4 mm  2 vias ['B', 'F', 'I4'] | r27   32.0 mm 2 vias
+/Motor 1/GH_A                r28   25.1 mm  0 vias ['F'] | r27   22.9 mm 0 vias
+/Motor 0/GL_C                r28   24.6 mm  0 vias ['F'] | r27   21.8 mm 0 vias
+/Motor 1/SL_C                r28   23.7 mm 21 vias ['F'] | r27   25.3 mm 12 vias
+Net-(U4-SN2)                 r28   23.4 mm  0 vias ['F'] | r27   23.9 mm 0 vias
+/Motor 1/SH_C                r28   22.7 mm 62 vias ['B', 'F'] | r27   24.5 mm 1 vias
+/Motor 1/GL_A                r28   22.5 mm  0 vias ['F'] | r27   16.5 mm 0 vias
+/Motor 1/SP2                 r28   21.5 mm  1 vias ['B', 'F'] | r27   18.1 mm 2 vias
+/Motor 0/GH_A                r28   21.3 mm  0 vias ['F'] | r27   18.8 mm 0 vias
+/Motor 0/GH_C                r28   21.0 mm  0 vias ['F'] | r27   18.6 mm 0 vias
+/VBUS_S                      r28   21.0 mm  2 vias ['B', 'F'] | r27   24.5 mm 3 vias
+/Motor 1/GL_C                r28   20.8 mm  0 vias ['F'] | r27   19.2 mm 0 vias
+Net-(U5-SN2)                 r28   19.4 mm  0 vias ['F'] | r27   19.9 mm 0 vias
+/Motor 1/SH_B                r28   18.4 mm 60 vias ['B', 'F'] | r27   18.8 mm 1 vias
+/USB1_N                      r28   18.1 mm  2 vias ['B', 'F'] | r27   24.5 mm 0 vias
+GVDD_M0                      r28   17.9 mm  1 vias ['B', 'F'] | r27    0.0 mm 0 vias
+/Motor 0/GL_A                r28   17.6 mm  0 vias ['F'] | r27   15.0 mm 0 vias
+/Motor 1/GH_C                r28   17.4 mm  0 vias ['F'] | r27   20.0 mm 2 vias
+GVDD_M1                      r28   17.2 mm  2 vias ['B', 'F', 'I4'] | r27    0.0 mm 0 vias
+Net-(U2A-PH1-OSC_OUT(PH1))   r28   17.1 mm  2 vias ['B', 'F'] | r27   17.6 mm 1 vias
+/Motor 0/SL_B                r28   15.8 mm 21 vias ['F'] | r27   15.7 mm 12 vias
+/USB1_P                      r28   15.4 mm  2 vias ['B', 'F'] | r27   27.6 mm 2 vias
+Net-(J29-Pin_3)              r28   15.4 mm  2 vias ['B', 'F'] | r27    0.0 mm 0 vias
+/Motor 0/SP1                 r28   14.7 mm  3 vias ['B', 'F'] | r27   19.5 mm 3 vias
+/Motor 0/SH_B                r28   14.7 mm 60 vias ['B', 'F'] | r27   17.3 mm 1 vias
+/Motor 1/G_QH_C              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 0/G_QH_B              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 0/G_QH_A              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 0/G_QH_C              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 1/G_QH_B              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 1/G_QH_A              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 1/SP1                 r28   14.5 mm  3 vias ['B', 'F'] | r27   17.0 mm 3 vias
+/Motor 1/G_QL_B              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 1/G_QL_C              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 1/G_QL_A              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 0/G_QL_A              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 0/G_QL_C              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/Motor 0/G_QL_B              r28   14.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+/VBUS_USB                    r28   14.1 mm  1 vias ['B', 'F'] | r27    0.0 mm 0 vias
+/Motor 1/GH_B                r28   14.0 mm  0 vias ['F'] | r27   11.8 mm 0 vias
+Net-(U4-SO1)                 r28   13.1 mm  2 vias ['B', 'F', 'I4'] | r27   15.5 mm 1 vias
+Net-(U4-SO2)                 r28   13.0 mm  1 vias ['B', 'F'] | r27   14.2 mm 1 vias
+/Motor 0/GL_B                r28   12.7 mm  0 vias ['F'] | r27    9.7 mm 0 vias
+Net-(R5-0-Pad1)              r28   12.5 mm  1 vias ['B', 'F'] | r27   11.9 mm 1 vias
+/Motor 1/SL_B                r28   12.1 mm 21 vias ['F'] | r27   13.4 mm 12 vias
+Net-(U4-SN1)                 r28   11.9 mm  2 vias ['B', 'F'] | r27   18.6 mm 2 vias
+Net-(U5-SN1)                 r28   11.5 mm  2 vias ['B', 'F'] | r27   15.5 mm 2 vias
+/CAN_L                       r28   11.3 mm  1 vias ['B', 'F'] | r27   14.1 mm 1 vias
+Net-(U2A-PH0-OSC_IN(PH0))    r28   10.6 mm  2 vias ['B', 'F'] | r27   12.0 mm 1 vias
+/Motor 0/GH_B                r28    9.9 mm  0 vias ['F'] | r27    9.3 mm 0 vias
+/Motor 1/GL_B                r28    9.4 mm  0 vias ['F'] | r27    8.7 mm 0 vias
+Net-(J2-Pad5)                r28    9.2 mm  0 vias ['F'] | r27   10.1 mm 0 vias
+Net-(J29-Pin_2)              r28    9.1 mm  2 vias ['B', 'F'] | r27    0.0 mm 0 vias
+Net-(J2-Pad3)                r28    8.0 mm  1 vias ['B', 'F'] | r27    8.2 mm 0 vias
+/CAN_H                       r28    7.6 mm  0 vias ['B'] | r27    9.4 mm 0 vias
+/SWDIO                       r28    6.7 mm  0 vias ['F'] | r27    7.6 mm 0 vias
+/GPIO_1                      r28    5.9 mm  1 vias ['B', 'I4'] | r27    7.8 mm 0 vias
+/GPIO_2                      r28    5.3 mm  1 vias ['B', 'I4'] | r27    7.3 mm 0 vias
+/GPIO_7                      r28    5.3 mm  0 vias ['B'] | r27    7.1 mm 0 vias
+Net-(U2A-VCAP_2)             r28    5.1 mm  1 vias ['B', 'F'] | r27    4.4 mm 1 vias
+/USB2_P                      r28    5.0 mm  2 vias ['B', 'F'] | r27    0.0 mm 0 vias
+/USB2_N                      r28    4.9 mm  0 vias ['B'] | r27    0.0 mm 0 vias
+/GPIO_6                      r28    4.8 mm  0 vias ['B'] | r27    6.7 mm 0 vias
+Net-(U2A-PC10)               r28    4.5 mm  0 vias ['F'] | r27    4.5 mm 0 vias
+Net-(U5-DTC)                 r28    4.5 mm  1 vias ['B', 'F'] | r27    6.4 mm 1 vias
+Net-(L1-Pad1)                r28    4.5 mm  0 vias ['B'] | r27    5.2 mm 0 vias
+Net-(L1-Pad2)                r28    4.5 mm  0 vias ['B'] | r27    5.1 mm 0 vias
+Net-(U2A-PC11)               r28    4.1 mm  0 vias ['F'] | r27    4.1 mm 0 vias
+Net-(U4-SS_TR)               r28    3.9 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+Net-(U2A-PC12)               r28    3.9 mm  0 vias ['F'] | r27    4.4 mm 0 vias
+Net-(U5-CP2)                 r28    3.7 mm  1 vias ['B', 'F'] | r27    4.3 mm 1 vias
+/Motor 1/SN2                 r28    3.6 mm  1 vias ['B', 'F'] | r27    3.9 mm 1 vias
+/USB_SEL                     r28    3.4 mm  1 vias ['B', 'F'] | r27    0.0 mm 0 vias
+Net-(U2A-VCAP_1)             r28    3.3 mm  1 vias ['B', 'F'] | r27    4.1 mm 1 vias
+/SWCLK                       r28    3.3 mm  0 vias ['F'] | r27    3.6 mm 0 vias
+Net-(U5-CP1)                 r28    3.2 mm  1 vias ['B', 'F'] | r27    4.1 mm 1 vias
+Net-(U2A-PC13)               r28    3.1 mm  0 vias ['F'] | r27    3.2 mm 0 vias
+Net-(U4-COMP)                r28    2.9 mm  1 vias ['B', 'F'] | r27    4.3 mm 1 vias
+Net-(U4-CP2)                 r28    2.9 mm  1 vias ['B', 'F'] | r27    3.8 mm 1 vias
+Net-(U4-RT_CLK)              r28    2.8 mm  1 vias ['B', 'F'] | r27    3.6 mm 1 vias
+Net-(U4-VSENSE)              r28    2.7 mm  1 vias ['B', 'F'] | r27    4.7 mm 1 vias
+Net-(U5-BST_A)               r28    2.5 mm  1 vias ['B', 'F'] | r27    6.7 mm 1 vias
+Net-(U4-BST_A)               r28    2.5 mm  1 vias ['B', 'F'] | r27    3.4 mm 1 vias
+/Motor 1/SN1                 r28    2.4 mm  1 vias ['B', 'F'] | r27    4.0 mm 1 vias
+/Motor 0/SN2                 r28    2.4 mm  1 vias ['B', 'F'] | r27    4.0 mm 1 vias
+/Motor 0/SN1                 r28    2.4 mm  1 vias ['B', 'F'] | r27    4.0 mm 1 vias
+Net-(U5-BST_B)               r28    2.4 mm  1 vias ['B', 'F'] | r27    3.0 mm 1 vias
+Net-(U4-BST_B)               r28    2.4 mm  1 vias ['B', 'F'] | r27    2.9 mm 1 vias
+Net-(U4-BST_C)               r28    2.3 mm  1 vias ['B', 'F'] | r27    6.0 mm 1 vias
+Net-(U5-BST_C)               r28    2.3 mm  1 vias ['B', 'F'] | r27    6.1 mm 1 vias
+Net-(LED1-PadK)              r28    2.3 mm  1 vias ['B', 'F'] | r27    3.3 mm 1 vias
+/GPIO_8                      r28    2.3 mm  0 vias ['B'] | r27    4.5 mm 0 vias
+Net-(U4-DTC)                 r28    2.3 mm  1 vias ['B', 'F'] | r27    1.9 mm 1 vias
+Net-(U5-AVDD)                r28    2.2 mm  1 vias ['B', 'F'] | r27    1.6 mm 1 vias
+Net-(U4-BST_BK)              r28    2.1 mm  1 vias ['B', 'F'] | r27    3.0 mm 1 vias
+Net-(U4-AVDD)                r28    1.9 mm  1 vias ['B', 'F'] | r27    1.8 mm 1 vias
+Net-(J1-CC1)                 r28    1.9 mm  0 vias ['B'] | r27    2.8 mm 0 vias
+Net-(C27-Pad1)               r28    1.8 mm  0 vias ['B'] | r27    2.6 mm 0 vias
+/5V_M0                       r28    1.6 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+Net-(C28-Pad1)               r28    1.6 mm  1 vias ['F'] | r27   13.2 mm 3 vias
+Net-(U4-DVDD)                r28    1.6 mm  1 vias ['B', 'F'] | r27    2.5 mm 1 vias
+Net-(U4-CP1)                 r28    1.5 mm  1 vias ['B', 'F'] | r27    2.7 mm 1 vias
+/5V_M1                       r28    1.5 mm  0 vias ['F'] | r27    0.0 mm 0 vias
+Net-(U5-DVDD)                r28    1.4 mm  1 vias ['B', 'F'] | r27    2.7 mm 1 vias
+Net-(C89-Pad1)               r28    1.3 mm  0 vias ['F'] | r27    3.9 mm 0 vias
+Net-(U2A-PA2)                r28    0.9 mm  0 vias ['F'] | r27    1.9 mm 0 vias
+Net-(J1-CC2)                 r28    0.8 mm  0 vias ['B'] | r27    4.1 mm 0 vias
+Net-(U2A-PC14-OSC32_IN(PC14)) r28    0.8 mm  0 vias ['F'] | r27    2.0 mm 0 vias
+Net-(C69-Pad2)               r28    0.8 mm  0 vias ['B'] | r27    1.9 mm 0 vias
+Net-(C64-Pad2)               r28    0.7 mm  0 vias ['B'] | r27    1.8 mm 0 vias
+Net-(C66-Pad2)               r28    0.6 mm  0 vias ['B'] | r27    1.6 mm 0 vias
+Net-(C67-Pad2)               r28    0.6 mm  0 vias ['B'] | r27    1.7 mm 0 vias
+Net-(U2A-PA3)                r28    0.5 mm  0 vias ['F'] | r27    1.7 mm 0 vias
+Net-(C63-Pad2)               r28    0.5 mm  0 vias ['B'] | r27    1.4 mm 0 vias

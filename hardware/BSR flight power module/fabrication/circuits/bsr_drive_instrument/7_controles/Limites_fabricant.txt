@@ -1,0 +1,20 @@
+Limites publiées par PCBWay pour un cuivre de 70 µm. « Difficulté moyenne » est leur niveau intermédiaire, facturé un peu plus. J1 : les languettes sont des trous oblongs, d'où l'anneau négatif calculé sur leur grand axe.
+
+== r27.kicad_pcb
+piste la plus fine : dehors 0.2 mm, dedans 0.2 mm ; sous 0,178 dehors : 0, sous 0,152 dedans : 0
+perçages métallisés : {0.25: 1, 0.3: 447, 0.35: 148, 0.4: 116, 0.7112: 15, 0.8128: 12, 0.9: 26, 1.3: 2, 1.4: 2, 1.7: 2, 3.4: 2, 4.5: 6, 6.2: 6} ; non métallisés : {0.65: 2, 3.4: 11}
+collerette des vias : {0.125: 1, 0.15: 159, 0.175: 15, 0.2: 411, 0.25: 126, 0.279: 15} ; 567 sur 727 au niveau normal (7 mil), 159 au niveau « difficulté moyenne » (6 mil), 1 en dessous
+collerette des trous de composants : mini (-0.35, 'J1')
+trou à trou via-via              mini 0.200 mm ; sous la limite de 0.279 : 161 [(0.2, 'SL_C_3', 'SL_C_3', (11.9, 30.99)), (0.2, 'SL_C_3', 'SL_C_3', (11.9, 30.99)), (0.2, 'SL_C_3', 'SL_C_3', (11.9, 30.99)), (0.2, 'SL_C_3', 'SL_C_3', (11.9, 30.99)), (0.2, 'SL_C_3', 'SL_C_3', (12.4, 31.49)), (0.2, 'SL_C_3', 'SL_C_3', (12.4, 31.49)), (0.2, 'SL_C_3', 'SL_C_3', (12.4, 31.49)), (0.2, 'SL_C_3', 'SL_C_3', (11.4, 30.49)), (0.2, 'SL_C_3', 'SL_C_3', (11.4, 30.49)), (0.2, 'SL_C_3', 'SL_C_3', (12.4, 30.99)), (0.2, 'SL_C_3', 'SL_C_3', (11.4, 31.49)), (0.2, 'SL_C_3', 'SL_C_3', (11.4, 31.49))]
+trou à trou via-composant        mini 0.576 mm ; sous la limite de 0.406 : 0 []
+trou à trou composant-composant  mini 0.805 mm ; sous la limite de 0.406 : 0 []
+cuivre au bord mini 0.251 ('In1.Cu', 'GND')
+== bsr_drive_instrument.kicad_pcb
+piste la plus fine : dehors 0.2 mm, dedans 0.2 mm ; sous 0,178 dehors : 0, sous 0,152 dedans : 0
+perçages métallisés : {0.3: 1991, 0.8128: 12, 0.95: 5, 1.0: 19, 1.4: 2, 1.7: 2} ; non métallisés : {0.65: 2, 3.4: 10, 5.2: 6, 6.2: 6}
+collerette des vias : {0.15: 728, 0.175: 1255} ; 1255 sur 1983 au niveau normal (7 mil), 728 au niveau « difficulté moyenne » (6 mil), 0 en dessous
+collerette des trous de composants : mini (-0.35, 'J1')
+trou à trou via-via              mini 0.320 mm ; sous la limite de 0.279 : 0 []
+trou à trou via-composant        mini 0.449 mm ; sous la limite de 0.406 : 0 []
+trou à trou composant-composant  mini 0.500 mm ; sous la limite de 0.406 : 0 []
+cuivre au bord mini 0.31 ('B.Cu', '/M0_SO1')

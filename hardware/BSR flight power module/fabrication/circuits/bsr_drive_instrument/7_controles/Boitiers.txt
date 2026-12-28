@@ -1,0 +1,73 @@
+Longueur de la pièce annoncée par sa référence, face aux pastilles de la carte.
+
+257 composants, 70 couples référence et empreinte, écarts : 0
+  5.0SMDJ51A                 D_SMC                                                          pièce 7.9 mm ; pastilles de 4.3 à 9.3 mm
+  746600430                  REDCUBE_746600430_M4                                           pièce — mm ; 2 contacts
+  7466005R                   REDCUBE_7466005R_M5                                            pièce — mm ; 2 contacts
+  A6H-2101                   SW_DIP_SPSTx02_Slide_Omron_A6H-2101_W6.15mm_P1.27mm            pièce — mm ; 4 contacts
+  ABM3B-8.000MHZ-10-D1G-T    DFN220P320X110-4N                                              pièce 5.0 mm ; 3 contacts
+  AZ1117CH-3.3TRG1           SOT223                                                         pièce 6.7 mm ; 4 contacts
+  B5B-EH-A(LF)(SN)           JST_EH_B5B-EH-A_1x05_P2.50mm_Vertical                          pièce — mm ; 5 contacts
+  B6B-PH-K-S(LF)(SN)         CONN_B6B-PH-K-S_JST                                            pièce 14.0 mm ; 6 contacts
+  BM04B-GHS-TBT(LF)(SN)(N)   JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical                 pièce — mm ; 5 contacts
+  CL32Y106KCV6PNE            CAPC3225X280N                                                  pièce 3.2 mm ; pastilles de 1.42 à 4.02 mm
+  CL32Y106KCV6PNE            C_1210_3225Metric                                              pièce 3.2 mm ; pastilles de 1.8 à 4.1 mm
+  CRCW08052R20FKEAHP         R_0805_2012Metric                                              pièce 2.0 mm ; pastilles de 0.8 à 2.85 mm
+  CRCW120647K0FKEA           RESC3216X60N                                                   pièce 3.2 mm ; pastilles de 1.95 à 4.05 mm
+  CSS2H-2512R-L500F          RESC6430X80N                                                   pièce 6.4 mm ; pastilles de 3.8 à 7.2 mm
+  DRV8301DCA                 TSSOP50P810X120_HS-57N                                         pièce 14.0 mm ; 57 contacts
+  EEHZV1J101UP               CP_Elec_10x10.5                                                pièce 10.3 mm ; pastilles de 4.0 à 12.8 mm
+  ESD7004MUTAG               UDFN10_CASE_517BB                                              pièce 2.5 mm ; 10 contacts
+  ESDA6V1BC6                 SOT95P280X145-6N                                               pièce 2.9 mm ; 6 contacts
+  GCM1885C2A271FA16D         GCM188                                                         pièce 1.6 mm ; pastilles de 0.6 à 2.2 mm
+  GCM1885C2A820JA16D         CAPC1608X09L                                                   pièce 1.6 mm ; pastilles de 0.6 à 2.0 mm
+  GCM188R72A103KA37D         CAPC1608X90N                                                   pièce 1.6 mm ; pastilles de 0.65 à 2.15 mm
+  GRJ31CC72A475KE01K         C_1206_3216Metric                                              pièce 3.2 mm ; pastilles de 1.8 à 4.1 mm
+  GRJ31CC72A475KE01K         GRJ31CC72A475KE01K                                             pièce 3.2 mm ; pastilles de 2.0 à 4.4 mm
+  GRM155R70J105KA12D         CAPC1005X55N                                                   pièce 1.0 mm ; pastilles de 0.32 à 1.4 mm
+  GRM1885C1H102JA01D         CAPC1608X90N                                                   pièce 1.6 mm ; pastilles de 0.65 à 2.15 mm
+  GRM1885C1H120JA01D         CAPC1608X90N                                                   pièce 1.6 mm ; pastilles de 0.65 à 2.15 mm
+  GRM1885C1H222JA01D         CAPC1608X09L                                                   pièce 1.6 mm ; pastilles de 0.6 à 2.0 mm
+  GRM1885C1H222JA01D         CAPC1608X90N                                                   pièce 1.6 mm ; pastilles de 0.65 à 2.15 mm
+  GRM1885C1H472JA01D         CAPC1608X09L                                                   pièce 1.6 mm ; pastilles de 0.6 à 2.0 mm
+  GRM1885C2A222JA01D         C_0603_1608Metric                                              pièce 1.6 mm ; pastilles de 0.65 à 2.45 mm
+  GRM188R71A225KE15D         CAPC1608X09L                                                   pièce 1.6 mm ; pastilles de 0.6 à 2.0 mm
+  GRM188R71A225KE15D         CAPC1608X90N                                                   pièce 1.6 mm ; pastilles de 0.65 à 2.15 mm
+  GRM188R71E105KA12D         CAPC1608X09L                                                   pièce 1.6 mm ; pastilles de 0.6 à 2.0 mm
+  GRM188R71H224KAC4D         CAPC1608X09L                                                   pièce 1.6 mm ; pastilles de 0.6 à 2.0 mm
+  GRM188R72A104KA35D         CAPC1608X09L                                                   pièce 1.6 mm ; pastilles de 0.6 à 2.0 mm
+  GRM188R72A104KA35D         C_0603_1608Metric                                              pièce 1.6 mm ; pastilles de 0.65 à 2.45 mm
+  GRM188R72A223KAC4D         CAPC1608X09L                                                   pièce 1.6 mm ; pastilles de 0.6 à 2.0 mm
+  LP5907MFX-3.3/NOPB         SOT23-5                                                        pièce 2.9 mm ; 5 contacts
+  LTST-C190KGKT              LED-0603-GREEN                                                 pièce 1.6 mm ; pastilles de 0.9 à 2.5 mm
+  MAX803SEXR+T               SOT65P210X110-3N                                               pièce 2.1 mm ; 3 contacts
+  MBR1H100SFT3G              D_SOD-123F_AK                                                  pièce 3.5 mm ; pastilles de 1.7 à 3.9 mm
+  MCZ1210AH900L2TA0G         MCZ1210AH_L2_TDK                                               pièce 1.25 mm ; 4 contacts
+  MF-PSMF050X-2              Fuse_0805_2012Metric                                           pièce 2.0 mm ; pastilles de 0.9 à 2.85 mm
+  NCU15XH103F6SRC            RESC1005X40N                                                   pièce 1.0 mm ; pastilles de 0.4 à 1.6 mm
+  NTMFS2D1N08XT1G            SO8FL                                                          pièce 6.15 mm ; 3 contacts
+  PMEG3005EL,315             D_SOD-882                                                      pièce 1.0 mm ; 2 contacts
+  RC0402FR-0718RL            R_0402_1005Metric                                              pièce 1.0 mm ; pastilles de 0.48 à 1.56 mm
+  RC0603FR-07100KL           RESC1608X06L                                                   pièce 1.6 mm ; pastilles de 0.6 à 1.9 mm
+  RC0603FR-0710KL            RESC1608X06L                                                   pièce 1.6 mm ; pastilles de 0.6 à 1.9 mm
+  RC0603FR-0710KL            RESC1608X55N                                                   pièce 1.6 mm ; pastilles de 0.8 à 2.6 mm
+  RC0603FR-0710KL            R_0603_1608Metric                                              pièce 1.6 mm ; pastilles de 0.48 à 1.56 mm
+  RC0603FR-07120RL           RESC1608X55N                                                   pièce 1.6 mm ; pastilles de 0.8 à 2.6 mm
+  RC0603FR-0715KL            R_0603_1608Metric                                              pièce 1.6 mm ; pastilles de 0.48 à 1.56 mm
+  RC0603FR-07180KL           RESC1608X06L                                                   pièce 1.6 mm ; pastilles de 0.6 à 1.9 mm
+  RC0603FR-0718KL            RESC1608X55N                                                   pièce 1.6 mm ; pastilles de 0.8 à 2.6 mm
+  RC0603FR-071KL             RESC1608X55N                                                   pièce 1.6 mm ; pastilles de 0.8 à 2.6 mm
+  RC0603FR-07220KL           RESC1608X55N                                                   pièce 1.6 mm ; pastilles de 0.8 à 2.6 mm
+  RC0603FR-0722RL            RESC1608X06L                                                   pièce 1.6 mm ; pastilles de 0.6 à 1.9 mm
+  RC0603FR-0722RL            RESC1608X55N                                                   pièce 1.6 mm ; pastilles de 0.8 à 2.6 mm
+  RC0603FR-07330RL           RESC1608X06L                                                   pièce 1.6 mm ; pastilles de 0.6 à 1.9 mm
+  RC0603FR-073K3L            RESC1608X06L                                                   pièce 1.6 mm ; pastilles de 0.6 à 1.9 mm
+  RC0603FR-0747KL            RESC1608X55N                                                   pièce 1.6 mm ; pastilles de 0.8 à 2.6 mm
+  RC0603FR-075K1L            RESC1608X55N                                                   pièce 1.6 mm ; pastilles de 0.8 à 2.6 mm
+  SRR6038-220Y               SRR6038220Y                                                    pièce 6.8 mm ; pastilles de 2.1 à 7.3 mm
+  STM32F405RGT6              STM-LQFP64_N                                                   pièce 12.0 mm ; 64 contacts
+  SZNUP2105LT1G              SOT96P237X111-3N                                               pièce 2.9 mm ; 3 contacts
+  T495C686M016ATE250         CAPCP6032X28N                                                  pièce 6.0 mm ; pastilles de 2.5 à 7.0 mm
+  TCAN3413DR                 SOIC127P600X175-8N                                             pièce 6.0 mm ; 8 contacts
+  TS3USB30EDGSR              VSSOP-10_3x3mm_P0.5mm                                          pièce — mm ; 10 contacts
+  UJ20-C-H-G-SMT-4-P16-TR    SAMESKY_UJ20-C-H-G-SMT-4-P16-TR                                pièce — mm ; 17 contacts

@@ -1,0 +1,24 @@
+r27 : 8 x EEHZC1J560P (56 µF, 30 mΩ, 1,4 A)
+   30 A eff. à pleine modulation (hélice) : ondulation 16 A un moteur, 18 A deux moteurs ; par condensateur 1.9 et 2.3 A (162 % de 1.4 A) ; pire modulation, même courant 2.4 A (m = 0.3) ; céramiques 6.7 A
+   40 A eff. à pleine modulation (hélice) : ondulation 21 A un moteur, 24 A deux moteurs ; par condensateur 2.6 et 3.0 A (216 % de 1.4 A) ; pire modulation, même courant 3.1 A (m = 0.3) ; céramiques 8.9 A
+   50 A eff. à pleine modulation (hélice) : ondulation 26 A un moteur, 31 A deux moteurs ; par condensateur 3.2 et 3.8 A (270 % de 1.4 A) ; pire modulation, même courant 3.9 A (m = 0.3) ; céramiques 11.1 A
+   55 A eff. à pleine modulation (hélice) : ondulation 29 A un moteur, 34 A deux moteurs ; par condensateur 3.6 et 4.2 A (297 % de 1.4 A) ; pire modulation, même courant 4.3 A (m = 0.3) ; céramiques 12.2 A
+   61 A eff. à pleine modulation (hélice) : ondulation 32 A un moteur, 37 A deux moteurs ; par condensateur 4.0 et 4.6 A (329 % de 1.4 A) ; pire modulation, même courant 4.8 A (m = 0.3) ; céramiques 13.5 A
+8 x EEHZV1J101U (100 µF, 17 mΩ, 3,0 A à 135 °C)
+   30 A eff. à pleine modulation (hélice) : ondulation 16 A un moteur, 18 A deux moteurs ; par condensateur 2.0 et 2.4 A (79 % de 3.0 A) ; pire modulation, même courant 2.5 A (m = 0.3) ; céramiques 8.2 A
+   40 A eff. à pleine modulation (hélice) : ondulation 21 A un moteur, 24 A deux moteurs ; par condensateur 2.7 et 3.2 A (105 % de 3.0 A) ; pire modulation, même courant 3.3 A (m = 0.3) ; céramiques 10.9 A
+   50 A eff. à pleine modulation (hélice) : ondulation 26 A un moteur, 31 A deux moteurs ; par condensateur 3.3 et 3.9 A (131 % de 3.0 A) ; pire modulation, même courant 4.1 A (m = 0.3) ; céramiques 13.6 A
+   55 A eff. à pleine modulation (hélice) : ondulation 29 A un moteur, 34 A deux moteurs ; par condensateur 3.7 et 4.3 A (145 % de 3.0 A) ; pire modulation, même courant 4.5 A (m = 0.3) ; céramiques 15.0 A
+   61 A eff. à pleine modulation (hélice) : ondulation 32 A un moteur, 37 A deux moteurs ; par condensateur 4.1 et 4.8 A (160 % de 3.0 A) ; pire modulation, même courant 5.0 A (m = 0.3) ; céramiques 16.6 A
+10 x EEHZV1J101U
+   30 A eff. à pleine modulation (hélice) : ondulation 16 A un moteur, 18 A deux moteurs ; par condensateur 1.6 et 1.9 A (64 % de 3.0 A) ; pire modulation, même courant 2.0 A (m = 0.3) ; céramiques 8.1 A
+   40 A eff. à pleine modulation (hélice) : ondulation 21 A un moteur, 24 A deux moteurs ; par condensateur 2.2 et 2.6 A (85 % de 3.0 A) ; pire modulation, même courant 2.7 A (m = 0.3) ; céramiques 10.9 A
+   50 A eff. à pleine modulation (hélice) : ondulation 26 A un moteur, 31 A deux moteurs ; par condensateur 2.7 et 3.2 A (106 % de 3.0 A) ; pire modulation, même courant 3.3 A (m = 0.3) ; céramiques 13.6 A
+   55 A eff. à pleine modulation (hélice) : ondulation 29 A un moteur, 34 A deux moteurs ; par condensateur 3.0 et 3.5 A (117 % de 3.0 A) ; pire modulation, même courant 3.7 A (m = 0.3) ; céramiques 14.9 A
+   61 A eff. à pleine modulation (hélice) : ondulation 32 A un moteur, 37 A deux moteurs ; par condensateur 3.3 et 3.9 A (130 % de 3.0 A) ; pire modulation, même courant 4.1 A (m = 0.3) ; céramiques 16.6 A
+12 x EEHZV1J101U
+   30 A eff. à pleine modulation (hélice) : ondulation 16 A un moteur, 18 A deux moteurs ; par condensateur 1.4 et 1.6 A (54 % de 3.0 A) ; pire modulation, même courant 1.7 A (m = 0.3) ; céramiques 8.1 A
+   40 A eff. à pleine modulation (hélice) : ondulation 21 A un moteur, 24 A deux moteurs ; par condensateur 1.8 et 2.1 A (71 % de 3.0 A) ; pire modulation, même courant 2.2 A (m = 0.3) ; céramiques 10.9 A
+   50 A eff. à pleine modulation (hélice) : ondulation 26 A un moteur, 31 A deux moteurs ; par condensateur 2.3 et 2.7 A (89 % de 3.0 A) ; pire modulation, même courant 2.8 A (m = 0.3) ; céramiques 13.6 A
+   55 A eff. à pleine modulation (hélice) : ondulation 29 A un moteur, 34 A deux moteurs ; par condensateur 2.5 et 2.9 A (98 % de 3.0 A) ; pire modulation, même courant 3.1 A (m = 0.3) ; céramiques 14.9 A
+   61 A eff. à pleine modulation (hélice) : ondulation 32 A un moteur, 37 A deux moteurs ; par condensateur 2.8 et 3.3 A (109 % de 3.0 A) ; pire modulation, même courant 3.4 A (m = 0.3) ; céramiques 16.6 A

@@ -1,5 +1,7 @@
 # Dossier de fabrication — instrument de vol KHEPRI (r27)
 
+> **BSR Drive en r28 (28 décembre 2026).** La r27 de cette carte ne doit pas être fabriquée ; la r28 la remplace : [`circuits/bsr_drive_instrument/`](circuits/bsr_drive_instrument/LISEZMOI.md). Le reste du dossier est en r27. La maquette 3D, l'animation et l'assemblage STEP montrent encore l'ancienne carte. J29 est déplacé de 18 mm : le faisceau W05 garde sa longueur, son tracé 3D n'est pas refait.
+
 25 décembre 2026. Tout ce qu'il faut pour commander, imprimer, plier, câbler et monter un exemplaire. **Ce dossier fait foi** : si un README de carte dit autre chose plus bas dans son historique, c'est ici qu'est l'état à fabriquer.
 
 > **Prototype, jamais monté.** Les pièces ont été vérifiées ensemble en 3D et les cartes par le contrôle de règles de KiCad. Rien n'a encore été fabriqué ni mis sous tension. Faire relire par une personne qualifiée avant de commander, puis avant toute mise sous 48 V et tout usage en vol.
@@ -8,7 +10,7 @@
 
 | Dossier | À qui | Quoi demander |
 |---|---|---|
-| [`circuits/`](circuits/LISEZMOI.md) | fabricant de circuits (JLCPCB, PCBWay, Eurocircuits…) | 6 cartes : un `.zip` de gerbers, une nomenclature et un fichier de placement par carte. Épaisseurs et cuivres dans le LISEZMOI |
+| [`circuits/`](circuits/LISEZMOI.md) | fabricant de circuits (JLCPCB, PCBWay, Eurocircuits…) | 6 cartes : un `.zip` de gerbers, une nomenclature et un fichier de placement par carte. BSR Drive : PCBWay, pas JLCPCB. Épaisseurs et cuivres dans le LISEZMOI |
 | [`tolerie_et_cuivre/`](tolerie_et_cuivre) | tôlier (découpe laser et pliage) | 2 tôles alu 5754 de 1 mm ; 2 barrettes DC en cuivre de 3 mm, 6 barrettes de phase en cuivre de 2 mm (3 formes), 6 entretoises cuivre et 6 écrous à collet (tournés). Développés DXF, STEP et plan coté |
 | [`usinage/`](usinage) | usineur | 1 dissipateur aluminium, 3 traversées pneumatiques en laiton |
 | [`impression_3d/`](impression_3d/LISEZMOI.md) | service d'impression, ou votre imprimante | 19 pièces, STL et STEP |
@@ -32,7 +34,7 @@
 
 ## Ce qui a été vérifié
 
-- 6 cartes : 0 erreur de règles, 0 liaison manquante ; schéma et circuit identiques sur les 4 cartes qui ont un schéma KiCad.
+- 6 cartes : 0 erreur de règles, 0 liaison manquante ; schéma et circuit identiques sur les 5 cartes qui ont un schéma KiCad.
 - Gerbers relus par un second logiciel : contours, couches et perçages cohérents.
 - Taille et tension de chaque composant comparées à son empreinte et à son rail.
 - Distance entre toutes les pièces nues de potentiels différents (barrettes, écrous, vis, châssis) : 1,9 mm au moins.
@@ -42,10 +44,10 @@
 
 ## Ce qui n'a pas été vérifié
 
-- **Puissance de 6 kW, échauffement, courant ondulé des condensateurs** : à mesurer au banc, en montant par paliers. Les prises SurLok sont données pour 70 A, les bornes M5 soudées sur la BSR Drive aussi (r23). À 3 kW par moteur il passe environ 61 A : la marge est faible, mesurer l'échauffement avant de tenir cette puissance.
+- **Puissance de 6 kW, échauffement, courant ondulé des condensateurs** : à mesurer au banc, en montant par paliers. Les prises SurLok sont données pour 70 A, les bornes M5 soudées sur la BSR Drive aussi (r23). À 3 kW par moteur il passe environ 61 A : la marge est faible, mesurer l'échauffement avant de tenir cette puissance. Pour la BSR Drive r28, le calcul donne 55 A en continu à 25 °C d'air ; à 61 A, une borne de bus et les condensateurs dépassent leur limite.
 - Compatibilité électromagnétique, vibrations, tenue mécanique, étanchéité.
 - Hauteurs réelles des connecteurs accouplés, à mesurer sur les premières pièces.
-- La PMP et la BSR Drive n'ont pas de schéma KiCad : leur contrôle porte sur la liste de connexions reprise d'Altium.
+- La PMP n'a pas de schéma KiCad : son contrôle porte sur la liste de connexions reprise d'Altium.
 - `NTMFS6H836NL` (carte de contrôle) : caractéristiques à relire sur la fiche du fabricant.
 
 ## Refaire les fichiers

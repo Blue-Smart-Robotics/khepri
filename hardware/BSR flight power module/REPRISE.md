@@ -1,6 +1,6 @@
 # Reprendre l'instrument de vol KHEPRI
 
-État au 25 décembre 2026, révision **r27**. Cette page suffit pour repartir sans l'historique des conversations. L'instrument n'a jamais été fabriqué ni mis sous tension : tout ce qui suit est vérifié par calcul seulement.
+État au 25 décembre 2026, révision **r27** ; BSR Drive en **r28** le 28 décembre. Cette page suffit pour repartir sans l'historique des conversations. L'instrument n'a jamais été fabriqué ni mis sous tension : tout ce qui suit est vérifié par calcul seulement.
 
 ## Où est quoi
 
@@ -21,12 +21,12 @@
 - Coupure sous une vraie garde **MS25224-1** : fermée = MARCHE, ouverte = coupure possible. Inverseur C&K 7101T sous un socle imprimé, relié aux trous SW103 par 3 fils (W21).
 - Ventilateur : **80 × 25 mm, 24 V, 4 fils, fiche XH** (GDSTIME). J25 de la carte de contrôle : 1 noir, 2 rouge +24 V, 3 jaune, 4 bleu (1 et 2 échangés en r27).
 - Le levier sous la garde rouge envoie une trame CAN. La coupure physique (contacteur) sera ailleurs dans le planeur.
-- Bornes de phase de la BSR Drive en M5, 70 A. Les vias serrés de cette carte restent tels quels.
+- Bornes de phase de la BSR Drive en M5, 70 A.
+- BSR Drive **r28** : 6 couches, chez PCBWay. Ne pas revenir à la r27, qui ne peut être ni montée ni démarrée ([pourquoi](fabrication/circuits/bsr_drive_instrument/LISEZMOI.md)). Pâte thermique sous les transistors, précharge du planeur pour 1 200 µF.
 - Tableau de bord : un simple trou de Ø 80 et 4 trous Ø 4,3. Le bouton se clipse en dernier, par l'avant.
 - La carte microSD sort par une encoche de la bague, à un seul angle (trait en haut), au sol. La pile CR1220 n'est plus accessible une fois l'écran collé.
 - Chaque faisceau est une pièce unique ; un seul haut-parleur du commerce.
 - La tôle du bas est une seule feuille, joues de l'encoche comprises.
-- Ne jamais brancher en même temps la prise USB J1 de la BSR Drive et le câble de J29.
 - La carte Altium d'origine (`bsr-drive/`, sous-module) sert de référence et ne se modifie pas.
 - Les scripts de `retouches_r21/` et des dossiers `outils*/` des cartes sont déjà appliqués : ne pas les relancer.
 
@@ -39,7 +39,7 @@
 5. Faire relire le dossier par une personne qualifiée.
 6. Faire plier une première tôle du bas et l'essayer avec une prise : 0,4 mm de jeu à l'avant.
 7. Dessiner la patte de l'appui arrière (1,7 kg, 235 mm derrière le tableau).
-8. Côté planeur : fusible principal, précharge et coupure câblée en dur ([étape 14 de la notice](fabrication/montage/NOTICE_DE_MONTAGE.md)).
+8. Côté planeur : fusible principal, précharge (1 200 µF : 22 à 47 Ω, 0,3 s au moins) et coupure câblée en dur ([étape 14 de la notice](fabrication/montage/NOTICE_DE_MONTAGE.md)).
 9. Logiciel : `PMP_CHG_EN` (IO12) haut = charge permise, bas par défaut ; chien de garde de la BSR Drive ; courant limité à 50 A efficaces aux premiers essais.
 
 ## Remettre l'atelier en route

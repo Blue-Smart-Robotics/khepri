@@ -1,0 +1,55 @@
+== 40 A efficaces sur les deux moteurs, air à 40 °C, pertes 44 W ; 255 composants comparés, hors limite : 0
+     SW1   A6H-2101                  67 °C pour 70 °C : marge +3 °C à confirmer
+     LED1  LTST-C190KGKT             77 °C pour 85 °C : marge +8 °C 
+     J8    B6B-PH-K-S(LF)(SN)        74 °C pour 85 °C : marge +11 °C 
+     F2    MF-PSMF050X-2             71 °C pour 85 °C : marge +14 °C déclassé au-dessus de 23 °C
+     J1    UJ20-C-H-G-SMT-4-P16-TR    66 °C pour 80 °C : marge +14 °C à confirmer
+     J29   BM04B-GHS-TBT(LF)(SN)(N)    67 °C pour 85 °C : marge +18 °C à confirmer
+     U9    TS3USB30EDGSR             67 °C pour 85 °C : marge +18 °C ambiante
+     L1    MCZ1210AH900L2TA0G        66 °C pour 85 °C : marge +19 °C 
+     J3    B5B-EH-A(LF)(SN)          66 °C pour 85 °C : marge +19 °C à confirmer
+     XT1   ABM3B-8.000MHZ-10-D1G-T    65 °C pour 85 °C : marge +20 °C 
+== 50 A efficaces sur les deux moteurs, air à 30 °C, pertes 62 W ; 255 composants comparés, hors limite : 0
+     SW1   A6H-2101                  66 °C pour 70 °C : marge +4 °C à confirmer
+     LED1  LTST-C190KGKT             80 °C pour 85 °C : marge +5 °C 
+     J8    B6B-PH-K-S(LF)(SN)        76 °C pour 85 °C : marge +9 °C 
+     F2    MF-PSMF050X-2             73 °C pour 85 °C : marge +12 °C déclassé au-dessus de 23 °C
+     J1    UJ20-C-H-G-SMT-4-P16-TR    66 °C pour 80 °C : marge +14 °C à confirmer
+     J29   BM04B-GHS-TBT(LF)(SN)(N)    67 °C pour 85 °C : marge +18 °C à confirmer
+     U9    TS3USB30EDGSR             67 °C pour 85 °C : marge +18 °C ambiante
+     L1    MCZ1210AH900L2TA0G        66 °C pour 85 °C : marge +19 °C 
+     J3    B5B-EH-A(LF)(SN)          66 °C pour 85 °C : marge +19 °C à confirmer
+     XT1   ABM3B-8.000MHZ-10-D1G-T    65 °C pour 85 °C : marge +20 °C 
+== 50 A efficaces sur les deux moteurs, air à 35 °C, pertes 62 W ; 255 composants comparés, hors limite : 2
+     SW1   A6H-2101                  71 °C pour 70 °C : marge -1 °C à confirmer
+     LED1  LTST-C190KGKT             85 °C pour 85 °C : marge -0 °C 
+     J8    B6B-PH-K-S(LF)(SN)        81 °C pour 85 °C : marge +4 °C 
+     F2    MF-PSMF050X-2             78 °C pour 85 °C : marge +7 °C déclassé au-dessus de 23 °C
+     J1    UJ20-C-H-G-SMT-4-P16-TR    71 °C pour 80 °C : marge +9 °C à confirmer
+     J29   BM04B-GHS-TBT(LF)(SN)(N)    72 °C pour 85 °C : marge +13 °C à confirmer
+     U9    TS3USB30EDGSR             72 °C pour 85 °C : marge +13 °C ambiante
+     L1    MCZ1210AH900L2TA0G        71 °C pour 85 °C : marge +14 °C 
+     J3    B5B-EH-A(LF)(SN)          71 °C pour 85 °C : marge +14 °C à confirmer
+     XT1   ABM3B-8.000MHZ-10-D1G-T    70 °C pour 85 °C : marge +15 °C 
+== 55 A efficaces sur les deux moteurs, air à 25 °C, pertes 72 W ; 255 composants comparés, hors limite : 0
+     LED1  LTST-C190KGKT             83 °C pour 85 °C : marge +2 °C 
+     SW1   A6H-2101                  67 °C pour 70 °C : marge +3 °C à confirmer
+     J8    B6B-PH-K-S(LF)(SN)        78 °C pour 85 °C : marge +7 °C 
+     F2    MF-PSMF050X-2             75 °C pour 85 °C : marge +10 °C déclassé au-dessus de 23 °C
+     J1    UJ20-C-H-G-SMT-4-P16-TR    67 °C pour 80 °C : marge +13 °C à confirmer
+     J29   BM04B-GHS-TBT(LF)(SN)(N)    68 °C pour 85 °C : marge +17 °C à confirmer
+     U9    TS3USB30EDGSR             67 °C pour 85 °C : marge +18 °C ambiante
+     L1    MCZ1210AH900L2TA0G        67 °C pour 85 °C : marge +18 °C 
+     J3    B5B-EH-A(LF)(SN)          66 °C pour 85 °C : marge +19 °C à confirmer
+     XT1   ABM3B-8.000MHZ-10-D1G-T    65 °C pour 85 °C : marge +20 °C 
+== 61 A efficaces sur les deux moteurs, air à 25 °C, pertes 86 W ; 255 composants comparés, hors limite : 3
+     LED1  LTST-C190KGKT             94 °C pour 85 °C : marge -9 °C 
+     SW1   A6H-2101                  74 °C pour 70 °C : marge -4 °C à confirmer
+     J8    B6B-PH-K-S(LF)(SN)        87 °C pour 85 °C : marge -2 °C 
+     F2    MF-PSMF050X-2             84 °C pour 85 °C : marge +1 °C déclassé au-dessus de 23 °C
+     J1    UJ20-C-H-G-SMT-4-P16-TR    74 °C pour 80 °C : marge +6 °C à confirmer
+     J29   BM04B-GHS-TBT(LF)(SN)(N)    76 °C pour 85 °C : marge +9 °C à confirmer
+     U9    TS3USB30EDGSR             75 °C pour 85 °C : marge +10 °C ambiante
+     L1    MCZ1210AH900L2TA0G        74 °C pour 85 °C : marge +11 °C 
+     J3    B5B-EH-A(LF)(SN)          74 °C pour 85 °C : marge +11 °C à confirmer
+     XT1   ABM3B-8.000MHZ-10-D1G-T    72 °C pour 85 °C : marge +13 °C 

@@ -4,7 +4,7 @@ Instrument de vol de KHEPRI : un module de 80 mm de diamètre qui réunit la
 commande moteur, le bus CAN et l'interface pilote dans un seul boîtier à
 dissipateur.
 
-> **À fabriquer : [`fabrication/`](fabrication/README.md)** (r27, 25 décembre 2026). Gerbers, nomenclatures, plans de tôlerie et d'usinage, pièces à imprimer, faisceaux et notice de montage. Prototype jamais monté : à faire relire par une personne qualifiée avant de commander.
+> **À fabriquer : [`fabrication/`](fabrication/README.md)** (r27, 25 décembre 2026 ; BSR Drive en r28, 28 décembre). Gerbers, nomenclatures, plans de tôlerie et d'usinage, pièces à imprimer, faisceaux et notice de montage. Prototype jamais monté : à faire relire par une personne qualifiée avant de commander.
 
 > **Voir le montage** : [vidéo](fabrication/maquette/Assemblage.mp4) ou [page 3D interactive](fabrication/maquette/LISEZMOI.md). **Reprendre le travail** : [`REPRISE.md`](REPRISE.md).
 
@@ -24,7 +24,7 @@ dissipateur.
   Y vivent le firmware (fork ODrive), les GUI et la conception de la carte
   (`hardware/bsr-drive-v3.7/`).
 - **`bsr_drive_instrument/`** — variante KiCad de la BSR Drive pour l'instrument (importée du routage
-  Altium du 3 novembre 2026). C'est ici qu'on la modifie ; le sous-module `bsr-drive/` reste la
+  Altium du 3 novembre 2026, redessinée en r28 avec son schéma). C'est ici qu'on la modifie ; le sous-module `bsr-drive/` reste la
   référence et n'est pas touché. Boucle KiCad → STEP → SolidWorks décrite dans son README.
 - **`carte_controle/`** — carte qui pilote le bus CAN entre la commande moteur
   et la façade : ESP32-WROOM-32UE, transceiver CAN SN65HVD230, centrale

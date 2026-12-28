@@ -1,0 +1,8 @@
+sortie 5.16 V, découpage 580 kHz
+charge 0.1 A : coupure 15 kHz, marge de phase 82°, marge de gain 19 dB
+charge 0.5 A : coupure 15 kHz, marge de phase 82°, marge de gain 19 dB
+charge 1.0 A : coupure 15 kHz, marge de phase 82°, marge de gain 19 dB
+pire cas balayé : coupure 10 kHz, marge de phase 39°, marge de gain 31 dB, pour I=0.05 A Vin=12 V C=82 uF ESR=0.05 ohm
+Vin 12 V : ondulation 0.23 A crête à crête, crête à 0,6 A de charge 0.72 A (limite du circuit 1,8 A mini, saturation SRR6038-220Y 1,3 A)  ; ondulation de tension 46 mV avec 200 mohm ; conduction 742 ns (mini 130 ns)
+Vin 24 V : ondulation 0.32 A crête à crête, crête à 0,6 A de charge 0.76 A (limite du circuit 1,8 A mini, saturation SRR6038-220Y 1,3 A)  ; ondulation de tension 64 mV avec 200 mohm ; conduction 371 ns (mini 130 ns)
+Vin 56 V : ondulation 0.37 A crête à crête, crête à 0,6 A de charge 0.78 A (limite du circuit 1,8 A mini, saturation SRR6038-220Y 1,3 A)  ; ondulation de tension 73 mV avec 200 mohm ; conduction 159 ns (mini 130 ns)

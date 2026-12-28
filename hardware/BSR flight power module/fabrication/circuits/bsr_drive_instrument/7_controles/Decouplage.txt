@@ -1,0 +1,26 @@
+Deux distances non définies : U4.44, U5.44 (retours de mesure tirés jusqu'aux transistors).
+
+168 pastilles de condensateurs et de circuits sur un plan ; via à plus de 1.5 mm : 23 ; médiane 0.20 mm
+   U5   .44  PGND   F.Cu (34.35 ; 17.79) : 100000000.0 mm
+   U4   .44  PGND   F.Cu (116.75 ; 17.79) : 100000000.0 mm
+   C114 .1   DCBUS  B.Cu (49.10 ; 35.35) : 3.8 mm
+   C13  .1   DCBUS  B.Cu (131.60 ; 35.35) : 3.0 mm
+   U4   .53  DCBUS  F.Cu (121.25 ; 17.79) : 2.6 mm
+   U5   .12  GND    F.Cu (34.85 ; 10.19) : 2.4 mm
+   U2   .18  GND    F.Cu (67.78 ; 11.62) : 2.0 mm
+   C83  .2   DCBUS  F.Cu (40.75 ; 28.07) : 1.8 mm
+   C82  .2   DCBUS  F.Cu (23.75 ; 28.07) : 1.8 mm
+   C81  .2   DCBUS  F.Cu (42.80 ; 28.07) : 1.8 mm
+   C80  .2   DCBUS  F.Cu (25.80 ; 28.07) : 1.8 mm
+   C79  .2   DCBUS  F.Cu (119.25 ; 28.07) : 1.8 mm
+   C78  .2   DCBUS  F.Cu (102.25 ; 28.07) : 1.8 mm
+   C77  .2   DCBUS  F.Cu (121.30 ; 28.07) : 1.8 mm
+   C76  .2   DCBUS  F.Cu (104.30 ; 28.07) : 1.8 mm
+   C55  .2   DCBUS  F.Cu (59.80 ; 28.07) : 1.8 mm
+   C44  .2   DCBUS  F.Cu (57.75 ; 28.07) : 1.8 mm
+   C40  .2   DCBUS  F.Cu (136.25 ; 28.07) : 1.8 mm
+   U2   .32  VCC    F.Cu (72.73 ; 16.57) : 1.8 mm
+   U4   .12  GND    F.Cu (117.25 ; 10.19) : 1.7 mm
+   C26  .2   DCBUS  F.Cu (138.30 ; 28.07) : 1.6 mm
+   C1   .1   GND    B.Cu (66.20 ; 11.29) : 1.6 mm
+   U2   .19  VCC    F.Cu (68.13 ; 11.97) : 1.5 mm

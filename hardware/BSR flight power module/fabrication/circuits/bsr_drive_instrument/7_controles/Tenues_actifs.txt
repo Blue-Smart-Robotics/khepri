@@ -1,0 +1,47 @@
+Complément : circuits, transistors, diodes, bobinages et connecteurs. « mémoire » : limite citée de mémoire, à relire sur la fiche du fabricant.
+
+repères        grandeur                                              appliqué    limite   part  source
+U1             alimentation (V)                                          3.38       3.6    94%  fiche
+U1             CANH et CANL : 5 V du voisinage                           5.25        58     9%  fiche
+U2             alimentation (V)                                          3.38       3.6    94%  fiche
+U3             entrée (V)                                                5.25        15    35%  mémoire
+U3             courant (A)                                                0.3         1    30%  mémoire  (processeur, USB, CAN, voyant et capteurs 3,3 V)
+U3             puissance (W)                                             0.59       1.2    49%  mémoire  (SOT-223 sur plan de cuivre)
+U4, U5         PVDD1 en service (V)                                      50.5        60    84%  fiche
+U4, U5         PVDD1 au seuil de coupure (V)                               54        60    90%  fiche
+U4, U5         PVDD1 en pointe, écrêteur actif (V)                         60        65    92%  fiche  (au-delà : branchement direct d'une batterie, interdit par la notice)
+U4             abaisseur, courant de sortie (A)                          0.45       1.5    30%  fiche
+U4, U5         GVDD, courant moyen des grilles (mA)                        18        30    60%  fiche  (12 transistors par circuit, 24 kHz)
+U7             lignes USB (V)                                             3.6         5    72%  mémoire
+U8             entrée (V)                                                5.25       5.5    95%  mémoire  (5 V réglé à 5,16 V, +1,8 % au pire)
+U8             courant (mA)                                                20       250     8%  mémoire
+U9             alimentation (V)                                          3.38       4.3    79%  mémoire
+U9             entrée de sélection (V)                                   3.15       4.3    73%  mémoire  (pont R90 10k, R91 15k ; niveau haut demandé : 1,3 V)
+B6             alimentation (V)                                          3.38       5.5    61%  fiche
+B4, B5         lignes des capteurs (V)                                   5.25      5.25   100%  mémoire  (limite atteinte seulement par un capteur alimenté en 5 V qui sort du 5 V ; écrête au-delà de 6,1 V)
+Q1 à Q24       drain-source en service (V)                               50.5        80    63%  fiche
+Q1 à Q24       drain-source, pointe simulée à 60 A (V)                     70        80    88%  fiche  (modèle sévère, à mesurer)
+Q1 à Q24       grille-source (V)                                         11.5        20    57%  fiche
+D1             inverse (V)                                                 54       100    54%  fiche
+D1             direct moyen (A)                                           0.4         1    40%  fiche
+D6 à D17       inverse : grille à zéro, commande à 11,5 V (V)            11.5        30    38%  mémoire
+D6 à D17       direct moyen (mA)                                          3.1       500     1%  mémoire
+D6 à D17       direct, pointe de moins de 0,2 µs (A)                      1.7         3    57%  mémoire  (courant d'ouverture limité par le DRV8301)
+D3             lignes CAN (V)                                            5.25        24    22%  mémoire
+D4, D5         tension de veille (V)                                     50.5        51    99%  mémoire
+D4, D5         seuil de coupure, avant conduction (V)                      54      56.7    95%  mémoire  (tension minimale de conduction à 1 mA)
+L2             courant moyen (A)                                         0.45       1.3    35%  mémoire
+L2             courant de crête (A)                                       0.6       1.5    40%  mémoire
+F1, F2         tension (V)                                               5.25         6    88%  fiche
+F1, F2         courant de maintien à 60 °C (A)                            0.1      0.33    30%  mémoire  (capteurs magnétiques ou à effet Hall)
+LED1           courant (mA)                                               1.2        30     4%  mémoire
+XT1            charge (pF)                                                 10        10   100%  fiche  (2 x 18 pF en série plus parasites de la carte ; quartz de 10 pF)
+J11 à J18      courant par borne de phase (A eff.)                         61        70    87%  fiche  (montée)
+JDC1 à JDC6    borne la plus chargée, 50 A par phase (A)                 47.5        50    95%  fiche  (bus à 117 A)
+JDC1 à JDC6    borne la plus chargée, 55 A par phase (A)                   52        50   104%  fiche  (bus à 129 A, hypothèse haute ; 49 A avec une hélice)
+JDC1 à JDC6    borne la plus chargée, montée à 61 A (A)                    58        50   116%  fiche  (bus à 143 A ; à surveiller aux essais)
+J3, J29        courant par contact (A)                                    0.1         1    10%  mémoire
+J4, J8         courant par contact (A)                                    0.1         2     5%  mémoire
+SW1            courant (mA)                                               3.3        25    13%  mémoire
+sens des 12 diodes de grille : cathode côté DRV8301, anode côté grille, même demi-pont que la résistance : vérifié sur la netlist
+42 grandeurs ; au-delà de 90 % : [('U1', 'alimentation (V)', '94 %'), ('U2', 'alimentation (V)', '94 %'), ('U4, U5', 'PVDD1 en pointe, écrêteur actif (V)', '92 %'), ('U8', 'entrée (V)', '95 %'), ('B4, B5', 'lignes des capteurs (V)', '100 %'), ('D4, D5', 'tension de veille (V)', '99 %'), ('D4, D5', 'seuil de coupure, avant conduction (V)', '95 %'), ('XT1', 'charge (pF)', '100 %'), ('JDC1 à JDC6', 'borne la plus chargée, 50 A par phase (A)', '95 %'), ('JDC1 à JDC6', 'borne la plus chargée, 55 A par phase (A)', '104 %'), ('JDC1 à JDC6', 'borne la plus chargée, montée à 61 A (A)', '116 %')]

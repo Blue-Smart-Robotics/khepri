@@ -1,0 +1,15 @@
+bus : 71.5 A continus par moteur, 143.0 A en tout ; cuivre 70 µm à 80 °C
+ DCBUS pertes 6.93 W ; courant par borne [45.7, 39.4, 57.8] A ; tension (mV) : Q1 -12.0, Q2 -11.0, Q3 -31.2, Q4 -31.2, Q5 -47.8, Q6 -47.7, Q13 -72.9, Q14 -72.3, Q15 -80.7, Q16 -80.6, Q17 -84.9, Q18 -84.8
+       vias les plus chargés : [(2.5, (87.8, 31.4), 0.3), (2.05, (105.2, 30.7), 0.3), (1.88, (141.0, 27.7), 0.3), (1.83, (122.2, 35.2), 0.3), (1.81, (105.2, 38.35), 0.3), (1.77, (140.57, 36.73), 0.3)]
+       densité au 99,9e centile par couche (A/mm) : [2.5, 0.6, 6.6, 0.7, 6.6, 6.7]
+ PGND  pertes 10.74 W ; courant par borne [38.3, 57.9, 46.9] A ; tension (mV) : Q7 42.0, Q8 43.0, R27 60.9, R28 75.7, Q19 95.9, Q20 96.7, R45 104.6, R46 108.3
+       vias les plus chargés : [(4.42, (134.05, 24.35), 0.3), (3.64, (134.85, 24.5), 0.3), (2.56, (135.7, 24.15), 0.3), (2.53, (125.38, 30.2), 0.3), (2.48, (125.38, 32.06), 0.3), (2.33, (141.3, 25.4), 0.3)]
+       densité au 99,9e centile par couche (A/mm) : [6.2, 6.7, 3.9, 7.3, 4.1, 8.3]
+phases : 61.0 A efficaces
+ M0 A résistance équivalente 0.435 mΩ ; pertes 1.62 W ; vias [(4.5, (128.65, 40.2), 0.3), (4.0, (129.5, 40.2), 0.3), (3.5, (132.05, 40.2), 0.3)]
+ M0 B résistance équivalente 0.392 mΩ ; pertes 1.46 W ; vias [(3.7, (113.25, 40.04), 0.3), (3.2, (114.34, 40.17), 0.3), (3.1, (112.16, 40.17), 0.3)]
+ M0 C résistance équivalente 0.417 mΩ ; pertes 1.55 W ; vias [(4.1, (95.95, 40.2), 0.3), (3.6, (97.65, 41.0), 0.3), (3.6, (96.8, 40.2), 0.3)]
+ M1 A résistance équivalente 0.438 mΩ ; pertes 1.63 W ; vias [(4.7, (51.85, 40.2), 0.3), (3.8, (50.15, 41.0), 0.3), (3.7, (51.0, 40.2), 0.3)]
+ M1 B résistance équivalente 0.392 mΩ ; pertes 1.46 W ; vias [(3.6, (34.75, 40.04), 0.3), (3.5, (35.84, 40.17), 0.3), (3.1, (33.66, 40.17), 0.3)]
+ M1 C résistance équivalente 0.400 mΩ ; pertes 1.49 W ; vias [(3.8, (19.15, 40.2), 0.3), (3.6, (18.3, 40.2), 0.3), (3.2, (15.75, 40.2), 0.3)]
+pertes dans le cuivre de la carte : 26.9 W (sans compter l'effet de l'ondulation)

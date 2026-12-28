@@ -1,6 +1,6 @@
-# Notice de montage — instrument de vol KHEPRI (r27)
+# Notice de montage — instrument de vol KHEPRI (r27, BSR Drive r28)
 
-24 décembre 2026. À lire avec les plans du dossier [`fabrication`](../README.md). Toutes les pièces, vis et câbles cités ont été modélisés, et le montage a été rejoué en 3D pièce par pièce, dans l'ordre de cette notice ([résultat](CONTROLE_DU_MONTAGE.md)). **Aucun exemplaire n'a encore été monté.** Le premier est un prototype : essais à blanc, réglages et contrôle par une personne qualifiée avant toute mise sous tension et avant tout usage en vol.
+24 décembre 2026, étapes de la BSR Drive revues le 28 décembre. À lire avec les plans du dossier [`fabrication`](../README.md). Toutes les pièces, vis et câbles cités ont été modélisés, et le montage a été rejoué en 3D pièce par pièce, dans l'ordre de cette notice ([résultat](CONTROLE_DU_MONTAGE.md)). **Aucun exemplaire n'a encore été monté.** Le premier est un prototype : essais à blanc, réglages et contrôle par une personne qualifiée avant toute mise sous tension et avant tout usage en vol.
 
 **Suivre l'ordre des étapes.** Plusieurs pièces ne passent plus si on en pose une autre avant : elles sont signalées par « avant ».
 
@@ -10,7 +10,7 @@
 - **Protection en amont obligatoire.** L'instrument n'a pas de fusible principal. Il faut, au plus près de la batterie du planeur, un fusible continu d'environ 200 A prévu pour au moins 58 V, puis un contacteur avec précharge. Ne jamais brancher ni débrancher les prises SurLok sous tension : elles ne sont pas anti-étincelle, et les condensateurs de l'instrument appellent un très fort courant.
 - **Barrettes isolées** (gaine thermorétractable, ou deux couches de Kapton) avant le montage final, sauf aux points de contact. L'air seul fait 2 mm entre barrettes : assez pour 48 V au sec, pas pour une limaille ou une goutte d'eau.
 - **Cellules lithium** : vérifier la polarité au multimètre avant chaque branchement. Ne jamais les souder ni les percer.
-- **Ne jamais brancher en même temps** la prise USB J1 de la BSR Drive et le câble de J29 : ce sont les mêmes lignes.
+- **BSR Drive r28** : la prise USB J1 et le câble de J29 peuvent rester branchés ensemble, J1 est prioritaire. Sur une carte r27, ne jamais brancher les deux.
 - Cartes manipulées avec bracelet antistatique. Capteurs de pression (HSC, MS5611) : ne pas laver, ne pas souffler dedans.
 - Frein filet bleu sur toutes les vis dans le métal, **jamais sur le plastique**.
 
@@ -50,6 +50,8 @@ Alimentation de laboratoire limitée en courant. Si la limite est atteinte, coup
 | Écran rond | USB (J1) | 3,3 V ; programmation par J1 |
 | PMP | **EEPROM U3 programmée** (outil TI du TPS26750). Mettre 3,3 V sur J8 broche 6 (− sur broche 1), puis source USB-C 5 V, 20 V, enfin 48 V | sortie de charge fixée à **50,5 V** ; **0 V dès qu'on retire le 3,3 V** |
 | BSR Drive | 48 V, 0,3 A sur les bornes DC, moteurs débranchés | +5 V, 3,3 V ; programmation par J1 (USB) |
+
+BSR Drive : suivre ensuite sa [procédure d'essai](../circuits/bsr_drive_instrument/6_essais/Drive_KHEPRI_r28_procedure_essais.pdf), 42 essais.
 
 La charge est **interdite par défaut**. Elle ne démarre que si la carte de contrôle met `PMP_CHG_EN` (IO12) à l'état haut. Instrument éteint, câble débranché ou programme planté : pas de charge.
 
@@ -96,8 +98,8 @@ Le bouton reste nu jusqu'à la pose dans le tableau. **Protéger la fiche GH 8 q
 
 ![Drive et phases](images/05_drive_et_phases.jpg)
 
-1. Poser les 4 mousses thermiques sur le plateau, et les 10 rondelles isolantes sur les bossages.
-2. **Avant de poser la carte**, préparer les faisceaux W10, W11, W05 et W06 : ils ne sont plus accessibles ensuite. W10 va sur J4 (moteur gauche), W11 sur J8 (moteur droit), W05 sur J29, W06 sur J3 (trous 2 à 5). Les contacts Deutsch de W10 et W11 sont sertis mais pas encore dans leurs boîtiers.
+1. **Régler SW1 de la Drive** (terminaison CAN, démarrage normal) : il n'est plus accessible une fois la carte vissée. Poser les 2 petites mousses (8 × 14 mm) en face des DRV8301, et les 10 rondelles isolantes sur les bossages. Sur le plateau, en face des transistors, étaler environ 3 mL de **pâte thermique** à combler les jeux (5 W/m·K au moins, isolante, qui ne durcit pas) : elle doit remplir 2,4 mm. Pas de mousse sous les transistors.
+2. **Avant de poser la carte**, préparer les faisceaux W10, W11, W05 et W06 : ils ne sont plus accessibles ensuite. W10 va sur J4 (moteur gauche), W11 sur J8 (moteur droit), W05 sur J29, W06 sur J3 (broches 2 à 5). Les contacts Deutsch de W10 et W11 sont sertis mais pas encore dans leurs boîtiers.
 3. Poser la Drive, composants chauds vers le bas : 7 vis M3 × 8, et 3 entretoises M3 de 14 mm en H2, H4 et H7. Sur H7, présenter un plat de l'entretoise face à la barrette.
 4. Contrôler à l'ohmmètre : aucune continuité entre le dissipateur et les bornes.
 5. Sur chaque goujon M6 : entretoise cuivre, le bout de Ø11 vers le haut, puis la barrette de la couleur de la prise. Visser l'écrou à collet à la main, collet dans le trou de la barrette. Poser la vis M5 × 8 et sa rondelle Ø9 côté borne, à la main. Serrer l'écrou à 2,5 N·m, puis la vis à 2 N·m. Vérifier qu'il reste au moins 1,5 mm entre deux barrettes voisines.
@@ -215,7 +217,7 @@ La bague a une seule encoche, repérée par un trait gravé en face avant. **Ins
 Rien de ce qui suit n'est dans l'instrument. **Ne pas le brancher à une batterie tant que ce n'est pas fait.**
 
 1. **Fusible principal** : environ 200 A, continu, 58 V au moins, au plus près de la batterie.
-2. **Contacteur avec précharge**, commandé par le BMS.
+2. **Contacteur avec précharge**, commandé par le BMS. Pour les 1 200 µF de la Drive r28 : résistance de 22 à 47 Ω, 0,3 s au moins, 1,6 J par mise sous tension. Sans elle, le calcul donne 600 à 1 300 A et jusqu'à 76 V sur le bus.
 3. **Coupure câblée en dur.** Le levier sous garde rouge ne coupe rien lui-même : il envoie un signal, que le logiciel transforme en ordre au BMS. Il faut un organe à portée du pilote qui ouvre la bobine du contacteur sans passer par un logiciel.
 4. **Sur ARRÊT, seule la carte de contrôle s'éteint** : la BSR Drive reste alimentée par le bus. Avant tout essai avec un moteur, activer dans la Drive le chien de garde de chaque axe (`enable_watchdog`, `watchdog_timeout`) : sans message pendant 0,5 s, les moteurs doivent se couper.
 5. **Courant moteur limité à 50 A efficaces par phase** (70 A crête), soit environ 2,4 kW par moteur, **pour les premiers essais**. Les prises SurLok et les bornes M5 (Würth 7466005R) sont annoncées pour 70 A ; à 3 kW par moteur il en passe environ 61. Monter par paliers en mesurant l'échauffement des bornes, des barrettes et du circuit.

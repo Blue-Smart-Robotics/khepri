@@ -1,0 +1,11 @@
+  C11   hauteur 10.5 mm : 3.63 mm de Vis_M3x6_Controle_HD2 (qui descend à 9.6 mm de la carte)
+  C114  hauteur 10.5 mm : 3.75 mm de Barrette_Phase_SLPHIRMTPSO1 (qui descend à 5.0 mm de la carte)
+  C115  hauteur 10.5 mm : 4.93 mm de Vis_M3x6_Controle_HD2 (qui descend à 9.6 mm de la carte)
+  C117  hauteur 10.5 mm : 1.47 mm de Barrette_Phase_SLPHIRMTPSO1 (qui descend à 5.0 mm de la carte)
+  C118  hauteur 10.5 mm : 2.48 mm de Barrette_Phase_SLPHIRMTPSR2 (qui descend à 5.0 mm de la carte)
+  C12   hauteur 10.5 mm : 3.75 mm de Barrette_Phase_SLPHIRMTPSB2 (qui descend à 5.0 mm de la carte)
+  C13   hauteur 10.5 mm : 3.00 mm de Barrette_DC_Plus_r21 (qui descend à 3.0 mm de la carte)
+  C17   hauteur 10.5 mm : 3.75 mm de Barrette_Phase_SLPHIRMTPSR1 (qui descend à 5.0 mm de la carte)
+  C18   hauteur 10.5 mm : 3.75 mm de Barrette_Phase_SLPHIRMTPSB1 (qui descend à 5.0 mm de la carte)
+  C29   hauteur 2.8 mm : 1.30 mm de Barrette_DC_Moins_r21 (qui descend à 3.0 mm de la carte)
+pièces à moins de 1.0 mm d'une pièce de l'instrument : 0

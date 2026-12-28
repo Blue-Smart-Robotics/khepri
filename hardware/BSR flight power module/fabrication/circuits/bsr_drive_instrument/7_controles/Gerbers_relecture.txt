@@ -1,0 +1,44 @@
+Relecture indépendante (gerbonara) des fichiers du dossier 1_fabrication. Repère : coin bas gauche de la carte, mm. Les 5 ouvertures à cheval sur deux équipotentielles sont les 5 ponts à souder ouverts.
+
+cuivre relu : {'F.Cu': '5198 objets, 556 îlots', 'In1.Cu': '1873 objets, 1159 îlots', 'In2.Cu': '1986 objets, 1256 îlots', 'In3.Cu': '1873 objets, 1159 îlots', 'In4.Cu': '2467 objets, 1161 îlots', 'B.Cu': '4174 objets, 452 îlots'}
+contour : 156.600 x 50.100 mm
+trous métallisés : 2031 diamètres {0.3: 1991, 0.81: 12, 0.95: 5, 1.0: 19, 0.6: 4} | non métallisés : 24 {0.65: 2, 3.4: 10, 5.2: 6, 6.2: 6}
+pastilles vérifiées : 923 ; équipotentielles : 202 ; pastilles sans cuivre : []
+COURTS-CIRCUITS : []
+COUPURES : {}
+trous métallisés sans liaison entre deux couches : 0
+îlots de cuivre sans équipotentielle : 4 [('F.Cu', [136.5, 27.5, 137.5, 28.5]), ('F.Cu', [9.5, 44.5, 10.5, 45.5]), ('B.Cu', [136.5, 27.5, 137.5, 28.5]), ('B.Cu', [9.5, 44.5, 10.5, 45.5])]
+  isolement mini F.Cu                                            (0.1999, (69.12, 38.09, ['/M1_TEMP'], ['unconnected-(U2A-PA5-Pad21)']))
+  largeur mini F.Cu                                              ≥ 0.20 mm
+  isolement mini In1.Cu                                          (0.2043, (82.12, 35.9, ['VCC'], ['/M0_CH']))
+  largeur mini In1.Cu                                            ≥ 0.20 mm
+  isolement mini In2.Cu                                          (0.2, (119.85, 33.64, ['VCC'], ['Net-(C28-Pad1)']))
+  largeur mini In2.Cu                                            ≥ 0.20 mm
+  isolement mini In3.Cu                                          (0.2043, (82.12, 35.9, ['VCC'], ['/M0_CH']))
+  largeur mini In3.Cu                                            ≥ 0.20 mm
+  isolement mini In4.Cu                                          (0.2, (36.65, 33.64, ['Net-(U5-BST_A)'], ['VCC']))
+  largeur mini In4.Cu                                            ≥ 0.20 mm
+  isolement mini B.Cu                                            (0.2, (36.65, 33.64, ['Net-(U5-BST_A)'], ['VCC']))
+  largeur mini B.Cu                                              ≥ 0.20 mm
+  collerette mini                                                (0.15, ('B.Cu', 74.67, 46.78, 0.3))
+  cuivre au bord F.Cu                                            0.31
+  cuivre au bord In1.Cu                                          0.31
+  cuivre au bord In2.Cu                                          0.31
+  cuivre au bord In3.Cu                                          0.31
+  cuivre au bord In4.Cu                                          0.31
+  cuivre au bord B.Cu                                            0.31
+  trou à trou mini                                               0.32
+  cuivre au trou non métallisé                                   (0.165, ('B.Cu', [6.26, 35.61], 0.65))
+  trou métallisé au cuivre d'une autre équipotentielle           (0.25, ('In1.Cu', [23.55, 17.19], 0.3, ['/Motor 0/SP1', '/Motor 0/SP2']))
+  barrette de vernis mini dessus                                 (0.125, (15.6, 22.6))
+  ouvertures de vernis à cheval sur deux équipotentielles, dessus (0, [])
+  ouvertures de vernis sans cuivre, dessus                       24
+  barrette de vernis mini dessous                                (0.1, (13.2, 32.9))
+  ouvertures de vernis à cheval sur deux équipotentielles, dessous (5, [(31.6, 45.9, [['/GPIO_1_FLT', 'Net-(C63-Pad2)'], ['/GPIO_1']]), (48.8, 44.6, [['/GPIO_7_FLT', 'Net-(C66-Pad2)'], ['/GPIO_7']]), (54.2, 45.1, [['/GPIO_8_FLT', 'Net-(C67-Pad2)'], ['/GPIO_8']]), (36.5, 45.7, [['/GPIO_2'], ['/GPIO_2_FLT', 'Net-(C64-Pad2)']]), (45.1, 46.1, [['/GPIO_6'], ['/GPIO_6_FLT', 'Net-(C69-Pad2)']])])
+  ouvertures de vernis sans cuivre, dessous                      24
+  sérigraphie sur ouverture de vernis, dessus                    0.000 mm²
+  sérigraphie sur ouverture de vernis, dessous                   0.000 mm²
+  pâte hors ouverture de vernis, dessus                          (0, [])
+  dépôts de pâte, dessus                                         868
+  pâte hors ouverture de vernis, dessous                         (0, [])
+  dépôts de pâte, dessous                                        349

@@ -1,0 +1,18 @@
+ERC report (2026-12-28T05:40:28+0800, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /Motor 0/
+[multiple_net_names]: Both PGND and SL_A are attached to the same items; PGND will be used in the netlist
+    ; warning
+    @(279.40 mm, 236.22 mm): Symbol #PWR0150 Hidden pin  [PGND, Power input, Line]
+    @(132.08 mm, 180.34 mm): Label 'SL_A'
+
+***** Sheet /Motor 1/
+[multiple_net_names]: Both PGND and SL_A are attached to the same items; PGND will be used in the netlist
+    ; warning
+    @(279.40 mm, 246.38 mm): Symbol #PWR0177 Hidden pin  [PGND, Power input, Line]
+    @(231.14 mm, 208.28 mm): Label 'SL_A'
+
+ ** ERC messages: 2  Errors 0  Warnings 2

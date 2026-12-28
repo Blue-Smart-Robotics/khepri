@@ -1,0 +1,30 @@
+== r27.kicad_pcb : 41 signaux rapides, 1934 mm de pistes ; sans plan en face 470 mm (24 %) ; 0 passages d'un plan à un autre
+     SPI_MISO_1              124.1 mm, sans plan  37.4 mm (plus long morceau 9.5), changements 0
+     SPI_SCK_1               125.6 mm, sans plan  30.6 mm (plus long morceau 6.1), changements 0
+     USB_1_P                  76.1 mm, sans plan  26.0 mm (plus long morceau 5.6), changements 0
+     USB_1_N                  77.1 mm, sans plan  25.4 mm (plus long morceau 5.6), changements 0
+     M1_AH_1                  59.8 mm, sans plan  25.4 mm (plus long morceau 5.9), changements 0
+     SPI_MOSI_1              124.1 mm, sans plan  21.7 mm (plus long morceau 2.7), changements 0
+     M0_ENC_B_1               82.6 mm, sans plan  18.8 mm (plus long morceau 2.5), changements 0
+     M1_CL_1                  54.7 mm, sans plan  16.6 mm (plus long morceau 3.4), changements 0
+     M1_AL_1                  47.8 mm, sans plan  16.5 mm (plus long morceau 3.7), changements 0
+     M1_ENC_A_1               40.1 mm, sans plan  16.3 mm (plus long morceau 3.6), changements 0
+     M1_BL_1                  51.2 mm, sans plan  15.1 mm (plus long morceau 3.4), changements 0
+     M0_ENC_A_1               55.8 mm, sans plan  14.5 mm (plus long morceau 3.1), changements 0
+     M1_ENC_Z_1               56.3 mm, sans plan  14.3 mm (plus long morceau 2.7), changements 0
+     M1_NCS_1                 42.0 mm, sans plan  14.2 mm (plus long morceau 5.5), changements 0
+== bsr_drive_instrument.kicad_pcb : 46 signaux rapides, 1722 mm de pistes ; sans plan en face 299 mm (17 %) ; 0 passages d'un plan à un autre
+     /M1_CL                   61.4 mm, sans plan  18.5 mm (plus long morceau 2.9), changements 0
+     /SPI_MISO               119.7 mm, sans plan  18.3 mm (plus long morceau 1.6), changements 0
+     /M1_ENC_B                50.6 mm, sans plan  17.9 mm (plus long morceau 2.5), changements 0
+     /SPI_MOSI               107.9 mm, sans plan  15.6 mm (plus long morceau 1.9), changements 0
+     /USB_N                   63.6 mm, sans plan  15.5 mm (plus long morceau 4.1), changements 0
+     /M0_ENC_B                47.2 mm, sans plan  15.2 mm (plus long morceau 2.8), changements 0
+     /CAN_D                   57.7 mm, sans plan  14.3 mm (plus long morceau 5.5), changements 0
+     /M1_CH                   75.4 mm, sans plan  13.4 mm (plus long morceau 2.2), changements 0
+     /M1_AL                   41.0 mm, sans plan  12.8 mm (plus long morceau 6.8), changements 0
+     /M0_ENC_A                46.5 mm, sans plan  12.7 mm (plus long morceau 3.1), changements 0
+     /M0_ENC_Z                82.5 mm, sans plan  12.0 mm (plus long morceau 2.5), changements 0
+     /M1_ENC_Z                40.9 mm, sans plan  11.5 mm (plus long morceau 1.4), changements 0
+     /SPI_SCK                117.9 mm, sans plan  11.2 mm (plus long morceau 1.1), changements 0
+     /M0_AL                   46.8 mm, sans plan  10.5 mm (plus long morceau 2.8), changements 0

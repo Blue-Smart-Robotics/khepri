@@ -1,0 +1,9 @@
+SANS précharge, batterie à 50,5 V ; colonnes : inductance des câbles / résistance totale
+                                        1µH/10mΩ    1µH/20mΩ    2µH/20mΩ    3µH/20mΩ    3µH/40mΩ
+révision 27 : 8 x 56 µF, 30 mΩ        80.6 V  890A  72.0 V  777A  77.1 V  602A  79.4 V  513A  70.4 V  439A
+r28 : 12 x 100 µF, 17 mΩ              75.5 V 1344A  64.3 V 1099A  70.3 V  877A  73.3 V  759A  62.1 V  606A
+AVEC précharge : énergie dans la résistance = 1/2 C V²
+  r27 : C = 448 µF, énergie 0.57 J ; 10 Ω : 5.0 A au départ, 95 % en 13 ms, 99,3 % en 22 ms ; 22 Ω : 2.3 A au départ, 95 % en 30 ms, 99,3 % en 49 ms ; 47 Ω : 1.1 A au départ, 95 % en 63 ms, 99,3 % en 105 ms ; 100 Ω : 0.5 A au départ, 95 % en 134 ms, 99,3 % en 224 ms
+  r28 : C = 1240 µF, énergie 1.58 J ; 10 Ω : 5.0 A au départ, 95 % en 37 ms, 99,3 % en 62 ms ; 22 Ω : 2.3 A au départ, 95 % en 82 ms, 99,3 % en 136 ms ; 47 Ω : 1.1 A au départ, 95 % en 175 ms, 99,3 % en 291 ms ; 100 Ω : 0.5 A au départ, 95 % en 372 ms, 99,3 % en 620 ms
+  après 5 constantes de temps (136 ms) avec 22 Ω, l'écart à la fermeture du contacteur est de 0.34 V : pic de 17 A au plus
+  après 5 constantes de temps (291 ms) avec 47 Ω, l'écart à la fermeture du contacteur est de 0.34 V : pic de 17 A au plus

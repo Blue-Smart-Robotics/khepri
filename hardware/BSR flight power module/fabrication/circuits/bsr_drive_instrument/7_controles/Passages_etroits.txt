@@ -1,0 +1,53 @@
+KiCad annonce un passage de masse de 0,186 mm sur B.Cu, sans donner sa place. Ce contrôle indépendant n'en trouve aucun.
+
+vérification de la méthode, pont de 0.15 mm : vu
+vérification de la méthode, pont de 0.186 mm : vu
+vérification de la méthode, pont de 0.22 mm : ignoré
+F.Cu    GND    passages sous 0,20 mm : [] ; sous 0,25 mm : 1
+F.Cu    PGND   passages sous 0,20 mm : [] ; sous 0,25 mm : 1
+F.Cu    DCBUS  passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+F.Cu    VCC    passages sous 0,20 mm : [] ; sous 0,25 mm : 10
+F.Cu    AVCC   passages sous 0,20 mm : [] ; sous 0,25 mm : 9
+F.Cu    5V     passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+F.Cu    GVDD_M0 passages sous 0,20 mm : [] ; sous 0,25 mm : 1
+F.Cu    GVDD_M1 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In1.Cu  GND    passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In1.Cu  PGND   passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In1.Cu  DCBUS  passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In1.Cu  VCC    passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In1.Cu  AVCC   passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In1.Cu  5V     passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In1.Cu  GVDD_M0 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In1.Cu  GVDD_M1 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In2.Cu  GND    passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In2.Cu  PGND   passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In2.Cu  DCBUS  passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In2.Cu  VCC    passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In2.Cu  AVCC   passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In2.Cu  5V     passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In2.Cu  GVDD_M0 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In2.Cu  GVDD_M1 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In3.Cu  GND    passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In3.Cu  PGND   passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In3.Cu  DCBUS  passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In3.Cu  VCC    passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In3.Cu  AVCC   passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In3.Cu  5V     passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In3.Cu  GVDD_M0 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In3.Cu  GVDD_M1 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In4.Cu  GND    passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In4.Cu  PGND   passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In4.Cu  DCBUS  passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In4.Cu  VCC    passages sous 0,20 mm : [] ; sous 0,25 mm : 4
+In4.Cu  AVCC   passages sous 0,20 mm : [] ; sous 0,25 mm : 9
+In4.Cu  5V     passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In4.Cu  GVDD_M0 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+In4.Cu  GVDD_M1 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+B.Cu    GND    passages sous 0,20 mm : [] ; sous 0,25 mm : 1
+B.Cu    PGND   passages sous 0,20 mm : [] ; sous 0,25 mm : 3
+B.Cu    DCBUS  passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+B.Cu    VCC    passages sous 0,20 mm : [] ; sous 0,25 mm : 22
+B.Cu    AVCC   passages sous 0,20 mm : [] ; sous 0,25 mm : 13
+B.Cu    5V     passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+B.Cu    GVDD_M0 passages sous 0,20 mm : [] ; sous 0,25 mm : 0
+B.Cu    GVDD_M1 passages sous 0,20 mm : [] ; sous 0,25 mm : 0

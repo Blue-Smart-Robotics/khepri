@@ -1,0 +1,2 @@
+257 composants, 255 montés, 62 références ; schéma 300, carte 300, achat 255, placement 255
+différences : 0

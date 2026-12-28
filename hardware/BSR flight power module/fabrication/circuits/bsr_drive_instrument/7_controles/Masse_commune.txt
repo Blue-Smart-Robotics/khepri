@@ -1,0 +1,6 @@
+NT1 : [(58.1, 22.75), (58.9, 22.75), (59.7, 22.75), (60.5, 22.75)] PGND local 87.4 mV
+  M0 B (R27) : pied à -26.5 mV ; entrées de l'amplificateur entre -70 et +17 mV
+  M0 C (R28) : pied à -11.6 mV ; entrées de l'amplificateur entre -55 et +32 mV
+  M1 B (R45) : pied à +17.2 mV ; entrées de l'amplificateur entre -26 et +60 mV
+  M1 C (R46) : pied à +20.9 mV ; entrées de l'amplificateur entre -22 et +64 mV
+pire écart : 70 mV pour 150 mV admis par la fiche du DRV8301 (143 A DC, 86 A crête)
