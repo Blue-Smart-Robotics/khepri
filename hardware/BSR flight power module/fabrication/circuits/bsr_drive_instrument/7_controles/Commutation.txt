@@ -1,28 +1,33 @@
 Simulation ngspice volontairement sévère, bus à 50,5 V.
 
 Transistors de 80 V.
-r28 M0A                    1.19 nH   86 A : transistor bas   49 V (pire   52), haut   57 V (pire   57) ; énergie d'un cycle  199 µJ (pire  210), soit  4.8 W à 24 kHz
-r28 M0A                    1.19 nH  120 A : transistor bas   51 V (pire   57), haut   58 V (pire   58) ; énergie d'un cycle  281 µJ (pire  298), soit  6.7 W à 24 kHz
-r28 M0A                    1.19 nH  170 A : transistor bas   54 V (pire   64), haut   59 V (pire   59) ; énergie d'un cycle  413 µJ (pire  442), soit  9.9 W à 24 kHz
-r28 M0B                    3.07 nH   86 A : transistor bas   54 V (pire   67), haut   69 V (pire   69) ; énergie d'un cycle  189 µJ (pire  205), soit  4.5 W à 24 kHz
-r28 M0B                    3.07 nH  120 A : transistor bas   63 V (pire   73), haut   74 V (pire   74) ; énergie d'un cycle  269 µJ (pire  287), soit  6.5 W à 24 kHz
-r28 M0B                    3.07 nH  170 A : transistor bas   70 V (pire   78), haut   79 V (pire   79) ; énergie d'un cycle  398 µJ (pire  430), soit  9.6 W à 24 kHz
-r28 M0C                    3.03 nH   86 A : transistor bas   54 V (pire   67), haut   69 V (pire   69) ; énergie d'un cycle  189 µJ (pire  203), soit  4.5 W à 24 kHz
-r28 M0C                    3.03 nH  120 A : transistor bas   63 V (pire   73), haut   74 V (pire   74) ; énergie d'un cycle  269 µJ (pire  287), soit  6.5 W à 24 kHz
-r28 M0C                    3.03 nH  170 A : transistor bas   70 V (pire   78), haut   79 V (pire   79) ; énergie d'un cycle  398 µJ (pire  430), soit  9.6 W à 24 kHz
-r28 M1A                    1.16 nH   86 A : transistor bas   49 V (pire   52), haut   57 V (pire   57) ; énergie d'un cycle  199 µJ (pire  210), soit  4.8 W à 24 kHz
-r28 M1A                    1.16 nH  120 A : transistor bas   50 V (pire   56), haut   58 V (pire   58) ; énergie d'un cycle  281 µJ (pire  299), soit  6.8 W à 24 kHz
-r28 M1A                    1.16 nH  170 A : transistor bas   54 V (pire   64), haut   59 V (pire   59) ; énergie d'un cycle  414 µJ (pire  442), soit  9.9 W à 24 kHz
-r28 M1B                    3.06 nH   86 A : transistor bas   54 V (pire   67), haut   69 V (pire   69) ; énergie d'un cycle  189 µJ (pire  204), soit  4.5 W à 24 kHz
-r28 M1B                    3.06 nH  120 A : transistor bas   63 V (pire   73), haut   74 V (pire   74) ; énergie d'un cycle  269 µJ (pire  287), soit  6.5 W à 24 kHz
-r28 M1B                    3.06 nH  170 A : transistor bas   70 V (pire   78), haut   79 V (pire   79) ; énergie d'un cycle  398 µJ (pire  430), soit  9.6 W à 24 kHz
-r28 M1C                    3.06 nH   86 A : transistor bas   54 V (pire   67), haut   69 V (pire   69) ; énergie d'un cycle  189 µJ (pire  204), soit  4.5 W à 24 kHz
-r28 M1C                    3.06 nH  120 A : transistor bas   63 V (pire   73), haut   74 V (pire   74) ; énergie d'un cycle  269 µJ (pire  287), soit  6.5 W à 24 kHz
-r28 M1C                    3.06 nH  170 A : transistor bas   70 V (pire   78), haut   79 V (pire   79) ; énergie d'un cycle  398 µJ (pire  430), soit  9.6 W à 24 kHz
+r28 M0A                    1.19 nH   86 A : transistor bas   49 V (pire   52), haut   57 V (pire   57) ; énergie d'un cycle  195 µJ (pire  203), soit  4.7 W à 24 kHz
+r28 M0A                    1.19 nH  120 A : transistor bas   51 V (pire   56), haut   59 V (pire   59) ; énergie d'un cycle  276 µJ (pire  288), soit  6.6 W à 24 kHz
+r28 M0A                    1.19 nH  170 A : transistor bas   55 V (pire   63), haut   60 V (pire   60) ; énergie d'un cycle  405 µJ (pire  428), soit  9.7 W à 24 kHz
+r28 M0B                    3.07 nH   86 A : transistor bas   55 V (pire   67), haut   70 V (pire   70) ; énergie d'un cycle  185 µJ (pire  193), soit  4.4 W à 24 kHz
+r28 M0B                    3.07 nH  120 A : transistor bas   62 V (pire   74), haut   75 V (pire   75) ; énergie d'un cycle  263 µJ (pire  276), soit  6.3 W à 24 kHz
+r28 M0B                    3.07 nH  170 A : transistor bas   69 V (pire   77), haut   80 V (pire   80) ; énergie d'un cycle  390 µJ (pire  414), soit  9.4 W à 24 kHz
+r28 M0C                    3.03 nH   86 A : transistor bas   55 V (pire   67), haut   70 V (pire   70) ; énergie d'un cycle  185 µJ (pire  194), soit  4.4 W à 24 kHz
+r28 M0C                    3.03 nH  120 A : transistor bas   62 V (pire   74), haut   75 V (pire   75) ; énergie d'un cycle  263 µJ (pire  276), soit  6.3 W à 24 kHz
+r28 M0C                    3.03 nH  170 A : transistor bas   69 V (pire   77), haut   80 V (pire   80) ; énergie d'un cycle  390 µJ (pire  415), soit  9.4 W à 24 kHz
+r28 M1A                    1.16 nH   86 A : transistor bas   49 V (pire   51), haut   57 V (pire   57) ; énergie d'un cycle  195 µJ (pire  203), soit  4.7 W à 24 kHz
+r28 M1A                    1.16 nH  120 A : transistor bas   50 V (pire   55), haut   58 V (pire   58) ; énergie d'un cycle  276 µJ (pire  289), soit  6.6 W à 24 kHz
+r28 M1A                    1.16 nH  170 A : transistor bas   54 V (pire   62), haut   59 V (pire   59) ; énergie d'un cycle  406 µJ (pire  428), soit  9.7 W à 24 kHz
+r28 M1B                    3.06 nH   86 A : transistor bas   55 V (pire   67), haut   70 V (pire   70) ; énergie d'un cycle  185 µJ (pire  193), soit  4.4 W à 24 kHz
+r28 M1B                    3.06 nH  120 A : transistor bas   62 V (pire   74), haut   75 V (pire   75) ; énergie d'un cycle  263 µJ (pire  276), soit  6.3 W à 24 kHz
+r28 M1B                    3.06 nH  170 A : transistor bas   69 V (pire   77), haut   80 V (pire   80) ; énergie d'un cycle  390 µJ (pire  415), soit  9.4 W à 24 kHz
+r28 M1C                    3.06 nH   86 A : transistor bas   55 V (pire   67), haut   70 V (pire   70) ; énergie d'un cycle  185 µJ (pire  193), soit  4.4 W à 24 kHz
+r28 M1C                    3.06 nH  120 A : transistor bas   62 V (pire   74), haut   75 V (pire   75) ; énergie d'un cycle  263 µJ (pire  276), soit  6.3 W à 24 kHz
+r28 M1C                    3.06 nH  170 A : transistor bas   69 V (pire   77), haut   80 V (pire   80) ; énergie d'un cycle  390 µJ (pire  415), soit  9.4 W à 24 kHz
+Le demi-pont M1C si les deux temps morts s'ajoutent :
+r28 M1C, 310 ns            3.06 nH   86 A : transistor bas   56 V (pire   66), haut   70 V (pire   70) ; énergie d'un cycle  185 µJ (pire  193), soit  4.4 W à 24 kHz
+r28 M1C, 310 ns            3.06 nH  120 A : transistor bas   62 V (pire   74), haut   75 V (pire   75) ; énergie d'un cycle  263 µJ (pire  276), soit  6.3 W à 24 kHz
+r28 M1C, 310 ns            3.06 nH  170 A : transistor bas   69 V (pire   76), haut   80 V (pire   80) ; énergie d'un cycle  390 µJ (pire  414), soit  9.4 W à 24 kHz
 Le même demi-pont M1C sans la diode, avec 10 Ohm (choix de la BSR Drive v3.8) :
 sans diode, 10 Ohm, 150 ns 3.06 nH   86 A : transistor bas  111 V (pire  122), haut   76 V (pire   79) ; énergie d'un cycle  658 µJ (pire 2180), soit 15.8 W à 24 kHz
 sans diode, 10 Ohm, 270 ns 3.06 nH   86 A : transistor bas   98 V (pire  117), haut   62 V (pire   78) ; énergie d'un cycle  380 µJ (pire  810), soit  9.1 W à 24 kHz
 Révision 27 (NTMFS6H800NL, 2,2 Ohm, sans diode), demi-pont M1C :
 r27, 150 ns                5.30 nH   86 A : transistor bas  126 V (pire  133), haut   89 V (pire   89) ; énergie d'un cycle 1555 µJ (pire 1879), soit 37.3 W à 24 kHz
 r27, 270 ns                5.30 nH   86 A : transistor bas  125 V (pire  137), haut   67 V (pire   78) ; énergie d'un cycle  295 µJ (pire  796), soit  7.1 W à 24 kHz
-150 ns : temps mort du DRV8301 seul (R21, R39 = 33 kOhm). 270 ns : s'il s'ajoute aux 119 ns du micrologiciel. La fiche de TI reste à relire sur ce point ; la r28 tient dans les deux cas.
+150 ns : temps mort du DRV8301 seul (R21, R39 = 33 kOhm). 270 ns : s'il s'ajoute aux 119 ns du micrologiciel. La fiche du DRV8301 dit qu'ils s'ajoutent en mode 6 PWM, celui du micrologiciel ; celles du DRV8301-Q1, du DRV8302 et du DRV8303 disent le contraire. À mesurer : la r28 tient dans les deux cas.
+Diode d'ouverture PMEG2010BELD : pointe simulée 2.0 A à chaque cycle, 43 ns au-dessus de 1 A, pour 3 A garantis en répétitif (1 ms, un quart du temps).

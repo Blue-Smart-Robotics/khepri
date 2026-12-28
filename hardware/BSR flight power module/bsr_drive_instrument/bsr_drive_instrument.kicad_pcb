@@ -2390,7 +2390,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4877,7 +4877,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5757,7 +5757,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9027,7 +9027,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10914,7 +10914,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -11297,7 +11297,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15521,7 +15521,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24022,7 +24022,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24590,7 +24590,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -36075,7 +36075,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -36321,7 +36321,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -38421,7 +38421,7 @@
 				)
 			)
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 0 1.35 270)
 			(layer "F.Fab")
 			(hide yes)

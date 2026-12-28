@@ -20,13 +20,13 @@ U9             entrée de sélection (V)                                   3.15 
 B6             alimentation (V)                                          3.38       5.5    61%  fiche
 B4, B5         lignes des capteurs (V)                                   5.25      5.25   100%  mémoire  (limite atteinte seulement par un capteur alimenté en 5 V qui sort du 5 V ; écrête au-delà de 6,1 V)
 Q1 à Q24       drain-source en service (V)                               50.5        80    63%  fiche
-Q1 à Q24       drain-source, pointe simulée à 60 A (V)                     70        80    88%  fiche  (modèle sévère, à mesurer)
+Q1 à Q24       drain-source, pointe simulée à 86 A crête (V)               70        80    88%  fiche  (modèle sévère, à mesurer)
 Q1 à Q24       grille-source (V)                                         11.5        20    57%  fiche
 D1             inverse (V)                                                 54       100    54%  fiche
 D1             direct moyen (A)                                           0.4         1    40%  fiche
-D6 à D17       inverse : grille à zéro, commande à 11,5 V (V)            11.5        30    38%  mémoire
-D6 à D17       direct moyen (mA)                                          3.1       500     1%  mémoire
-D6 à D17       direct, pointe de moins de 0,2 µs (A)                      1.7         3    57%  mémoire  (courant d'ouverture limité par le DRV8301)
+D6 à D17       inverse : grille à zéro, commande à 11,5 V (V)            11.5        20    57%  fiche
+D6 à D17       direct moyen (mA)                                          3.1      1000     0%  fiche
+D6 à D17       direct, pointe répétée à chaque cycle (A)                  2.1         3    70%  fiche  (simulée, 43 ns au-dessus de 1 A ; PMEG3005EL écartée : 1 A garanti)
 D3             lignes CAN (V)                                            5.25        24    22%  mémoire
 D4, D5         tension de veille (V)                                     50.5        51    99%  mémoire
 D4, D5         seuil de coupure, avant conduction (V)                      54      56.7    95%  mémoire  (tension minimale de conduction à 1 mA)

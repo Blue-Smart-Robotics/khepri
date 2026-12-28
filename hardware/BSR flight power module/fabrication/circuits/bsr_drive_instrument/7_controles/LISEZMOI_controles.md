@@ -36,7 +36,7 @@ Tous les contrôles ci-dessous portent sur les fichiers de ce dossier. La r27 es
 |---|---|---|---|---|
 | Isolement 50 V | Distances entre groupes de potentiel, IPC-2221 | 0,20 mm, conforme | 0,20 mm sous vernis pour 0,13 demandé, conforme | `Isolement.txt` |
 | Boucles de commutation | Éléments partiels sur le cuivre réel, validé à 1,5 % près | 1,3 à 5,3 nH | 1,2 à 3,1 nH | `Boucles.txt` |
-| Temps mort et commutation | ngspice, 50,5 V, 86 à 170 A | conduction simultanée : 1 555 µJ par cycle à 86 A si les deux temps morts ne s'ajoutent pas | 199 µJ ; 69 V au plus à 86 A, 79 V à 170 A (transistor de 80 V) | `Commutation.txt` |
+| Temps mort et commutation | ngspice, 50,5 V, 86 à 170 A | conduction simultanée : 1 555 µJ par cycle à 86 A si les deux temps morts ne s'ajoutent pas | 185 à 195 µJ ; 70 V au plus à 86 A, 75 V à 120 A ; 80 V à 170 A, sur défaut : la limite du transistor, sans marge | `Commutation.txt` |
 | Pertes du cuivre | Réseau résistif 3D, 143 A et 2 x 61 A efficaces | 37 W | 27 W ; via le plus chargé : 4,7 A, 1,4 °C d'échauffement propre | `Chute_de_tension.txt` |
 | Mesure de courant | Réseau résistif autour des shunts | −0,5 à −2,7 % | −0,1 à +0,4 % | `Mesure_de_courant.txt` |
 | Mode commun des amplificateurs | Potentiel de chaque shunt sous 143 A | dans la limite | −70 à +64 mV pour ±150 admis | `Masse_commune.txt` |
@@ -63,6 +63,8 @@ Le correctif s'applique sans conflit et le résultat se compile avec l'option `B
 
 À mesurer sur les prototypes (dossier 6) : temps mort réel, surtensions réelles, températures dans l'instrument fermé, bruit de la mesure de courant, stabilité des boucles, tenue aux courts-circuits, émissions et immunité électromagnétiques, vibrations, endurance.
 
-À confirmer sur les fiches ou par les fournisseurs : loi du temps mort du DRV8301 et addition éventuelle avec celui du micrologiciel, PMEG3005EL, 5.0SMDJ51A, TS3USB30E, stock de NTMFS2D1N08XT1G, courant admissible des EEHZV1J101UP à 125 °C, plage de température de SW1 et de J1, coefficient de la thermistance des moteurs, distance de 0,25 mm entre trou et cuivre intérieur chez PCBWay.
+Temps mort réel : les fiches de TI se contredisent. Celle du DRV8301 dit qu'en mode 6 PWM, celui du micrologiciel, il s'ajoute à celui du processeur ; celles du DRV8301-Q1, du DRV8302 et du DRV8303 disent le contraire. La simulation couvre les deux cas ; l'essai 21 tranche.
+
+À confirmer sur les fiches ou par les fournisseurs : 5.0SMDJ51A, TS3USB30E, stock de NTMFS2D1N08XT1G, courant admissible des EEHZV1J101UP à 125 °C, plage de température de SW1 et de J1, coefficient de la thermistance des moteurs, distance de 0,25 mm entre trou et cuivre intérieur chez PCBWay.
 
 Non faits : simulation électromagnétique complète, calcul de fiabilité prévisionnelle, relecture entière du micrologiciel, calcul mécanique de tenue aux vibrations. L'outil de vérification JLCPCB de BoardRepo n'a pas été lancé : il demande d'y déposer la carte, et JLCPCB ne fabrique pas cet empilage.

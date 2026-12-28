@@ -8676,9 +8676,9 @@
 			(at 216.3 152.34 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 220.5 152.34 0)
-			(effects (font (size 1.27 1.27)) (justify left))
+			(effects (font (size 1 1)) (justify left))
 		)
 		(property "Footprint" "BSR_Drive:D_SOD-882"
 			(at 224.79 154.94 0)
@@ -8688,7 +8688,7 @@
 			(at 224.79 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" "Diode Schottky 30 V 0,5 A, SOD-882 (DFN1006-2) : ouverture rapide de la grille"
+		(property "Description" "Diode Schottky 20 V 1 A, 3 A en pointe répétée, DFN1006D-2 (SOD-882D) : ouverture rapide de la grille"
 			(at 224.79 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8696,7 +8696,7 @@
 			(at 222.25 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "MPN" "PMEG3005EL,315"
+		(property "MPN" "PMEG2010BELD,315"
 			(at 222.25 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8765,9 +8765,9 @@
 			(at 262.02 152.34 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 266.22 152.34 0)
-			(effects (font (size 1.27 1.27)) (justify left))
+			(effects (font (size 1 1)) (justify left))
 		)
 		(property "Footprint" "BSR_Drive:D_SOD-882"
 			(at 270.51 154.94 0)
@@ -8777,7 +8777,7 @@
 			(at 270.51 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" "Diode Schottky 30 V 0,5 A, SOD-882 (DFN1006-2) : ouverture rapide de la grille"
+		(property "Description" "Diode Schottky 20 V 1 A, 3 A en pointe répétée, DFN1006D-2 (SOD-882D) : ouverture rapide de la grille"
 			(at 270.51 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8785,7 +8785,7 @@
 			(at 267.97 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "MPN" "PMEG3005EL,315"
+		(property "MPN" "PMEG2010BELD,315"
 			(at 267.97 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8854,9 +8854,9 @@
 			(at 307.74 152.34 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 311.94 152.34 0)
-			(effects (font (size 1.27 1.27)) (justify left))
+			(effects (font (size 1 1)) (justify left))
 		)
 		(property "Footprint" "BSR_Drive:D_SOD-882"
 			(at 316.23 154.94 0)
@@ -8866,7 +8866,7 @@
 			(at 316.23 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" "Diode Schottky 30 V 0,5 A, SOD-882 (DFN1006-2) : ouverture rapide de la grille"
+		(property "Description" "Diode Schottky 20 V 1 A, 3 A en pointe répétée, DFN1006D-2 (SOD-882D) : ouverture rapide de la grille"
 			(at 316.23 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8874,7 +8874,7 @@
 			(at 313.69 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "MPN" "PMEG3005EL,315"
+		(property "MPN" "PMEG2010BELD,315"
 			(at 313.69 154.94 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8943,7 +8943,7 @@
 			(at 229.6 219.51 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 229.6 221.71 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -8955,7 +8955,7 @@
 			(at 224.79 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" "Diode Schottky 30 V 0,5 A, SOD-882 (DFN1006-2) : ouverture rapide de la grille"
+		(property "Description" "Diode Schottky 20 V 1 A, 3 A en pointe répétée, DFN1006D-2 (SOD-882D) : ouverture rapide de la grille"
 			(at 224.79 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -8963,7 +8963,7 @@
 			(at 222.25 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "MPN" "PMEG3005EL,315"
+		(property "MPN" "PMEG2010BELD,315"
 			(at 222.25 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -9032,7 +9032,7 @@
 			(at 275.32 219.51 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 275.32 221.71 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -9044,7 +9044,7 @@
 			(at 270.51 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" "Diode Schottky 30 V 0,5 A, SOD-882 (DFN1006-2) : ouverture rapide de la grille"
+		(property "Description" "Diode Schottky 20 V 1 A, 3 A en pointe répétée, DFN1006D-2 (SOD-882D) : ouverture rapide de la grille"
 			(at 270.51 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -9052,7 +9052,7 @@
 			(at 267.97 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "MPN" "PMEG3005EL,315"
+		(property "MPN" "PMEG2010BELD,315"
 			(at 267.97 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -9121,7 +9121,7 @@
 			(at 321.04 219.51 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "PMEG3005EL"
+		(property "Value" "PMEG2010BELD"
 			(at 321.04 221.71 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -9133,7 +9133,7 @@
 			(at 316.23 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" "Diode Schottky 30 V 0,5 A, SOD-882 (DFN1006-2) : ouverture rapide de la grille"
+		(property "Description" "Diode Schottky 20 V 1 A, 3 A en pointe répétée, DFN1006D-2 (SOD-882D) : ouverture rapide de la grille"
 			(at 316.23 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -9141,7 +9141,7 @@
 			(at 313.69 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "MPN" "PMEG3005EL,315"
+		(property "MPN" "PMEG2010BELD,315"
 			(at 313.69 219.71 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)

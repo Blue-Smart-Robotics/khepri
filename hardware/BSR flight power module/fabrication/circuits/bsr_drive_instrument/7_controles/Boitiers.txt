@@ -46,7 +46,7 @@ Longueur de la pièce annoncée par sa référence, face aux pastilles de la car
   MF-PSMF050X-2              Fuse_0805_2012Metric                                           pièce 2.0 mm ; pastilles de 0.9 à 2.85 mm
   NCU15XH103F6SRC            RESC1005X40N                                                   pièce 1.0 mm ; pastilles de 0.4 à 1.6 mm
   NTMFS2D1N08XT1G            SO8FL                                                          pièce 6.15 mm ; 3 contacts
-  PMEG3005EL,315             D_SOD-882                                                      pièce 1.0 mm ; 2 contacts
+  PMEG2010BELD,315           D_SOD-882                                                      pièce 1.0 mm ; 2 contacts
   RC0402FR-0718RL            R_0402_1005Metric                                              pièce 1.0 mm ; pastilles de 0.48 à 1.56 mm
   RC0603FR-07100KL           RESC1608X06L                                                   pièce 1.6 mm ; pastilles de 0.6 à 1.9 mm
   RC0603FR-0710KL            RESC1608X06L                                                   pièce 1.6 mm ; pastilles de 0.6 à 1.9 mm
