@@ -1,6 +1,6 @@
-# Pièces imprimées (r27)
+# Pièces imprimées (r28)
 
-18 pièces, un exemplaire de chaque. Les fichiers [`STL/`](STL) sont déjà posés dans le bon sens, en millimètres ; les [`STEP/`](STEP) sont dans le repère de l'assemblage. Volume total : 112 cm³.
+19 pièces, un exemplaire de chaque. Les fichiers [`STL/`](STL) sont déjà posés dans le bon sens, en millimètres ; les [`STEP/`](STEP) sont dans le repère de l'assemblage. Volume total : 112 cm³.
 
 **Le plus simple** : commander en PA12 (MJF ou SLS), noir, **ignifugé UL 94 V-0** si le fournisseur l'a. Deux pièces l'exigent : `Fond_Arriere_Octo`, qui porte les bornes de la batterie, et `Berceau_Cellules`. Ce procédé n'a pas besoin de supports et tient la chaleur du dissipateur. En FDM, prendre de l'ASA, à défaut du PETG : couche de 0,2 mm, 4 parois, remplissage 40 %. Pas de PLA, il ramollit derrière un tableau de bord au soleil.
 
@@ -8,7 +8,7 @@ Trois points à part :
 
 - **`Cloche_MS5611_TE` et `Cloche_MS5611_Statique`** : résine (SLA) seulement. Elles doivent être étanches, une pièce FDM fuit.
 - **`Bande_LED`** : PETG ou résine **translucide**, c'est le diffuseur de l'anneau.
-- **`Socle_Garde`** : à imprimer seulement après avoir mesuré la garde MS25224-1 reçue. Ses lettres et celles du capot sont gravées de 0,4 mm, à remplir de peinture blanche.
+- **`Cache_Embase` et `Cache_Couvercle`** : cache rouge de la coupure. PA12 teinté ou PETG rouge, pas de PLA (il ramollit au soleil). Les lettres du capot sont gravées de 0,4 mm, à remplir de peinture blanche.
 
 | Pièce | Matière | Encombrement (mm) | Volume (cm³) | Supports | À savoir |
 |---|---|---|---|---|---|
@@ -23,7 +23,8 @@ Trois points à part :
 | `MountBase` | PA12 MJF noir (conseillé) ou ASA / PETG | 43,0 × 43,0 × 22,0 | 4,8 | oui, sous la couronne | socle du moteur ; 3 vis Moteur M1,6 |
 | `Montant_Avant` | PA12 MJF noir (conseillé) ou ASA / PETG | 35,1 × 17,7 × 47,4 | 3,47 | oui | tient l'avant de la carte de contrôle |
 | `RotorSpacer_TDB` | PA12 MJF noir (conseillé) ou ASA / PETG | 41,0 × 43,0 × 5,8 | 2,02 | non | fourche entre rotor et bague |
-| `Socle_Garde` | PA12 MJF noir (conseillé) ou ASA / PETG | 48,5 × 25,5 × 2,5 | 2,60 | non | porte la garde MS25224-1 ; lettres gravées |
+| `Cache_Embase` | PA12 teinté ou ASA rouge | 9,9 × 20,6 × 6,8 | 0,34 | oui, sous la plaque (ergot) | sous l'écrou du canon de l'inverseur ; ergot Ø2,2 dans le trou de détrompage du capot |
+| `Cache_Couvercle` | PA12 teinté ou ASA rouge | 13,2 × 21,0 × 19,9 | 1,44 | oui, sous l'arrondi | charnière en haut, vis M2 × 16 et écrou frein ; ne se ferme que levier en haut (MARCHE) |
 | `Bande_LED` | PETG ou résine translucide | 55,0 × 55,0 × 2,2 | 1,84 | non | diffuseur : PETG ou résine translucide |
 | `Support_Ecran_175` | PA12 MJF noir (conseillé) ou ASA / PETG | 40,6 × 40,6 × 8,4 | 1,43 | oui, 1 mm sous le plateau | 3 avant-trous Ø1,6 pour vis M2×4 autoformeuses |
 | `Entretoise_Ecran_175` | PA12 MJF noir (conseillé) ou ASA / PETG | 48,8 × 48,8 × 4,0 | 1,35 | non | à coller (adhésif double face 0,1 mm) |

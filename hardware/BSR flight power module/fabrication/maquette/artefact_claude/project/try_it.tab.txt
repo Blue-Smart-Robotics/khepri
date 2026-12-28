@@ -47,17 +47,17 @@
     0
    ]
   },
-  "garde.garde_couvercle": {
+  "garde.cache_couvercle": {
    "kind": "finger",
    "at": [
-    "21.5 mm",
     "0 mm",
-    "33 mm"
+    "-8.8 mm",
+    "8.4 mm"
    ],
    "from": [
-    -0.5,
-    0.25,
-    0.83
+    -0.2,
+    -0.6,
+    0.77
    ]
   }
  },
@@ -2078,18 +2078,18 @@
      "for": "1.2 s",
      "drive": "ouverture",
      "to": "92 deg",
-     "grip": "garde.garde_couvercle",
+     "grip": "garde.cache_couvercle",
      "steady": true,
-     "button": "Soulever la garde"
+     "button": "Soulever le cache"
     },
     {
      "t": "3.2 s",
      "for": "1.2 s",
      "drive": "ouverture",
      "to": 0,
-     "grip": "garde.garde_couvercle",
+     "grip": "garde.cache_couvercle",
      "steady": true,
-     "button": "Refermer : retour sur MARCHE"
+     "button": "Refermer le cache"
     }
    ]
   },

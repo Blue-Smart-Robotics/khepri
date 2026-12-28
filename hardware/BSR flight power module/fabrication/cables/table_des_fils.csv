@@ -90,6 +90,3 @@ W17;1;1;coax 1,13;;;67;80
 W18;1;2;ESTOP_LOOP;26;gris;12;25
 W19;1;1;BUS + (12,5 A maxi);16;rouge;27;45
 W20;1;1;BUS - (12,5 A maxi);16;noir;52;70
-W21;1;1;SW_PROP_MARCHE;26;bleu;11;20
-W21;2;2;SW_COM (GND);26;noir;7;20
-W21;3;3;SW_PROP_COUPE;26;blanc;8;20

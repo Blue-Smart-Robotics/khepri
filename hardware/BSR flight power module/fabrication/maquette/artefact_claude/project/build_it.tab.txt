@@ -201,18 +201,18 @@
    "count": 2
   },
   {
-   "name": "Garde rouge d'inverseur MS25224-1",
-   "note": "MS25224-1 (Eaton 8497K1, OTTO TG-00001 ou équivalent). Coupure de la propulsion. À recevoir AVANT d'imprimer le socle : mesurer la distance du trou aux deux bouts",
-   "count": 1
-  },
-  {
    "name": "Flacon de peinture blanche mate, pinceau fin",
-   "note": "Lettres du capot et du socle",
+   "note": "Lettres du capot",
    "count": 1
   },
   {
-   "name": "Vis fraisée M2,5 × 6",
-   "note": "Socle de la garde, dans l'avant-trou Ø 2,06 du capot",
+   "name": "Vis à tête bombée M2 × 16",
+   "note": "Charnière du cache rouge. Règle aussi le frottement : le cache doit tenir ouvert",
+   "count": 1
+  },
+  {
+   "name": "Écrou frein M2",
+   "note": "Charnière du cache rouge",
    "count": 1
   },
   {
@@ -461,10 +461,10 @@
  "before": [
   {
    "title": "Commander les pièces",
-   "note": "6 cartes : gerbers, placement et nomenclature dans fabrication/circuits.\n18 pièces imprimées en PA12, sauf les 2 cloches et la bande lumineuse, en résine.\nFond arrière et tiroir des cellules : PA12 ignifugé, UL 94 V-0.\nCommander d'abord une prise SurLok de chaque sorte et la mesurer avant de lancer le cuivre."
+   "note": "6 cartes : gerbers, placement et nomenclature dans fabrication/circuits.\n19 pièces imprimées en PA12, sauf les 2 cloches et la bande lumineuse, en résine.\nFond arrière et tiroir des cellules : PA12 ignifugé, UL 94 V-0.\nCommander d'abord une prise SurLok de chaque sorte et la mesurer avant de lancer le cuivre."
   },
   {
-   "title": "Fabriquer les 21 faisceaux",
+   "title": "Fabriquer les 20 faisceaux",
    "note": "Planches à plat à l'échelle 1 : fabrication/cables, à imprimer. Longueur, broche 1 et référence de chaque connecteur.\nSertir avec la pince du fabricant, puis tirer sur chaque fil.\nNe pas encore mettre les boîtiers Deutsch de W09, W10 et W11."
   },
   {
@@ -649,7 +649,13 @@
    ],
    "process": "SLS"
   },
-  "main.asm#pieces.socle_de_la_garde": {
+  "main.asm#pieces.cache_embase": {
+   "by": [
+    "print"
+   ],
+   "process": "SLS"
+  },
+  "main.asm#garde.cache_couvercle": {
    "by": [
     "print"
    ],
@@ -752,25 +758,21 @@
   "main.asm#pieces.dissipateur": "machine",
   "main.asm#pieces.entretoise_de_phase": "machine",
   "main.asm#pieces.travers_e_pneumatique[0]": "machine",
-  "main.asm#pieces.garde_etrier": "none",
-  "main.asm#pieces.garde_axe": "none",
-  "main.asm#pieces.inverseur_de_coupure": "none",
-  "main.asm#pieces.levier_de_coupure": "none",
+  "main.asm#pieces.ecrou_du_cache": "none",
   "main.asm#pieces.ecrou_de_coupure": "none",
-  "main.asm#pieces.lettres_du_socle[0]": "none",
   "main.asm#pieces.lettres_du_capot[0]": "none",
+  "main.asm#pieces.entretoise_de_phase_32": "none",
+  "main.asm#pieces.entretoise_de_phase_33": "none",
+  "main.asm#pieces.entretoise_de_phase_34": "none",
+  "main.asm#pieces.entretoise_de_phase_35": "none",
   "main.asm#pieces.entretoise_de_phase_36": "none",
-  "main.asm#pieces.entretoise_de_phase_37": "none",
-  "main.asm#pieces.entretoise_de_phase_38": "none",
-  "main.asm#pieces.entretoise_de_phase_39": "none",
-  "main.asm#pieces.entretoise_de_phase_40": "none",
   "main.asm#pieces.guide_de_lumi_re": "none",
   "main.asm#pieces.stator_du_moteur": "none",
   "main.asm#pieces.dalle_ronde_1_75": "none",
   "main.asm#pieces.vis_m4x8_du_tableau_de_bord": "none",
-  "main.asm#pieces.vis_m4x8_du_tableau_de_bord_49": "none",
-  "main.asm#pieces.vis_m4x8_du_tableau_de_bord_50": "none",
-  "main.asm#pieces.vis_m4x8_du_tableau_de_bord_51": "none",
+  "main.asm#pieces.vis_m4x8_du_tableau_de_bord_45": "none",
+  "main.asm#pieces.vis_m4x8_du_tableau_de_bord_46": "none",
+  "main.asm#pieces.vis_m4x8_du_tableau_de_bord_47": "none",
   "main.asm#pieces.vis_m2x8_de_la_plaque_de_fond[0]": "none",
   "main.asm#pieces.vis_m2_5x6_de_la_t_le_du_haut[0]": "none",
   "main.asm#pieces.vis_m2_5x6_de_la_t_le_du_bas[0]": "none",
@@ -788,80 +790,79 @@
   "main.asm#pieces.vis_m3x6_des_entretoises[0]": "none",
   "main.asm#pieces.prise_de_phase_rouge": "none",
   "main.asm#pieces.prise_de_phase_noire": "none",
-  "main.asm#pieces.prise_de_phase_rouge_69": "none",
+  "main.asm#pieces.prise_de_phase_rouge_65": "none",
   "main.asm#pieces.prise_de_phase_orange": "none",
-  "main.asm#pieces.prise_de_phase_noire_71": "none",
-  "main.asm#pieces.prise_de_phase_orange_72": "none",
+  "main.asm#pieces.prise_de_phase_noire_67": "none",
+  "main.asm#pieces.prise_de_phase_orange_68": "none",
   "main.asm#pieces.vis_m3x8_des_prises_de_phase[0]": "none",
   "main.asm#pieces.joint_de_travers_e[0]": "none",
   "main.asm#pieces.crou_m4[0]": "none",
   "main.asm#pieces.connecteur_nano_fit": "none",
-  "main.asm#pieces.vis_m2_5x6_du_socle": "none",
+  "main.asm#pieces.vis_m2x16_du_cache": "none",
   "main.asm#pieces.vis_m3x10_du_montant": "none",
-  "main.asm#pieces.vis_m3x10_du_montant_79": "none",
+  "main.asm#pieces.vis_m3x10_du_montant_75": "none",
   "main.asm#pieces.vis_m2x4_de_l_cran_rond": "none",
-  "main.asm#pieces.vis_m2x4_de_l_cran_rond_81": "none",
-  "main.asm#pieces.vis_m2x4_de_l_cran_rond_82": "none",
+  "main.asm#pieces.vis_m2x4_de_l_cran_rond_77": "none",
+  "main.asm#pieces.vis_m2x4_de_l_cran_rond_78": "none",
   "main.asm#pieces.cellule_lipo": "none",
   "main.asm#pieces.circuit_de_protection": "none",
-  "main.asm#pieces.cellule_lipo_85": "none",
-  "main.asm#pieces.circuit_de_protection_86": "none",
+  "main.asm#pieces.cellule_lipo_81": "none",
+  "main.asm#pieces.circuit_de_protection_82": "none",
   "main.asm#pieces.vis_m3x6_du_tiroir": "none",
-  "main.asm#pieces.vis_m3x6_du_tiroir_88": "none",
+  "main.asm#pieces.vis_m3x6_du_tiroir_84": "none",
   "main.asm#pieces.rondelle_m5": "none",
   "main.asm#pieces.vis_m5x8_des_phases": "none",
   "main.asm#pieces.crou_m6_collet": "none",
-  "main.asm#pieces.rondelle_m5_92": "none",
-  "main.asm#pieces.vis_m5x8_des_phases_93": "none",
-  "main.asm#pieces.crou_m6_collet_94": "none",
-  "main.asm#pieces.rondelle_m5_95": "none",
-  "main.asm#pieces.vis_m5x8_des_phases_96": "none",
-  "main.asm#pieces.crou_m6_collet_97": "none",
-  "main.asm#pieces.rondelle_m5_98": "none",
-  "main.asm#pieces.vis_m5x8_des_phases_99": "none",
-  "main.asm#pieces.crou_m6_collet_100": "none",
-  "main.asm#pieces.rondelle_m5_101": "none",
-  "main.asm#pieces.vis_m5x8_des_phases_102": "none",
-  "main.asm#pieces.crou_m6_collet_103": "none",
-  "main.asm#pieces.rondelle_m5_104": "none",
-  "main.asm#pieces.vis_m5x8_des_phases_105": "none",
-  "main.asm#pieces.crou_m6_collet_106": "none",
+  "main.asm#pieces.rondelle_m5_88": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_89": "none",
+  "main.asm#pieces.crou_m6_collet_90": "none",
+  "main.asm#pieces.rondelle_m5_91": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_92": "none",
+  "main.asm#pieces.crou_m6_collet_93": "none",
+  "main.asm#pieces.rondelle_m5_94": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_95": "none",
+  "main.asm#pieces.crou_m6_collet_96": "none",
+  "main.asm#pieces.rondelle_m5_97": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_98": "none",
+  "main.asm#pieces.crou_m6_collet_99": "none",
+  "main.asm#pieces.rondelle_m5_100": "none",
+  "main.asm#pieces.vis_m5x8_des_phases_101": "none",
+  "main.asm#pieces.crou_m6_collet_102": "none",
   "main.asm#pieces.mousse_thermique": "none",
-  "main.asm#pieces.mousse_thermique_108": "none",
-  "main.asm#pieces.mousse_thermique_109": "none",
-  "main.asm#pieces.mousse_thermique_110": "none",
+  "main.asm#pieces.mousse_thermique_104": "none",
+  "main.asm#pieces.mousse_thermique_105": "none",
+  "main.asm#pieces.mousse_thermique_106": "none",
   "main.asm#pieces.haut_parleur": "none",
   "main.asm#pieces.antenne_2_4_ghz": "none",
   "main.asm#pieces.vis_m3x10_des_brides": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_110": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_111": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_112": "none",
+  "main.asm#pieces.vis_m3x10_des_brides_113": "none",
   "main.asm#pieces.vis_m3x10_des_brides_114": "none",
   "main.asm#pieces.vis_m3x10_des_brides_115": "none",
   "main.asm#pieces.vis_m3x10_des_brides_116": "none",
-  "main.asm#pieces.vis_m3x10_des_brides_117": "none",
-  "main.asm#pieces.vis_m3x10_des_brides_118": "none",
-  "main.asm#pieces.vis_m3x10_des_brides_119": "none",
-  "main.asm#pieces.vis_m3x10_des_brides_120": "none",
   "main.asm#pieces.t_pneumatique": "none",
   "main.asm#pieces.vis_m3x8_du_guide": "none",
   "main.asm#pieces.vis_m3x6_de_la_carte_de_contr_le": "none",
-  "main.asm#pieces.vis_m3x6_de_la_carte_de_contr_le_124": "none",
-  "main.asm#pieces.vis_m3x6_de_la_carte_de_contr_le_125": "none",
+  "main.asm#pieces.vis_m3x6_de_la_carte_de_contr_le_120": "none",
+  "main.asm#pieces.vis_m3x6_de_la_carte_de_contr_le_121": "none",
   "main.asm#pieces.vis_m1_6x10_du_moteur": "none",
-  "main.asm#pieces.vis_m1_6x10_du_moteur_127": "none",
-  "main.asm#pieces.vis_m1_6x10_du_moteur_128": "none",
+  "main.asm#pieces.vis_m1_6x10_du_moteur_123": "none",
+  "main.asm#pieces.vis_m1_6x10_du_moteur_124": "none",
   "main.asm#pieces.crou_m8": "none",
   "main.asm#pieces.cosse": "none",
   "main.asm#pieces.f_t_de_cosse_plus": "none",
-  "main.asm#pieces.cosse_132": "none",
-  "main.asm#pieces.f_t_de_cosse_plus_133": "none",
+  "main.asm#pieces.cosse_128": "none",
+  "main.asm#pieces.f_t_de_cosse_plus_129": "none",
   "main.asm#pieces.rondelles_m4": "none",
-  "main.asm#pieces.crou_m8_135": "none",
-  "main.asm#pieces.cosse_136": "none",
+  "main.asm#pieces.crou_m8_131": "none",
+  "main.asm#pieces.cosse_132": "none",
   "main.asm#pieces.f_t_de_cosse_moins": "none",
-  "main.asm#pieces.cosse_138": "none",
-  "main.asm#pieces.f_t_de_cosse_moins_139": "none",
-  "main.asm#pieces.rondelles_m4_140": "none",
+  "main.asm#pieces.cosse_134": "none",
+  "main.asm#pieces.f_t_de_cosse_moins_135": "none",
+  "main.asm#pieces.rondelles_m4_136": "none",
   "main.asm#bouton.rotor_du_moteur": "none",
-  "main.asm#garde.garde_couvercle": "none",
   "cables": "none"
  },
  "steps": [
@@ -892,8 +893,8 @@
     {
      "add": [
       "pieces.vis_m1_6x10_du_moteur",
-      "pieces.vis_m1_6x10_du_moteur_127",
-      "pieces.vis_m1_6x10_du_moteur_128"
+      "pieces.vis_m1_6x10_du_moteur_123",
+      "pieces.vis_m1_6x10_du_moteur_124"
      ],
      "on": "pieces.socle_du_moteur",
      "from": "-z",
@@ -904,22 +905,6 @@
      "add": "cables.faisceau_w12",
      "on": "carte_facade",
      "from": "-z"
-    }
-   ]
-  },
-  {
-   "title": "Souder l'inverseur de coupure",
-   "note": "C&K 7101T : 3 fils courts W21 sur ses cosses, puis dans les trous SW103.\nBleu = trou 1 et cosse de droite. Noir = trou 2 et cosse du milieu. Blanc = trou 3 et cosse de gauche.\nVérifier à l'ohmmètre : levier à gauche, noir et bleu se touchent.",
-   "moves": [
-    {
-     "add": "cables.faisceau_w21",
-     "on": "carte_facade",
-     "from": "+z"
-    },
-    {
-     "add": "pieces.inverseur_de_coupure",
-     "on": "carte_facade",
-     "from": "+z"
     }
    ]
   },
@@ -946,17 +931,11 @@
   },
   {
    "title": "Peindre les lettres",
-   "note": "Lettres gravées de 0,4 mm sur le capot et sur le socle de la garde.\nPeinture blanche mate au pinceau fin, essuyer le surplus à plat.\nLaisser sécher avant de coller l'écran.",
+   "note": "Lettres gravées de 0,4 mm sur le capot.\nPeinture blanche mate au pinceau fin, essuyer le surplus à plat.\nLaisser sécher avant de coller l'écran.",
    "moves": [
     {
      "add": "pieces.lettres_du_capot",
      "on": "pieces.capot_de_fa_ade",
-     "from": "+z",
-     "glue": true
-    },
-    {
-     "add": "pieces.lettres_du_socle",
-     "on": "pieces.socle_de_la_garde",
      "from": "+z",
      "glue": true
     }
@@ -1059,11 +1038,11 @@
     {
      "add": [
       "pieces.prise_de_phase_rouge",
-      "pieces.prise_de_phase_rouge_69",
+      "pieces.prise_de_phase_rouge_65",
       "pieces.prise_de_phase_noire",
-      "pieces.prise_de_phase_noire_71",
+      "pieces.prise_de_phase_noire_67",
       "pieces.prise_de_phase_orange",
-      "pieces.prise_de_phase_orange_72"
+      "pieces.prise_de_phase_orange_68"
      ],
      "on": "pieces.dissipateur",
      "from": "-y"
@@ -1084,9 +1063,9 @@
     {
      "add": [
       "pieces.mousse_thermique",
-      "pieces.mousse_thermique_108",
-      "pieces.mousse_thermique_109",
-      "pieces.mousse_thermique_110"
+      "pieces.mousse_thermique_104",
+      "pieces.mousse_thermique_105",
+      "pieces.mousse_thermique_106"
      ],
      "on": "pieces.dissipateur",
      "from": "+y"
@@ -1146,11 +1125,11 @@
     {
      "add": [
       "pieces.entretoise_de_phase",
-      "pieces.entretoise_de_phase_36",
-      "pieces.entretoise_de_phase_37",
-      "pieces.entretoise_de_phase_38",
-      "pieces.entretoise_de_phase_39",
-      "pieces.entretoise_de_phase_40"
+      "pieces.entretoise_de_phase_32",
+      "pieces.entretoise_de_phase_33",
+      "pieces.entretoise_de_phase_34",
+      "pieces.entretoise_de_phase_35",
+      "pieces.entretoise_de_phase_36"
      ],
      "on": "pieces.prise_de_phase_rouge",
      "from": "+y"
@@ -1170,11 +1149,11 @@
     {
      "add": [
       "pieces.crou_m6_collet",
-      "pieces.crou_m6_collet_94",
-      "pieces.crou_m6_collet_97",
-      "pieces.crou_m6_collet_100",
-      "pieces.crou_m6_collet_103",
-      "pieces.crou_m6_collet_106"
+      "pieces.crou_m6_collet_90",
+      "pieces.crou_m6_collet_93",
+      "pieces.crou_m6_collet_96",
+      "pieces.crou_m6_collet_99",
+      "pieces.crou_m6_collet_102"
      ],
      "on": "pieces.barrette_de_phase",
      "from": "+y",
@@ -1184,11 +1163,11 @@
     {
      "add": [
       "pieces.rondelle_m5",
-      "pieces.rondelle_m5_92",
-      "pieces.rondelle_m5_95",
-      "pieces.rondelle_m5_98",
-      "pieces.rondelle_m5_101",
-      "pieces.rondelle_m5_104"
+      "pieces.rondelle_m5_88",
+      "pieces.rondelle_m5_91",
+      "pieces.rondelle_m5_94",
+      "pieces.rondelle_m5_97",
+      "pieces.rondelle_m5_100"
      ],
      "on": "pieces.barrette_de_phase",
      "from": "+y"
@@ -1196,11 +1175,11 @@
     {
      "add": [
       "pieces.vis_m5x8_des_phases",
-      "pieces.vis_m5x8_des_phases_93",
-      "pieces.vis_m5x8_des_phases_96",
-      "pieces.vis_m5x8_des_phases_99",
-      "pieces.vis_m5x8_des_phases_102",
-      "pieces.vis_m5x8_des_phases_105"
+      "pieces.vis_m5x8_des_phases_89",
+      "pieces.vis_m5x8_des_phases_92",
+      "pieces.vis_m5x8_des_phases_95",
+      "pieces.vis_m5x8_des_phases_98",
+      "pieces.vis_m5x8_des_phases_101"
      ],
      "on": "pieces.rondelle_m5",
      "from": "+y",
@@ -1221,7 +1200,7 @@
     {
      "add": [
       "pieces.vis_m3x10_du_montant",
-      "pieces.vis_m3x10_du_montant_79"
+      "pieces.vis_m3x10_du_montant_75"
      ],
      "on": "pieces.montant_avant",
      "from": "+z",
@@ -1293,8 +1272,8 @@
     {
      "add": [
       "pieces.vis_m3x6_de_la_carte_de_contr_le",
-      "pieces.vis_m3x6_de_la_carte_de_contr_le_124",
-      "pieces.vis_m3x6_de_la_carte_de_contr_le_125"
+      "pieces.vis_m3x6_de_la_carte_de_contr_le_120",
+      "pieces.vis_m3x6_de_la_carte_de_contr_le_121"
      ],
      "on": "carte_controle",
      "from": "+y",
@@ -1379,13 +1358,13 @@
     {
      "add": [
       "pieces.vis_m3x10_des_brides",
+      "pieces.vis_m3x10_des_brides_110",
+      "pieces.vis_m3x10_des_brides_111",
+      "pieces.vis_m3x10_des_brides_112",
+      "pieces.vis_m3x10_des_brides_113",
       "pieces.vis_m3x10_des_brides_114",
       "pieces.vis_m3x10_des_brides_115",
-      "pieces.vis_m3x10_des_brides_116",
-      "pieces.vis_m3x10_des_brides_117",
-      "pieces.vis_m3x10_des_brides_118",
-      "pieces.vis_m3x10_des_brides_119",
-      "pieces.vis_m3x10_des_brides_120"
+      "pieces.vis_m3x10_des_brides_116"
      ],
      "on": "pieces.fond_arri_re",
      "from": "+z",
@@ -1483,13 +1462,13 @@
     {
      "add": [
       "pieces.cosse",
+      "pieces.cosse_128",
       "pieces.cosse_132",
-      "pieces.cosse_136",
-      "pieces.cosse_138",
+      "pieces.cosse_134",
       "pieces.f_t_de_cosse_plus",
-      "pieces.f_t_de_cosse_plus_133",
+      "pieces.f_t_de_cosse_plus_129",
       "pieces.f_t_de_cosse_moins",
-      "pieces.f_t_de_cosse_moins_139",
+      "pieces.f_t_de_cosse_moins_135",
       "cables.faisceau_w19",
       "cables.faisceau_w20"
      ],
@@ -1499,7 +1478,7 @@
     {
      "add": [
       "pieces.crou_m8",
-      "pieces.crou_m8_135"
+      "pieces.crou_m8_131"
      ],
      "on": "pieces.prise_du_bus_plus",
      "from": "+z",
@@ -1536,7 +1515,7 @@
     {
      "add": [
       "pieces.rondelles_m4",
-      "pieces.rondelles_m4_140"
+      "pieces.rondelles_m4_136"
      ],
      "on": "carte_controle",
      "from": "+y"
@@ -1619,7 +1598,7 @@
     {
      "add": [
       "pieces.vis_m3x6_du_tiroir",
-      "pieces.vis_m3x6_du_tiroir_88"
+      "pieces.vis_m3x6_du_tiroir_84"
      ],
      "on": "pieces.tiroir_des_cellules",
      "from": "+y",
@@ -1629,9 +1608,9 @@
     {
      "add": [
       "pieces.cellule_lipo",
-      "pieces.cellule_lipo_85",
+      "pieces.cellule_lipo_81",
       "pieces.circuit_de_protection",
-      "pieces.circuit_de_protection_86"
+      "pieces.circuit_de_protection_82"
      ],
      "on": "pieces.tiroir_des_cellules",
      "from": "+y",
@@ -1797,14 +1776,14 @@
   },
   {
    "title": "Fixer au tableau de bord",
-   "note": "Un simple trou de Ø 80 et 4 trous de Ø 4,3 : aucune autre découpe.\nPrésenter l'instrument par l'arrière, sans son bouton, levier de coupure à gauche : 4 vis M4 × 8.\nAppui arrière : 2 taraudages M4 dans le flanc droit, à 170 et 212 mm derrière le tableau. Ces 4 vis ne doivent pas porter seules 1,7 kg.\nBrider les gros câbles à la structure, à moins de 150 mm des prises.",
+   "note": "Un simple trou de Ø 80 et 4 trous de Ø 4,3 : aucune autre découpe.\nPrésenter l'instrument par l'arrière, sans son bouton, levier de coupure en haut : 4 vis M4 × 8.\nAppui arrière : 2 taraudages M4 dans le flanc droit, à 170 et 212 mm derrière le tableau. Ces 4 vis ne doivent pas porter seules 1,7 kg.\nBrider les gros câbles à la structure, à moins de 150 mm des prises.",
    "moves": [
     {
      "add": [
       "pieces.vis_m4x8_du_tableau_de_bord",
-      "pieces.vis_m4x8_du_tableau_de_bord_49",
-      "pieces.vis_m4x8_du_tableau_de_bord_50",
-      "pieces.vis_m4x8_du_tableau_de_bord_51"
+      "pieces.vis_m4x8_du_tableau_de_bord_45",
+      "pieces.vis_m4x8_du_tableau_de_bord_46",
+      "pieces.vis_m4x8_du_tableau_de_bord_47"
      ],
      "on": "pieces.capot_de_fa_ade",
      "from": "+z",
@@ -1825,8 +1804,8 @@
     {
      "add": [
       "pieces.vis_m2x4_de_l_cran_rond",
-      "pieces.vis_m2x4_de_l_cran_rond_81",
-      "pieces.vis_m2x4_de_l_cran_rond_82"
+      "pieces.vis_m2x4_de_l_cran_rond_77",
+      "pieces.vis_m2x4_de_l_cran_rond_78"
      ],
      "on": "ecran_rond",
      "from": "+z",
@@ -1892,49 +1871,35 @@
    ]
   },
   {
-   "title": "Monter la garde rouge",
-   "note": "Enfiler le socle sur le canon de l'inverseur, 1 vis M2,5 × 6 à droite.\nGarde MS25224-1 (livrée montée ; ici le couvercle et le levier arrivent après l'écrou, pour la vue) grande ouverte, charnière à droite, puis l'écrou du canon : clé à tube de Ø 20 au plus.\nFermer : le levier doit partir tout seul à gauche, sur MARCHE.\nOuvrir : le levier ne doit pas bouger, et passer à droite sur COUPURE.",
+   "title": "Monter le cache rouge",
+   "note": "Embase sur le canon de l'inverseur, ergot dans son trou, puis l'écrou du canon : clé à tube de 8.\nCouvercle ouvert vers le haut, vis M2 × 16 par la droite, écrou frein à gauche.\nSerrer jusqu'à ce que le couvercle tienne ouvert tout seul, sans forcer.\nIl bascule au-dessus du tableau et ne se ferme que levier en haut, sur MARCHE.",
    "moves": [
     {
-     "add": "pieces.socle_de_la_garde",
+     "add": "pieces.cache_embase",
      "on": "pieces.capot_de_fa_ade",
      "from": "+z"
     },
     {
-     "add": "pieces.vis_m2_5x6_du_socle",
-     "on": "pieces.socle_de_la_garde",
-     "from": "+z",
+     "add": "pieces.ecrou_de_coupure",
+     "on": "pieces.cache_embase",
+     "from": "+z"
+    },
+    {
+     "add": "garde.cache_couvercle",
+     "on": "pieces.cache_embase",
+     "from": "+z"
+    },
+    {
+     "add": "pieces.vis_m2x16_du_cache",
+     "on": "pieces.cache_embase",
+     "from": "+x",
      "by": "screw",
      "with": "hex_key"
     },
     {
-     "add": "pieces.garde_etrier",
-     "on": "pieces.socle_de_la_garde",
-     "from": "+z"
-    },
-    {
-     "add": "pieces.ecrou_de_coupure",
-     "on": "pieces.garde_etrier",
-     "from": "+z"
-    },
-    {
-     "add": "pieces.levier_de_coupure",
-     "on": "pieces.inverseur_de_coupure",
-     "from": [
-      -0.2164,
-      0,
-      0.9763
-     ]
-    },
-    {
-     "add": "garde.garde_couvercle",
-     "on": "pieces.garde_etrier",
-     "from": "+z"
-    },
-    {
-     "add": "pieces.garde_axe",
-     "on": "pieces.garde_etrier",
-     "from": "+y"
+     "add": "pieces.ecrou_du_cache",
+     "on": "pieces.cache_embase",
+     "from": "-x"
     }
    ]
   },
@@ -1970,7 +1935,6 @@
   "cables.faisceau_w18",
   "cables.faisceau_w19",
   "cables.faisceau_w20",
-  "cables.faisceau_w21",
   "cables.nappe_de_la_dalle_ronde",
   "cables.tube_t1",
   "cables.tube_t2",
@@ -1979,22 +1943,21 @@
   "cables.tube_t3c",
   "nappe_dalle_164",
   "pieces.mousse_thermique",
-  "pieces.mousse_thermique_108",
-  "pieces.mousse_thermique_109",
-  "pieces.mousse_thermique_110",
+  "pieces.mousse_thermique_104",
+  "pieces.mousse_thermique_105",
+  "pieces.mousse_thermique_106",
   "carte_pmp",
   "pieces.capot_de_fa_ade",
-  "pieces.socle_de_la_garde",
-  "pieces.garde_etrier",
-  "pieces.lettres_du_socle",
+  "pieces.cache_embase",
+  "pieces.ecrou_de_coupure",
   "pieces.lettres_du_capot",
   "pieces.cosse",
+  "pieces.cosse_128",
   "pieces.cosse_132",
-  "pieces.cosse_136",
-  "pieces.cosse_138",
+  "pieces.cosse_134",
   "pieces.f_t_de_cosse_plus",
-  "pieces.f_t_de_cosse_plus_133",
+  "pieces.f_t_de_cosse_plus_129",
   "pieces.f_t_de_cosse_moins",
-  "pieces.f_t_de_cosse_moins_139"
+  "pieces.f_t_de_cosse_moins_135"
  ]
 }
