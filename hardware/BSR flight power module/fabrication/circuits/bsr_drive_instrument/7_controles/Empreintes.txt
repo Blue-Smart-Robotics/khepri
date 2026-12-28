@@ -1,14 +1,14 @@
 Q1 à Q24 : la pastille du drain est faite de trois pièces de cuivre, d'où l'écart annoncé avec l'empreinte officielle, qui n'en a qu'une.
 
-U1    SOIC-8_3.9x4.9mm_P1.27mm                             écart max 0.25 mm (broche 4) ; broches communes 8/8/8 ; pastille 1 : 1.45x0.60 / officielle 1.95x0.60
+U1    SOIC-8_3.9x4.9mm_P1.27mm                             écart max 0.25 mm (broche 8) ; broches communes 8/8/8 ; pastille 1 : 1.45x0.60 / officielle 1.95x0.60
 U2    LQFP-64_10x10mm_P0.5mm                               écart max 0.13 mm (broche 43) ; broches communes 64/64/64 ; pastille 1 : 1.80x0.30 / officielle 1.55x0.30
 U3    SOT-223-3_TabPin2                                    écart max 0.25 mm (broche 3) ; broches communes 3/3/3 ; pastille 1 : 1.75x1.10 / officielle 2.00x1.50
-U4    HTSSOP-56-1EP_6.1x14mm_P0.5mm_EP3.61x6.35mm          écart max 0.05 mm (broche 55) ; broches communes 57/57/57 ; pastille 1 : 1.40x0.30 / officielle 1.55x0.30
-U5    HTSSOP-56-1EP_6.1x14mm_P0.5mm_EP3.61x6.35mm          écart max 0.05 mm (broche 55) ; broches communes 57/57/57 ; pastille 1 : 1.40x0.30 / officielle 1.55x0.30
-U9    VSSOP-10_3x3mm_P0.5mm                                écart max 0.00 mm (broche 7) ; broches communes 10/10/10 ; pastille 1 : 1.45x0.30 / officielle 1.45x0.30
-U7    USON-10_2.5x1.0mm_P0.5mm                             écart max 0.02 mm (broche 7) ; broches communes 10/10/10 ; pastille 1 : 0.50x0.25 / officielle 0.55x0.30
-U8    SOT-23-5                                             écart max 0.20 mm (broche 5) ; broches communes 5/5/5 ; pastille 1 : 1.00x0.60 / officielle 1.32x0.60
-B4    SOT-23-6                                             écart max 0.16 mm (broche 5) ; broches communes 6/6/6 ; pastille 1 : 1.15x0.60 / officielle 1.32x0.60
+U4    HTSSOP-56-1EP_6.1x14mm_P0.5mm_EP3.61x6.35mm          écart max 0.05 mm (broche 25) ; broches communes 57/57/57 ; pastille 1 : 1.40x0.30 / officielle 1.55x0.30
+U5    HTSSOP-56-1EP_6.1x14mm_P0.5mm_EP3.61x6.35mm          écart max 0.05 mm (broche 25) ; broches communes 57/57/57 ; pastille 1 : 1.40x0.30 / officielle 1.55x0.30
+U9    VSSOP-10_3x3mm_P0.5mm                                écart max 0.00 mm (broche 8) ; broches communes 10/10/10 ; pastille 1 : 1.45x0.30 / officielle 1.45x0.30
+U7    USON-10_2.5x1.0mm_P0.5mm                             écart max 0.02 mm (broche 1) ; broches communes 10/10/10 ; pastille 1 : 0.50x0.25 / officielle 0.55x0.30
+U8    SOT-23-5                                             écart max 0.20 mm (broche 4) ; broches communes 5/5/5 ; pastille 1 : 1.00x0.60 / officielle 1.32x0.60
+B4    SOT-23-6                                             écart max 0.16 mm (broche 4) ; broches communes 6/6/6 ; pastille 1 : 1.15x0.60 / officielle 1.32x0.60
 B6    SOT-323_SC-70                                        écart max 0.02 mm (broche 3) ; broches communes 3/3/3 ; pastille 1 : 1.20x0.50 / officielle 1.23x0.50
 Q1    ONSemi_SO-8FL_488AA                                  écart max 1.78 mm (broche 5) ; broches communes 3/3/3 ; pastille 1 : 1.15x0.70 / officielle 1.00x0.75
 D1    D_SOD-123F                                           écart max 0.00 mm (broche 2) ; broches communes 2/2/2 ; pastille 1 : 1.10x1.10 / officielle 1.10x1.10
@@ -29,10 +29,10 @@ C19   C_1206_3216Metric                                    écart max 0.12 mm (b
 C6    C_1210_3225Metric                                    écart max 0.11 mm (broche 2) ; broches communes 2/2/2 ; pastille 1 : 1.30x2.82 / officielle 1.15x2.70
 LED1  LED_0603_1608Metric                                  écart max 0.06 mm (broche 2) ; broches communes 2/2/2 ; pastille 1 : 0.80x0.80 / officielle 0.88x0.95
 XT1   Crystal_SMD_Abracon_ABM3B-4Pin_5.0x3.2mm             écart max 0.14 mm (broche 2) ; broches communes 3/3/3 ; pastille 1 : 1.40x1.00 / officielle 1.80x1.20
-J1    USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizon écart max 0.00 mm (broche A1) ; broches communes 12/16/17 ; pastille A1 : 0.60x1.15 / officielle 0.60x1.15
+J1    USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizon écart max 0.00 mm (broche A7) ; broches communes 12/16/17 ; pastille A1 : 0.60x1.15 / officielle 0.60x1.15
 J4    JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical                écart max 0.00 mm (broche 1) ; broches communes 6/6/6 ; pastille 1 : 1.32x1.32 / officielle 1.20x1.75
-J2    PinSocket_1x06_P2.54mm_Vertical                      écart max 0.00 mm (broche 5) ; broches communes 6/6/6 ; pastille 1 : 1.50x1.50 / officielle 1.70x1.70
-J3    JST_EH_B5B-EH-A_1x05_P2.50mm_Vertical                écart max 0.00 mm (broche 5) ; broches communes 5/5/5 ; pastille 1 : 1.70x1.95 / officielle 1.70x1.95
+J2    PinSocket_1x06_P2.54mm_Vertical                      écart max 0.00 mm (broche 4) ; broches communes 6/6/6 ; pastille 1 : 1.50x1.50 / officielle 1.70x1.70
+J3    JST_EH_B5B-EH-A_1x05_P2.50mm_Vertical                écart max 0.00 mm (broche 4) ; broches communes 5/5/5 ; pastille 1 : 1.70x1.95 / officielle 1.70x1.95
 J29   JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical       écart max 0.00 mm (broche MP) ; broches communes 5/5/5 ; pastille 1 : 0.60x1.70 / officielle 0.60x1.70
 J7    PinHeader_1x13_P2.54mm_Vertical                      écart max 0.00 mm (broche 3) ; broches communes 13/13/13 ; pastille 1 : 1.50x1.50 / officielle 1.70x1.70
 C11   CP_Elec_10x10.5                                      écart max 0.00 mm (broche 2) ; broches communes 2/2/2 ; pastille 1 : 4.40x2.50 / officielle 4.40x2.50

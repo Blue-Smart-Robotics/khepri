@@ -25,7 +25,7 @@ Commande des deux moteurs de l'instrument KHEPRI : 42 à 51 V continus, 143 A à
 | `1_fabrication` | Gerbers et perçages (zip à téléverser), netlist IPC-D-356 pour le test électrique, notes en anglais pour le fabricant |
 | `2_assemblage` | Classeur de nomenclature (avec les changements r27 à r28), fichier d'achat CSV, fichier de placement CSV, plan de montage |
 | `3_schema` | Schéma en PDF, circuit nu en STEP, carte avec l'encombrement des pièces en STEP pour l'assemblage SolidWorks |
-| [`bsr_drive_instrument/`](../../../bsr_drive_instrument/) | Projet KiCad 9 complet, avec ses bibliothèques. La r27 n'avait pas de schéma |
+| [`bsr_drive_instrument/`](../../../bsr_drive_instrument/) | Projet KiCad 9 complet, avec ses bibliothèques et ses modèles 3D. Contrôlé aussi avec KiCad 10. La r27 n'avait pas de schéma |
 | `5_micrologiciel` | Correctif, option de compilation et réglages de départ |
 | `6_essais` | Procédure d'essai des premiers exemplaires, 42 essais à cocher |
 | `7_controles` | Rapports des contrôles faits sur ces fichiers |

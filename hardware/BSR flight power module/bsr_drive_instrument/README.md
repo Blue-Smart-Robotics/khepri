@@ -5,7 +5,7 @@
 > **Fichiers à fabriquer : [`../fabrication/circuits/bsr_drive_instrument/`](../fabrication/circuits/bsr_drive_instrument/LISEZMOI.md).** La r27 ne doit pas être fabriquée : les bornes du bus n'entrent pas dans leurs trous, le processeur reste en reset, les condensateurs de bus reçoivent trois fois leur courant admissible.
 >
 > - Carte **redessinée** : même contour, mêmes trous, bornes, `J4` et `J8` au même endroit. **6 couches**, 2,0 mm, cuivre de 70 µm partout (PCBWay, empilage n° 60).
-> - Elle a un **schéma KiCad** (`bsr_drive_instrument.kicad_sch`) et ses bibliothèques (`BSR_Drive.pretty`, `BSR_Drive.kicad_sym`). Contrôle KiCad : 0 erreur, 0 liaison manquante, schéma et carte identiques.
+> - Elle a un **schéma KiCad** (`bsr_drive_instrument.kicad_sch`) et ses bibliothèques (`BSR_Drive.pretty`, `BSR_Drive.kicad_sym`). Contrôle KiCad 9.0.8 et 10.0.8 : 0 erreur, 0 liaison manquante, schéma et carte identiques.
 > - Courant continu calculé, par phase, sur les deux moteurs : 55 A efficaces à 25 °C d'air, 50 A à 30 °C, 40 A à 40 °C ; 61 A en montée seulement. Premiers essais à 50 A.
 > - Dans l'instrument : **pâte thermique** à la place des deux grandes mousses, précharge du planeur prévue pour **1 200 µF**, `SW1` à régler avant de visser la carte.
 > - `J1` et `J29` peuvent rester branchés ensemble : un aiguillage donne la priorité à `J1`.

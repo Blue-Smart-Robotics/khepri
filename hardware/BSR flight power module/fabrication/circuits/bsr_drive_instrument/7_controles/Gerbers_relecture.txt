@@ -28,7 +28,7 @@ trous métallisés sans liaison entre deux couches : 0
   cuivre au bord In4.Cu                                          0.31
   cuivre au bord B.Cu                                            0.31
   trou à trou mini                                               0.32
-  cuivre au trou non métallisé                                   (0.165, ('B.Cu', [6.26, 35.61], 0.65))
+  cuivre au trou non métallisé                                   (0.25, ('F.Cu', [6.26, 41.39], 0.65))
   trou métallisé au cuivre d'une autre équipotentielle           (0.25, ('In1.Cu', [23.55, 17.19], 0.3, ['/Motor 0/SP1', '/Motor 0/SP2']))
   barrette de vernis mini dessus                                 (0.125, (15.6, 22.6))
   ouvertures de vernis à cheval sur deux équipotentielles, dessus (0, [])

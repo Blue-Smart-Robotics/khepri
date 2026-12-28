@@ -6,13 +6,14 @@ Tous les contrôles ci-dessous portent sur les fichiers de ce dossier. La r27 es
 
 | Contrôle | Méthode | r27 | r28 | Rapport |
 |---|---|---|---|---|
-| Règles de dessin et accord schéma/carte | KiCad 9.0.8, toutes sévérités, écart mini 0,20 mm | pas de schéma, règles réglées à 0,10 mm | 0 erreur, 0 liaison manquante, 1 avertissement sans objet | `KiCad_controle_carte.txt` |
-| Règles électriques du schéma | KiCad 9.0.8 | pas de schéma | 0 erreur, 2 avertissements voulus (retour de mesure de la phase A) | `KiCad_controle_schema.txt` |
-| Passages étroits du cuivre | Fusion puis érosion du cuivre de chaque alimentation | aucun sous 0,20 mm | aucun sous 0,20 mm : l'avertissement de KiCad (0,186 mm) est un faux positif | `Passages_etroits.txt` |
+| Règles de dessin et accord schéma/carte | KiCad 9.0.8 et 10.0.8, toutes sévérités, écart mini 0,20 mm | pas de schéma, règles réglées à 0,10 mm | 0 erreur, 0 avertissement, 0 liaison manquante | `KiCad_controle_carte.txt`, `KiCad10_controle_carte.txt` |
+| Règles électriques du schéma | KiCad 9.0.8 et 10.0.8 | pas de schéma | 0 erreur, 2 avertissements voulus (retour de mesure de la phase A) | `KiCad_controle_schema.txt`, `KiCad10_controle_schema.txt` |
+| Passages étroits du cuivre | Fusion puis érosion du cuivre de chaque alimentation | aucun sous 0,20 mm | aucun sous 0,20 mm, comme pour KiCad | `Passages_etroits.txt` |
 | Relecture indépendante des Gerbers et perçages | Lecture sans KiCad, équipotentielles reconstruites et comparées au schéma | 928 pastilles, 0 court-circuit, 0 coupure ; pâte hors des ouvertures de vernis à 16 endroits | 923 pastilles, 202 équipotentielles, 0 court-circuit, 0 coupure | `Gerbers_relecture.txt` |
 | Cohérence schéma, carte, achats, placement | Comparaison composant par composant | J3 : embase de 5 points pour 20 trous | 0 différence sur 257 composants | `Coherence.txt` |
 | Limites publiées de PCBWay (cuivre 70 µm) | Mesure de chaque piste, trou et anneau | 161 paires de trous à 0,20 mm l'un de l'autre, pour 0,28 demandé | respectées ; 728 anneaux sur 1 983 au niveau « difficulté moyenne » (0,15 mm) | `Limites_fabricant.txt` |
-| Pâte à braser | Surface des fenêtres lue dans les Gerbers | 100 % sous les DRV8301, sur des trous ouverts | 56 % sous les DRV8301, 43 % sous les drains, 73 à 76 % sous les bornes | `Pate_a_braser.txt` |
+| Cuivre au bord des trous non métallisés | Relecture des Gerbers | 0,165 mm aux ergots de J1 | 0,25 mm au moins | `Gerbers_relecture.txt` |
+| Pâte à braser | Surface des fenêtres lue dans les Gerbers | 100 % sous les DRV8301, sur des trous ouverts | 56 % sous les DRV8301, 43 % sous les drains, 73 à 77 % sous les bornes | `Pate_a_braser.txt` |
 | Vias percés dans une pastille | Comptage | 302 dans 54 pastilles, dont R33 et C9 | 785 dans 26 pastilles (bornes, drains, DRV8301), à boucher et recouvrir | `Vias_dans_pastilles.txt` |
 
 ## Composants et mécanique

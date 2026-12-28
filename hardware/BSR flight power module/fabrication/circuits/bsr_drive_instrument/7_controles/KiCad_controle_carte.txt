@@ -1,11 +1,8 @@
 ** Drc report for bsr_drive_instrument.kicad_pcb **
-** Created on 2026-12-28T05:40:27+0800 **
+** Created on 2026-12-28T09:56:18+0800 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 1 DRC violations **
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.2000 mm; actual 0.1864 mm) (B.Cu)
-    Rule: board setup constraints; warning
-    @(83.8511 mm, 80.5136 mm): Zone 'GND' [GND] on B.Cu, priority 0
+** Found 0 DRC violations **
 
 ** Found 0 unconnected pads **
 

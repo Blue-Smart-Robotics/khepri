@@ -1,4 +1,4 @@
-KiCad annonce un passage de masse de 0,186 mm sur B.Cu, sans donner sa place. Ce contrôle indépendant n'en trouve aucun.
+Contrôle indépendant de celui de KiCad : les plans de cuivre, fusionnés puis érodés, ne se coupent nulle part.
 
 vérification de la méthode, pont de 0.15 mm : vu
 vérification de la méthode, pont de 0.186 mm : vu
