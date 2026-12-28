@@ -27,7 +27,7 @@
 - La carte microSD sort par une encoche de la bague, à un seul angle (trait en haut), au sol. La pile CR1220 n'est plus accessible une fois l'écran collé.
 - Chaque faisceau est une pièce unique ; un seul haut-parleur du commerce.
 - La tôle du bas est une seule feuille, joues de l'encoche comprises.
-- La carte Altium d'origine (`bsr-drive/`, sous-module) sert de référence et ne se modifie pas.
+- La BSR Drive de base (`bsr-drive/`, sous-module, v3.8.1) sert de référence et ne se modifie pas ici.
 - Les scripts de `retouches_r21/` et des dossiers `outils*/` des cartes sont déjà appliqués : ne pas les relancer.
 
 ## Ce qui reste à faire

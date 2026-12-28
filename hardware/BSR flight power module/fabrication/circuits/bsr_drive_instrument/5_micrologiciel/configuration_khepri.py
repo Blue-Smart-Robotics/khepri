@@ -1,6 +1,6 @@
-# Réglages de départ de la Drive KHEPRI r28 (micrologiciel ODrive 0.5.x de BSR, branche v3.8 + drive_khepri_r28.patch).
+# Réglages de départ de la Drive KHEPRI r28 (micrologiciel ODrive 0.5.x de BSR, branche main de mod-drive + drive_khepri_r28.patch).
 # Dans odrivetool :  %run -i configuration_khepri.py     (odrv0 doit être connecté, moteurs à l'arrêt, hélices démontées)
-# Noms vérifiés dans odrive-interface.yaml de la branche v3.8. Valeurs calculées ou prises dans la fiche du moteur : À VÉRIFIER AU BANC.
+# Noms vérifiés dans odrive-interface.yaml de la branche main de mod-drive. Valeurs calculées ou prises dans la fiche du moteur : À VÉRIFIER AU BANC.
 from odrive.utils import set_motor_thermistor_coeffs
 
 c = odrv0.config

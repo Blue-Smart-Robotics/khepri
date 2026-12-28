@@ -3,8 +3,8 @@
 - [`IHM/`](IHM/) : écrans pilote — rond 1,75" (régime moteur) et rectangulaire 1,64" (énergie),
   sur cartes Waveshare ESP32-S3-Touch-AMOLED — documentation et code, mises à jour OTA depuis ce dépôt.
 - [`hardware/BSR flight power module/`](hardware/BSR%20flight%20power%20module/) : instrument de vol
-  de 80 mm — commande moteur BSR Drive v3.7 (sous-module), carte de contrôle CAN et interface pilote.
-  Contient un sous-module : cloner avec `--recurse-submodules`.
+  de 80 mm — commande moteur Drive KHEPRI r28, carte de contrôle CAN et interface pilote.
+  La BSR Drive de base (v3.8.1) et son micrologiciel sont en sous-module : cloner avec `--recurse-submodules`.
   - [`ecran_rond_1.75/`](hardware/BSR%20flight%20power%20module/ecran_rond_1.75/) : carte écran rond
     1,75" propre à KHEPRI (KiCad 9), dérivée de la Waveshare sans PMU/batterie, micros ni IMU —
     schéma complet, PCB Ø46 mm à router.

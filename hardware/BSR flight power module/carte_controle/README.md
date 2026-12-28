@@ -342,7 +342,7 @@ en logiciel.
 ## 9. XT60, fixation, faisceau et arrêt d'urgence (`faisceau_au.kicad_sch`)
 
 **Alignement sur la BSR Drive.** Les positions viennent du fichier Altium de
-la BSR Drive (`bsr-drive/hardware/bsr-drive-v3.7/PCB.PcbDoc`, lu par script).
+la BSR Drive (`PCB.PcbDoc` de la v3.7, dépôt mod-drive, commit `a53723c`, lu par script).
 - **Correspondance de repère :** x_carte = y_BSR + 91,5 ; y_carte = 186,3 − x_BSR.
 - **Calage :** la largeur de 50 mm de la BSR Drive retombe exactement sur
   l'ancienne largeur de cette carte (x 119 → 169), et sa XT60 J9 sur l'ancienne

@@ -10,7 +10,8 @@
 > - Dans l'instrument : **pâte thermique** à la place des deux grandes mousses, précharge du planeur prévue pour **1 200 µF**, `SW1` à régler avant de visser la carte.
 > - `J1` et `J29` peuvent rester branchés ensemble : un aiguillage donne la priorité à `J1`.
 > - **Chien de garde obligatoire**, comme avant.
-> - Les scripts de `outils/` et les STEP de `step/` datent de la r02 à la r27 : pour mémoire.
+> - Modèles 3D de la r28 : [circuit nu et encombrement](../fabrication/circuits/bsr_drive_instrument/3_schema/), [instrument complet](../fabrication/maquette/LISEZMOI.md).
+> - Les scripts de `outils/` datent de la r02 à la r27 : pour mémoire. Les STEP et documents de ces révisions ont été retirés le 29 décembre 2026 ; ils restent dans l'historique, au commit `4b8c5c5`.
 
 > ## État r23 à r27 (25 décembre 2026) — remplacé par la r28
 >
@@ -30,14 +31,14 @@
 > - Ordre de montage : celui de la [notice](../fabrication/montage/NOTICE_DE_MONTAGE.md), étapes 5 à 9, remplace ceux donnés plus bas.
 > - **Ne jamais brancher en même temps** `J1` (USB) et le câble de `J29`.
 
-Version **KiCad 9** de la BSR Drive v3.7, modifiée pour l'instrument de vol. La carte de
-référence reste dans le sous-module [`../bsr-drive/`](../bsr-drive/) (Altium,
-`hardware/bsr-drive-v3.7/`), qu'on **ne modifie pas** ici.
+Variante **KiCad 9** de la BSR Drive, modifiée pour l'instrument de vol. La carte de base
+est dans le sous-module [`../bsr-drive/`](../bsr-drive/) (v3.8.1,
+`hardware/bsr-drive-v3.8.1/`), qu'on **ne modifie pas** ici.
 
 ## Origine
 
-- Routage Altium du **3 novembre 2026** (Halil), dépôt Bsr-drive, branche `bsr-v3.7`,
-  commit `a53723c` (`hardware/bsr-drive-v3.7/PCB.PcbDoc`).
+- Routage Altium du **3 novembre 2026** (Halil), dépôt mod-drive, commit `a53723c`
+  (historique du dépôt).
 - Importé avec l'importeur Altium de KiCad 9.0.6 ([`outils/import_altium.py`](outils/import_altium.py)) :
   302 composants, 4 couches, 189 nets, 4 343 pistes et vias, 30 zones, **0 connexion manquante**.
 - Les corps 3D Altium ne sont pas convertis : [`outils/assign_models.py`](outils/assign_models.py) pose des
@@ -67,9 +68,9 @@ z = épaisseur et Altium à z = 0, puis contrôle d'interférence).
 | r28 | **Fichier actuel** : carte redessinée après l'audit de la r27, avec schéma, 6 couches. Voir l'encadré du haut. | 265 pièces placées par calcul, 0 interférence ; pas encore d'essai dans SolidWorks |
 | r17 | r16 + **routage refait** après r05, r07 et r16 (pistes et vias seulement, aucun composant déplacé) : J1 USB-C, J29 (USB1_1_P / N, GND), C55, C60, C85, C87, C91 (R68), C92, C94, C97, R63, R69, R71 ; restes de J9 retirés. Modèle géométrique du PCB entier : **33 → 1 connexion manquante** (R62.1), 24 courts-circuits en moins, 0 défaut d'isolement nouveau hors remplissages. **Pas de DRC KiCad** (PC hors ligne). Liste des modifications [`outils/routage_r17_modifs.json`](outils/routage_r17_modifs.json). | voir « Routage r17 » |
 | r16 | r07 + **J29**, JST GH 4 vertical face B en (100,9 ; 101,0) : USB du F405 (USB1_1_P / N, côté prise de J1) vers J30 de la carte de contrôle, pour l'USB de façade. Zones non remplies. DRC : 6 non connectés de plus (pastilles de J29, à router), sérigraphie. Script [`outils/drive_usb_r16.py`](outils/drive_usb_r16.py). | voir « Pile r16 » |
-| r07 | **Pile tournée de 180° (base du fichier actuel)** : repart de r05. J9 (XT60 2+4) retirée avec ses 11 segments de pistes (CAN et GND vers les broches 1 à 3) ; **pas de J30** (la r06 est abandonnée). Le **CAN monte par J3** (barrette mâle 1 × 20 existante, broches 1 à 5 : VCC non repris, GND, CAN_H, CAN_L, GND) ; **la puissance de la carte de contrôle et de la PMP monte par l'épine du bus DC** (coudes en cuivre vissés, voir « Pile r07 »). DRC par rapport à r05 : aucun nouveau court-circuit, mêmes 27 non connectés ; seuls ajouts : 2 pistes et 1 via GND orphelins de l'ancienne J9 (à supprimer ou garder pour le plan). STEP [`step/bsr_drive_instrument_r07.step`](step/bsr_drive_instrument_r07.step) (origine utilisateur 78,2511 × 130,0036 mm comme les précédents). Scripts [`outils/r07_pile.py`](outils/r07_pile.py), [`outils/pile_r07.ps1`](outils/pile_r07.ps1). | voir « Pile r07 » |
+| r07 | **Pile tournée de 180° (base du fichier actuel)** : repart de r05. J9 (XT60 2+4) retirée avec ses 11 segments de pistes (CAN et GND vers les broches 1 à 3) ; **pas de J30** (la r06 est abandonnée). Le **CAN monte par J3** (barrette mâle 1 × 20 existante, broches 1 à 5 : VCC non repris, GND, CAN_H, CAN_L, GND) ; **la puissance de la carte de contrôle et de la PMP monte par l'épine du bus DC** (coudes en cuivre vissés, voir « Pile r07 »). DRC par rapport à r05 : aucun nouveau court-circuit, mêmes 27 non connectés ; seuls ajouts : 2 pistes et 1 via GND orphelins de l'ancienne J9 (à supprimer ou garder pour le plan). STEP `bsr_drive_instrument_r07.step` (historique) (origine utilisateur 78,2511 × 130,0036 mm comme les précédents). Scripts [`outils/r07_pile.py`](outils/r07_pile.py), [`outils/pile_r07.ps1`](outils/pile_r07.ps1). | voir « Pile r07 » |
 | r06 | *(abandonnée au profit de r07)* **Liaison de pile sans XT60** : J9 (XT60 2+4) retirée ; **J30, barrette mâle 2 × 10 au pas de 2,54** au même endroit (face B, X 80,7 / 83,2, Y 103,5 → 126,4) : 8 broches PGND (côté USB-C), 8 DCBUS, une rangée CAN_L / CAN_H, une rangée GND. Puissance et CAN de la carte de contrôle passent par là ; la Drive est alimentée par les barrettes du bus DC. Pistes CAN de l'ancienne J9 supprimées : **CAN_H / CAN_L à router jusqu'à J30**. DRC : pas de nouveau court-circuit, 31 non connectés (27 de r05 + CAN). [`outils/r06_pile.py`](outils/r06_pile.py), [`outils/r06_pile_fill.py`](outils/r06_pile_fill.py). | voir « Pile r06 » |
-| r05 | **25 composants déplacés hors des zones de vissage** (rondelles côté F, têtes de vis côté B), dont J1 USB-C (+2,5 mm le long du bord) et C79 (posé sur la languette). **Routage d'origine conservé**, repères sur User.Comments, liste dans [`REPRISE_ROUTAGE_r05.md`](REPRISE_ROUTAGE_r05.md). **Bus DC : languette de 16 mm, 6 bornes CMS REDCUBE 746600430 (M4, 50 A), 3 par polarité en triangle** (150 A par polarité), pastille Ø8 avec trou métallisé Ø4,5 au centre, 111 vias de couture. DRC : 27 non connectés (à router), courts-circuits volontaires listés. Scripts [`outils/r05.py`](outils/r05.py), [`outils/deplacements2.py`](outils/deplacements2.py). | voir « État r05 » |
+| r05 | **25 composants déplacés hors des zones de vissage** (rondelles côté F, têtes de vis côté B), dont J1 USB-C (+2,5 mm le long du bord) et C79 (posé sur la languette). **Routage d'origine conservé**, repères sur User.Comments, liste dans `REPRISE_ROUTAGE_r05.md` (historique). **Bus DC : languette de 16 mm, 6 bornes CMS REDCUBE 746600430 (M4, 50 A), 3 par polarité en triangle** (150 A par polarité), pastille Ø8 avec trou métallisé Ø4,5 au centre, 111 vias de couture. DRC : 27 non connectés (à router), courts-circuits volontaires listés. Scripts [`outils/r05.py`](outils/r05.py), [`outils/deplacements2.py`](outils/deplacements2.py). | voir « État r05 » |
 | r04 | **Languette bus DC de 14 mm** au bout opposé au XT90 (Edge.Cuts prolongé, carte X 78,25 → 232,78), zones PGND / DCBUS sur F, B et couches internes ; **4 bornes REDCUBE WP-SMBU 7466005** (M5, Ø9, h 5, 70 A) côté pile : JDC1-JDC2 PGND, JDC3-JDC4 DCBUS (2 × 70 A par polarité). **20 zones keep-out** (pas de composant) autour des trous H2-H12 : Ø8 côté F (rondelle Ø7), Ø6,5 côté B (tête de vis). DRC : 808 violations (héritées), 0 non connecté. Script [`outils/r04c.py`](outils/r04c.py), analyse [`outils/analyse_r04.py`](outils/analyse_r04.py). | voir « État r04 » |
 | r03 | **Bornes de phase J11-J13, J16-J18 → Würth REDCUBE WP-SMBU 746600430** (M4, Ø7, h 3, 50 A), sur B.Cu (côté pile), décalées de 1 mm vers l'intérieur (y Altium 5,5) ; pastille Ø8 à trou métallisé Ø4,5 (empreinte provisoire, à caler sur le dessin Würth). DRC : 0 non connecté, aucune violation sur les nouvelles bornes. Placement SolidWorks : face F (MOSFET) à y −0,5 sur rondelles isolantes M3×7×1. | voir « État r03 » |
 | r02 | **J14, J19, J23 (borniers à vis 7,62 mm, côté MOSFET, au bord) en DNP** : ils tomberaient contre le dissipateur ; phases et DC passent par les pastilles à cosse M3. Orientation du modèle de J3 corrigée. | voir ci-dessous |
@@ -154,7 +155,7 @@ zones d'exclusion des têtes de vis H12), script [`outils/drive_usb_r16.py`](out
   ([`outils/interferences_r16_coudees.txt`](outils/interferences_r16_coudees.txt),
   [`outils/interferences_r16_droites.txt`](outils/interferences_r16_droites.txt)) : 90 paires dans chaque configuration =
   les 86 de r15b + 4 contacts du câble avec ses deux embases ; **rien d'autre ne touche le câble, J29 ou J30**.
-  STEP : [`step/bsr_drive_instrument_r16.step`](step/bsr_drive_instrument_r16.step),
+  STEP : `bsr_drive_instrument_r16.step` (historique),
   [`step/Cable_GH4_USB_Drive.step`](step/Cable_GH4_USB_Drive.step) ; vues
   [`V5q_cable_J30_J29_iso.png`](../carte_facade/doc/mecanique_V5/V5q_cable_J30_J29_iso.png) (carte de contrôle masquée :
   face B de la Drive, J29, sa fiche et la nappe ; le bloc du haut, à droite, est la fiche de J30),
@@ -753,7 +754,7 @@ Les perçages des bossages du dissipateur passent de 3,5 à 8,5 mm de profondeur
 écrous. Les contacts restants viennent de la carte r02b encore dans l'assemblage : vis de phase dans le PCB, qui n'a pas
 de trou à cet endroit en r02b (r03 et suivantes ont un trou Ø4,5), et têtes M3 contre des passifs déplacés en r05.
 
-Guide de reprise du routage pour Halil (Word) : [`doc/BSR_Drive_r05_reprise_routage_Halil.docx`](doc/BSR_Drive_r05_reprise_routage_Halil.docx).
+Guide de reprise du routage pour Halil (Word) : `doc/BSR_Drive_r05_reprise_routage_Halil.docx` (historique).
 
 ### État r05 dans l'instrument (2 décembre 2026)
 

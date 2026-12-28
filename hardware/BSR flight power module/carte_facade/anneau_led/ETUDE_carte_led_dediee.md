@@ -3,7 +3,7 @@
 Statut : **réalisé dans SolidWorks le 9 décembre (r20)** : plaque du capot, bague, spacer et assemblage modifiés, `Carte_LED_anneau` et
 `Bande_LED` créées, ancien anneau en C retiré (voir [Réalisé dans SolidWorks](#réalisé-dans-solidworks-r20-9-déc)). **Les cartes
 KiCad ne sont pas modifiées** (en attente de validation de l'étude, voir « Travail de la r20 »). Mesures de l'étude faites sur
-l'export 3D de l'instrument avant modification (assemblage r19, [`../../../models 3d/instrument/r16/`](../../../models%203d/instrument/r16/)),
+l'export 3D de l'instrument avant modification (assemblage r19, `models 3d/instrument/r16/`, retiré le 29 décembre 2026, historique au commit `4b8c5c5`),
 repère de l'assemblage : axe du bouton à l'origine, z 0 = dessus de la carte façade, face du tableau = z 12.
 
 Idée étudiée (Antoine, 9 déc.) : le bouton s'arrête un peu plus haut ; une **bande immobile et transparente** est posée au-dessus du

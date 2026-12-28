@@ -19,12 +19,11 @@ dissipateur.
   contrôle (J101) et l'écran rond 1,75" (J102).
 - **`ecran_rond_1.75/`** — carte de l'écran rond, sous le bouton.
 - **`carte_led_anneau/`** — anneau de 16 LED autour du bouton.
-- **`bsr-drive/`** — contrôleur moteur BSR Drive v3.7, en sous-module vers le
-  dépôt [bluesmart-robotics/Bsr-drive](https://github.com/bluesmart-robotics/Bsr-drive).
+- **`bsr-drive/`** — contrôleur moteur BSR Drive v3.8.1, la carte de base, en sous-module vers le
+  dépôt [Blue-Smart-Robotics/mod-drive](https://github.com/Blue-Smart-Robotics/mod-drive).
   Y vivent le firmware (fork ODrive), les GUI et la conception de la carte
-  (`hardware/bsr-drive-v3.7/`).
-- **`bsr_drive_instrument/`** — variante KiCad de la BSR Drive pour l'instrument (importée du routage
-  Altium du 3 novembre 2026, redessinée en r28 avec son schéma). C'est ici qu'on la modifie ; le sous-module `bsr-drive/` reste la
+  (`hardware/bsr-drive-v3.8.1/`).
+- **`bsr_drive_instrument/`** — variante de la BSR Drive pour l'instrument, révision **r28** (KiCad 9, avec son schéma). C'est ici qu'on la modifie ; le sous-module `bsr-drive/` reste la
   référence et n'est pas touché. Boucle KiCad → STEP → SolidWorks décrite dans son README.
 - **`carte_controle/`** — carte qui pilote le bus CAN entre la commande moteur
   et la façade : ESP32-WROOM-32UE, transceiver CAN SN65HVD230, centrale
@@ -41,7 +40,7 @@ dissipateur.
 ## Deux modes de rattachement, à connaître
 
 `bsr-drive/` est un **sous-module** : il pointe vers un commit du dépôt
-Bsr-drive, qui reste la seule source de vérité. Une mise à jour là-bas se
+mod-drive, qui reste la seule source de vérité. Une mise à jour là-bas se
 récupère ici par un `git submodule update --remote`.
 
 `carte_controle/` est une **copie**, prise du dépôt E-dolly (`hardware/pcb_controle/`)
