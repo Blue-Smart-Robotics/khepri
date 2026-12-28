@@ -190,5 +190,5 @@ depuis le plan de face (le décalage de départ est le **haut** de la coupe), co
 `python outils/etude_led_r20/etude_led_r20b.py` (numpy, trimesh, shapely, matplotlib) relit le GLB **d'avant la r20**, refait les coupes, les jeux
 ([`resultats_b.json`](../doc/etude_led_r20/resultats_b.json)) et les deux vues. L'étude précédente (arcs dans la plaque) :
 `python outils/etude_led_r20/etude_led_r20.py`. Vérification du modèle construit, sur l'export d'après la r20 :
-`python outils/etude_led_r20/verif_r20_realise.py [instrument_KHEPRI_r16.glb]` (sans argument, lit le GLB du dépôt) écrit `doc/etude_led_r20/resultats_r20_realise.json`
+`python outils/etude_led_r20/verif_r20_realise.py [instrument_KHEPRI_r16.glb]` (sans argument, lit le GLB du dépôt, à reprendre dans l'historique au commit `4b8c5c5`) écrit `doc/etude_led_r20/resultats_r20_realise.json`
 et les deux figures `r20_realise_coupes.png` et `r20_realise_plan.png` ; lancé le 9 décembre sur l'export d'après la r20 (numpy, scipy, trimesh, shapely, matplotlib).
