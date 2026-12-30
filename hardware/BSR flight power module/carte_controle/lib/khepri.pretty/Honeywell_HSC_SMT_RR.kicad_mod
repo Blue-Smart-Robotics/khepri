@@ -1,0 +1,312 @@
+(footprint "Honeywell_HSC_SMT_RR"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(locked yes)
+	(layer "F.Cu")
+	(descr "Honeywell TruStability HSC/SSC SMT (M), ports RR (dual radial barbed, same side). PROVISOIRE - pad layout a verifier vs datasheet Honeywell fig. SMT recommended PCB pad layout (pitch 2.54, outer span 13.08, inner 9.40 mm)")
+	(tags "Honeywell HSC SSC pressure sensor SMT")
+	(property "Reference" "REF**"
+		(at 8.500953 0.856688 180)
+		(layer "F.SilkS")
+		(uuid "fc1c2b72-525d-4d59-9009-16f4e5beb004")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Honeywell_HSC_SMT_RR"
+		(at 0 6.4 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b3c11e97-9199-4b65-8e30-d457e0662683")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fb4c3fd8-215f-47ae-b026-083551a1094c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Pression différentielle. À souder en dernier, NE PAS LAVER"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f772002b-7aff-4bbb-9313-285a47130826")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Fabricant" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e705953b-9dda-4e30-86f5-27b1733d243b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "42d59739-e273-4dc6-be18-d3f40a3668b3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -6.8 -4.8)
+		(end -4.4 -4.8)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "00698853-eb7a-47d9-b0db-102c348c29fb")
+	)
+	(fp_line
+		(start -4.4 -5.11)
+		(end 4.4 -5.11)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "dca97683-10d4-438d-8489-162b568937e2")
+	)
+	(fp_line
+		(start -4.4 5.11)
+		(end 4.4 5.11)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "cef6f931-48c5-4619-b314-d7608597b84c")
+	)
+	(fp_circle
+		(center -6.55 -2.85)
+		(end -6.75 -2.85)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "3dd4fbb3-4a65-4ea8-a7e8-0078580bbe3b")
+	)
+	(fp_rect
+		(start 6.95 5.4)
+		(end -6.95 -5.4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e7fe01a5-5559-4466-8295-a0a96db55758")
+	)
+	(fp_line
+		(start -5 -5)
+		(end 5 -5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "391532cd-9925-405e-9a2f-c71be52dd683")
+	)
+	(fp_line
+		(start -5 5)
+		(end -5 -5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c4be6919-d5b1-4fce-86f3-8cde18f9a59a")
+	)
+	(fp_line
+		(start -3.9 -8.3)
+		(end -1.96 -8.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b8c6d696-8a4f-4971-b39b-f66e86010e80")
+	)
+	(fp_line
+		(start -3.9 -5)
+		(end -3.9 -8.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5bc9a637-d818-4a33-9c06-38a85cfdcf1d")
+	)
+	(fp_line
+		(start -1.96 -5)
+		(end -1.96 -8.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "46881016-e7de-4f67-be79-cad7622d6fde")
+	)
+	(fp_line
+		(start 1.96 -8.3)
+		(end 3.9 -8.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7f305313-a262-4065-aa58-1f1d701d468f")
+	)
+	(fp_line
+		(start 1.96 -5)
+		(end 1.96 -8.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8e433388-00f3-432a-a310-08edcef690fe")
+	)
+	(fp_line
+		(start 3.9 -5)
+		(end 3.9 -8.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "47c1d131-3845-420e-9a17-3f67ea5cf27e")
+	)
+	(fp_line
+		(start 5 -5)
+		(end 5 5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "63944b7f-b1f3-4cc1-8a32-75bbc1c3af25")
+	)
+	(fp_line
+		(start 5 5)
+		(end -5 5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9e7988ae-ab40-4c8c-870c-2555f53f2882")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "9eec9800-410d-48c0-b505-c13ab7435a83")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -5.716 -3.81)
+		(size 2.032 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "722e9349-a50f-4493-8644-58e9e522a89f")
+	)
+	(pad "2" smd roundrect
+		(at -5.716 -1.27)
+		(size 2.032 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "21ddc763-4ae7-4d3a-8ef9-e707632cc99c")
+	)
+	(pad "3" smd roundrect
+		(at -5.716 1.27)
+		(size 2.032 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "0077be9c-6f75-4d95-beb1-6951faf2118f")
+	)
+	(pad "4" smd roundrect
+		(at -5.716 3.81)
+		(size 2.032 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "4f09324d-16fc-48f6-946a-70438874bf87")
+	)
+	(pad "5" smd roundrect
+		(at 5.716 3.81)
+		(size 2.032 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "650fde06-dbc9-48b9-9ce1-23385a20eeb3")
+	)
+	(pad "6" smd roundrect
+		(at 5.716 1.27)
+		(size 2.032 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "b77aafb8-d693-44dd-99ec-9da9db4eb273")
+	)
+	(pad "7" smd roundrect
+		(at 5.716 -1.27)
+		(size 2.032 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "cb2ecf4c-6d6f-4d57-8fcc-c02cfee1be9d")
+	)
+	(pad "8" smd roundrect
+		(at 5.716 -3.81)
+		(size 2.032 1.143)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "5d887e2b-20f2-4ad6-8003-769e9875bd81")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/khepri.3dshapes/Honeywell_HSC_SMT_RR.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

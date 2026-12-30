@@ -1,0 +1,2 @@
+82 composants, 527 broches contrôlées, 0 écart(s)
+composants polarisés ou à brochage non contrôlés : []

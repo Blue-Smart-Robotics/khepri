@@ -1,0 +1,51 @@
+== chaussettes 5 A, façade 1,5 A, charge, ventilateur en marche, air à 40 °C : pertes 7.6 W ; 291 composants, au-delà de leur limite : 0 []
+   F1    1812L200/33GR              46 °C pour  60 : marge  +14  fusible réarmable : 1,4 A tenus à 60 °C au lieu de 2
+   U35   BQ25887RGER                64 °C pour  85 : marge  +21  ambiante ; jonction 125 °C
+   U30   AP63205WU-7                99 °C pour 125 : marge  +26  
+   C105  CL05A105KA5NQNC            57 °C pour  85 : marge  +28  céramique X5R
+   D9    LTST-C190KGKT              56 °C pour  85 : marge  +29  voyant
+   J26   43045-0600                 56 °C pour  85 : marge  +29  connecteur, courant déclassé au-delà
+   C55   CL10A475KO8NNNC            55 °C pour  85 : marge  +30  céramique X5R
+   U7    CP2102N-A02-GQFN28R        55 °C pour  85 : marge  +30  
+   U6    ESP32-WROOM-32UE-N16       54 °C pour  85 : marge  +31  module radio
+   Y1    X322512MOB4SI              54 °C pour  85 : marge  +31  
+   J14   B6B-PH-K-S(LF)(SN)         54 °C pour  85 : marge  +31  connecteur, courant déclassé au-delà
+   U45   CH334R                     53 °C pour  85 : marge  +32  
+   J20   BM14B-GHS-TBT(LF)(SN)      51 °C pour  85 : marge  +34  connecteur, courant déclassé au-delà
+   SW1   SKRKAEE020                 50 °C pour  85 : marge  +35  
+   sans limite connue : []
+   repères : Q18 87 °C, Q19 76 °C, U43 82 °C, L16 76 °C, U2 74 °C, U30 99 °C, U34 89 °C, U35 64 °C, U6 54 °C, U24 45 °C, U25 45 °C, U26 46 °C, U40 44 °C, C24 59 °C, C99 60 °C, F1 46 °C, TH1 59 °C
+== chaussettes 10 A, façade 2 A, charge, ventilateur en marche, air à 25 °C : pertes 10.9 W ; 291 composants, au-delà de leur limite : 0 []
+   U30   AP63205WU-7               108 °C pour 125 : marge  +17  
+   F1    1812L200/33GR              32 °C pour  60 : marge  +28  fusible réarmable : 1,4 A tenus à 60 °C au lieu de 2
+   J26   43045-0600                 53 °C pour  85 : marge  +32  connecteur, courant déclassé au-delà
+   U35   BQ25887RGER                51 °C pour  85 : marge  +34  ambiante ; jonction 125 °C
+   D14   LTST-C190KGKT              51 °C pour  85 : marge  +34  voyant
+   L16   XAL1510-103MED             90 °C pour 125 : marge  +35  bobinage
+   Q18   BSC070N10NS5              113 °C pour 150 : marge  +37  jonction
+   C74   CC0402KRX7R8BB224          84 °C pour 125 : marge  +41  céramique X7R, X7S ou C0G
+   Y1    X322512MOB4SI              44 °C pour  85 : marge  +41  
+   C105  CL05A105KA5NQNC            44 °C pour  85 : marge  +41  céramique X5R
+   C18   CL10A475KO8NNNC            43 °C pour  85 : marge  +42  céramique X5R
+   U7    CP2102N-A02-GQFN28R        43 °C pour  85 : marge  +42  
+   U45   CH334R                     43 °C pour  85 : marge  +42  
+   J14   B6B-PH-K-S(LF)(SN)         42 °C pour  85 : marge  +43  connecteur, courant déclassé au-delà
+   sans limite connue : []
+   repères : Q18 113 °C, Q19 100 °C, U43 83 °C, L16 90 °C, U2 68 °C, U30 108 °C, U34 77 °C, U35 51 °C, U6 41 °C, U24 30 °C, U25 31 °C, U26 31 °C, U40 30 °C, C24 55 °C, C99 61 °C, F1 32 °C, TH1 47 °C
+== chaussettes 3 A, façade 1,5 A, charge, SANS ventilateur, air à 25 °C : pertes 6.8 W ; 291 composants, au-delà de leur limite : 0 []
+   F1    1812L200/33GR              41 °C pour  60 : marge  +19  fusible réarmable : 1,4 A tenus à 60 °C au lieu de 2
+   U35   BQ25887RGER                63 °C pour  85 : marge  +22  ambiante ; jonction 125 °C
+   U30   AP63205WU-7                98 °C pour 125 : marge  +27  
+   C105  CL05A105KA5NQNC            56 °C pour  85 : marge  +29  céramique X5R
+   D9    LTST-C190KGKT              56 °C pour  85 : marge  +29  voyant
+   J26   43045-0600                 55 °C pour  85 : marge  +30  connecteur, courant déclassé au-delà
+   C18   CL10A475KO8NNNC            55 °C pour  85 : marge  +30  céramique X5R
+   U7    CP2102N-A02-GQFN28R        54 °C pour  85 : marge  +31  
+   J14   B6B-PH-K-S(LF)(SN)         54 °C pour  85 : marge  +31  connecteur, courant déclassé au-delà
+   Y1    X322512MOB4SI              52 °C pour  85 : marge  +33  
+   U45   CH334R                     52 °C pour  85 : marge  +33  
+   U6    ESP32-WROOM-32UE-N16       51 °C pour  85 : marge  +34  module radio
+   J20   BM14B-GHS-TBT(LF)(SN)      49 °C pour  85 : marge  +36  connecteur, courant déclassé au-delà
+   J21   B2B-PH-SM4-TB(LF)(SN)      48 °C pour  85 : marge  +37  connecteur, courant déclassé au-delà
+   sans limite connue : []
+   repères : Q18 78 °C, Q19 68 °C, U43 80 °C, L16 70 °C, U2 75 °C, U30 98 °C, U34 90 °C, U35 63 °C, U6 51 °C, U24 40 °C, U25 40 °C, U26 41 °C, U40 39 °C, C24 58 °C, C99 58 °C, F1 41 °C, TH1 59 °C

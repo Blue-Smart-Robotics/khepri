@@ -4,7 +4,7 @@ import numpy as np, json, os, pickle
 A = "/home/claude/work/asm/instr"; S = "/home/claude/work/step/"
 CARTES = {  # nom : (fichier, matrice 3x4 depuis le repere du STEP KiCad (x, -y, z ; z = 0 sous la carte))
  "carte_facade": ("carte_facade", [[1, 0, 0, -132.67], [0, 1, 0, 100.0], [0, 0, 1, -1.6]]),
- "carte_controle": ("e_dolly", [[-1, 0, 0, 161.33], [0, 0, 1, 15.4], [0, 1, 0, -29.55]]),
+ "carte_controle": ("khepri_carte_controle", [[-1, 0, 0, 161.33], [0, 0, 1, 15.4], [0, 1, 0, -29.55]]),
  "carte_pmp": ("pmp_khepri", [[-1, 0, 0, 161.33], [0, 0, 1, 32.0], [0, 1, 0, -29.55]]),
  "bsr_drive": ("bsr_drive_instrument", [[0, 1, 0, 122.3586], [0, 0, -1, 1.4], [-1, 0, 0, 17.2511]]),
  "ecran_rond": ("ecran_rond_1.75", [[1, 0, 0, -100.0], [0, -1, 0, -100.0], [0, 0, -1, 28.95]]),

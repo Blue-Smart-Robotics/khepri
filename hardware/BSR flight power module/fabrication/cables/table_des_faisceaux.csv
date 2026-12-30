@@ -21,7 +21,7 @@ W13;J108 facade -> J1 anneau de LED (3 fils soudes);3;20;soudé sur J108;soudé 
 W15;cellule 1 -> J22 controle;2;40;fils du circuit de protection de la cellule;JST PHR-2 + SPH-002T-P0.5S;VÉRIFIER LA POLARITÉ au multimètre avant de brancher
 W16;cellule 2 -> J21 controle;2;35;fils du circuit de protection de la cellule;JST PHR-2 + SPH-002T-P0.5S;VÉRIFIER LA POLARITÉ au multimètre avant de brancher
 W17;W.FL de l'ESP32-S3 facade -> antenne 2,4 GHz (devant la carte, par H109);1;80;W.FL / MHF III;antenne souple 2,4 GHz collée dans le capot, face au bouton;coaxial 1,13 mm livré avec l'antenne, 80 à 100 mm : le mou fait une boucle entre la carte et la plaque de fond, puis passe par le trou H109
-W18;bouchon J27 : broches 1 et 2 reliees (sans bouton d'arret exterieur);1;25;JST PHR-2 + SPH-002T-P0.5S;même boîtier;bouchon : à remplacer par le vrai bouton d'arrêt si on en monte un
+W18;bouchon J27 : broches 1 et 2 reliees (sans bouton d'arret exterieur);1;25;JST PHR-2 + SPH-002T-P0.5S;même boîtier;bouchon à étiqueter : même prise que les cellules. Coupe seulement le 24 V des chaussettes, pas les moteurs
 W19;embase DC (+) -> JB1 controle, cosses M8 et M4;1;45;cosse à œillet M8, 1,5 mm² (AWG 16), languette pliée à 90°;cosse à œillet M4, 1,5 mm²;"fil silicone AWG 16 rouge ; cosse M8 sous l'écrou mince du goujon +"
 W20;embase DC (-) -> JB2 controle, cosses M8 et M4;1;70;cosse à œillet M8, 1,5 mm² (AWG 16), languette pliée à 90°;cosse à œillet M4, 1,5 mm², relevée de 30°;"fil silicone AWG 16 noir ; passe au-dessus de J14"
 N1;nappe de la dalle ronde (fournie avec la dalle) -> J3 ecran rond, 31 voies au pas de 0,3 mm;31;fournie;"dalle AMOLED 1,75""";J3 écran rond (FH26-31S);nappe fournie avec la dalle, repliée une fois, contacts côté circuit

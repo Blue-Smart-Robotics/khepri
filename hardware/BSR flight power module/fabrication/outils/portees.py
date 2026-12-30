@@ -2,7 +2,7 @@
 """Cuivre non masse sous les tetes de vis, ecrous et entretoises metalliques (le vernis epargne ne suffit pas sous une piece serree)"""
 import pcbnew, sys, math, collections
 mm = pcbnew.ToMM; R = sys.argv[1].rstrip("/")+"/"; C = pcbnew.FromMM
-L = {"carte_controle/e_dolly.kicad_pcb": [(r, "F", 3.2, "ecrou M3") for r in ("HD2", "HD4", "HD7")]+[(r, "B", 3.2, "entretoise 14") for r in ("HD2", "HD4", "HD7")]+[(r, "F", 3.2, "entretoise 15") for r in ("HM1", "HM2")]+[(r, "B", 2.9, "tete M3") for r in ("HM1", "HM2")]+[(r, "F", 4.5, "rondelle M4") for r in ("JB1", "JB2")],
+L = {"carte_controle/khepri_carte_controle.kicad_pcb": [(r, "F", 3.2, "ecrou M3") for r in ("HD2", "HD4", "HD7")]+[(r, "B", 3.2, "entretoise 14") for r in ("HD2", "HD4", "HD7")]+[(r, "F", 3.2, "entretoise 15") for r in ("HM1", "HM2")]+[(r, "B", 2.9, "tete M3") for r in ("HM1", "HM2")]+[(r, "F", 4.5, "rondelle M4") for r in ("JB1", "JB2")],
      "carte_pmp/pmp_khepri.kicad_pcb": [(r, "B", 3.2, "entretoise 15") for r in ("HM1", "HM2")]+[(r, "F", 3.9, "tete M4") for r in ("JB3", "JB4")],
      "bsr_drive_instrument/bsr_drive_instrument.kicad_pcb": [(f"H{i}", "B", 3.2 if i in (2, 4, 7) else 2.9, "entretoise 14" if i in (2, 4, 7) else "tete M3") for i in (2, 3, 4, 5, 6, 7, 8, 9, 10, 12)],
      "carte_facade/carte_facade.kicad_pcb": [(r, "B", 1.65, "tete M1,6") for r in ("H105", "H106", "H107")], "ecran_rond_1.75/ecran_rond_1.75.kicad_pcb": [(r, "B", 1.8, "tete M2") for r in ("H1", "H2", "H3")]}

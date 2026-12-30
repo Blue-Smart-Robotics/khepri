@@ -1,0 +1,10 @@
+9 voisinages ; longueur totale 41 mm
+   EXT_ENL   le long de CANL          même couche        18.2 mm vers (45.7, 105.8, 'B.Cu')
+   IO0       le long de HUB2_DN       même couche        11.0 mm vers (43.0, 69.3, 'F.Cu')
+   EXT_ENL   le long de X_SCL         même couche         2.6 mm vers (63.5, 39.5, 'In2.Cu')
+   CHG_MID   le long de PWR_SDA       même couche         2.5 mm vers (13.8, 63.9, 'B.Cu')
+   EN        le long de PMP_SCL       même couche         2.5 mm vers (31.4, 64.9, 'F.Cu')
+   EXT_ON    le long de X_SDA         même couche         1.7 mm vers (67.4, 25.4, 'B.Cu')
+   GAUGE_THRM le long de PWR_SDA       même couche         0.9 mm vers (7.3, 59.5, 'F.Cu')
+   IO0       le long de X_SDA         même couche         0.8 mm vers (51.7, 53.4, 'F.Cu')
+   SW_SEC    le long de MISO          même couche         0.5 mm vers (37.3, 32.0, 'F.Cu')

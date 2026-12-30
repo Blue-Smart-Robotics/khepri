@@ -1,0 +1,9 @@
+== khepri_carte_controle.kicad_pcb
+piste la plus fine : dehors 0.2 mm, dedans 0.2 mm ; sous 0,178 dehors : 0, sous 0,152 dedans : 0
+perçages métallisés : {0.3: 1310, 0.75: 6, 0.9: 4, 0.95: 4, 1.02: 6} ; non métallisés : {3.0: 1, 3.2: 6, 5.2: 2}
+collerette des vias : {0.15: 1286} ; 0 sur 1286 au niveau normal (7 mil), 1286 au niveau « difficulté moyenne » (6 mil), 0 en dessous
+collerette des trous de composants : mini (0.15, 'U2')
+trou à trou via-via              mini 0.350 mm ; sous la limite de 0.279 : 0 []
+trou à trou via-composant        mini 0.573 mm ; sous la limite de 0.406 : 0 []
+trou à trou composant-composant  mini 0.600 mm ; sous la limite de 0.406 : 0 []
+cuivre au bord mini 0.3 ('B.Cu', 'GND')

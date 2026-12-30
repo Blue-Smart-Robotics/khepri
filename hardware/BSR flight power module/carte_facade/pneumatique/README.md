@@ -11,7 +11,7 @@ Pièces générées par [`../outils/pneumatique_r12.py`](../outils/pneumatique_r
 | `Ecrou_M4_Mince.step` | 3 | DIN 439 M4 laiton (7 sur plats × 2,2) | côté intérieur |
 | `Cloche_MS5611_Statique.step` | 1 | résine (SLA) | capot du MS5611 statique (U24), 2 embouts : entrée Ps, sortie vers P-stat du HSC |
 | `Cloche_MS5611_TE.step` | 1 | résine (SLA) | capot du MS5611 énergie totale (U25), 1 embout |
-| `HSC_SMT_RR_Honeywell.step` | — | modèle 3D | HSCMRRN001PD2A3 (U26), aussi copié dans `carte_controle/Bibliotheque_kicad/edolly_3D/Honeywell_HSC_SMT_RR.step` |
+| `HSC_SMT_RR_Honeywell.step` | — | modèle 3D | HSCMRRN001PD2A3 (U26), aussi copié dans `carte_controle/lib/khepri.3dshapes/Honeywell_HSC_SMT_RR.step` |
 
 Tuyaux : dehors, tuyau d'instrument 5 mm intérieur (PVC 5 × 8 ou silicone 5 × 8) ; dedans, silicone 1/16"
 (1,6 × 3,2 mm) sur toutes les cannelures Ø1,93 (HSC, cloches, traversées).

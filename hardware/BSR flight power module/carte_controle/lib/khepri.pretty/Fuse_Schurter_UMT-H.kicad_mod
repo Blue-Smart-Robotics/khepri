@@ -1,0 +1,209 @@
+(footprint "Fuse_Schurter_UMT-H"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(locked yes)
+	(layer "F.Cu")
+	(descr "Fusible CMS Schurter UMT-H 16 x 5,35 mm, pastilles 3,75 x 5,6 mm, 10 mm entre elles (fiche UMT-H)")
+	(tags "fusible UMT-H")
+	(property "Reference" "REF**"
+		(at 0.000001 -10.24381 270)
+		(layer "F.SilkS")
+		(uuid "82975079-4295-498c-89ce-0c14caec5a45")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fuse_Schurter_UMT-H"
+		(at 0 10 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0a4ae334-d3da-436f-82a5-38f0ce546388")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ee12c0e4-5fa8-433f-a61e-f6d2d5b52d06")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Fusible temporisé UMT-H 10 A, coupe 1500 A sous 125 V continus (le 12,5 A : 1000 A). 3403.0284.11 en sachet, .23 en bande"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e7ab6908-b7b0-45f8-bcb2-93c5eea3933a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Fabricant" ""
+		(at 0 0 270)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "890ca160-9f79-472a-bb49-a8b7f6eae44e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" ""
+		(at 0 0 270)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3c39f9eb-4670-4607-bea8-d94c339e79fb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.8 -4.6)
+		(end -2.8 4.6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "39c0cb0c-dec2-4c29-93c5-d4e0eb6f21c6")
+	)
+	(fp_line
+		(start 2.8 -4.6)
+		(end 2.8 4.6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b0562b6e-6e08-4ac4-96d3-e566b2eda2db")
+	)
+	(fp_line
+		(start -3.25 -9.15)
+		(end 3.25 -9.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "eabf5630-7c4e-4096-bad3-2087fe290d95")
+	)
+	(fp_line
+		(start -3.25 9.15)
+		(end -3.25 -9.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6c137952-0027-4133-8d91-83b865cf0813")
+	)
+	(fp_line
+		(start 3.25 -9.15)
+		(end 3.25 9.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "31a0f16f-b042-41f9-adf2-d94218f75b7b")
+	)
+	(fp_line
+		(start 3.25 9.15)
+		(end -3.25 9.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "29abdc44-ba0f-42f7-85dc-4ca804449600")
+	)
+	(fp_line
+		(start -2.68 -8)
+		(end 2.68 -8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1ffe660f-8b81-4a8e-bc3c-4e4f8e81a301")
+	)
+	(fp_line
+		(start -2.68 8)
+		(end -2.68 -8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bfc7e707-7a9d-4f6c-aa75-65131e450423")
+	)
+	(fp_line
+		(start 2.68 -8)
+		(end 2.68 8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4890bbe8-d127-42f2-a629-405a7de7bb7b")
+	)
+	(fp_line
+		(start 2.68 8)
+		(end -2.68 8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8dd79f00-2ec2-4d27-9fa8-5b1d4eee0998")
+	)
+	(pad "1" smd roundrect
+		(at 0 -6.875)
+		(size 5.6 3.75)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.067)
+		(zone_connect 2)
+		(uuid "42758399-cfe0-4541-bc37-b4abb9484c3a")
+	)
+	(pad "2" smd roundrect
+		(at 0 6.875)
+		(size 5.6 3.75)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.067)
+		(zone_connect 2)
+		(uuid "183eebed-6b2b-4fe7-ae8d-8b4c9873a344")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/khepri.3dshapes/Fusible_Schurter_UMT-H.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

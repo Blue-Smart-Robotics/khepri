@@ -1,0 +1,323 @@
+(footprint "L_Changjiang_FXL1040"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(locked yes)
+	(layer "F.Cu")
+	(descr "Inductor, Changjiang, FXL1040, 10.95x10.0x3.8mm, (https://www.lcsc.com/datasheet/lcsc_datasheet_2404260921_cjiang--Changjiang-Microelectronics-Tech-FXL0420-2R2-M_C167206.pdf), generated with kicad-footprint-generator gen_inductor.py")
+	(tags "power shielded cjiang fxl")
+	(property "Reference" "REF**"
+		(at -8.124762 0 0)
+		(layer "F.SilkS")
+		(uuid "25990152-d2c7-499d-962c-1f10457168fd")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Changjiang_FXL1040"
+		(at 0 5.95 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3aa57c65-3637-4e07-b6a1-86c40f47c582")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4e22c900-2348-4579-8137-5b5e55aeeda8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "47 µH moulée, 3,3 A, saturation 3,5 A, 145 mΩ, hauteur 4 mm. Équivalents : SMMS1040-470M, APS1040M470A"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d7234608-06b6-4980-bb97-eb03daf81dfe")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Fabricant" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6a7e5cc3-f198-4232-8971-0eda13dc104e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "632d64e1-32bb-42c3-8fac-35e9aa104892")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0032c6fa-485c-4a4c-88d1-52c623927614")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -5.585001 -5.11)
+		(end -5.585001 -2.31)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "cccc283c-368e-477f-8d02-71044c3b4f1d")
+	)
+	(fp_line
+		(start -5.585001 -5.11)
+		(end 5.585 -5.11)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "035a18ff-dbe7-41ae-b3e9-b84d94140891")
+	)
+	(fp_line
+		(start -5.585001 2.31)
+		(end -5.585001 5.11)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "60ad7021-07a8-42fc-b18a-0eca418c034e")
+	)
+	(fp_line
+		(start -5.585001 5.11)
+		(end 5.585 5.11)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d5a450f9-648a-497d-964f-8710b0163e5d")
+	)
+	(fp_line
+		(start 5.585 -5.11)
+		(end 5.585 -2.31)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "45d74f73-7d78-4d43-a58e-7c371d1c13c2")
+	)
+	(fp_line
+		(start 5.585 2.31)
+		(end 5.585 5.11)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "6bbab222-06d3-48dd-aa21-0bb6cf2473e5")
+	)
+	(fp_line
+		(start -7.05 -2.3)
+		(end -5.73 -2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "06fb131b-798a-4ace-b374-1dbd6c1b8d15")
+	)
+	(fp_line
+		(start -7.05 2.3)
+		(end -7.05 -2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "af3999d7-4c23-4b59-b467-f594e1aee9b1")
+	)
+	(fp_line
+		(start -5.73 -5.25)
+		(end 5.73 -5.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6e844c4a-7be2-4b20-9fd9-1a09281b70f2")
+	)
+	(fp_line
+		(start -5.73 -2.3)
+		(end -5.73 -5.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "59c8d2f0-7353-4581-95fc-8d934ed892e5")
+	)
+	(fp_line
+		(start -5.73 2.3)
+		(end -7.05 2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c2b9766b-fcde-4446-824c-ac76e40afabc")
+	)
+	(fp_line
+		(start -5.73 5.25)
+		(end -5.73 2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f40caa0a-52a0-4162-87d1-fd48ad5bc118")
+	)
+	(fp_line
+		(start 5.73 -5.25)
+		(end 5.73 -2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3cf17ad9-b10c-43e9-bc84-11442a1fd57a")
+	)
+	(fp_line
+		(start 5.73 -2.3)
+		(end 7.05 -2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "73757b23-a79a-4233-b54b-5b91d2a725df")
+	)
+	(fp_line
+		(start 5.73 2.3)
+		(end 5.73 5.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4e8faf67-38f6-491d-b32e-a67476d60887")
+	)
+	(fp_line
+		(start 5.73 5.25)
+		(end -5.73 5.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3146b2ea-d6c7-46fa-86af-a2819b2d3d6e")
+	)
+	(fp_line
+		(start 7.05 -2.3)
+		(end 7.05 2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "522db3ec-278c-4abe-92af-f0be954151d8")
+	)
+	(fp_line
+		(start 7.05 2.3)
+		(end 5.73 2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7d89e805-62f0-4e92-a253-b2118ec9c156")
+	)
+	(fp_rect
+		(start -5.475 -5)
+		(end 5.475 5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "0baf8dd1-83cf-439c-856e-188eec7de02c")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f2e80c60-a3bc-4f9d-a4a7-98591ab6bcb8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -4.75 0)
+		(size 4.1 4.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.060976)
+		(zone_connect 2)
+		(uuid "d3e658e5-ffe4-44c3-aa32-f7258e9d5407")
+	)
+	(pad "2" smd roundrect
+		(at 4.75 0)
+		(size 4.1 4.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.060976)
+		(zone_connect 2)
+		(uuid "1ea58330-9318-44b3-b670-e50a9ddd01a8")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FXL1040.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

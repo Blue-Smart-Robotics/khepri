@@ -1,0 +1,5 @@
+temps entre l'ouverture du contact et la coupure des deux alimentations (ms), cellules à 7,4 V ; les condensateurs ajoutent environ 0,3 ms à 15 W
+                                                            carte r28             r29
+batterie seule, sans cellules                                   0.000            0.56
+batterie et cellules (les cellules prennent le relais)          0.032            4.35
+cellules seules                                                 0.130           17.49

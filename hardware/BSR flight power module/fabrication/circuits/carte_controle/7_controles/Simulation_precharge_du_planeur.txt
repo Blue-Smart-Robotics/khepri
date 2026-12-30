@@ -1,0 +1,37 @@
+condensateurs du bus : 1420 µF ; énergie à 50,5 V : 1.8 J
+
+1. Batterie branchée, bus vide
+batterie 42.0 V, 22 ohm, contacteur fermé à 0.3 s | r28 : écart 10.4 V, pointe de l'ordre de 295 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 42.0 V, 22 ohm, contacteur fermé à 1.0 s | r28 : écart 10.5 V, pointe de l'ordre de 296 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 42.0 V, 22 ohm, contacteur fermé à 1.5 s | r28 : écart 10.5 V, pointe de l'ordre de 296 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 42.0 V, 22 ohm, contacteur fermé à 2.4 s | r28 : écart 10.5 V, pointe de l'ordre de 296 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 42.0 V, 47 ohm, contacteur fermé à 0.3 s | r28 : écart 10.7 V, pointe de l'ordre de 301 A | r29 : écart  0.5 V, pointe de l'ordre de  13 A
+batterie 42.0 V, 47 ohm, contacteur fermé à 1.0 s | r28 : écart 11.4 V, pointe de l'ordre de 322 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 42.0 V, 47 ohm, contacteur fermé à 1.5 s | r28 : écart  9.1 V, pointe de l'ordre de 258 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 42.0 V, 47 ohm, contacteur fermé à 2.4 s | r28 : écart 10.4 V, pointe de l'ordre de 294 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 50.5 V, 22 ohm, contacteur fermé à 0.3 s | r28 : écart  7.7 V, pointe de l'ordre de 218 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 50.5 V, 22 ohm, contacteur fermé à 1.0 s | r28 : écart  7.7 V, pointe de l'ordre de 218 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 50.5 V, 22 ohm, contacteur fermé à 1.5 s | r28 : écart  7.7 V, pointe de l'ordre de 218 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 50.5 V, 22 ohm, contacteur fermé à 2.4 s | r28 : écart  7.7 V, pointe de l'ordre de 218 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 50.5 V, 47 ohm, contacteur fermé à 0.3 s | r28 : écart 18.3 V, pointe de l'ordre de 518 A | r29 : écart  0.6 V, pointe de l'ordre de  16 A
+batterie 50.5 V, 47 ohm, contacteur fermé à 1.0 s | r28 : écart 16.5 V, pointe de l'ordre de 466 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 50.5 V, 47 ohm, contacteur fermé à 1.5 s | r28 : écart 18.9 V, pointe de l'ordre de 535 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+batterie 50.5 V, 47 ohm, contacteur fermé à 2.4 s | r28 : écart 18.2 V, pointe de l'ordre de 514 A | r29 : écart  0.0 V, pointe de l'ordre de   0 A
+carte r28 : écart de 7.7 à 18.9 V, pointe de 218 à 535 A
+carte r29 : écart de 0.0 à 0.6 V, pointe de 0 à 16 A
+
+2. Batterie débranchée puis rebranchée, instrument resté allumé : écart le plus fort (42 et 50,5 V ; 22 et 47 ohm ; contacteur fermé à 0,3, 1,0 et 2,4 s)
+rebranchée après  0.05 s | r28 19.7 V, 556 A | r29  7.7 V, 218 A
+rebranchée après  0.10 s | r28 19.8 V, 561 A | r29  0.2 V,   6 A
+rebranchée après  0.50 s | r28 19.8 V, 560 A | r29  0.2 V,   6 A
+rebranchée après  1.00 s | r28 19.8 V, 559 A | r29  0.2 V,   6 A
+rebranchée après  3.00 s | r28 19.7 V, 556 A | r29  0.2 V,   6 A
+rebranchée après 10.00 s | r28 19.3 V, 546 A | r29  0.2 V,   7 A
+
+3. Mêmes branchements, l'ordre de marche des chaussettes étant resté à 1 et leurs servos demandant 24 W : écart le plus fort (contacteur fermé à 0,3, 1,0 et 2,4 s)
+bus vide             | r28 44.5 V, 1258 A | r29  0.6 V,   16 A
+rebranchée après 1 s | r28 44.5 V, 1257 A | r29  0.2 V,    6 A
+
+4. Contacteur jamais fermé, 50,5 V, 47 ohm : part du temps passée à moins de 1 V de la batterie
+r28   0 % ; bus au plus bas 30.4 V
+r29  86 % ; bus au plus bas 32.9 V

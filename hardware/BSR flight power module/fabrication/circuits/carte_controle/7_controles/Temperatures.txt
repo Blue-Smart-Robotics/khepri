@@ -1,0 +1,18 @@
+chaussettes 3 A, façade 1,5 A, charge, h = 11 : 6.6 W
+   carte : U2 70, L2 60, Q18 77, Q19 67, U43 76, L16 67, F2 62, U1 61, U30 77, U34 71, U35 59, U6 47, C24 59, C91 57, C99 59, U24 39, U25 39, U26 41, U40 38, U4 41, U38 50, U45 52
+   puces : U30 94, U34 85, U43 85, U2 83, Q18 78, U1 68, Q19 67, U35 63, U6 51, U20 46 ; point le plus chaud 77 °C
+chaussettes 3 A, façade 1,5 A, charge, h = 25 : 6.6 W
+   carte : U2 53, L2 43, Q18 59, Q19 50, U43 59, L16 50, F2 45, U1 45, U30 61, U34 56, U35 45, U6 35, C24 41, C91 40, C99 42, U24 29, U25 29, U26 31, U40 29, U4 31, U38 37, U45 38
+   puces : U30 78, U34 70, U43 67, U2 66, Q18 61, U1 53, Q19 50, U35 49, U6 38, U20 36 ; point le plus chaud 61 °C
+chaussettes 5 A, façade 1,5 A, charge, h = 11 : 7.5 W
+   carte : U2 74, L2 65, Q18 91, Q19 81, U43 84, L16 78, F2 69, U1 64, U30 81, U34 74, U35 61, U6 49, C24 65, C91 62, C99 68, U24 40, U25 40, U26 42, U40 39, U4 43, U38 52, U45 55
+   puces : U30 98, Q18 93, U43 92, U34 88, U2 87, Q19 82, U1 71, U35 65, U6 53, U20 47 ; point le plus chaud 91 °C
+chaussettes 5 A, façade 1,5 A, charge, h = 25 : 7.5 W
+   carte : U2 55, L2 45, Q18 71, Q19 60, U43 63, L16 57, F2 49, U1 47, U30 63, U34 57, U35 45, U6 35, C24 45, C91 42, C99 47, U24 29, U25 29, U26 31, U40 29, U4 31, U38 37, U45 39
+   puces : U30 80, Q18 73, U43 71, U34 71, U2 67, Q19 61, U1 54, U35 50, U6 39, U20 36 ; point le plus chaud 71 °C
+chaussettes 10 A, façade 2 A, charge, h = 11 : 10.7 W
+   carte : U2 92, L2 83, Q18 143, Q19 130, U43 111, L16 116, F2 95, U1 78, U30 107, U34 83, U35 68, U6 57, C24 90, C91 85, C99 99, U24 44, U25 44, U26 47, U40 43, U4 47, U38 59, U45 68
+   puces : Q18 147, Q19 133, U30 130, U43 119, U2 105, U34 97, U1 85, U35 73, U6 61, U20 52 ; point le plus chaud 143 °C
+chaussettes 10 A, façade 2 A, charge, h = 25 : 10.7 W
+   carte : U2 63, L2 53, Q18 110, Q19 97, U43 79, L16 84, F2 65, U1 53, U30 80, U34 59, U35 47, U6 38, C24 59, C91 53, C99 66, U24 30, U25 30, U26 32, U40 29, U4 32, U38 39, U45 44
+   puces : Q18 114, U30 103, Q19 100, U43 87, U2 77, U34 73, U1 60, U35 52, U6 41, U20 37 ; point le plus chaud 110 °C

@@ -3,7 +3,7 @@
    Releve pour chaque carte : composants (repere, valeur, empreinte, position, rotation, face, montage, champs, nets) et cotes de fabrication."""
 import pcbnew, sys, json, collections, re, math
 mm = pcbnew.ToMM; R = sys.argv[1].rstrip("/")+"/"
-P = {"carte_facade": "carte_facade/carte_facade.kicad_pcb", "carte_controle": "carte_controle/e_dolly.kicad_pcb", "carte_pmp": "carte_pmp/pmp_khepri.kicad_pcb",
+P = {"carte_facade": "carte_facade/carte_facade.kicad_pcb", "carte_controle": "carte_controle/khepri_carte_controle.kicad_pcb", "carte_pmp": "carte_pmp/pmp_khepri.kicad_pcb",
      "bsr_drive_instrument": "bsr_drive_instrument/bsr_drive_instrument.kicad_pcb", "ecran_rond_1.75": "ecran_rond_1.75/ecran_rond_1.75.kicad_pcb", "carte_led_anneau": "carte_led_anneau/carte_led_anneau.kicad_pcb"}
 O = {}
 for n, p in P.items():

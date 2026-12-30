@@ -1,0 +1,5 @@
+218 repères imprimés ; 2 à regarder
+(1.58, 'R135', [(1.53, 'R90')])
+(1.58, 'C25', [])
+Repère de broche 1 : 32 circuits, le plus loin à 0.66 mm de sa broche ; sans repère ou douteux : []
+Barre du côté de la cathode : 12 diodes et voyants ; sans barre ou douteux : []

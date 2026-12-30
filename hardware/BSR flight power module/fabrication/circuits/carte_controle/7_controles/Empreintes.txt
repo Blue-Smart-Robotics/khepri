@@ -1,0 +1,4 @@
+55 empreintes identiques à la bibliothèque officielle
+écarts :
+   LGA-14_ICM-42688-P                                   U4          14 pastilles, centre 0.003 mm, taille 0.070 mm
+sans équivalent officiel : [('CTN_deux_fils', ['TH1', 'TH2'], None), ('Fuse_Schurter_UMT-H', ['F2'], None), ('Honeywell_HSC_SMT_RR', ['U26'], None), ('MSOP-10_3x3mm_pastilles_0.28', ['U41'], None), ('REDCUBE_746600430_M4', ['JB2', 'JB1'], None), ('SW2_SKRKAEE020_ALPS', ['SW2', 'SW1'], None), ('Trou_M3_entretoise', ['HM2', 'HD4', 'HD7'], None), ('VQFN-20_RGY_EP1.7x2.7mm', ['U43'], None)]

@@ -211,7 +211,7 @@ l'écrou peuvent rester sous le capot, hors du disque mais dans le carré.
   à côté, pastilles **J106 au-dessus de SW102** ; **J101 décalé de 5 mm vers la gauche** ; **U102 (TMC6300) et 7
   condensateurs** déplacés sous l'écran 1,64". DRC : aucune nouvelle violation d'isolement, de courtyard ou de trou ;
   105 violations / 61 non connectés (avant : 82 / 21), le reste étant des pistes en l'air et des liaisons à refaire.
-- **Carte de contrôle** ([`../carte_controle/outils_pile/ctrl_r14_a.py`](../carte_controle/outils_pile/ctrl_r14_a.py)) :
+- **Carte de contrôle** (`carte_controle/outils_pile/ctrl_r14_a.py`, historique, commit `bcfb2a6`) :
   **J29** (GH 6 vertical) en (161,5 ; 64) : GND, SW_SEC (en parallèle de J23), SW_VOL, SW_SOL, SW_PROP_MARCHE,
   SW_PROP_COUPE ; **U42 IO0_4 à IO0_7** lisent les quatre derniers. DRC : aucune violation nouvelle, 5 non connectés de
   plus. Au schéma : J29, et l'EN de U2 piloté par SW_SEC.
@@ -344,7 +344,7 @@ a import, r assemblage, v vues).
 
 ### Pile r11 : carte de contrôle encochée, embases SurLok 3,6 mm élargies, tôle en L intégrée à la tôle du bas (4 décembre 2026, soir)
 
-**Carte de contrôle encochée** ([`../carte_controle/outils_pile/ctrl_r11_a.py`](../carte_controle/outils_pile/ctrl_r11_a.py)).
+**Carte de contrôle encochée** (`carte_controle/outils_pile/ctrl_r11_a.py`, historique, commit `bcfb2a6`).
 Les vis JDC6 (X 158,25) et JDC3 (X 129,75) de la Drive, à Y 174,95, sont sous la carte de contrôle (point bloquant
 depuis r09). Deux **encoches R 4,25** (Ø8,5) dans le bord arrière, ouvertes sur Y 178,85 : la vis passe dans l'encoche
 (tête Ø7,6) et se serre à la clé mâle par le trou d'accès Ø4,5 de la barrette. **C3, C4, C23** (+36V), **C13, C11**
@@ -713,7 +713,7 @@ avec ses gros composants dessous si la carte de contrôle a la place en face, ou
   moitié pour 8 broches voisines chargées. Besoin de la carte de contrôle : environ 6,5 A au pire (24 V / 10 A du
   faisceau à 44 V et le reste).
 - **Carte de contrôle :** J17 XT60 2+4 remplacée par une barrette femelle 2 × 10 à la position miroir
-  ([`../carte_controle/outils_pile/`](../carte_controle/outils_pile/), repère vérifié sur les 4 trous communs :
+  (`carte_controle/outils_pile/`, historique, commit `bcfb2a6`, repère vérifié sur les 4 trous communs :
   x_ctrl = 249,03 − Y_drive, y_ctrl = 238,05 − X_drive). Le routage d'origine passait entre les broches de la
   XT60 : 14 courts-circuits avec des pistes (+24V, CANH, FAN_TACH, +3.3V, ESTOP_BSR) et R121 sont à reprendre. Le
   signal ESTOP_BSR (ancienne broche 4) n'a plus de broche : il n'était de toute façon câblé à rien côté Drive.

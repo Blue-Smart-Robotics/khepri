@@ -1,0 +1,11 @@
+32 liaisons, 744 mm ; sans plan en face : 109 mm (14.7 %)
+   SDA          36.6 mm, sans plan  10.4 mm, plus long morceau 2.5 mm
+   CAN_TX       35.5 mm, sans plan   9.8 mm, plus long morceau 4.0 mm
+   CANL        115.7 mm, sans plan   9.3 mm, plus long morceau 2.0 mm
+   MISO         26.5 mm, sans plan   9.1 mm, plus long morceau 3.0 mm
+   IMU_INT      32.6 mm, sans plan   9.0 mm, plus long morceau 2.7 mm
+   CAN_RX       34.6 mm, sans plan   9.0 mm, plus long morceau 4.7 mm
+   CANH        118.8 mm, sans plan   8.8 mm, plus long morceau 1.8 mm
+   SCL          36.3 mm, sans plan   8.0 mm, plus long morceau 2.8 mm
+   ESP_TX       68.2 mm, sans plan   7.5 mm, plus long morceau 2.6 mm
+   ESP_RX       62.8 mm, sans plan   6.7 mm, plus long morceau 0.6 mm

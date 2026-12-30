@@ -1,0 +1,173 @@
+(footprint "Trou_M3_entretoise"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(locked yes)
+	(layer "F.Cu")
+	(descr "Trou de fixation M3 3,2 mm non métallisé, cuivre des faces interdit sous l'entretoise (rayon 3,4 mm)")
+	(tags "trou M3")
+	(property "Reference" "REF**"
+		(at 0 -4.3 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "864e7628-babd-4a18-b5a6-e22a35bd3055")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Trou_M3_entretoise"
+		(at 0 4.3 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1eebb5c8-4418-4242-992e-e84c33a77642")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "09c5b723-d309-48e9-a405-f2b17abe91a0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Trou de fixation M3, isolé"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ff3c5c46-650d-478c-9aea-637b9295b19d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_circle
+		(center 0 0)
+		(end 3.2 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "Cmts.User")
+		(uuid "618b44d9-ab07-4b79-b8fb-56e1bec8bcea")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 3.45 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "640362ae-ab56-46c0-86d0-9f842596747f")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 3.45 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "8316330d-5d1e-43a6-a995-155c9ec9680f")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "c46817dd-763d-4877-bf9d-face38e26a09")
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layer "F.Cu")
+		(uuid "40ebbdee-06b8-47a5-baf8-28ad1b5ec9fe")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(filled_areas_thickness no)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy 3.4 0) (xy 3.3483 0.5904) (xy 3.195 1.1629) (xy 2.9445 1.7) (xy 2.6046 2.1855) (xy 2.1855 2.6046)
+				(xy 1.7 2.9445) (xy 1.1629 3.195) (xy 0.5904 3.3483) (xy 0 3.4) (xy -0.5904 3.3483) (xy -1.1629 3.195)
+				(xy -1.7 2.9445) (xy -2.1855 2.6046) (xy -2.6046 2.1855) (xy -2.9445 1.7) (xy -3.195 1.1629) (xy -3.3483 0.5904)
+				(xy -3.4 0) (xy -3.3483 -0.5904) (xy -3.195 -1.1629) (xy -2.9445 -1.7) (xy -2.6046 -2.1855) (xy -2.1855 -2.6046)
+				(xy -1.7 -2.9445) (xy -1.1629 -3.195) (xy -0.5904 -3.3483) (xy 0 -3.4) (xy 0.5904 -3.3483) (xy 1.1629 -3.195)
+				(xy 1.7 -2.9445) (xy 2.1855 -2.6046) (xy 2.6046 -2.1855) (xy 2.9445 -1.7) (xy 3.195 -1.1629) (xy 3.3483 -0.5904)
+			)
+		)
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layer "B.Cu")
+		(uuid "88581041-e671-40be-aa47-bd002a361321")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(filled_areas_thickness no)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy 3.4 0) (xy 3.3483 0.5904) (xy 3.195 1.1629) (xy 2.9445 1.7) (xy 2.6046 2.1855) (xy 2.1855 2.6046)
+				(xy 1.7 2.9445) (xy 1.1629 3.195) (xy 0.5904 3.3483) (xy 0 3.4) (xy -0.5904 3.3483) (xy -1.1629 3.195)
+				(xy -1.7 2.9445) (xy -2.1855 2.6046) (xy -2.6046 2.1855) (xy -2.9445 1.7) (xy -3.195 1.1629) (xy -3.3483 0.5904)
+				(xy -3.4 0) (xy -3.3483 -0.5904) (xy -3.195 -1.1629) (xy -2.9445 -1.7) (xy -2.6046 -2.1855) (xy -2.1855 -2.6046)
+				(xy -1.7 -2.9445) (xy -1.1629 -3.195) (xy -0.5904 -3.3483) (xy 0 -3.4) (xy 0.5904 -3.3483) (xy 1.1629 -3.195)
+				(xy 1.7 -2.9445) (xy 2.1855 -2.6046) (xy 2.6046 -2.1855) (xy 2.9445 -1.7) (xy 3.195 -1.1629) (xy 3.3483 -0.5904)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

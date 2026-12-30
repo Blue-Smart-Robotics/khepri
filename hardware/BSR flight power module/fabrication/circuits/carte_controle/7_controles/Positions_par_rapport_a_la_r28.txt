@@ -1,0 +1,33 @@
+contour r28 : [104.2, 28.85, 183.8, 178.85]  r29 : [104.2, 28.85, 183.8, 178.85] ; surface entre les deux contours : 0.00 mm² sur 11838
+H4   origine à 0.00 mm,  0 broches communes, écart maxi — mm, même face
+HD2  origine à 0.00 mm,  0 broches communes, écart maxi — mm, même face
+HD4  origine à 0.00 mm,  0 broches communes, écart maxi — mm, même face
+HD7  origine à 0.00 mm,  0 broches communes, écart maxi — mm, même face
+HM1  origine à 0.00 mm,  0 broches communes, écart maxi — mm, même face
+HM2  origine à 0.00 mm,  0 broches communes, écart maxi — mm, même face
+J14  origine à 0.01 mm,  6 broches communes, écart maxi 0.007 mm, même face
+J20  origine à 0.00 mm, 15 broches communes, écart maxi 0.000 mm, même face
+J21  origine à 0.00 mm,  3 broches communes, écart maxi 0.000 mm, même face
+J22  origine à 0.00 mm,  3 broches communes, écart maxi 0.000 mm, même face
+J23  origine à 0.00 mm,  3 broches communes, écart maxi 0.000 mm, même face
+J24  origine à 0.00 mm,  7 broches communes, écart maxi 0.000 mm, même face
+J25  origine à 0.00 mm,  4 broches communes, écart maxi 0.000 mm, même face
+J26  origine à 0.00 mm,  6 broches communes, écart maxi 0.000 mm, même face
+J27  origine à 0.00 mm,  3 broches communes, écart maxi 0.000 mm, même face
+J29  origine à 0.00 mm,  7 broches communes, écart maxi 0.000 mm, même face
+J30  origine à 0.00 mm,  5 broches communes, écart maxi 0.000 mm, même face
+J31  origine à 0.00 mm,  5 broches communes, écart maxi 4.650 mm, même face
+JB1  origine à 0.00 mm,  1 broches communes, écart maxi 3.550 mm, même face
+JB2  origine à 0.00 mm,  1 broches communes, écart maxi 3.550 mm, même face
+L16  origine à 0.00 mm,  2 broches communes, écart maxi 0.000 mm, même face
+SW1  origine à 0.01 mm,  3 broches communes, écart maxi 0.006 mm, même face
+SW2  origine à 0.01 mm,  3 broches communes, écart maxi 0.007 mm, même face
+TH1  origine à 3.72 mm,  2 broches communes, écart maxi 4.036 mm, même face
+TH2  origine à 11.25 mm,  2 broches communes, écart maxi 12.161 mm, même face
+U4   origine à 0.00 mm, 14 broches communes, écart maxi 0.000 mm, même face
+U6   origine à 0.00 mm, 39 broches communes, écart maxi 0.000 mm, même face
+U24  origine à 0.00 mm,  8 broches communes, écart maxi 0.000 mm, même face
+U25  origine à 0.00 mm,  8 broches communes, écart maxi 0.000 mm, même face
+U26  origine à 0.00 mm,  8 broches communes, écart maxi 0.000 mm, même face
+U40  origine à 0.57 mm,  7 broches communes, écart maxi 0.570 mm, même face
+écarts de plus de 0,05 mm : ['J31', 'JB1', 'JB2', 'TH1', 'TH2', 'U40']

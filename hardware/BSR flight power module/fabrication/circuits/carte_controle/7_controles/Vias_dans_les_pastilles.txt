@@ -1,0 +1,2 @@
+khepri_carte_controle.kicad_pcb : 1310 trous de 0,3 mm ; 48 dans des pastilles soudées : {'U2.9': 6, 'U35.25': 9, 'U38.15': 2, 'U43.21': 6, 'U5.25': 4, 'U6.39': 12, 'U7.29': 9}
+   trou à moins de 0,10 mm d'une pastille : aucun

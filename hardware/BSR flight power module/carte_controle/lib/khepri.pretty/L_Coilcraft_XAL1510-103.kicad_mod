@@ -1,0 +1,182 @@
+(footprint "L_Coilcraft_XAL1510-103"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(locked yes)
+	(layer "F.Cu")
+	(descr "Inductor, Coilcraft, XAL1510-103, 15.4x16.4x10.0mm, (https://www.coilcraft.com/getmedia/cd1cef27-13f0-4568-8894-f7311475209b/xal1510.pdf), generated with kicad-footprint-generator gen_inductor.py")
+	(tags "xal")
+	(property "Reference" "REF**"
+		(at 0 -9.15 0)
+		(layer "F.SilkS")
+		(uuid "89c59662-a045-45dd-9b49-9331e53df5d5")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Coilcraft_XAL1510-103"
+		(at 0 9.15 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ed6069ec-69b7-4b70-90b3-db7593552bb2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "416e5a62-1b7d-40ae-a94a-10d5161b23ae")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "10 µH, 6,8 mΩ, saturation 26 A, hauteur 10 mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "52debf83-ad3d-4880-8d92-21f2914b2784")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Fabricant" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "65bb56d0-a96b-42ed-b573-e66f8053d5a2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cdf830a8-cfd0-4b4b-bf78-03a20f0ef3bd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -7.81 -8.31)
+		(end -7.81 8.31)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a92c2d38-6a5f-4855-a7a8-7c1b79cfa05a")
+	)
+	(fp_line
+		(start -7.81 -8.31)
+		(end 7.81 -8.31)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f94408b9-ca3e-4587-be8b-63f17d3e00da")
+	)
+	(fp_line
+		(start -7.81 8.31)
+		(end 7.81 8.31)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "ddc2aa23-613d-4c04-a311-abfbc57e6af7")
+	)
+	(fp_line
+		(start 7.81 -8.31)
+		(end 7.81 8.31)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "aafce845-8ba0-47e3-8504-c19d1e9b9108")
+	)
+	(fp_rect
+		(start -7.95 -8.45)
+		(end 7.95 8.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "54fde53a-2c55-4040-a1f4-b616be7202a6")
+	)
+	(fp_rect
+		(start -7.7 -8.2)
+		(end 7.7 8.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ca51a3bc-23fb-4318-b0c5-2e8bcbe5dc5e")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "e1932c31-e062-4f22-96a5-15bfb86db11b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -5.3 0)
+		(size 3.18 13.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.078616)
+		(zone_connect 2)
+		(uuid "00e43381-4168-4074-8b5c-37be264390e6")
+	)
+	(pad "2" smd roundrect
+		(at 5.3 0)
+		(size 3.18 13.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.078616)
+		(zone_connect 2)
+		(uuid "3758b99c-9baf-49e7-abd8-33c6f0dbae06")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Coilcraft_XAL1510-103.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,18 @@
+cuivre relu : {'F.Cu': '10468 objets, 555 îlots', 'In1.Cu': '1355 objets, 584 îlots', 'In2.Cu': '1612 objets, 726 îlots', 'B.Cu': '2348 objets, 328 îlots'}
+contour : 79.700 x 150.100 mm
+trous métallisés : 1330 diamètres {0.3: 1310, 0.75: 6, 0.9: 4, 0.95: 4, 1.02: 6} | non métallisés : 9 {3.0: 1, 3.2: 6, 5.2: 2}
+
+couche  isolement mini entre équipotentielles largeur mini de cuivre (surface perdue par ouverture)
+F.Cu    0.172 mm à (5.07, 109.14) | < 0.100 : 0 ; < 0.127 : 0 ; < 0.150 : 0 ; < 0.180 : 0
+        répartition des écarts < 0,25 mm : {'0.16': 86, '0.18': 471, '0.20': 688, '0.22': 2208, '0.24': 133}
+In1.Cu  0.180 mm à (5.11, 112.35) | < 0.100 : 0 ; < 0.127 : 0 ; < 0.150 : 0 ; < 0.180 : 0
+        répartition des écarts < 0,25 mm : {'0.18': 40, '0.20': 1061, '0.22': 290}
+In2.Cu  0.180 mm à (5.11, 112.35) | < 0.100 : 0 ; < 0.127 : 0 ; < 0.150 : 0 ; < 0.180 : 0
+        répartition des écarts < 0,25 mm : {'0.18': 96, '0.20': 1454, '0.22': 653, '0.24': 155}
+B.Cu    0.174 mm à (36.69, 31.0) | < 0.100 : 0 ; < 0.127 : 0 ; < 0.150 : 0 ; < 0.180 : 0
+        répartition des écarts < 0,25 mm : {'0.16': 15, '0.18': 314, '0.20': 576, '0.22': 2131, '0.24': 122}
+collerette mini : ['0.150 mm F.Cu trou 0.30 à (57.15, 38.55)', '0.150 mm B.Cu trou 0.30 à (12.3, 62.65)', '0.150 mm B.Cu trou 0.30 à (32.3, 58.15)']
+trou à trou mini : 0.350 mm
+cuivre au bord mini : 0.350 mm (F.Cu)
+vernis F : barrettes < 0.08 : 0 ; < 0.10 : 0 ; < 0.15 : 0 ; sérigraphie sur cuivre nu : 0.00 mm²
+vernis B : barrettes < 0.08 : 0 ; < 0.10 : 0 ; < 0.15 : 0 ; sérigraphie sur cuivre nu : 0.00 mm²

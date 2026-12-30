@@ -4,6 +4,8 @@ Chaque pièce est amenée à sa place le long du trajet indiqué, avec les forme
 
 Script : [`../outils/montage/montage_complet.py`](../outils/montage/montage_complet.py). **C'est un calcul, pas un essai :** aucun exemplaire n'a encore été monté.
 
+**Fait avec la carte de contrôle de la r28.** La r29 a le même contour, les mêmes trous et les mêmes prises aux mêmes places. Ses 291 pièces ont été comparées à cet assemblage : aucune n'est à moins de 0,3 mm d'une autre pièce, hors contacts voulus ([relevé](../circuits/carte_controle/7_controles/Hauteurs_dans_assemblage.txt)). L'entretoise de 12 mm ajoutée en H5 de la BSR Drive a la place libre sur 5 mm autour d'elle ; sa pose et le glissement de la carte sur la mousse n'ont pas été rejoués.
+
 | Étape de la notice | Pièce | Corps | Trajet essayé | Passe |
 |---|---|---|---|---|
 | 3 Façade | socle du moteur | 1 | par l'avant | oui |

@@ -1,0 +1,353 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {
+      "defaults": {},
+      "drc_exclusions": [],
+      "rules": {
+        "max_error": 0.005,
+        "min_clearance": 0.19,
+        "min_connection": 0.15,
+        "min_copper_edge_clearance": 0.3,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_resolved_spokes": 1,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.12,
+        "min_through_hole_diameter": 0.3,
+        "min_track_width": 0.2,
+        "min_via_annular_width": 0.15,
+        "min_via_diameter": 0.6
+      },
+      "track_widths": [
+        0.0,
+        0.0,
+        0.2,
+        0.3,
+        0.5,
+        1.0
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        }
+      ],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ]
+    },
+    "layer_presets": [],
+    "viewports": []
+  },
+  "boards": [],
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "libraries": {
+    "pinned_footprint_libs": [
+      "khepri"
+    ],
+    "pinned_symbol_libs": [
+      "khepri"
+    ]
+  },
+  "meta": {
+    "filename": "khepri_carte_controle.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.19,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.19,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Puissance",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.19,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Alim",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(JB1-Pin_1)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "+BUS"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(Q19-D)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "+24V_EXT"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "+24V"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(U2-SW)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(Q12-D)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "+VSYS"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "BAT_P"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(Q13-S)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "BAT_TOP"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "BAT_MID"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "BAT_N"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "+5V_IHM"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(U30-SW)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(U1-SW)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "+5V_CHG"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(U34-SW)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(C56-Pad2)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(C51-Pad1)"
+      },
+      {
+        "netclass": "Puissance",
+        "pattern": "Net-(C52-Pad1)"
+      },
+      {
+        "netclass": "Alim",
+        "pattern": "+3.3V"
+      },
+      {
+        "netclass": "Alim",
+        "pattern": "+5V_SENS"
+      },
+      {
+        "netclass": "Alim",
+        "pattern": "Net-(U43-VCC)"
+      },
+      {
+        "netclass": "Alim",
+        "pattern": "Net-(U43-HO)"
+      },
+      {
+        "netclass": "Alim",
+        "pattern": "Net-(Q18-G)"
+      },
+      {
+        "netclass": "Alim",
+        "pattern": "Net-(Q19-G)"
+      },
+      {
+        "netclass": "Alim",
+        "pattern": "Net-(U43-BST)"
+      },
+      {
+        "netclass": "Alim",
+        "pattern": "Net-(C74-Pad1)"
+      }
+    ]
+  },
+  "pcbnew": {
+    "last_paths": {
+      "gencad": "",
+      "idf": "",
+      "netlist": "",
+      "plot": "",
+      "pos_files": "",
+      "specctra_dsn": "",
+      "step": "",
+      "svg": "",
+      "vrml": ""
+    },
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "annotate_start_num": 0,
+    "bom_export_filename": "",
+    "drawing": {
+      "default_line_thickness": 6.0,
+      "default_text_size": 50.0,
+      "label_size_ratio": 0.375,
+      "pin_symbol_size": 25.0,
+      "text_offset_ratio": 0.15
+    },
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "meta": {
+      "version": 1
+    },
+    "net_format_name": "",
+    "page_layout_descr_file": "",
+    "plot_directory": "",
+    "spice_current_sheet_as_root": false,
+    "spice_external_command": "spice \"%I\"",
+    "spice_model_current_sheet_as_root": true,
+    "spice_save_all_currents": false,
+    "spice_save_all_dissipations": false,
+    "spice_save_all_voltages": false,
+    "subpart_first_id": 65,
+    "subpart_id_separator": 0
+  },
+  "sheets": [
+    [
+      "904bcb9a-4288-533a-a6be-b271bd953c9d",
+      "Racine"
+    ],
+    [
+      "5b5380fe-ec78-50d0-a514-aa9a9935c72d",
+      "Arrivée batterie et 24 V"
+    ],
+    [
+      "b83473d8-4cd9-58c0-8ab3-af8914a5de2f",
+      "Source et cellules de secours"
+    ],
+    [
+      "e7daf3ee-73c5-5375-a580-3e3aa3ad02f2",
+      "Chargeur et jauge"
+    ],
+    [
+      "40d017ba-e1ec-5c7a-abd1-a212a4a34350",
+      "3,3 V et 5 V de façade"
+    ],
+    [
+      "4a741861-0c93-5426-b878-65f1de67c098",
+      "24 V des chaussettes"
+    ],
+    [
+      "c093d7c3-b159-5080-b315-5e973c82b2d8",
+      "Calculateur et programmation"
+    ],
+    [
+      "48710a1c-e2ba-5eb4-ba58-703504eed7e0",
+      "Bus CAN"
+    ],
+    [
+      "4a919705-63db-5b30-9e04-05e62d0685ea",
+      "Bus I2C et entrées-sorties"
+    ],
+    [
+      "8a24c8e1-f509-5787-83ab-d449d7fc05b6",
+      "Façade et inverseurs"
+    ],
+    [
+      "9898b773-d4eb-5607-b6e7-588d159b4baa",
+      "Ventilateur et carte de charge"
+    ],
+    [
+      "26a60f39-a083-517f-a8fd-b66eec499a55",
+      "Capteurs de pression"
+    ],
+    [
+      "e87c4ac5-d74e-5ef9-8c43-313f9bdb7c90",
+      "Inertie et température"
+    ],
+    [
+      "710ce30d-3edf-58e9-8ff5-a6f8237e8ad3",
+      "Points d'essai et fixation"
+    ]
+  ],
+  "text_variables": {}
+}

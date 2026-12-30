@@ -1,6 +1,6 @@
 import pcbnew, sys, collections
 R="/home/claude/khepri/hardware/BSR flight power module/"
-for p in ("carte_facade/carte_facade","carte_controle/e_dolly","carte_pmp/pmp_khepri","bsr_drive_instrument/bsr_drive_instrument","ecran_rond_1.75/ecran_rond_1.75","carte_led_anneau/carte_led_anneau"):
+for p in ("carte_facade/carte_facade","carte_controle/khepri_carte_controle","carte_pmp/pmp_khepri","bsr_drive_instrument/bsr_drive_instrument","ecran_rond_1.75/ecran_rond_1.75","carte_led_anneau/carte_led_anneau"):
     b=pcbnew.LoadBoard(R+p+".kicad_pcb"); c=collections.Counter(); n=0; at=collections.Counter()
     for f in b.GetFootprints():
         n+=1

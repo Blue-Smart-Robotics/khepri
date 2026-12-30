@@ -1,6 +1,6 @@
 # Scripts du dossier de fabrication
 
-Ils ont produit les fichiers r21 à r28. Les chemins sont ceux de l'espace de travail d'origine (`/home/claude/work/…`) : les adapter avant de relancer. Ils demandent KiCad 9, Python 3 avec `cadquery-ocp`, `vtk`, `shapely`, `ezdxf` et `gerbonara`, et un compilateur C++.
+Ils ont produit les fichiers r21 à r28. **La BSR Drive r28 et la carte de contrôle r29 ont leur propre dossier de fabrication : ne pas lancer `nomenclature.py` ni `circuits.py` sur elles** (`circuits.py` accepte le nom des cartes à traiter en dernier argument). Les chemins sont ceux de l'espace de travail d'origine (`/home/claude/work/…`) : les adapter avant de relancer. Ils demandent KiCad 9, Python 3 avec `cadquery-ocp`, `vtk`, `shapely`, `ezdxf` et `gerbonara`, et un compilateur C++.
 
 | Dossier | Rôle |
 |---|---|

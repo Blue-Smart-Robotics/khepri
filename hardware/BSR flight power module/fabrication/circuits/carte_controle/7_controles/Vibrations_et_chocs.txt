@@ -1,0 +1,29 @@
+Vibrations et chocs : carte de contrôle r29 montée dans l'instrument (calcul par éléments finis, plaque mince, maille de 2,5 mm)
+Appuis : entretoises HD2, HD4, HD7 vissées ; bord avant dans la rainure du montant ; 50 g de la carte de charge sur HM1 et sur HM2.
+Masses : circuit nu 46 g, pièces et part des câbles 96 g (L16 14 g, L2 7,5 g, bornes 8 g chacune avec leur cosse).
+
+1. Balayage sinus de 20 à 500 Hz, 1 g à la base. Déformation de peau du circuit en µm/m.
+   montage actuel                           130 Hz, 0.49 mm en (80 ; 150) ; pièces : F2 474, R43 382, R42 382, JB2 349, U2 294, C4 294
+   montage actuel, circuit 20 GPa           118 Hz, 0.59 mm en (80 ; 150) ; pièces : F2 580, R43 466, R42 466, JB2 424, U2 356, C4 356
+   montage actuel, circuit 28 GPa           140 Hz, 0.42 mm en (80 ; 150) ; pièces : F2 409, R43 330, R42 330, JB2 302, U2 254, C4 254
+   montage actuel, 100 g par entretoise     126 Hz, 0.62 mm en (80 ; 150) ; pièces : F2 668, R43 524, R42 524, JB2 452, U2 368, C4 368
+   avec un plot souple en H5 (60 kN/m)      196 Hz, 0.07 mm en ( 0 ;  30) ; pièces : F2 155, D8 109, U26 105, R43 95, R42 95, JB2 85
+   plot plus souple (20 kN/m)               198 Hz, 0.12 mm en ( 0 ;  30) ; pièces : F2 162, R50 120, U25 115, D8 115, R136 105, D5 105
+   plot plus raide (200 kN/m)               196 Hz, 0.08 mm en ( 0 ;  32) ; pièces : F2 168, U26 104, R43 103, R42 103, C91 79, D8 78
+   plot, 100 g par entretoise               198 Hz, 0.07 mm en ( 0 ;  30) ; pièces : F2 256, D8 197, R43 156, R42 156, D17 144, L2 135
+
+2. Niveau admissible en permanence sur la résonance (modèle de Steinberg, 10 millions de cycles)
+   montage actuel       F2 0.3 g, L2 0.8 g, U6 1.3 g, L16 1.4 g, C24 1.9 g, C22 3.4 g
+   avec le plot         F2 0.9 g, U6 2.0 g, L2 2.7 g, C24 5.0 g, L16 5.0 g, C22 12.2 g
+
+3. Choc de 20 g pendant 11 ms (demi-sinus)
+   montage actuel       flèche 0.97 mm ; pièces : F2 1313, R43 1038, R42 1038, JB2 797, D8 571, U2 557, C4 557, C10 543
+   avec le plot         flèche 0.21 mm ; pièces : F2 650, R43 456, R42 456, C10 304, R136 256, D5 256, C12 254, D8 254
+
+4. Plot conseillé : à la place de la vis H5 de la BSR Drive, une entretoise M3 mâle-femelle de 12 mm, coiffée de 2 mm de mousse acrylique adhésive (25 mm2 environ, 20 à 200 kN/m).
+   La carte de la r28 a les mêmes appuis et les mêmes pièces lourdes : même résonance, même parade.
+Limites : masses des grosses pièces d'après leurs fiches ou leur volume, amortissement supposé (Q de 14 sans le plot), part de la carte de charge estimée. À vérifier par l'essai de vibration.
+
+Élément de calcul comparé à la théorie :
+plaque appuyée 79,6 x 150 mm : calcul 471 781 1297 1572 Hz, théorie 471 781 1298 1573 Hz
+console de 150 mm : calcul 36.4 Hz, théorie de la poutre 36.4 Hz

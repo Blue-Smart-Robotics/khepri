@@ -1,0 +1,40 @@
+B.Cu    entre potentiels écartés de plus de 30 V : 0.200 mm mini (demandé 0.13) OK ; CANL piste / EXT_ENL piste, 32 V
+F.Cu    entre potentiels écartés de plus de 30 V : 0.199 mm mini (demandé 0.13) OK ; +VSYS via / INA_N pastille U41.9, 32 V
+In1.Cu  entre potentiels écartés de plus de 30 V : 0.202 mm mini (demandé 0.10) OK ; +VSYS via / GND via, 32 V
+In2.Cu  entre potentiels écartés de plus de 30 V : 0.200 mm mini (demandé 0.10) OK ; VSYS_OR piste / BAT_SW via, 32 V
+parties nues à moins de 0,50 mm avec plus de 30 V d'écart : 35
+   face F U41-U41 : 0.22 mm ; U41.7 GND / U41.8 +VSYS, 32 V (3 paires)
+   face F U43-U43 : 0.26 mm ; U43.16 unconnected-(U43-NC-Pad16) / U43.17 EXT_BST, 74 V (5 paires)
+   face F JP1-JP1 : 0.30 mm ; JP1.1 CAN_TERM / JP1.2 CANL, 32 V
+   face F U1-U1 : 0.35 mm ; U1.1 +3.3V / U1.2 EN33, 32 V (4 paires)
+   face F U20-U20 : 0.35 mm ; U20.2 GND / U20.3 +VSYS, 32 V
+   face F U30-U30 : 0.35 mm ; U30.1 +5V_IHM / U30.2 IHM_EN, 32 V (4 paires)
+   face F U34-U34 : 0.35 mm ; U34.1 +5V_CHG / U34.2 EN5C, 32 V (4 paires)
+   face F U36-U36 : 0.35 mm ; U36.1 ORV_A / U36.2 GND, 32 V (4 paires)
+   face F U37-U37 : 0.35 mm ; U37.1 ORV_B / U37.2 GND, 32 V (3 paires)
+   face F C12-C12 : 0.40 mm ; C12.1 +VSYS / C12.2 GND, 32 V
+   face F C42-C42 : 0.40 mm ; C42.1 +VSYS / C42.2 GND, 32 V
+   face F C43-C43 : 0.40 mm ; C43.1 BST5I / C43.2 SW5I, 32 V
+   face F C47-C47 : 0.40 mm ; C47.1 +24V / C47.2 GND, 32 V
+   face F C48-C48 : 0.40 mm ; C48.1 BST5C / C48.2 SW5C, 32 V
+   face F C5-C5 : 0.40 mm ; C5.1 BST33 / C5.2 SW33, 32 V
+   face F C62-C62 : 0.40 mm ; C62.1 INA_P / C62.2 INA_N, 32 V
+   face F C63-C63 : 0.40 mm ; C63.1 ORV_A / C63.2 +24V, 32 V
+   face F C64-C64 : 0.40 mm ; C64.1 ORV_B / C64.2 BAT_SW, 32 V
+   face F C9-C9 : 0.40 mm ; C9.1 +24V / C9.2 GND, 32 V
+   face F C90-C90 : 0.40 mm ; C90.1 EXT_CFF / C90.2 EXT_FB, 32 V
+   face F C73-C74 : 0.42 mm ; C73.1 EXT_VCC / C74.2 EXT_SW, 66 V
+   face F R138-U43 : 0.47 mm ; R138.1 EXT_BST / U43.16 unconnected-(U43-NC-Pad16), 74 V (2 paires)
+   face F R104-R104 : 0.48 mm ; R104.1 FAN_TACH / R104.2 FAN_TACH_C, 32 V
+   face F R115-R115 : 0.48 mm ; R115.1 +24V_EXT / R115.2 EXT_FB, 32 V
+   face F R133-R133 : 0.48 mm ; R133.1 +24V_EXT / R133.2 EXT_CFF, 32 V
+   face F R151-R151 : 0.48 mm ; R151.1 +24V / R151.2 PG24, 32 V
+   face F R152-R152 : 0.48 mm ; R152.1 +24V_EXT / R152.2 EXT_PG, 32 V
+   face F R16-R16 : 0.48 mm ; R16.1 +VSYS / R16.2 EN33, 32 V
+   face F R21-R21 : 0.48 mm ; R21.1 +24V / R21.2 FB24, 32 V
+   face F R52-R52 : 0.48 mm ; R52.1 +VSYS / R52.2 IHM_EN, 32 V
+   face F R96-R96 : 0.48 mm ; R96.1 VSYS_OR / R96.2 INA_P, 32 V
+   face F R97-R97 : 0.48 mm ; R97.1 +VSYS / R97.2 INA_N, 32 V
+   face F R98-R98 : 0.48 mm ; R98.1 +24V / R98.2 EN5C, 32 V
+   face F U2-U2 : 0.48 mm ; U2.  / U2.3 +BUS, 66 V (2 paires)
+   face F C47-U34 : 0.49 mm ; C47.2 GND / U34.2 EN5C, 32 V

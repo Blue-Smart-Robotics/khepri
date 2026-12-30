@@ -1,0 +1,38 @@
+ERC report (2026-12-30T15:45:50, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /1. Arrivée batterie et 24 V/
+
+***** Sheet /2. Source et cellules de secours/
+
+***** Sheet /3. Chargeur et jauge/
+
+***** Sheet /4. 3,3 V et 5 V de façade/
+
+***** Sheet /5. 24 V des chaussettes/
+
+***** Sheet /6. Calculateur et programmation/
+
+***** Sheet /7. Bus CAN/
+
+***** Sheet /8. Bus I2C et entrées-sorties/
+
+***** Sheet /9. Façade et inverseurs/
+
+***** Sheet /10. Ventilateur et carte de charge/
+
+***** Sheet /11. Capteurs de pression/
+
+***** Sheet /12. Inertie et température/
+
+***** Sheet /13. Points d'essai et fixation/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

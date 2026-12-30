@@ -1,5 +1,7 @@
 # Maquette 3D, atelier et animation d'assemblage (r28)
 
+> **La carte de contrôle y est encore celle de la r28**, remplacée le 30 décembre 2026 par la [r29](../circuits/carte_controle/LISEZMOI.md) : même contour, mêmes trous, mêmes prises. L'appui de 12 mm en H5 et les nouveaux essais n'y figurent pas. Pour le montage, suivre la [notice](../montage/NOTICE_DE_MONTAGE.md).
+
 | Fichier | Pour quoi faire |
 |---|---|
 | [`Assemblage.mp4`](Assemblage.mp4) | la vidéo : l'atelier (découpe laser et pliage, fraiseuse, tour, imprimante 3D), puis le montage en 36 étapes, 5 min 54. Se lit partout, téléphone compris |

@@ -1,0 +1,14 @@
+schéma : R115 130k, R116 4.42k, R114 47k, C70 1.5n, C71 22p, R133 5.1k, C90 220p, R113 40.2k, R117 430R, C69 100n ; découpage 249 kHz ; sortie 24.33 V
+boucle, 48 cas (tolérances de L16, C79 à C82, C99, charge de 0,1 à 10 A) : coupure 11 à 48 kHz, marge de phase 53 à 102°, marge de gain mini 13 dB
+   avec  100 µF au bout de 2 m de câble : coupure 12 kHz, marge 87°
+   avec  470 µF au bout de 2 m de câble : coupure 16 kHz, marge 92°
+   avec 2000 µF au bout de 2 m de câble : coupure 16 kHz, marge 91°
+   42.0 V d'entrée, 1 -> 10 A                              repos 24.33 V (78 mVcc) ; échelon 1->10 A : creux 23.96 V, fin d'échelon 75 mVcc, courant 8.0 à 12.1 A ; retour : pointe 24.72 V
+   50.5 V d'entrée, 1 -> 10 A                              repos 24.32 V (83 mVcc) ; échelon 1->10 A : creux 23.97 V, fin d'échelon 83 mVcc, courant 7.5 à 12.5 A ; retour : pointe 24.71 V
+   58.0 V d'entrée, 1 -> 10 A                              repos 24.32 V (90 mVcc) ; échelon 1->10 A : creux 23.98 V, fin d'échelon 95 mVcc, courant 7.2 à 12.8 A ; retour : pointe 24.71 V
+limite de courant, R117 430 ohm : 11.3 A mini, 15.1 typique, 18.9 maxi ; crête maxi 21.5 A pour 26 A de saturation de L16
+ondulation d'entrée (courants efficaces en A, tension crête à crête en V) :
+   carte de la r28   5 A sous 48 V : céramiques 2.5, électrochimiques 1.1, fils W19 et W20 3.9 ; bus 1.21 V
+   carte de la r28  10 A sous 48 V : céramiques 4.5, électrochimiques 2.0, fils W19 et W20 7.4 ; bus 2.30 V
+   r29               5 A sous 48 V : céramiques 2.2, électrochimiques 2.9, fils W19 et W20 0.3 ; bus 0.15 V
+   r29              10 A sous 48 V : céramiques 4.2, électrochimiques 5.4, fils W19 et W20 0.5 ; bus 0.28 V

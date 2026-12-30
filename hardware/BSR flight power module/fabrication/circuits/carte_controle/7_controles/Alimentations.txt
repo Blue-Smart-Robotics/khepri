@@ -1,0 +1,12 @@
+U2 : sortie 24.15 V ; mise en route par U47 au-dessus de 34.1 V, arrêt à 33.0 V (seuils propres de U2, en secours : 30.1 et 26.5 V) ; retard au démarrage (C106) : 6.2 s typiques, 2.5 à 11 s
+U2 LMR38020, L2 47 µH, 500 kHz     42.0 -> 24.15 V, 1.1 A : ondulation du courant 0.44 A, crête 1.34 A (limite mini 2.6 A, saturation 3.5 A), ondulation de sortie 6 mV, durée de conduction 1150 ns (mini 131) OK
+U2 LMR38020, L2 47 µH, 500 kHz     50.5 -> 24.15 V, 1.1 A : ondulation du courant 0.54 A, crête 1.39 A (limite mini 2.6 A, saturation 3.5 A), ondulation de sortie 7 mV, durée de conduction 956 ns (mini 131) OK
+U2 LMR38020, L2 47 µH, 500 kHz     58.0 -> 24.15 V, 1.1 A : ondulation du courant 0.60 A, crête 1.42 A (limite mini 2.6 A, saturation 3.5 A), ondulation de sortie 8 mV, durée de conduction 833 ns (mini 131) OK
+U1 AP63203, L1 4,7 µH, 1,1 MHz     24.1 ->  3.30 V, 0.6 A : ondulation du courant 0.55 A, crête 0.88 A (limite mini 2.5 A, saturation 4.9 A), ondulation de sortie 2 mV, durée de conduction 124 ns (mini 80) OK
+U1 AP63203, L1 4,7 µH, 1,1 MHz      8.4 ->  3.30 V, 0.6 A : ondulation du courant 0.39 A, crête 0.79 A (limite mini 2.5 A, saturation 4.9 A), ondulation de sortie 1 mV, durée de conduction 357 ns (mini 80) OK
+U1 AP63203, L1 4,7 µH, 1,1 MHz      6.4 ->  3.30 V, 0.6 A : ondulation du courant 0.31 A, crête 0.75 A (limite mini 2.5 A, saturation 4.9 A), ondulation de sortie 1 mV, durée de conduction 469 ns (mini 80) OK
+U30 AP63205, L13 4,7 µH, 1,1 MHz   24.1 ->  5.00 V, 2.0 A : ondulation du courant 0.77 A, crête 2.38 A (limite mini 2.5 A, saturation 4.9 A), ondulation de sortie 4 mV, durée de conduction 188 ns (mini 80) OK
+U30 AP63205, L13 4,7 µH, 1,1 MHz    8.4 ->  5.00 V, 2.0 A : ondulation du courant 0.39 A, crête 2.20 A (limite mini 2.5 A, saturation 4.9 A), ondulation de sortie 2 mV, durée de conduction 541 ns (mini 80) OK
+U30 AP63205, L13 4,7 µH, 1,1 MHz    6.4 ->  5.00 V, 2.0 A : ondulation du courant 0.21 A, crête 2.11 A (limite mini 2.5 A, saturation 4.9 A), ondulation de sortie 1 mV, durée de conduction 710 ns (mini 80) OK
+U34 AP63205, L14 4,7 µH, 1,1 MHz   24.1 ->  5.00 V, 1.1 A : ondulation du courant 0.77 A, crête 1.48 A (limite mini 2.5 A, saturation 4.9 A), ondulation de sortie 4 mV, durée de conduction 188 ns (mini 80) OK
+sur cellules : façade à 1 A, 3,3 V à 0,35 A : 6.9 W, soit 58 min avec deux cellules de 1000 mAh utilisées à 90 % ; façade à 2 A : 12.3 W, 32 min, 1.8 A dans les cellules à 7,0 V

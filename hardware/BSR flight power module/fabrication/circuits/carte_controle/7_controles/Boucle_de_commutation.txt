@@ -1,0 +1,2 @@
+r29 : 1.7 nH ; céramiques ['C76', 'C75', 'C78', 'C77', 'C22'] ; 20410 éléments, 29 itérations, 2 s ; à 12,5 A coupés, énergie 0.14 µJ
+carte de la r28 : 2.8 nH ; céramiques ['C77', 'C78', 'C76']

@@ -44,7 +44,7 @@ Commande des deux moteurs de l'instrument KHEPRI : 42 à 51 V continus, 143 A à
 | Contour, trous de fixation, bornes de phase et de bus, J4, J8 | | identiques, au même endroit |
 | Trou H1 | présent, sans bossage en face | supprimé |
 | Thermique | mousses de 1,5 mm sous les transistors | **pâte thermique de 5 W/m·K au moins**, environ 3 mL, dans l'espace de 2,4 mm entre la carte et le plateau. Les mousses des DRV8301 restent |
-| Précharge du planeur | 448 µF | **1 200 µF** : 22 à 47 Ω, 0,3 s au moins, 1,6 J par mise sous tension |
+| Précharge du planeur | 448 µF | **1 200 µF** : 22 à 47 Ω, 0,3 s au moins, 1,6 J par mise sous tension (2,5 s au plus avec la carte de contrôle r29) |
 | Câble W05 (USB) | J29 à 23 mm du bord gauche | J29 à 5 mm du bord gauche ; les 100 mm du câble suffisent |
 | J1 (USB-C, usage au banc) | centre à 11,5 mm de l'axe de H10 | 9,0 mm, à la place de la carte de base. Une fiche de largeur normale (12,35 mm au plus) passe à 0,9 mm de la tête de vis ; un surmoulage plus large pourrait la toucher |
 | Câble W06 (CAN) | JST EH dans des trous de barrette | vraie embase JST EH, même place |

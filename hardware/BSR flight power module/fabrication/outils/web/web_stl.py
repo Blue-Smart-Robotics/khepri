@@ -18,7 +18,7 @@ REG = [(r"^(\d|FRAME|Texas Logo|Vishay|TDK|Murata|On-Semi|Logo|repere|b-?[\d.]+$
 def classe(n):
     for m, c in REG:
         if re.match(m, n): return c
-CJ = {"carte_facade": ("carte_facade/carte_facade", "façade"), "carte_controle": ("carte_controle/e_dolly", "contrôle"), "carte_pmp": ("carte_pmp/pmp_khepri", "charge PMP"), "bsr_drive": ("bsr_drive_instrument/bsr_drive_instrument", "BSR Drive"), "ecran_rond": ("ecran_rond_1.75/ecran_rond_1.75", "écran rond"), "carte_led_anneau": ("carte_led_anneau/carte_led_anneau", "anneau LED")}
+CJ = {"carte_facade": ("carte_facade/carte_facade", "façade"), "carte_controle": ("carte_controle/khepri_carte_controle", "contrôle"), "carte_pmp": ("carte_pmp/pmp_khepri", "charge PMP"), "bsr_drive": ("bsr_drive_instrument/bsr_drive_instrument", "BSR Drive"), "ecran_rond": ("ecran_rond_1.75/ecran_rond_1.75", "écran rond"), "carte_led_anneau": ("carte_led_anneau/carte_led_anneau", "anneau LED")}
 EP = {"carte_facade": 1.51, "carte_controle": 1.51, "carte_pmp": 1.51, "bsr_drive": 1.9, "ecran_rond": .8, "carte_led_anneau": .91}
 for k, (f, titre) in CJ.items():
     D = json.load(open(f"/home/claude/work/web/{k}.json")); E = D["edges"][0]; g = Polygon(E[0], [h for h in E[1] if len(h) > 2]).buffer(0); H = [Point(p["x"], p["y"]).buffer(max(p["drill"], p["drilly"])/2, 10) for p in D["pads"] if max(p["drill"], p["drilly"]) >= 1.9]

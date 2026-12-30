@@ -1,0 +1,5 @@
+chaussettes  1 A : Q18 0.18, Q19 0.03, U43 0.67, L16 0.47, F2 0.00 ; ondulation 5.0 A ; rendement 94.9 %
+chaussettes  3 A : Q18 0.72, Q19 0.12, U43 0.67, L16 0.53, F2 0.02 ; ondulation 5.0 A ; rendement 97.3 %
+chaussettes  5 A : Q18 1.03, Q19 0.49, U43 0.67, L16 0.66, F2 0.04 ; ondulation 5.0 A ; rendement 97.7 %
+chaussettes 10 A : Q18 2.04, Q19 1.60, U43 0.67, L16 1.28, F2 0.17 ; ondulation 5.0 A ; rendement 97.7 %
+alimentations basses : U1 0.26, L1 0.06, U30 0.81, L13 0.20, U34 0.50, L14 0.12, U35 0.50, L15 0.05 ; +24V 1.12 A {'U2': 0.99, 'L2': 0.32}

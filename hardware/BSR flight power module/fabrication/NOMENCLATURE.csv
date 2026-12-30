@@ -39,7 +39,7 @@
 5. Visserie et inserts;4;vis M2 × 8 à tête bombée;ISO 7380;plaque de fond de la façade;
 5. Visserie et inserts;36;vis fraisée M2,5 × 6;ISO 10642;tôles;30 dans les inserts, 6 dans le dissipateur
 5. Visserie et inserts;7;vis M3 × 6 à tête bombée;ISO 7380;carte de contrôle (3), entretoises F-F (2), PMP et tiroir (2);
-5. Visserie et inserts;19;vis M3 × 8 à tête bombée;ISO 7380;prises de phase (12), BSR Drive (7);
+5. Visserie et inserts;18;vis M3 × 8 à tête bombée;ISO 7380;prises de phase (12), BSR Drive (6);
 5. Visserie et inserts;10;vis M3 × 10 à tête bombée;ISO 7380;brides Deutsch (8), montant avant (2);
 5. Visserie et inserts;1;vis fraisée M3 × 8;ISO 10642;guide de nappe;
 5. Visserie et inserts;10;vis M4 × 6 à tête bombée;ISO 7380, acier 10.9;bus DC (6), JB1 et JB2 (2), PMP (2);
@@ -49,6 +49,7 @@
 5. Visserie et inserts;8;insert laiton M3, longueur 5 mm, Ø ext. 4,2;à chaud;brides Deutsch;
 5. Visserie et inserts;8;insert laiton M4, longueur 5 mm, Ø ext. 5,6;à chaud;fond arrière;
 5. Visserie et inserts;3;entretoise M3 mâle-femelle, 14 mm, six pans 5,5;Würth 971140321;BSR Drive vers carte de contrôle;
+5. Visserie et inserts;1;entretoise M3 mâle-femelle, 12 mm, six pans 5,5;Würth 971120321;BSR Drive, trou H5;appui du coin de J26 de la carte de contrôle r29
 5. Visserie et inserts;2;entretoise M3 femelle-femelle, 15 mm, six pans 5,5;Würth 970150321;carte de contrôle vers PMP;
 5. Visserie et inserts;10;rondelle isolante M3, 7 × 1 mm;polyamide ou PEEK;entre la BSR Drive et le dissipateur;
 5. Visserie et inserts;4;rondelle plate M4;ISO 7089;JB1 et JB2;
@@ -83,8 +84,10 @@
 7. Composants achetés;1;haut-parleur rond Ø 28 × 5,5 mm, 8 Ω, 1 W;Visaton K 28 WP - 8 OHM (n° 2909);bague de la plaque de fond, devant le ventilateur;remplace la paire livrée avec l'écran
 7. Composants achetés;1;antenne souple 2,4 GHz, 26 × 7 mm environ, câble de 80 à 100 mm;fiche W.FL / MHF III;nervure du capot;pas de fiche U.FL ordinaire
 7. Composants achetés;1;jonc PMMA transparent Ø 3 mm, 8,6 mm;;capot, au-dessus du bouton;guide de lumière
-7. Composants achetés;2;cellule LiPo 404050 avec circuit de protection;4 × 40 × 50 mm;tiroir au-dessus de la PMP;"polarité à vérifier au multimètre ; à garder hors du montage jusqu'à l'étape 11"
+7. Composants achetés;2;cellule LiPo 404050 avec circuit de protection;4 × 40 × 50 mm;tiroir au-dessus de la PMP;"circuit de protection obligatoire dans chacune ; polarité à vérifier au multimètre ; à garder hors du montage jusqu'à l'étape 11"
 7. Composants achetés;2;CTN 10 kΩ B 3435 à fils isolés;;TH1 et TH2 : à souder seules, à coller sur les cellules à l'étape 11;
+7. Composants achetés;1;pastille de mousse acrylique adhésive double face, 2 mm, Ø 5 à 6 mm;;sur l'entretoise de 12 mm;garder le film du dessus jusqu'à la pose de la carte de contrôle
+7. Composants achetés;3;ferrite à clip pour câble;;W09, W19, W20;seulement si la radio de bord souffle
 7. Composants achetés;2;mousse thermique 1,5 mm : 2 fois 8 × 14 mm;conductivité ≥ 5 W/m·K;entre les DRV8301 et le dissipateur;
 7. Composants achetés;1;pâte thermique à combler les jeux, 3 mL;conductivité ≥ 5 W/m·K, isolante, qui ne durcit pas;entre les transistors de la BSR Drive et le dissipateur;remplace les deux grandes mousses (Drive r28)
 7. Composants achetés;1;pile CR1220;;carte de l'écran rond;horloge

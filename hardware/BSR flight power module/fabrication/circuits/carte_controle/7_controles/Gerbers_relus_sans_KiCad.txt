@@ -1,0 +1,37 @@
+cuivre relu : {'F.Cu': '10468 objets, 555 îlots', 'In1.Cu': '1355 objets, 584 îlots', 'In2.Cu': '1612 objets, 726 îlots', 'B.Cu': '2348 objets, 328 îlots'}
+contour : 79.700 x 150.100 mm
+trous métallisés : 1330 diamètres {0.3: 1310, 0.75: 6, 0.9: 4, 0.95: 4, 1.02: 6} | non métallisés : 9 {3.0: 1, 3.2: 6, 5.2: 2}
+pastilles vérifiées : 1018 ; équipotentielles : 250 ; pastilles sans cuivre : []
+COURTS-CIRCUITS : [['+3.3V', 'Net-(JP4-C)'], ['Net-(JP2-A)', 'Net-(JP2-C)'], ['Net-(JP3-A)', 'Net-(JP3-C)']]
+COUPURES : {}
+trous métallisés sans liaison entre deux couches : 0
+îlots de cuivre sans équipotentielle : 9 [('F.Cu', [1.6, 147.3, 2.6, 148.9]), ('F.Cu', [3.5, 4.0, 4.5, 5.0]), ('F.Cu', [77.4, 2.9, 78.4, 3.9]), ('F.Cu', [12.5, 145.5, 13.5, 146.5]), ('B.Cu', [75.5, 145.5, 76.5, 146.5]), ('F.Cu', [39.3, 94.8, 41.7, 96.8]), ('B.Cu', [3.0, 4.5, 4.0, 5.5]), ('B.Cu', [5.8, 146.2, 6.8, 147.2])]
+  isolement mini F.Cu                                            (0.198, (13.68, 85.5, ['Net-(U35-CBSET)'], ['Net-(U35-MID)']))
+  largeur mini F.Cu                                              ≥ 0.20 mm
+  isolement mini In1.Cu                                          (0.2, (64.0, 121.2, ['GND'], ['SW_PROP_ON']))
+  largeur mini In1.Cu                                            ≥ 0.20 mm
+  isolement mini In2.Cu                                          (0.2, (62.5, 105.25, ['+3.3V', 'Net-(JP4-C)'], ['Net-(R118-Pad1)']))
+  largeur mini In2.Cu                                            ≥ 0.20 mm
+  isolement mini B.Cu                                            (0.1984, (45.47, 79.09, ['GND'], ['Net-(U45-XI)']))
+  largeur mini B.Cu                                              ≥ 0.20 mm
+  collerette mini                                                (0.15, ('F.Cu', 32.4, 128.9, 0.3))
+  cuivre au bord F.Cu                                            0.3
+  cuivre au bord In1.Cu                                          0.3
+  cuivre au bord In2.Cu                                          0.3
+  cuivre au bord B.Cu                                            0.3
+  trou à trou mini                                               0.35
+  cuivre au trou non métallisé                                   (0.25, ('In1.Cu', [69.3, 4.65], 3.0))
+  trou métallisé au cuivre d'une autre équipotentielle           (0.348, ('F.Cu', [43.5, 95.6], 0.3, ['GND']))
+  barrette de vernis mini dessus                                 (0.2, (59.8, 108.7))
+  ouvertures de vernis qui se touchent, dessus                   [(22.1, 56.9, ['Net-(J14-Pin_4)', 'Net-(JP3-A)']), (24.8, 55.2, ['Net-(J14-Pin_5)', 'Net-(JP2-A)']), (27.6, 60.1, ['+3.3V', 'Net-(JP4-B)'])]
+  ouvertures de vernis à cheval sur deux équipotentielles, dessus (2, [(24.9, 98.1, [['Net-(D11-A2)'], ['Net-(JP1-A)']]), (27.6, 60.1, [['Net-(JP4-B)'], ['+3.3V', 'Net-(JP4-C)']])])
+  ouvertures de vernis sans cuivre, dessus                       9
+  barrette de vernis mini dessous                                (0.235, (45.2, 84.2))
+  ouvertures de vernis à cheval sur deux équipotentielles, dessous (0, [])
+  ouvertures de vernis sans cuivre, dessous                      9
+  sérigraphie sur ouverture de vernis, dessus                    0.000 mm²
+  sérigraphie sur ouverture de vernis, dessous                   0.000 mm²
+  pâte hors ouverture de vernis, dessus                          (0, [])
+  dépôts de pâte, dessus                                         957
+  pâte hors ouverture de vernis, dessous                         (0, [])
+  dépôts de pâte, dessous                                        40

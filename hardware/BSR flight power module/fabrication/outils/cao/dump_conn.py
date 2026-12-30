@@ -1,6 +1,6 @@
 import pcbnew, json, sys
 R = "/home/claude/khepri/hardware/BSR flight power module/"
-C = {"facade": "carte_facade/carte_facade", "controle": "carte_controle/e_dolly", "pmp": "carte_pmp/pmp_khepri", "drive": "bsr_drive_instrument/bsr_drive_instrument", "rond": "ecran_rond_1.75/ecran_rond_1.75", "anneau": "carte_led_anneau/carte_led_anneau"}
+C = {"facade": "carte_facade/carte_facade", "controle": "carte_controle/khepri_carte_controle", "pmp": "carte_pmp/pmp_khepri", "drive": "bsr_drive_instrument/bsr_drive_instrument", "rond": "ecran_rond_1.75/ecran_rond_1.75", "anneau": "carte_led_anneau/carte_led_anneau"}
 mm = pcbnew.ToMM; O = {}
 for k, p in C.items():
     b = pcbnew.LoadBoard(R+p+".kicad_pcb"); d = O[k] = {}

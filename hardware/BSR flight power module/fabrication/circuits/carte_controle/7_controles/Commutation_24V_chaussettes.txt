@@ -1,0 +1,25 @@
+Étage de puissance du 24 V des chaussettes : U43, Q18, Q19, avec R137 = 1 ohm et R138 = 4,7 ohm (simulation ngspice)
+Diode de Q19 dans l'essai de la fiche : trr 54 ns (fiche 53), Qrr 86 nC (fiche 89). Boucle du circuit imprimé : 1,7 nH, plus les boîtiers et les condensateurs.
+
+cas                                                 Q19 max  Q18 max   montée    rebond  grille Q19  118 à 137 MHz
+r29, 50,5 V, 10 A                                      55 V     54 V   2.7 ns   131 MHz      2.17 V          64 mV
+r29, 50,5 V, 5 A                                       52 V     53 V   3.0 ns   128 MHz      2.34 V          47 mV
+r29, 60 V, 10 A                                        61 V     64 V   2.8 ns   135 MHz      2.23 V          59 mV
+r29, 60 V, puces à 125 °C                              66 V     64 V   2.5 ns   139 MHz      2.36 V          66 mV
+r29, 60 V, 125 °C, seuil le plus bas de la fiche       65 V     65 V   3.5 ns   143 MHz      2.04 V          48 mV
+r29, 60 V, 125 °C, boucle 30 % plus longue             72 V     64 V   2.5 ns   128 MHz      2.39 V          82 mV
+r29, limite de courant (19 A), 60 V, 125 °C            70 V     74 V   2.4 ns   138 MHz      2.03 V          87 mV
+avec 2,2 et 2,2 ohm : 50,5 V, 10 A                     60 V     55 V   2.4 ns   133 MHz      2.25 V          73 mV
+avec 2,2 et 2,2 ohm : 60 V, 125 °C, seuil bas          68 V     77 V   3.2 ns   146 MHz      2.06 V          60 mV
+sans résistances : 60 V, 125 °C                        90 V     65 V   2.0 ns   147 MHz      2.69 V         101 mV
+R138 à 6,8 ohm : 50,5 V, 10 A                          51 V     54 V   3.0 ns   129 MHz      2.07 V          55 mV
+amortisseur 4,7 ohm + 470 pF : 50,5 V, 10 A            50 V     55 V   3.2 ns     - MHz      2.03 V          35 mV   (+0.30 W dans l'amortisseur)
+
+Pertes de commutation à 50 V, puces tièdes : 1 A : Q18 0.17 W, Q19 0.01 W ; 3 A : Q18 0.67 W, Q19 0.07 W ; 5 A : Q18 0.90 W, Q19 0.36 W ; 10 A : Q18 1.55 W, Q19 1.10 W
+Tenue de Q18 et de Q19 : 100 V. Dernière colonne : plus forte raie du noeud de découpage dans la bande radio de bord.
+
+Carte de la r28, même méthode : NTMFS6H800NL (80 V), sans résistance de grille, boucle de 2,8 nH
+50,5 V, 10 A                                           77 V     75 V   pour 80 V admis (modèle sans écrêtage : le vrai transistor entre en avalanche)
+50,5 V, 10 A, puces à 125 °C                           79 V     81 V   pour 80 V admis (modèle sans écrêtage : le vrai transistor entre en avalanche)
+60 V, 10 A                                             89 V     88 V   pour 80 V admis (modèle sans écrêtage : le vrai transistor entre en avalanche)
+60 V, 10 A, puces à 125 °C                             92 V     94 V   pour 80 V admis (modèle sans écrêtage : le vrai transistor entre en avalanche)

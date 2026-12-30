@@ -1,0 +1,19 @@
+Résistance du cuivre à 80 °C, 35 µm dehors, 35 µm dedans. Courants maximaux prévus.
+JB1 -> F2                                        7.0 A : chute  13.7 mV, pertes 0.10 W, densité maxi 5.0 A/mm
+F2 -> Q18 (24 V à 10 A sous 42 V)                6.0 A : chute   6.8 mV, pertes 0.04 W, densité maxi 1.1 A/mm, trou le plus chargé 0.80 A à (61.98, 111.5)
+F2 -> U2                                         0.7 A : chute   6.2 mV, pertes 0.00 W, densité maxi 0.6 A/mm, trou le plus chargé 0.28 A à (33.35, 144.0)
+L16 -> J26 (2 broches)                          10.0 A : chute  21.1 mV, pertes 0.20 W, densité maxi 2.6 A/mm, trou le plus chargé 2.99 A à (69.3, 141.03)
+masse : J26 -> JB2                              10.0 A : chute   8.0 mV, pertes 0.08 W, densité maxi 0.4 A/mm, trou le plus chargé 3.75 A à (66.3, 141.03)
+masse : Q19 -> JB2                               5.0 A : chute   3.4 mV, pertes 0.02 W, densité maxi 0.2 A/mm, trou le plus chargé 0.97 A à (70.15, 114.75)
++24V : L2 -> U34, J25, Q12                       1.1 A : chute  64.3 mV, pertes 0.04 W, densité maxi 1.4 A/mm, trou le plus chargé 0.52 A à (42.4, 130.2)
+VSYS_OR : Q12 -> R70                             1.0 A : chute   0.9 mV, pertes 0.00 W, densité maxi 0.8 A/mm, trou le plus chargé 0.00 A à (7.0, 107.05)
+VSYS_OR : Q13 -> R70 (sur cellules)              1.5 A : chute   3.1 mV, pertes 0.00 W, densité maxi 1.6 A/mm, trou le plus chargé 0.00 A à (7.0, 107.05)
++VSYS : R70 -> U30, U1 (sur cellules)            1.5 A : chute  22.1 mV, pertes 0.03 W, densité maxi 1.0 A/mm, trou le plus chargé 0.59 A à (11.8, 109.1)
+cellules : J22 -> F1                             1.5 A : chute   4.5 mV, pertes 0.01 W, densité maxi 2.4 A/mm, trou le plus chargé 0.00 A à (64.25, 10.8)
+cellules : F1 -> Q14                             1.5 A : chute  91.1 mV, pertes 0.14 W, densité maxi 3.1 A/mm, trou le plus chargé 0.85 A à (8.15, 114.85)
+cellules : J22 -> J21 (milieu)                   1.5 A : chute  49.8 mV, pertes 0.07 W, densité maxi 1.6 A/mm, trou le plus chargé 0.80 A à (73.1, 17.1)
+cellules : J21 -> R71                            1.5 A : chute   4.2 mV, pertes 0.01 W, densité maxi 3.2 A/mm, trou le plus chargé 0.00 A à (3.45, 58.9)
+cellules : Q14 -> Q13                            1.5 A : chute   6.0 mV, pertes 0.01 W, densité maxi 1.8 A/mm, trou le plus chargé 0.79 A à (4.95, 108.55)
++5V_IHM : L13 -> J20 (3 broches)                 2.0 A : chute   7.9 mV, pertes 0.01 W, densité maxi 2.0 A/mm
++3.3V : L1 -> U6, U45                            0.6 A : chute   2.1 mV, pertes 0.00 W, densité maxi 0.2 A/mm, trou le plus chargé 0.26 A à (33.3, 52.4)
++5V_CHG : L14 -> U35                             0.9 A : chute  13.6 mV, pertes 0.01 W, densité maxi 2.7 A/mm, trou le plus chargé 0.46 A à (15.65, 73.75)

@@ -1,0 +1,38 @@
+rep.  valeur     référence           établi  pointe   tenue | P établi P admise
+C24   100u 63V h EEHZV1J101UP         50.5V   63.0V     63V |   surtension admise 72 V ; bus à 50,5 V au plus en service
+C91   100u 63V h EEHZV1J101UP         50.5V   63.0V     63V |   surtension admise 72 V ; bus à 50,5 V au plus en service
+C99   180u 35V h EEHZK1V181P          24.9V   29.0V     35V |   
+R7    510k       RC0603FR-07510KL     48.4V   60.4V     75V |    4.6 mW    100 mW  
+R70   20m 1W     ERJ8CWFR020V          0.0V    0.1V    200V |   45.0 mW   1000 mW  1,5 A au plus : 45 mW pour 1 W
+R71   10m 1W     RLM12FTCMR010         0.0V    0.0V    200V |   14.4 mW   1000 mW  1,2 A : 14 mW pour 1 W
+R91   100R       CRCW1206100RFKEAHP    4.2V    4.3V      ?V |  176.4 mW    750 mW  équilibrage : 176 mW pour 750 mW
+R112  120R       0805W8F1200T5E        1.5V    3.0V    150V |   18.8 mW    125 mW  bus dominant : 19 mW ; 24 V sur le CAN : 1,1 W pendant le défaut
+R117  430R       RC0402FR-07430RL      0.1V    0.2V     50V |    0.0 mW     62 mW  200 µA dans ILIM
+R137  1R         RC0603FR-071RL        0.0V    8.0V     75V |    0.0 mW    100 mW  impulsions de grille, 40 mW moyens
+R138  4.7R       RC0402FR-074R7L       0.0V    8.0V     50V |    0.0 mW     62 mW  impulsions de recharge, 25 mW moyens
+R149  330k       RC0603FR-07330KL     45.9V   57.2V     75V |    6.4 mW    100 mW  
+203 résistances et condensateurs vus, 0 écart(s) ; seuls les cas proches d'une limite sont détaillés
+
+Semi-conducteurs (tension maximale prévue, tenue)
+U2                   LMR38020 VIN, SW        63.0 V  tenue 80 V OK 85 V au maximum absolu
+U43                  LM5146 VIN, SW, ILIM    63.0 V  tenue 100 V OK 
+Q18 Q19              BSC070N10NS5            75.0 V  tenue 100 V OK 63 V et rebond du découpage compris
+D8                   SMCJ54A, tension permanente  50.5 V  tenue 54 V OK conduit entre 60 et 66 V ; 87 V à 17 A
+C24 C91              hybrides 63 V           60.0 V  tenue 63 V OK, marge faible surtension admise 72 V en pointe
+U47                  TPS3840 VDD, MR          5.8 V  tenue 10 V OK 12 V au maximum absolu ; bus à 63 V
+Q21                  2N7002 grille           14.7 V  tenue 20 V OK bus à 63 V
+Q23                  BSS138 grille            5.8 V  tenue 20 V OK bus à 63 V
+Q14                  AO3401A grille-source    5.9 V  tenue 12 V OK inverseur sur ARRÊT, bus à 63 V
+D13                  SMF15A sur SW_SEC       14.4 V  tenue 15 V OK, marge faible ne conduit pas en service
+U1 U30 U34           AP6320x VIN             27.0 V  tenue 32 V OK 35 V au maximum absolu
+U36 U37              LM74700                 27.0 V  tenue 60 V OK 
+Q12 Q13              SI2318CDS               27.0 V  tenue 40 V OK 
+U20                  L78L05 entrée           27.0 V  tenue 30 V OK 
+U41                  INA226 entrées          27.0 V  tenue 36 V OK 
+U35                  BQ25887 BAT, SNS, SW     9.5 V  tenue 20 V OK 
+U38                  MAX17205 VBATT           8.7 V  tenue 20 V OK 
+U3                   SN65HVD233 CANH CANL    26.0 V  tenue 36 V OK 24 V des chaussettes sur un fil du CAN
+D12                  SMBJ28A, tension permanente  24.9 V  tenue 28 V OK conduit à partir de 31 V
+Q15                  2N7002 sur le fil bleu du ventilateur  27.0 V  tenue 60 V OK fils rouge et bleu en contact
+U7                   CP2102N VBUS             3.8 V  tenue 5.8 V OK pont R140 / R141
+Q10 Q16 Q22          2N7002                  27.0 V  tenue 60 V OK 

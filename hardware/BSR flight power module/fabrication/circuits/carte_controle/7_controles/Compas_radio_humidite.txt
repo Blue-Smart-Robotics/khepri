@@ -1,0 +1,26 @@
+Compas, radio de bord, humidité : ordres de grandeur pour la carte de contrôle r29. Aucune de ces valeurs ne remplace un essai dans le planeur.
+
+1. Compas de bord (champ magnétique continu, 10 A sur la sortie des chaussettes, donc 5,2 A pris au bus)
+   fils W19 et W20, boucle de 30 x 100 mm                                   0.0156 A.m2
+   carte, de JB1 à J26 et retour par les plans, 30 x 35 mm                  0.0105 A.m2
+   inductance L16, fuite prise égale à celle de la bobine sans blindage     0.0033 A.m2
+   à  20 cm : 0.859 µT au plus, câble W09 compris, soit 2.3° de déviation
+   à  30 cm : 0.273 µT au plus, câble W09 compris, soit 0.7° de déviation
+   à  50 cm : 0.067 µT au plus, câble W09 compris, soit 0.2° de déviation
+   à 100 cm : 0.011 µT au plus, câble W09 compris, soit 0.0° de déviation
+   La BSR Drive et ses barrettes, avec 50 A sous 30 x 100 mm, comptent cinq fois plus : 3.0° à 30 cm. L'essai se fait instrument complet.
+
+2. Radio de bord (118 à 137 MHz), sans boîtier ni ferrite : estimation haute
+   noeud de découpage de U43 : raies de 64 mV tous les 249 kHz dans la bande ; capacité vers l'extérieur (L16 et cuivre) : 0,35 pF
+   courant de mode commun : 18 µA ; champ à 1 m d'un câble résonant : 1.1 mV/m, soit 61 dBµV/m
+   antenne quart d'onde à 5 m : 41 µV à l'entrée du poste, pour un seuil d'écoute d'environ 1 µV : il manque 32 dB, à trouver avec le boîtier et des ferrites
+   Une fréquence de 25 kHz sur dix est concernée. Le boîtier en aluminium fermé, relié à la masse de la carte, et une ferrite à clip sur W09, W19 et W20 au ras du boîtier sont la parade ; un amortisseur sur la carte ne gagnerait que 5 dB pour 0,3 W.
+
+3. Humidité et condensation : fuite de surface qui dérange chaque point à haute impédance
+   U47, broche CT (C106)                                1,2 Mohm  : les deux 24 V ne démarrent plus sur batterie ; l'instrument reste sur ses cellules
+   ligne MARCHE (J23, J29, W02), interrupteur ouvert    0,7 Mohm  : l'instrument s'allume à moitié et vide ses cellules à l'arrêt
+   U47, pont R149 et R150                               0,3 Mohm  : seuil de départ relevé de 10 %
+   U2, pont R7 et R130                                  0,2 Mohm  : seuil d'arrêt relevé de 10 %
+   U43 et U2, retours de tension                        40 kohm   : 24 V relevé de 10 %
+   Un circuit propre et sec dépasse 100 Mohm ; un film d'eau sur des résidus de flux peut descendre sous 1 Mohm. Vernis acrylique au pinceau après les essais, autour de U47, C106, R149, R150, J23 et J29.
+   Jamais de vernis sur U24, U25, U26, U40, ni à moins de 5 mm, ni dans un connecteur, sur un bouton, une borne, un pont à souder ou un point d'essai.
